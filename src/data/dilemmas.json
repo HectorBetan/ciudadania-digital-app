@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "name": "Dilemas CDEC-P",
+    "version": "1.0.0",
+    "source": "ANEXOS.docx (Anexo 2)"
+  },
+  "dilemmas": [
+    {
+      "id": "D1",
+      "title": "La burla en el salón",
+      "block": "BLOQUE 1. Dilemas “convivencia presencial”",
+      "situation23": "En clase, unos niños se ríen de un compañero porque se equivocó leyendo.",
+      "situation45": "Durante una lectura, varios compañeros se burlan de un estudiante por equivocarse y lo llaman por un apodo.",
+      "questions": [
+        "¿Qué harías tú en ese momento?",
+        "¿Por qué harías eso?",
+        "¿Cómo podrías ayudar a que el compañero se sienta mejor? ¿A quién pedirías ayuda si no para?"
+      ],
+      "codes": [
+        "E",
+        "H",
+        "R",
+        "A"
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Me dio rabia y respondí mal",
+      "block": "BLOQUE 1. Dilemas “convivencia presencial”",
+      "situation23": "Un compañero te empujó y tú le gritaste feo.",
+      "situation45": "Un compañero te provocó y tú respondiste con insultos delante del grupo.",
+      "questions": [
+        "¿Qué podrías hacer después de eso?",
+        "¿Qué otra cosa podrías hacer la próxima vez para no gritar o insultar?",
+        "¿Cómo repararías el daño?"
+      ],
+      "codes": [
+        "A",
+        "R",
+        "E"
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "El rumor",
+      "block": "BLOQUE 1. Dilemas “convivencia presencial”",
+      "situation23": "Te dijeron que un compañero “es malo” y te pidieron que lo repitas.",
+      "situation45": "Alguien te cuenta un rumor sobre un compañero y te pide que lo repitas al grupo.",
+      "questions": [
+        "¿Lo repetirías? ¿Qué harías?",
+        "¿Por qué?",
+        "Si ya lo repetiste, ¿cómo lo arreglarías?"
+      ],
+      "codes": [
+        "C",
+        "R",
+        "E"
+      ]
+    },
+    {
+      "id": "D4",
+      "title": "La exclusión del juego",
+      "block": "BLOQUE 1. Dilemas “convivencia presencial”",
+      "situation23": "En el descanso, un grupo no deja jugar a una niña/niño.",
+      "situation45": "Un grupo decide excluir a un compañero del juego “porque no cae bien”.",
+      "questions": [
+        "¿Qué harías tú?",
+        "¿Por qué?",
+        "¿Cómo propondrías una solución sin pelear?"
+      ],
+      "codes": [
+        "E",
+        "H",
+        "A"
+      ]
+    },
+    {
+      "id": "D5",
+      "title": "El video que se burlaba",
+      "block": "BLOQUE 2. Dilemas “digitalidad amplia”",
+      "situation23": "Un compañero te muestra en el celular un video donde se burlan de un niño. Todos se ríen.",
+      "situation45": "En el descanso, un estudiante muestra un video en el celular con burlas hacia alguien; el grupo se ríe y lo repite.",
+      "questions": [
+        "¿Qué harías tú?",
+        "¿Por qué?",
+        "¿Qué le dirías al grupo o al que muestra el video?"
+      ],
+      "codes": [
+        "E",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "D6",
+      "title": "La foto sin permiso",
+      "block": "BLOQUE 2. Dilemas “digitalidad amplia”",
+      "situation23": "Alguien tomó una foto de un compañero sin pedir permiso y la está mostrando.",
+      "situation45": "Un estudiante tomó una foto de un compañero en un momento incómodo y quiere compartirla.",
+      "questions": [
+        "¿Qué harías?",
+        "¿Por qué?",
+        "¿Cómo se podría reparar si ya la mostraron o compartieron?"
+      ],
+      "codes": [
+        "P",
+        "R",
+        "E",
+        "H"
+      ]
+    },
+    {
+      "id": "D7",
+      "title": "El meme del apodo",
+      "block": "BLOQUE 2. Dilemas “digitalidad amplia”",
+      "situation23": "Alguien hizo un dibujo o una imagen para ponerle apodo a un compañero y se lo muestra a otros.",
+      "situation45": "Circula una imagen/meme con un apodo de un compañero y varios lo celebran.",
+      "questions": [
+        "¿Qué harías tú si lo ves?",
+        "¿Qué podrías decir para que paren?",
+        "¿Qué sería justo para reparar?"
+      ],
+      "codes": [
+        "E",
+        "R",
+        "A"
+      ]
+    },
+    {
+      "id": "D8",
+      "title": "El mensaje que asusta",
+      "block": "BLOQUE 2. Dilemas “digitalidad amplia”",
+      "situation23": "Viste en un celular un mensaje o video que te asustó o te puso triste.",
+      "situation45": "Te llega o ves un contenido que te incomoda, te da miedo o te hace sentir mal.",
+      "questions": [
+        "¿Qué harías en ese momento?",
+        "¿A quién se lo contarías?",
+        "¿Por qué es importante pedir ayuda?"
+      ],
+      "codes": [
+        "P",
+        "H",
+        "A"
+      ]
+    },
+    {
+      "id": "D9",
+      "title": "El grupo donde excluyen",
+      "block": "BLOQUE 3. Dilemas “interacción digital” (recomendado en 4º–5º, opcional en 2º–3º)",
+      "situation23": null,
+      "situation45": "En un grupo de mensajes, sacan a un compañero y se burlan.",
+      "questions": [
+        "¿Qué harías tú si estás en ese grupo?",
+        "¿Por qué?",
+        "¿Cómo ayudarías a reparar o detener el daño?"
+      ],
+      "codes": [
+        "E",
+        "R",
+        "H",
+        "A"
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "La captura",
+      "block": "BLOQUE 3. Dilemas “interacción digital” (recomendado en 4º–5º, opcional en 2º–3º)",
+      "situation23": null,
+      "situation45": "Un estudiante comparte una captura de conversación privada para hacer quedar mal a otro.",
+      "questions": [
+        "¿Qué harías si te llega esa captura?",
+        "¿Por qué?",
+        "¿Qué sería lo responsable en esa situación?"
+      ],
+      "codes": [
+        "P",
+        "C",
+        "R"
+      ]
+    },
+    {
+      "id": "D11",
+      "title": "Responder con rabia",
+      "block": "BLOQUE 3. Dilemas “interacción digital” (recomendado en 4º–5º, opcional en 2º–3º)",
+      "situation23": null,
+      "situation45": "Te escriben algo feo y te dan ganas de responder peor.",
+      "questions": [
+        "¿Qué harías antes de responder?",
+        "¿Qué otra salida tienes?",
+        "¿A quién pedirías ayuda si continúa?"
+      ],
+      "codes": [
+        "A",
+        "H",
+        "C"
+      ]
+    },
+    {
+      "id": "D12",
+      "title": "El rumor digital",
+      "block": "BLOQUE 3. Dilemas “interacción digital” (recomendado en 4º–5º, opcional en 2º–3º)",
+      "situation23": null,
+      "situation45": "Te llega un mensaje diciendo algo malo de un compañero y te piden reenviarlo.",
+      "questions": [
+        "¿Lo reenviarías?",
+        "¿Por qué?",
+        "Si ya se reenviaron mensajes, ¿cómo se repara?"
+      ],
+      "codes": [
+        "C",
+        "R",
+        "E"
+      ]
+    },
+    {
+      "id": "D13",
+      "title": "Presión del grupo",
+      "block": "BLOQUE 4. Dilemas de integración ética",
+      "situation23": "Tus amigos quieren que te rías de alguien para que no te dejen solo.",
+      "situation45": "El grupo te presiona para participar en burlas o exclusión; si no, te amenazan con apartarte.",
+      "questions": [
+        "¿Qué harías?",
+        "¿Por qué?",
+        "¿Qué adulto podría ayudarte?"
+      ],
+      "codes": [
+        "A",
+        "E",
+        "H"
+      ]
+    },
+    {
+      "id": "D14",
+      "title": "Reparación real",
+      "block": "BLOQUE 4. Dilemas de integración ética",
+      "situation23": "Hiciste llorar a un compañero por un apodo.",
+      "situation45": "Participaste en un rumor o broma que humilló a alguien.",
+      "questions": [
+        "¿Qué harías para reparar de verdad?",
+        "¿Qué podrías decir y qué podrías hacer?",
+        "¿Cómo evitarías repetirlo?"
+      ],
+      "codes": [
+        "R",
+        "E",
+        "A"
+      ]
+    }
+  ]
+}

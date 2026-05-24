@@ -1,0 +1,525 @@
+{
+  "meta": {
+    "name": "CDEC-P",
+    "version": "1.0.0",
+    "source": "ANEXOS.docx (Anexo 1)",
+    "likert4_labels": [
+      "Nunca",
+      "A veces",
+      "Casi siempre",
+      "Siempre"
+    ],
+    "emoji4_labels": [
+      "🙁 Nunca",
+      "😐 A veces",
+      "🙂 Casi siempre",
+      "😀 Siempre"
+    ]
+  },
+  "cycle23": {
+    "scale": "emoji4",
+    "subscales": [
+      {
+        "id": "A1",
+        "domain": "CD",
+        "name": "Respeto y comunicación",
+        "items": [
+          {
+            "id": "A1_01",
+            "text": "Cuando hablo por mensajes o audios, trato de hablar sin decir groserías."
+          },
+          {
+            "id": "A1_02",
+            "text": "Si alguien me escribe feo, intento no responder peor."
+          },
+          {
+            "id": "A1_03",
+            "text": "Si veo que se burlan de alguien en un chat o grupo, no me uno a la burla."
+          },
+          {
+            "id": "A1_04",
+            "text": "Evito poner apodos que puedan hacer sentir mal a un compañero."
+          },
+          {
+            "id": "A1_05",
+            "text": "Cuando escribo algo, pienso si eso puede hacer sentir triste a alguien."
+          },
+          {
+            "id": "A1_06",
+            "text": "Si me equivoco y digo algo feo, puedo pedir perdón."
+          }
+        ]
+      },
+      {
+        "id": "A2",
+        "domain": "CD",
+        "name": "Privacidad y autocuidado",
+        "items": [
+          {
+            "id": "A2_01",
+            "text": "Si alguien me pide una foto o algo que no quiero, digo “no” o paro."
+          },
+          {
+            "id": "A2_02",
+            "text": "No comparto fotos de otras personas sin permiso."
+          },
+          {
+            "id": "A2_03",
+            "text": "Si veo algo en el celular que me asusta o me incomoda, se lo cuento a un adulto."
+          },
+          {
+            "id": "A2_04",
+            "text": "Sé que no debo decir mi dirección o cosas privadas a personas que no conozco."
+          },
+          {
+            "id": "A2_05",
+            "text": "Si un mensaje me hace sentir raro o triste, busco ayuda."
+          },
+          {
+            "id": "A2_06",
+            "text": "Pienso antes de enviar una foto o un audio."
+          }
+        ]
+      },
+      {
+        "id": "A3",
+        "domain": "CD",
+        "name": "Responsabilidad y consecuencias",
+        "items": [
+          {
+            "id": "A3_01",
+            "text": "Cumplo las reglas de casa sobre el celular o la televisión (cuando me las recuerdan)."
+          },
+          {
+            "id": "A3_02",
+            "text": "Si comparto algo, entiendo que otras personas también lo pueden ver."
+          },
+          {
+            "id": "A3_03",
+            "text": "Cuando hago algo que afecta a otro, reconozco mi error."
+          },
+          {
+            "id": "A3_04",
+            "text": "Si dañé algo o lastimé a alguien, trato de arreglarlo."
+          },
+          {
+            "id": "A3_05",
+            "text": "Si me piden reenviar algo de alguien, no lo hago sin pensar."
+          },
+          {
+            "id": "A3_06",
+            "text": "Si me dicen que pare, paro."
+          }
+        ]
+      },
+      {
+        "id": "A4",
+        "domain": "CD",
+        "name": "Pensamiento crítico básico",
+        "items": [
+          {
+            "id": "A4_01",
+            "text": "No creo todo lo que veo en videos; a veces puede ser mentira o exageración."
+          },
+          {
+            "id": "A4_02",
+            "text": "Si veo un rumor, no lo repito de una vez."
+          },
+          {
+            "id": "A4_03",
+            "text": "Antes de reenviar, pienso: “¿esto es bueno o hace daño?”"
+          },
+          {
+            "id": "A4_04",
+            "text": "Si algo parece una broma pesada, entiendo que puede lastimar."
+          },
+          {
+            "id": "A4_05",
+            "text": "Pregunto a un adulto si no entiendo algo que vi en internet."
+          },
+          {
+            "id": "A4_06",
+            "text": "Si veo algo extraño, no lo comparto."
+          }
+        ]
+      },
+      {
+        "id": "A5",
+        "domain": "REC",
+        "name": "Empatía y toma de perspectiva",
+        "items": [
+          {
+            "id": "A5_01",
+            "text": "Me doy cuenta cuando un compañero está triste o solo."
+          },
+          {
+            "id": "A5_02",
+            "text": "Si alguien se siente mal por una broma, entiendo que debo parar."
+          },
+          {
+            "id": "A5_03",
+            "text": "Pienso cómo se sentiría el otro si le hicieran lo mismo."
+          },
+          {
+            "id": "A5_04",
+            "text": "Si un compañero no tiene con quién jugar, lo invito."
+          },
+          {
+            "id": "A5_05",
+            "text": "Si alguien es nuevo o diferente, lo trato con respeto."
+          },
+          {
+            "id": "A5_06",
+            "text": "Cuando veo una pelea, pienso en cómo ayudar a que se calme."
+          }
+        ]
+      },
+      {
+        "id": "A6",
+        "domain": "REC",
+        "name": "Autorregulación emocional y autocontrol",
+        "items": [
+          {
+            "id": "A6_01",
+            "text": "Cuando me enojo, puedo calmarme antes de hablar."
+          },
+          {
+            "id": "A6_02",
+            "text": "Si alguien me provoca, intento no pegar ni gritar."
+          },
+          {
+            "id": "A6_03",
+            "text": "Si me da rabia, puedo pedir un momento para respirar."
+          },
+          {
+            "id": "A6_04",
+            "text": "Si estoy muy molesto, busco un adulto para ayudarme."
+          },
+          {
+            "id": "A6_05",
+            "text": "Puedo decir “no me gusta” sin insultar."
+          },
+          {
+            "id": "A6_06",
+            "text": "Si perdí un juego, intento no desquitarme."
+          }
+        ]
+      },
+      {
+        "id": "A7",
+        "domain": "REC",
+        "name": "Justicia y reparación",
+        "items": [
+          {
+            "id": "A7_01",
+            "text": "Si lastimé a alguien, no solo digo “perdón”, también trato de arreglar lo que hice."
+          },
+          {
+            "id": "A7_02",
+            "text": "Si hice un chisme, puedo aclararlo y decir la verdad."
+          },
+          {
+            "id": "A7_03",
+            "text": "Si compartí algo que no debía, puedo parar y decir que fue un error."
+          },
+          {
+            "id": "A7_04",
+            "text": "Si alguien fue injusto, pienso en una solución que no sea pelear."
+          },
+          {
+            "id": "A7_05",
+            "text": "Cuando alguien rompe una regla, creo que debe aprender a reparar."
+          },
+          {
+            "id": "A7_06",
+            "text": "Si alguien se equivoca, también merece una segunda oportunidad."
+          }
+        ]
+      },
+      {
+        "id": "A8",
+        "domain": "REC",
+        "name": "Resolución pacífica y búsqueda de ayuda",
+        "items": [
+          {
+            "id": "A8_01",
+            "text": "Cuando tengo un problema con un compañero, puedo hablar con calma."
+          },
+          {
+            "id": "A8_02",
+            "text": "Si no podemos arreglarlo, buscamos un mediador o un adulto."
+          },
+          {
+            "id": "A8_03",
+            "text": "Sé con qué adulto de la escuela puedo hablar si algo pasa."
+          },
+          {
+            "id": "A8_04",
+            "text": "Si alguien me amenaza o me asusta, lo cuento de inmediato."
+          },
+          {
+            "id": "A8_05",
+            "text": "Si veo que molestan mucho a alguien, aviso a un adulto."
+          },
+          {
+            "id": "A8_06",
+            "text": "Cuando hay conflicto, prefiero dialogar antes que pelear."
+          }
+        ]
+      }
+    ]
+  },
+  "cycle45": {
+    "scale": "likert4",
+    "subscales": [
+      {
+        "id": "B1",
+        "domain": "CD",
+        "name": "Respeto y comunicación",
+        "items": [
+          {
+            "id": "B1_01",
+            "text": "Cuido mi lenguaje cuando escribo o envío audios para no ofender a otros."
+          },
+          {
+            "id": "B1_02",
+            "text": "Si estoy molesto, evito responder impulsivamente en un chat o grupo."
+          },
+          {
+            "id": "B1_03",
+            "text": "No participo en burlas, apodos o rumores que circulan por mensajes."
+          },
+          {
+            "id": "B1_04",
+            "text": "Pienso en el impacto de mis palabras antes de publicar o enviar algo."
+          },
+          {
+            "id": "B1_05",
+            "text": "Si veo que excluyen a alguien en un grupo, reconozco que eso es una forma de maltrato."
+          },
+          {
+            "id": "B1_06",
+            "text": "Si cometí un error al comunicarme, lo reconozco y me disculpo."
+          }
+        ]
+      },
+      {
+        "id": "B2",
+        "domain": "CD",
+        "name": "Privacidad y autocuidado",
+        "items": [
+          {
+            "id": "B2_01",
+            "text": "Pido permiso antes de tomar o compartir una foto de otra persona."
+          },
+          {
+            "id": "B2_02",
+            "text": "Evito compartir datos personales (dirección, números, contraseñas) con desconocidos."
+          },
+          {
+            "id": "B2_03",
+            "text": "Si un contenido me incomoda o me asusta, se lo cuento a un adulto confiable."
+          },
+          {
+            "id": "B2_04",
+            "text": "Sé que una imagen o mensaje puede quedarse circulando, aunque yo lo borre."
+          },
+          {
+            "id": "B2_05",
+            "text": "Si alguien me presiona para enviar algo, puedo decir “no” y pedir ayuda."
+          },
+          {
+            "id": "B2_06",
+            "text": "Evito reenviar contenido privado de otras personas."
+          }
+        ]
+      },
+      {
+        "id": "B3",
+        "domain": "CD",
+        "name": "Responsabilidad y consecuencias",
+        "items": [
+          {
+            "id": "B3_01",
+            "text": "Cumplo acuerdos de uso de pantallas que existen en mi casa o en la escuela."
+          },
+          {
+            "id": "B3_02",
+            "text": "Asumo consecuencias cuando una acción mía afecta a otras personas."
+          },
+          {
+            "id": "B3_03",
+            "text": "Entiendo que reenviar un mensaje o una captura puede causar daño real."
+          },
+          {
+            "id": "B3_04",
+            "text": "Si me equivoco, intento reparar (por ejemplo, aclarar, detener la difusión, pedir perdón)."
+          },
+          {
+            "id": "B3_05",
+            "text": "Evito compartir información de otras personas sin su consentimiento."
+          },
+          {
+            "id": "B3_06",
+            "text": "Cuando recibo un contenido que puede causar conflicto, pienso antes de actuar."
+          }
+        ]
+      },
+      {
+        "id": "B4",
+        "domain": "CD",
+        "name": "Pensamiento crítico básico",
+        "items": [
+          {
+            "id": "B4_01",
+            "text": "Dudo de la información cuando no sé quién la hizo o por qué la compartieron."
+          },
+          {
+            "id": "B4_02",
+            "text": "Antes de compartir, me pregunto si es verdadero, útil y respetuoso."
+          },
+          {
+            "id": "B4_03",
+            "text": "Reconozco que algunas “bromas” en redes o chats son humillantes."
+          },
+          {
+            "id": "B4_04",
+            "text": "Si veo un rumor, prefiero verificar o no difundirlo."
+          },
+          {
+            "id": "B4_05",
+            "text": "Identifico cuando un contenido busca manipular o provocar reacciones."
+          },
+          {
+            "id": "B4_06",
+            "text": "Si no estoy seguro de algo que vi, pregunto o busco confirmación."
+          }
+        ]
+      },
+      {
+        "id": "B5",
+        "domain": "REC",
+        "name": "Empatía y toma de perspectiva",
+        "items": [
+          {
+            "id": "B5_01",
+            "text": "Intento comprender cómo se siente el otro antes de juzgarlo."
+          },
+          {
+            "id": "B5_02",
+            "text": "Si una broma hiere a alguien, considero que debe detenerse."
+          },
+          {
+            "id": "B5_03",
+            "text": "Puedo reconocer cuando alguien está siendo excluido o ignorado."
+          },
+          {
+            "id": "B5_04",
+            "text": "Cuando ocurre un conflicto, pienso en lo que sería justo para todos."
+          },
+          {
+            "id": "B5_05",
+            "text": "Me esfuerzo por incluir y respetar a compañeros con diferencias."
+          },
+          {
+            "id": "B5_06",
+            "text": "Reconozco que mis decisiones pueden afectar el clima del grupo."
+          }
+        ]
+      },
+      {
+        "id": "B6",
+        "domain": "REC",
+        "name": "Autorregulación emocional y autocontrol",
+        "items": [
+          {
+            "id": "B6_01",
+            "text": "Cuando estoy enojado, puedo pausar antes de hablar o escribir."
+          },
+          {
+            "id": "B6_02",
+            "text": "Si me provocan, trato de no responder con insultos o agresión."
+          },
+          {
+            "id": "B6_03",
+            "text": "Puedo expresar desacuerdo de forma respetuosa."
+          },
+          {
+            "id": "B6_04",
+            "text": "Cuando estoy frustrado, busco estrategias para calmarme (respirar, contar, pedir apoyo)."
+          },
+          {
+            "id": "B6_05",
+            "text": "Evito “desquitarme” con otros cuando algo sale mal."
+          },
+          {
+            "id": "B6_06",
+            "text": "Si pierdo o fallo en algo, intento manejarlo sin agredir."
+          }
+        ]
+      },
+      {
+        "id": "B7",
+        "domain": "REC",
+        "name": "Justicia y reparación",
+        "items": [
+          {
+            "id": "B7_01",
+            "text": "Si causo daño, entiendo que la reparación debe ser concreta, no solo una disculpa."
+          },
+          {
+            "id": "B7_02",
+            "text": "Si difundí un rumor, considero importante aclarar y detener su circulación."
+          },
+          {
+            "id": "B7_03",
+            "text": "Si compartí algo sin permiso, reconozco el error y tomo acciones para corregir."
+          },
+          {
+            "id": "B7_04",
+            "text": "Creo que en un conflicto es mejor reparar que vengarse."
+          },
+          {
+            "id": "B7_05",
+            "text": "Considero que todos pueden equivocarse y aprender, si asumen responsabilidad."
+          },
+          {
+            "id": "B7_06",
+            "text": "Si veo una injusticia, pienso en una forma de actuar sin aumentar el conflicto."
+          }
+        ]
+      },
+      {
+        "id": "B8",
+        "domain": "REC",
+        "name": "Resolución pacífica y búsqueda de ayuda",
+        "items": [
+          {
+            "id": "B8_01",
+            "text": "Puedo dialogar con un compañero para resolver un problema sin agresión."
+          },
+          {
+            "id": "B8_02",
+            "text": "Si el conflicto es serio, busco mediación o apoyo de un adulto."
+          },
+          {
+            "id": "B8_03",
+            "text": "Sé identificar adultos confiables en la escuela para pedir ayuda."
+          },
+          {
+            "id": "B8_04",
+            "text": "Si alguien me amenaza o me acosa, lo comunico a un adulto."
+          },
+          {
+            "id": "B8_05",
+            "text": "Si observo maltrato hacia otro, no me quedo callado: busco apoyo."
+          },
+          {
+            "id": "B8_06",
+            "text": "Prefiero soluciones pacíficas (acuerdos, mediación) antes que pelear."
+          }
+        ]
+      }
+    ]
+  }
+}

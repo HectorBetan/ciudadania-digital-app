@@ -1,0 +1,625 @@
+{
+  "meta": {
+    "name": "PCDE",
+    "version": "1.0.0",
+    "source": "ANEXOS.docx (Anexo 3)"
+  },
+  "forms": {
+    "student23": [
+      {
+        "id": "A1_01",
+        "section": "A1",
+        "sectionTitle": "Acceso y mediación (2º–3º)",
+        "type": "emoji3",
+        "text": "En mi casa, a veces uso celular o tablet.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A1_02",
+        "section": "A1",
+        "sectionTitle": "Acceso y mediación (2º–3º)",
+        "type": "emoji3",
+        "text": "En mi casa, a veces veo televisión con internet (videos o programas).",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A1_03",
+        "section": "A1",
+        "sectionTitle": "Acceso y mediación (2º–3º)",
+        "type": "emoji3",
+        "text": "Cuando uso pantallas, casi siempre hay un adulto cerca.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A1_04",
+        "section": "A1",
+        "sectionTitle": "Acceso y mediación (2º–3º)",
+        "type": "emoji3",
+        "text": "En mi casa hay reglas para usar pantallas (por ejemplo: horario, tiempo, qué ver).",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A1_05",
+        "section": "A1",
+        "sectionTitle": "Acceso y mediación (2º–3º)",
+        "type": "emoji3",
+        "text": "Si veo algo que me asusta o me pone triste, se lo cuento a un adulto.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A2_01",
+        "section": "A2",
+        "sectionTitle": "Tipo de contenido (2º–3º)",
+        "type": "emoji3",
+        "text": "Videos para reír o divertirme.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A2_02",
+        "section": "A2",
+        "sectionTitle": "Tipo de contenido (2º–3º)",
+        "type": "emoji3",
+        "text": "Dibujos animados o series infantiles.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A2_03",
+        "section": "A2",
+        "sectionTitle": "Tipo de contenido (2º–3º)",
+        "type": "emoji3",
+        "text": "Videos de juegos o personas jugando.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A2_04",
+        "section": "A2",
+        "sectionTitle": "Tipo de contenido (2º–3º)",
+        "type": "emoji3",
+        "text": "Música o videos musicales.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A2_05",
+        "section": "A2",
+        "sectionTitle": "Tipo de contenido (2º–3º)",
+        "type": "emoji3",
+        "text": "Juegos en el celular/tablet (sin internet).",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A2_06",
+        "section": "A2",
+        "sectionTitle": "Tipo de contenido (2º–3º)",
+        "type": "emoji3",
+        "text": "Juegos con internet (donde se juega con otros).",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A2_07",
+        "section": "A2",
+        "sectionTitle": "Tipo de contenido (2º–3º)",
+        "type": "emoji3",
+        "text": "Tutoriales (cómo hacer cosas, manualidades, etc.).",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A3_01",
+        "section": "A3",
+        "sectionTitle": "Interacción básica (2º–3º) – “digitalidad amplia”",
+        "type": "emoji3",
+        "text": "A veces un familiar me muestra mensajes en el celular.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A3_02",
+        "section": "A3",
+        "sectionTitle": "Interacción básica (2º–3º) – “digitalidad amplia”",
+        "type": "emoji3",
+        "text": "A veces envío o escucho audios con ayuda de un adulto.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A3_03",
+        "section": "A3",
+        "sectionTitle": "Interacción básica (2º–3º) – “digitalidad amplia”",
+        "type": "emoji3",
+        "text": "He visto que otras personas se burlan o pelean por mensajes en un celular.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A3_04",
+        "section": "A3",
+        "sectionTitle": "Interacción básica (2º–3º) – “digitalidad amplia”",
+        "type": "emoji3",
+        "text": "He visto memes o imágenes que se ríen de alguien (en un celular o en internet).",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A4_01",
+        "section": "A4",
+        "sectionTitle": "Tiempo aproximado (2º–3º) – categorías simples",
+        "type": "single_choice",
+        "text": "En un día normal, uso pantallas:",
+        "options": []
+      },
+      {
+        "id": "A4_02",
+        "section": "A4",
+        "sectionTitle": "Tiempo aproximado (2º–3º) – categorías simples",
+        "type": "single_choice",
+        "text": "En fines de semana, uso pantallas:",
+        "options": []
+      },
+      {
+        "id": "A5_01",
+        "section": "A5",
+        "sectionTitle": "Autocuidado (2º–3º)",
+        "type": "emoji3",
+        "text": "Si alguien me dice “no le cuentes a nadie”, igual yo busco un adulto.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A5_02",
+        "section": "A5",
+        "sectionTitle": "Autocuidado (2º–3º)",
+        "type": "emoji3",
+        "text": "Si un video o juego me hace sentir raro, puedo parar.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      },
+      {
+        "id": "A5_03",
+        "section": "A5",
+        "sectionTitle": "Autocuidado (2º–3º)",
+        "type": "emoji3",
+        "text": "Si algo me da miedo, prefiero cerrarlo y contarlo.",
+        "options": [
+          "😀 Sí",
+          "🙂 A veces",
+          "🙁 No"
+        ]
+      }
+    ],
+    "guardian23": [
+      {
+        "id": "B1_01",
+        "section": "B1",
+        "sectionTitle": "Acceso y dispositivos (acudiente)",
+        "type": "multi_choice",
+        "text": "En el hogar el niño/a tiene acceso a:",
+        "options": [
+          "Celular de un adulto (principal)",
+          "Tablet",
+          "Computador",
+          "Televisión con internet",
+          "Otro: _______"
+        ],
+        "maxSelect": null,
+        "allowOther": true
+      },
+      {
+        "id": "B1_02",
+        "section": "B1",
+        "sectionTitle": "Acceso y dispositivos (acudiente)",
+        "type": "single_choice",
+        "text": "El niño/a usa pantallas principalmente:",
+        "options": [
+          "Solo/a",
+          "Acompañado/a por un adulto",
+          "Acompañado/a por hermanos/as u otros niños",
+          "Mixto"
+        ]
+      },
+      {
+        "id": "B2_01",
+        "section": "B2",
+        "sectionTitle": "Tiempo aproximado",
+        "type": "single_choice",
+        "text": "En un día entre semana, tiempo aproximado de pantallas:",
+        "options": [
+          "0–30 min",
+          "30–60 min",
+          "60–90 min",
+          "Más de 90 min"
+        ]
+      },
+      {
+        "id": "B2_02",
+        "section": "B2",
+        "sectionTitle": "Tiempo aproximado",
+        "type": "single_choice",
+        "text": "En fines de semana, tiempo aproximado de pantallas:",
+        "options": [
+          "0–60 min",
+          "60–120 min",
+          "Más de 120 min"
+        ]
+      },
+      {
+        "id": "B3_01",
+        "section": "B3",
+        "sectionTitle": "Tipo de contenido predominante",
+        "type": "multi_choice",
+        "text": "Lo que más consume el niño/a (marque hasta 3):",
+        "options": [
+          "Videos infantiles / dibujos / series",
+          "Videos cortos de entretenimiento",
+          "Música / videos musicales",
+          "Videojuegos",
+          "Juegos en línea (con otras personas)",
+          "Tutoriales / aprender cosas",
+          "Otro: _______"
+        ],
+        "maxSelect": 3,
+        "allowOther": true
+      },
+      {
+        "id": "B4_01",
+        "section": "B4",
+        "sectionTitle": "Mediación y reglas",
+        "type": "single_choice",
+        "text": "En el hogar existen reglas sobre uso de pantallas:",
+        "options": [
+          "Sí",
+          "No",
+          "A veces"
+        ]
+      },
+      {
+        "id": "B4_02",
+        "section": "B4",
+        "sectionTitle": "Mediación y reglas",
+        "type": "single_choice",
+        "text": "Cuando el niño/a usa pantallas, suele haber supervisión:",
+        "options": [
+          "Siempre",
+          "Frecuente",
+          "Ocasional",
+          "Casi nunca"
+        ]
+      },
+      {
+        "id": "B4_03",
+        "section": "B4",
+        "sectionTitle": "Mediación y reglas",
+        "type": "single_choice",
+        "text": "Cuando el niño/a ve contenido que le incomoda, suele contarlo:",
+        "options": [
+          "Siempre",
+          "A veces",
+          "Casi nunca",
+          "No sabe / No aplica"
+        ]
+      },
+      {
+        "id": "B4_04",
+        "section": "B4",
+        "sectionTitle": "Mediación y reglas",
+        "type": "multi_choice",
+        "text": "En el hogar se conversa con el niño/a sobre:",
+        "options": [
+          "Respeto (no insultar / no burlarse)",
+          "Privacidad (fotos, datos)",
+          "No compartir contenido sin permiso",
+          "Pedir ayuda si algo asusta",
+          "Verificar antes de repetir rumores",
+          "No se conversa sobre esto"
+        ],
+        "maxSelect": null,
+        "allowOther": false
+      }
+    ],
+    "student45": [
+      {
+        "id": "C1_01",
+        "section": "C1",
+        "sectionTitle": "Acceso, tiempo y mediación (4º–5º)",
+        "type": "likert4",
+        "text": "En mi casa tengo acceso a pantallas (celular, tablet, computador o TV con internet).",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      },
+      {
+        "id": "C1_02",
+        "section": "C1",
+        "sectionTitle": "Acceso, tiempo y mediación (4º–5º)",
+        "type": "likert4",
+        "text": "En mi casa hay reglas claras sobre tiempo de pantallas.",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      },
+      {
+        "id": "C1_03",
+        "section": "C1",
+        "sectionTitle": "Acceso, tiempo y mediación (4º–5º)",
+        "type": "likert4",
+        "text": "Cuando uso pantallas, suele haber algún adulto pendiente.",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      },
+      {
+        "id": "C1_04",
+        "section": "C1",
+        "sectionTitle": "Acceso, tiempo y mediación (4º–5º)",
+        "type": "likert4",
+        "text": "Si veo algo que me incomoda, lo cuento a un adulto confiable.",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      },
+      {
+        "id": "C1_05",
+        "section": "C1",
+        "sectionTitle": "Acceso, tiempo y mediación (4º–5º)",
+        "type": "single_choice",
+        "text": "En un día entre semana, uso pantallas aproximadamente:",
+        "options": [
+          "0–30 min",
+          "30–60 min",
+          "60–90 min",
+          "+90 min"
+        ]
+      },
+      {
+        "id": "C1_06",
+        "section": "C1",
+        "sectionTitle": "Acceso, tiempo y mediación (4º–5º)",
+        "type": "single_choice",
+        "text": "En fines de semana, uso pantallas aproximadamente:",
+        "options": [
+          "0–60 min",
+          "60–120 min",
+          "+120 min"
+        ]
+      },
+      {
+        "id": "C2_01",
+        "section": "C2",
+        "sectionTitle": "Tipo de contenido (4º–5º) – checklist",
+        "type": "multi_choice",
+        "text": "Marca lo que más consumes (✔):",
+        "options": [
+          "Videos cortos de entretenimiento",
+          "Series/dibujos/anime",
+          "Música / videoclips",
+          "Videojuegos offline",
+          "Videojuegos online (con otras personas)",
+          "Tutoriales (manualidades, juegos, aprender cosas)",
+          "Deportes / gameplays / streams",
+          "Contenido humorístico (bromas, retos)",
+          "Noticias o información",
+          "Otro: _______"
+        ],
+        "maxSelect": null,
+        "allowOther": true
+      },
+      {
+        "id": "C2_02",
+        "section": "C2",
+        "sectionTitle": "Tipo de contenido (4º–5º) – checklist",
+        "type": "text",
+        "text": "Top 3 (mis principales): 1)",
+        "placeholder": "Escribe tu Top 1"
+      },
+      {
+        "id": "C2_03",
+        "section": "C2",
+        "sectionTitle": "Tipo de contenido (4º–5º) – checklist",
+        "type": "text",
+        "text": "Top 3 (mis principales): 2)",
+        "placeholder": "Escribe tu Top 2"
+      },
+      {
+        "id": "C2_04",
+        "section": "C2",
+        "sectionTitle": "Tipo de contenido (4º–5º) – checklist",
+        "type": "text",
+        "text": "Top 3 (mis principales): 3)",
+        "placeholder": "Escribe tu Top 3"
+      },
+      {
+        "id": "C3_01",
+        "section": "C3",
+        "sectionTitle": "Interacción social (4º–5º)",
+        "type": "likert4",
+        "text": "En algunas ocasiones envío mensajes o audios (con familia o amigos).",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      },
+      {
+        "id": "C3_02",
+        "section": "C3",
+        "sectionTitle": "Interacción social (4º–5º)",
+        "type": "likert4",
+        "text": "He estado en grupos (de familia, amigos o del salón) donde se envían mensajes.",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      },
+      {
+        "id": "C3_03",
+        "section": "C3",
+        "sectionTitle": "Interacción social (4º–5º)",
+        "type": "likert4",
+        "text": "He visto discusiones, burlas o exclusiones a través de mensajes (aunque no haya sido conmigo).",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      },
+      {
+        "id": "C3_04",
+        "section": "C3",
+        "sectionTitle": "Interacción social (4º–5º)",
+        "type": "likert4",
+        "text": "He visto circular rumores o información falsa en mensajes o videos.",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      },
+      {
+        "id": "C4_01",
+        "section": "C4",
+        "sectionTitle": "Mediación y autocuidado (4º–5º)",
+        "type": "likert4",
+        "text": "Si algo me preocupa en internet, sé que puedo pedir ayuda.",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      },
+      {
+        "id": "C4_02",
+        "section": "C4",
+        "sectionTitle": "Mediación y autocuidado (4º–5º)",
+        "type": "likert4",
+        "text": "Si alguien me presiona para compartir algo, puedo decir “no”.",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      },
+      {
+        "id": "C4_03",
+        "section": "C4",
+        "sectionTitle": "Mediación y autocuidado (4º–5º)",
+        "type": "likert4",
+        "text": "Si veo un contenido humillante sobre alguien, evito difundirlo.",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      },
+      {
+        "id": "C4_04",
+        "section": "C4",
+        "sectionTitle": "Mediación y autocuidado (4º–5º)",
+        "type": "likert4",
+        "text": "Antes de compartir algo, pienso si puede hacer daño.",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      },
+      {
+        "id": "C4_05",
+        "section": "C4",
+        "sectionTitle": "Mediación y autocuidado (4º–5º)",
+        "type": "likert4",
+        "text": "Si me equivoco difundiendo algo, podría ayudar a repararlo (aclarar, borrar, detener).",
+        "options": [
+          "Nunca",
+          "A veces",
+          "Casi siempre",
+          "Siempre"
+        ]
+      }
+    ]
+  }
+}

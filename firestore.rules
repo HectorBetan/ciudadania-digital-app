@@ -1,0 +1,137 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function email() {
+      return request.auth != null ? request.auth.token.email : null;
+    }
+
+    function grant() {
+      return email() != null
+        ? get(/databases/$(database)/documents/role_grants/$(email().toLowerCase())).data
+        : null;
+    }
+
+    function hasRole(role) {
+      return grant() != null && grant().roles.hasAny([role]);
+    }
+
+    function inInstitution(instId) {
+      return grant() != null && grant().institutionIds.hasAny([instId]);
+    }
+
+    function sessionPath(instId, sid) {
+      return /databases/$(database)/documents/institutions/$(instId)/sessions/$(sid);
+    }
+
+    function grantInstitutionIdsContainAll(ids) {
+      return grant() != null && grant().institutionIds.hasAll(ids);
+    }
+
+    function teacherCanCreateExpertGrant() {
+      return request.resource.data.keys().hasOnly(['roles', 'institutionIds'])
+        && request.resource.data.roles is list
+        && request.resource.data.institutionIds is list
+        && request.resource.data.roles.hasOnly(['expert'])
+        && grantInstitutionIdsContainAll(request.resource.data.institutionIds);
+    }
+
+    function canReceiveSubmission(instId, sid) {
+      return exists(sessionPath(instId, sid)) && (
+        get(sessionPath(instId, sid)).data.isOpen == true ||
+        (
+          get(sessionPath(instId, sid)).data.allowLateOfflineSubmissions == true &&
+          get(sessionPath(instId, sid)).data.lateSubmissionUntil is timestamp &&
+          request.time <= get(sessionPath(instId, sid)).data.lateSubmissionUntil
+        )
+      );
+    }
+
+    // Public read of sessions (student needs it)
+    match /institutions/{instId} {
+      allow read: if request.auth != null && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')));
+      allow create, update: if request.auth != null && hasRole('superadmin');
+      allow delete: if false;
+
+      match /settings/{settingId} {
+        // Public read: students need non-sensitive instrument settings such as validation threshold.
+        allow read: if true;
+        allow write: if request.auth != null && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')));
+      }
+
+      match /instrument_items/{itemId} {
+        // Public read: item documents must not contain expert emails or student PII.
+        // Student client filters by active status and validation.percent >= configured threshold.
+        allow read: if true;
+        allow create: if request.auth != null
+          && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')))
+          && request.resource.data.instId == instId
+          && !request.resource.data.keys().hasAny(['name','nombre','studentName','emailEstudiante','correoEstudiante','phone','telefono','photo','foto']);
+        allow update: if request.auth != null && (
+          (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher'))) ||
+          (inInstitution(instId) && hasRole('expert') && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['validation','updatedAt']))
+        );
+        allow delete: if false;
+      }
+
+      match /sessions/{sid} {
+        allow read: if true;
+        allow write: if request.auth != null && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')));
+
+        match /instrument_snapshots/{snapshotId} {
+          // Public read: students need the frozen, non-identifying instrument content for the session.
+          allow read: if true;
+          allow create, update: if request.auth != null
+            && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')))
+            && request.resource.data.instId == instId
+            && request.resource.data.sid == sid
+            && !request.resource.data.keys().hasAny(['name','nombre','studentName','emailEstudiante','correoEstudiante','phone','telefono','photo','foto']);
+          allow delete: if false;
+        }
+      }
+
+      match /submissions/{docId} {
+        // Students submit anonymously; we still require that the session exists and is open.
+        allow create: if request.auth == null
+          && request.resource.data.instId == instId
+          && request.resource.data.sid is string
+          && !request.resource.data.keys().hasAny(['name','nombre','email','correo','phone','telefono','photo','foto'])
+          && canReceiveSubmission(instId, request.resource.data.sid);
+
+        // Teachers/superadmin can read submissions from their institution.
+        allow read: if request.auth != null && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')));
+        allow update, delete: if false;
+      }
+
+
+      match /dilemma_codes/{codeId} {
+        allow create, update: if request.auth != null
+          && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')))
+          && request.resource.data.instId == instId
+          && !request.resource.data.keys().hasAny(['name','nombre','studentName','emailEstudiante','correoEstudiante','phone','telefono','photo','foto']);
+        allow read: if request.auth != null
+          && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')));
+        allow delete: if false;
+      }
+
+      match /expert_reviews/{reviewId} {
+        allow create, update: if request.auth != null
+          && (hasRole('superadmin') || (inInstitution(instId) && (hasRole('expert') || hasRole('teacher'))));
+        allow read: if request.auth != null
+          && (hasRole('superadmin') || (inInstitution(instId) && (hasRole('expert') || hasRole('teacher'))));
+        allow delete: if false;
+      }
+    }
+
+    match /role_grants/{emailDoc} {
+      allow read: if request.auth != null && (
+        hasRole('superadmin') ||
+        (email() != null && email().toLowerCase() == emailDoc)
+      );
+      allow write: if request.auth != null && (
+        hasRole('superadmin') ||
+        (hasRole('teacher') && teacherCanCreateExpertGrant())
+      );
+    }
+  }
+}
