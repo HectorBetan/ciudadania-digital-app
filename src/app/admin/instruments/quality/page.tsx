@@ -15,7 +15,7 @@ import {
   statusLabel,
   summarizeInstrumentQuality,
 } from "@/lib/instrumentQuality";
-import { PCDE_RESERVED_NOTE, RESEARCH_SCOPE } from "@/lib/researchConfig";
+import { RESEARCH_SCOPE } from "@/lib/researchConfig";
 import type { CdecVersion, Cycle, DilemmaForm } from "@/lib/types";
 
 function selectClass() {
@@ -55,7 +55,7 @@ function Inner() {
   const [dilemmaForm, setDilemmaForm] = React.useState<DilemmaForm>("A");
   const [enableCdec, setEnableCdec] = React.useState(true);
   const [enableDilemmas, setEnableDilemmas] = React.useState(true);
-  const [enablePcde, setEnablePcde] = React.useState(false);
+  const enablePcde = false;
 
   React.useEffect(() => {
     (async () => {
@@ -111,6 +111,7 @@ function Inner() {
     if (filter === "reserved") return r.status === "reserved";
     return true;
   });
+  const visibleReadinessChecks = readiness.checks.filter((check) => !/pcde|reservad/i.test(`${check.title} ${check.detail}`.toLowerCase()));
 
   const exportQuality = () => {
     downloadText(`calidad_banco_${instId || "institucion"}.csv`, toCsv(qualityRowsForCsv(filteredRows)), "text/csv;charset=utf-8");
@@ -141,7 +142,7 @@ function Inner() {
         <p className="mt-2 text-sm text-slate-700">
           Este panel ayuda a decidir si el instrumento está listo para aplicarse como pretest/postest: revisa ítems validados, ítems pendientes, cobertura de expertos y conteos que quedarían congelados al crear una sesión.
         </p>
-        <p className="mt-2 text-xs text-slate-600">Alcance tesis: {RESEARCH_SCOPE.thesisLabel}. {PCDE_RESERVED_NOTE}</p>
+        <p className="mt-2 text-xs text-slate-600">Alcance tesis: {RESEARCH_SCOPE.thesisLabel}.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link className="underline text-sm font-medium" href="/admin">Panel docente</Link>
           <Link className="underline text-sm font-medium" href="/admin/instruments">Banco dinámico</Link>
@@ -188,7 +189,6 @@ function Inner() {
           <Badge>Sin revisión: {summary.pendingReview}</Badge>
           <Badge>Bajo umbral: {summary.underThreshold}</Badge>
           <Badge>Baja cobertura: {summary.readyWithLowCoverage}</Badge>
-          <Badge>PCDE reservado: {summary.reserved}</Badge>
           <Badge>Promedio validación: {summary.averageValidation}%</Badge>
           <Badge>CDEC 4º-5º full: {summary.cdecReady45Full}</Badge>
           <Badge>CDEC 4º-5º short: {summary.cdecReady45Short}</Badge>
@@ -212,17 +212,15 @@ function Inner() {
           <div className="flex flex-col justify-end gap-1 text-sm">
             <label className="flex items-center gap-2"><input type="checkbox" checked={enableCdec} onChange={(e) => setEnableCdec(e.target.checked)} /> CDEC</label>
             <label className="flex items-center gap-2"><input type="checkbox" checked={enableDilemmas} onChange={(e) => setEnableDilemmas(e.target.checked)} /> Dilemas</label>
-            <label className="flex items-center gap-2"><input type="checkbox" checked={enablePcde} onChange={(e) => setEnablePcde(e.target.checked)} /> PCDE reservado</label>
           </div>
         </div>
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
           <Badge>Estado: {readiness.status === "ok" ? "listo" : readiness.status === "warning" ? "listo con alertas" : "no recomendado"}</Badge>
           <Badge>CDEC visibles: {readiness.cdecCount}</Badge>
           <Badge>Dilemas visibles: {readiness.dilemmaCount}</Badge>
-          {enablePcde ? <Badge>PCDE reservado: {readiness.pcdeCount}</Badge> : null}
         </div>
         <div className="mt-3 space-y-2">
-          {readiness.checks.map((c, idx) => (
+          {visibleReadinessChecks.map((c, idx) => (
             <div key={`${c.title}_${idx}`} className={`rounded-xl border p-3 text-sm ${c.severity === "critical" ? "border-rose-200 bg-rose-50 text-rose-900" : c.severity === "warning" ? "border-amber-200 bg-amber-50 text-amber-900" : "border-emerald-200 bg-emerald-50 text-emerald-900"}`}>
               <b>{c.title}:</b> {c.detail}
             </div>

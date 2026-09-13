@@ -13,7 +13,9 @@ import { getInstrumentSnapshot } from "@/lib/instrumentSnapshots";
 import { BANK_HASHES, BANK_VERSION, INSTRUMENT_VERSION } from "@/lib/bankMeta";
 import { APP_VERSION } from "@/lib/appMeta";
 import { detectQualityFlags } from "@/lib/quality";
-import { Card, H1, H2, Button, Input, Badge, Divider, Label, Textarea } from "@/components/ui";
+import { Card, H1, H2, Button, Input, Badge, Divider, Label, Textarea, ProgressBar } from "@/components/ui";
+import { RESEARCH_SCOPE } from "@/lib/researchConfig";
+import { legacyStudentPasswordKey, studentAccessProofKey } from "@/lib/sessionAccess";
 
 type Props = { params: { instId: string; sid: string } };
 
@@ -249,7 +251,7 @@ export default function StudentSession({ params }: Props) {
           if (snapshot) {
             setStudentCdec(session.enableCdec ? (snapshot.modules.cdec ?? { scale: "likert4", items: [] }) : null);
             setStudentDilemmas(session.enableDilemmas ? (snapshot.modules.dilemmas ?? []) : []);
-            setStudentPcdeQs(session.enablePcde ? (snapshot.modules.pcde ?? []) : []);
+            setStudentPcdeQs(session.enablePcde && RESEARCH_SCOPE.pcdeVisibleInThesis ? (snapshot.modules.pcde ?? []) : []);
             setDynamicInfo({
               validationThreshold: snapshot.validationThreshold,
               usingDynamicBank: {
@@ -369,15 +371,29 @@ export default function StudentSession({ params }: Props) {
     setTimeout(() => setSavingNote(null), 3000);
   };
 
+  const ensureAnonId = () => {
+    if (anonId) return;
+    const anonInstKey = `cdec_anon:${instId}`;
+    const anonSessionKey = `cdec_anon:${instId}:${sid}`;
+    const existing = localStorage.getItem(anonInstKey);
+    const id = existing ?? `anon_${randomId(8)}_${Date.now().toString(36)}`;
+    setAnonId(id);
+    localStorage.setItem(anonInstKey, id);
+    localStorage.setItem(anonSessionKey, id);
+  };
+
   const canEnter = async () => {
     if (!session) return;
-    const computed = await hashPassword(password, session.passwordSalt);
+    const cleanPassword = password.trim();
+    const computed = await hashPassword(cleanPassword, session.passwordSalt);
     if (computed !== session.passwordHash) {
       setError("Contraseña incorrecta.");
       return;
     }
     setError(null);
     setUnlocked(true);
+    sessionStorage.setItem(studentAccessProofKey(instId, sid), computed);
+    sessionStorage.removeItem(legacyStudentPasswordKey(instId, sid));
     if (!anonId) {
       const anonInstKey = `cdec_anon:${instId}`;
       const anonSessionKey = `cdec_anon:${instId}:${sid}`;
@@ -388,6 +404,37 @@ export default function StudentSession({ params }: Props) {
       localStorage.setItem(anonSessionKey, id);
     }
   };
+
+  React.useEffect(() => {
+    if (!session || unlocked || lock) return;
+    const storedProof = sessionStorage.getItem(studentAccessProofKey(instId, sid));
+    if (storedProof === session.passwordHash) {
+      setError(null);
+      setUnlocked(true);
+      ensureAnonId();
+      return;
+    }
+
+    const storedPassword = sessionStorage.getItem(legacyStudentPasswordKey(instId, sid));
+    if (!storedPassword) return;
+    let alive = true;
+    (async () => {
+      const cleanPassword = storedPassword.trim();
+      const computed = await hashPassword(cleanPassword, session.passwordSalt);
+      if (!alive) return;
+      if (computed !== session.passwordHash) {
+        sessionStorage.removeItem(legacyStudentPasswordKey(instId, sid));
+        return;
+      }
+      sessionStorage.setItem(studentAccessProofKey(instId, sid), computed);
+      sessionStorage.removeItem(legacyStudentPasswordKey(instId, sid));
+      setError(null);
+      setUnlocked(true);
+      ensureAnonId();
+    })();
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session, unlocked, lock, instId, sid]);
 
   const resetProgress = () => {
     lsRemove(progressKey(instId, sid));
@@ -518,13 +565,14 @@ export default function StudentSession({ params }: Props) {
   // Determine enabled modules & banks
   const cdec = session.enableCdec ? studentCdec : null;
   const dilemmas = session.enableDilemmas ? studentDilemmas : [];
-  const pcdeStudent = session.enablePcde && !studentPcdeQs.length ? (session.cycle === "23" ? getPcdeForm("student23") : getPcdeForm("student45")) : [];
-  const pcdeGuardian = session.enablePcde && !studentPcdeQs.length && session.cycle === "23" && session.pcdeIncludeGuardian23 ? getPcdeForm("guardian23") : [];
+  const pcdeActive = session.enablePcde && RESEARCH_SCOPE.pcdeVisibleInThesis;
+  const pcdeStudent = pcdeActive && !studentPcdeQs.length ? (session.cycle === "23" ? getPcdeForm("student23") : getPcdeForm("student45")) : [];
+  const pcdeGuardian = pcdeActive && !studentPcdeQs.length && session.cycle === "23" && session.pcdeIncludeGuardian23 ? getPcdeForm("guardian23") : [];
 
   const stepOrder: Progress["step"][] = [
     ...(session.enableCdec ? ["cdec"] as const : []),
     ...(session.enableDilemmas ? ["dilemmas"] as const : []),
-    ...(session.enablePcde ? ["pcde"] as const : []),
+    ...(pcdeActive ? ["pcde"] as const : []),
     "review"
   ];
 
@@ -545,7 +593,10 @@ export default function StudentSession({ params }: Props) {
 
   const setCdecAnswer = (id: string, v: number) => setProgress(p => ({ ...p, cdec: { ...p.cdec, [id]: v } }));
   const setDilemma = (did: string, patch: Partial<{ q1: string; q2: string; q3: string }>) =>
-    setProgress(p => ({ ...p, dilemmas: { ...p.dilemmas, [did]: { q1: "", q2: "", q3: "", ...(p.dilemmas[did] ?? {}), ...patch } } }));
+    setProgress((p) => {
+      const current = p.dilemmas[did] ?? { q1: "", q2: "", q3: "" };
+      return { ...p, dilemmas: { ...p.dilemmas, [did]: { ...current, ...patch } } };
+    });
 
   const setPcdeAnswer = (qid: string, value: any) =>
     setProgress(p => ({ ...p, pcde: { ...p.pcde, [qid]: value } }));
@@ -572,8 +623,11 @@ export default function StudentSession({ params }: Props) {
 
   const pendingCdec = session.enableCdec && cdec ? (totalCdec - answerCountCdec) : 0;
   const pendingDilemmas = session.enableDilemmas ? (totalDilemmas - answeredDilemmas) : 0;
-  const pendingPcde = session.enablePcde ? (pcdeQs.length - answeredPcde) : 0;
+  const pendingPcde = pcdeActive ? (pcdeQs.length - answeredPcde) : 0;
   const totalPending = pendingCdec + pendingDilemmas + pendingPcde;
+  const totalQuestions = totalCdec + totalDilemmas + (pcdeActive ? pcdeQs.length : 0);
+  const answeredQuestions = answerCountCdec + answeredDilemmas + (pcdeActive ? answeredPcde : 0);
+  const overallPercent = totalQuestions ? Math.round((answeredQuestions / totalQuestions) * 100) : 0;
   const instrumentHasRequiredContent = (!session.enableCdec || totalCdec > 0) && (!session.enableDilemmas || dilemmas.length > 0);
 
   const goToFirstPending = () => {
@@ -618,7 +672,7 @@ export default function StudentSession({ params }: Props) {
       payload: {
         cdec: session.enableCdec ? cdecPayload : undefined,
         dilemmas: session.enableDilemmas ? dilemmasPayload : undefined,
-        pcde: session.enablePcde ? progress.pcde : undefined
+        pcde: pcdeActive ? progress.pcde : undefined
       }
     };
     downloadText(`copia_${instId}_${sid}_${anonId ?? "anon"}.json`, JSON.stringify(copy, null, 2), "application/json");
@@ -687,7 +741,7 @@ export default function StudentSession({ params }: Props) {
       payload: {
         cdec: session.enableCdec ? cdecPayload : undefined,
         dilemmas: session.enableDilemmas ? dilemmasPayload : undefined,
-        pcde: session.enablePcde ? progress.pcde : undefined
+        pcde: pcdeActive ? progress.pcde : undefined
       }
     };
 
@@ -713,36 +767,31 @@ export default function StudentSession({ params }: Props) {
 
   return (
     <main className={`space-y-4 ${readMode ? "text-lg" : ""}`}>
-      <Card>
+      <Card className="border-2 border-sky-100 bg-sky-50/50 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <H1>Sesión</H1>
+            <H1>Mi actividad</H1>
             <p className="mt-1 text-sm text-slate-700">
-              Responde con sinceridad. No es para nota. <b>Anónimo</b>.
+              Responde con sinceridad. Esta actividad no es una nota y tus respuestas son anónimas.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Badge>Inst: {instId}</Badge>
-            <Badge>SID: {sid}</Badge>
-            <Badge>Ciclo: {session.cycle}</Badge>
-            <Badge>Modo: {session.mode}</Badge>
-            <Badge>Forma: {session.dilemmaForm}</Badge>
-            {dynamicInfo.validationThreshold !== undefined ? <Badge>Umbral validación: {dynamicInfo.validationThreshold}%</Badge> : null}
-            {dynamicInfo.usingDynamicBank.cdec || dynamicInfo.usingDynamicBank.dilemmas ? <Badge>Banco dinámico</Badge> : null}
-            {dynamicInfo.usingFrozenSnapshot ? <Badge>Snapshot congelado: {dynamicInfo.instrumentSnapshotHash?.slice(0, 10)}…</Badge> : null}
-            {session.kioskMode ? <Badge>Modo kiosko</Badge> : null}
-            {pendingCount ? <Badge>Pendientes offline: {pendingCount}</Badge> : null}
+            <Badge className="bg-white">Sin nombres</Badge>
+            <Badge className="bg-white">No es nota</Badge>
+            {pendingCount ? <Badge className="bg-amber-50 text-amber-800 ring-amber-200">Pendientes offline: {pendingCount}</Badge> : null}
           </div>
         </div>
 
-        <Divider />
+        <div className="mt-4">
+          <ProgressBar value={overallPercent} label={`Progreso: ${answeredQuestions}/${totalQuestions} respuestas`} />
+        </div>
 
         <div className="flex flex-wrap gap-2 items-center">
           <Button variant="ghost" onClick={() => setReadMode(v => !v)}>{readMode ? "Modo normal" : "Modo lectura"}</Button>
           {session.kioskMode ? <Button variant="ghost" onClick={enterFullscreen}>Pantalla completa</Button> : null}
           {session.enableCdec ? <Badge>Escala: {answerCountCdec}/{totalCdec}</Badge> : null}
-          {session.enableDilemmas ? <Badge>Dilemas: {answeredDilemmas}/{totalDilemmas}</Badge> : null}
-          {session.enablePcde ? <Badge>PCDE: {answeredPcde}/{pcdeQs.length}</Badge> : null}
+          {session.enableDilemmas ? <Badge>Situaciones: {answeredDilemmas}/{totalDilemmas}</Badge> : null}
+          {pcdeActive ? <Badge>Complemento: {answeredPcde}/{pcdeQs.length}</Badge> : null}
           {savingNote ? <Badge>{savingNote}</Badge> : null}
         </div>
 
@@ -753,7 +802,7 @@ export default function StudentSession({ params }: Props) {
               variant={progress.step === s ? "primary" : "ghost"}
               onClick={() => setProgress(p => transition(p, s))}
             >
-              {s === "cdec" ? "Escala" : s === "dilemmas" ? "Dilemas" : s === "pcde" ? "PCDE" : "Revisar y enviar"}
+              {s === "cdec" ? "Escala" : s === "dilemmas" ? "Dilemas" : s === "pcde" ? "Complemento" : "Revisar y enviar"}
             </Button>
           ))}
         </div>
@@ -766,7 +815,7 @@ export default function StudentSession({ params }: Props) {
       </Card>
 
       {progress.step === "cdec" && cdec ? (
-        <Card>
+        <Card className="p-5">
           <H2>Escala CDEC-P ({session.cdecVersion === "full" ? "Completa" : "Corta"})</H2>
           <p className="mt-2 text-sm text-slate-700">
             Elige una opción por cada afirmación.
@@ -784,21 +833,22 @@ export default function StudentSession({ params }: Props) {
               const val = progress.cdec[it.id];
               return (
                 <React.Fragment key={it.id}>
-                <div id={it.id} className="rounded-xl border border-slate-200 p-3">
-                  <div className="text-sm font-semibold text-slate-800">
+                <div id={it.id} className="rounded-2xl border-2 border-slate-200 bg-white p-4 sm:p-5">
+                  <div className="text-base font-semibold leading-7 text-slate-900">
                     {idx + 1}. {it.text}
                   </div>
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {scaleOptions.map((lab, i) => (
                       <Button
                         key={lab}
+                        className="justify-start text-left"
                         variant={val === (i + 1) ? "primary" : "ghost"}
                         onClick={() => setCdecAnswer(it.id, i + 1)}
                       >
                         {lab}
                       </Button>
                     ))}
-                    <Button variant="ghost" onClick={() => setProgress(p => ({ ...p, cdec: { ...p.cdec, [it.id]: null } }))}>
+                    <Button className="justify-start text-left" variant="ghost" onClick={() => setProgress(p => ({ ...p, cdec: { ...p.cdec, [it.id]: null } }))}>
                       Dejar en blanco
                     </Button>
                   </div>
@@ -821,10 +871,10 @@ export default function StudentSession({ params }: Props) {
       ) : null}
 
       {progress.step === "dilemmas" && session.enableDilemmas ? (
-        <Card>
-          <H2>Dilemas ({dilemmas.length})</H2>
+        <Card className="p-5">
+          <H2>Situaciones para pensar ({dilemmas.length})</H2>
           <p className="mt-2 text-sm text-slate-700">
-            Lee la situación y responde las 3 preguntas con tus palabras.
+            Lee cada situación y responde qué harías y por qué. No escribas nombres reales.
           </p>
           <Divider />
           {dilemmas.length === 0 ? (
@@ -837,28 +887,25 @@ export default function StudentSession({ params }: Props) {
               const situation = session.cycle === "23" ? d.situation23 : d.situation45;
               const r = progress.dilemmas[d.id] ?? { q1: "", q2: "", q3: "" };
               return (
-                <div key={d.id} className="rounded-2xl border border-slate-200 p-4">
+                <div key={d.id} className="rounded-2xl border-2 border-sky-100 bg-white p-4 sm:p-5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="text-base font-bold">{idx + 1}. {d.title}</div>
-                    <Badge>{d.id}</Badge>
+                    <Badge>Situación</Badge>
                   </div>
-                  <p className="mt-2 text-sm text-slate-700">{situation}</p>
+                  <div className="mt-3 rounded-2xl bg-sky-50 p-4 text-base leading-7 text-slate-800 ring-1 ring-sky-100">{situation}</div>
 
                   <div className="mt-4 space-y-3">
                     <div>
                       <Label>1) {d.questions[0]}</Label>
-                      <Textarea rows={2} value={r.q1} onChange={(e) => setDilemma(d.id, { q1: e.target.value })} />
+                      <Textarea rows={4} value={r.q1} onChange={(e) => setDilemma(d.id, { q1: e.target.value })} placeholder="Escribe tu respuesta sin nombres reales." />
                     </div>
                     <div>
                       <Label>2) {d.questions[1]}</Label>
-                      <Textarea rows={2} value={r.q2} onChange={(e) => setDilemma(d.id, { q2: e.target.value })} />
+                      <Textarea rows={4} value={r.q2} onChange={(e) => setDilemma(d.id, { q2: e.target.value })} />
                     </div>
                     <div>
                       <Label>3) {d.questions[2]}</Label>
-                      <Textarea rows={2} value={r.q3} onChange={(e) => setDilemma(d.id, { q3: e.target.value })} />
-                    </div>
-                    <div className="text-xs text-slate-600">
-                      <Badge>Códigos sugeridos: {d.codes.join(", ")}</Badge>
+                      <Textarea rows={4} value={r.q3} onChange={(e) => setDilemma(d.id, { q3: e.target.value })} />
                     </div>
                   </div>
                 </div>
@@ -868,9 +915,9 @@ export default function StudentSession({ params }: Props) {
         </Card>
       ) : null}
 
-      {progress.step === "pcde" && session.enablePcde ? (
+      {progress.step === "pcde" && pcdeActive ? (
         <Card>
-          <H2>PCDE (Perfil de Consumo Digital Escolar)</H2>
+          <H2>Módulo complementario</H2>
           <p className="mt-2 text-sm text-slate-700">Responde de forma general. No se piden datos sensibles.</p>
           <Divider />
           <div className="space-y-4">
@@ -947,7 +994,7 @@ export default function StudentSession({ params }: Props) {
               <div className="mt-1 flex flex-wrap gap-2 text-xs">
                 {session.enableCdec ? <Badge>Escala: {pendingCdec}</Badge> : null}
                 {session.enableDilemmas ? <Badge>Dilemas: {pendingDilemmas}</Badge> : null}
-                {session.enablePcde ? <Badge>PCDE: {pendingPcde}</Badge> : null}
+                {pcdeActive ? <Badge>Complemento: {pendingPcde}</Badge> : null}
               </div>
             </div>
             <div className="flex flex-wrap gap-2">

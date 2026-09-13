@@ -9,7 +9,6 @@ import { Card, H1, H2, Button, Badge, Divider } from "@/components/ui";
 import { downloadText } from "@/lib/csv";
 import { listInstrumentItems } from "@/lib/instruments";
 import { buildExpertProgressSummary, type ExpertProgressSummary, type ExpertReviewDoc } from "@/lib/expertProgress";
-import { PCDE_RESERVED_NOTE } from "@/lib/researchConfig";
 
 export default function ExpertProgressPage() {
   return (
@@ -103,7 +102,6 @@ function Inner() {
         <p className="mt-2 text-sm text-slate-700">
           Monitorea el avance de las revisiones expertas por institución. Este panel se construye a partir de las revisiones guardadas en <code className="text-xs">expert_reviews</code>; si un experto ya fue creado pero todavía no ha calificado ningún ítem, puede no aparecer hasta registrar su primera revisión.
         </p>
-        <p className="mt-2 text-xs text-slate-600">{PCDE_RESERVED_NOTE}</p>
         <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
           <div>
             <H2>Institución</H2>

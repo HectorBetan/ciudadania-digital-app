@@ -276,7 +276,7 @@ export function evaluateSessionReadiness(params: {
     else add("ok", "Escala CDEC disponible", `La sesión congelará ${cdecItems.length} ítems CDEC visibles.`);
 
     if (dynamicCdecPool.length) {
-      const lowCoverage = cdecItems.filter((it) => (it.validation?.reviewCount ?? 0) < recommendedMinReviews).length;
+      const lowCoverage = cdecItems.filter((it: any) => (it.validation?.reviewCount ?? 0) < recommendedMinReviews).length;
       if (lowCoverage) add("warning", "CDEC con baja cobertura experta", `${lowCoverage} ítem(s) superan el umbral, pero tienen menos de ${recommendedMinReviews} revisiones expertas.`);
     }
   }
@@ -288,7 +288,7 @@ export function evaluateSessionReadiness(params: {
     else add("ok", "Dilemas disponibles", `La sesión congelará ${dilemmaItems.length} dilema(s) visibles.`);
 
     if (dynamicDilemmaPool.length) {
-      const lowCoverage = dilemmaItems.filter((it) => (it.validation?.reviewCount ?? 0) < recommendedMinReviews).length;
+      const lowCoverage = dilemmaItems.filter((it: any) => (it.validation?.reviewCount ?? 0) < recommendedMinReviews).length;
       if (lowCoverage) add("warning", "Dilemas con baja cobertura experta", `${lowCoverage} dilema(s) superan el umbral, pero tienen menos de ${recommendedMinReviews} revisiones expertas.`);
     }
   }

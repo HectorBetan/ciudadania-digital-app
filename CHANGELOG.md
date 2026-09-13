@@ -1,5 +1,33 @@
 # Changelog
 
+## v1.17.0 - UI/UX de inicio, acceso por códigos y navegación por roles
+
+### Inicio público
+- `/` ahora muestra una pantalla institucional con acceso separado para estudiantes y para usuarios con Google.
+- El acceso estudiante pide código de institución, código de sesión y contraseña, sin nombres ni datos personales.
+- El login Google consulta `role_grants/{email}` y redirige por rol a `/admin` o `/expert`; usuarios teacher + expert tienen selector de entrada.
+
+### Sesiones y sessionCode
+- Las sesiones nuevas guardan `sessionCode` automático de 6 caracteres.
+- El docente ve una tarjeta de entrega con enlace directo, institución, código de sesión, contraseña y botones para copiar/abrir vista estudiante.
+- `/s/[instId]/[sid]` sigue funcionando sin cambios para enlaces actuales.
+
+### UI/UX
+- `/admin` se reorganizó con tarjetas de acciones principales y prioridad en crear sesión, compartir acceso, ver resultados y reportes.
+- `/expert` muestra una experiencia guiada, avance personal y botón principal para continuar revisión.
+- `/s/[instId]/[sid]` mejora la presentación para estudiantes con tarjetas amplias, progreso claro, textos amigables y dilemas como situaciones.
+- Se agrega `docs/QA_CHECKLIST.md` con pruebas manuales por rol.
+- Se agrega `pnpm qa:routes` para smoke test de rutas sin dependencias nuevas.
+
+### Alcance y seguridad
+- La web visible de tesis queda centrada en CDEC-P y dilemas ético-convivenciales.
+- El módulo futuro de perfiles de consumo digital se conserva en código/base, pero no aparece en la navegación ni en las pantallas principales de tesis.
+- El acceso desde `/` ya no guarda la contraseña de sesión en texto dentro de `sessionStorage`; usa una prueba hash y limpia la clave anterior si existía.
+- No se modificaron reglas de Firestore.
+
+### Verificación
+- `pnpm build` compila correctamente.
+
 ## v1.16.0 — Sprint 14: control ético/documental institucional
 
 ### Control ético agregado por sesión

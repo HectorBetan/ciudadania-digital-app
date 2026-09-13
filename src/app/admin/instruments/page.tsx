@@ -19,10 +19,10 @@ import {
   saveInstrumentThreshold,
   seedBaseInstrumentItems,
 } from "@/lib/instruments";
-import { PCDE_RESERVED_NOTE, RESEARCH_SCOPE } from "@/lib/researchConfig";
+import { RESEARCH_SCOPE } from "@/lib/researchConfig";
 import type { Cycle, DilemmaForm } from "@/lib/types";
 
-const modules: InstrumentModule[] = ["cdec", "dilemmas", "pcde"];
+const modules: InstrumentModule[] = ["cdec", "dilemmas"];
 const cycles: Cycle[] = ["45", "23"];
 
 function emptyDraft(instId: string): Partial<InstrumentItemDoc> {
@@ -73,7 +73,6 @@ function Inner() {
   const [items, setItems] = React.useState<InstrumentItemDoc[]>([]);
   const [filterModule, setFilterModule] = React.useState<InstrumentModule>("cdec");
   const [filterCycle, setFilterCycle] = React.useState<Cycle>("45");
-  const [showReservedPcde, setShowReservedPcde] = React.useState(false);
   const [draft, setDraft] = React.useState<Partial<InstrumentItemDoc>>(() => emptyDraft(instId));
   const [formsText, setFormsText] = React.useState("A");
   const [questionsText, setQuestionsText] = React.useState((emptyDraft(instId).questions ?? []).join("\n"));
@@ -127,7 +126,7 @@ function Inner() {
     setLoading(true);
     try {
       const count = await seedBaseInstrumentItems(instId, user?.email);
-      setNote(`✅ Banco base sembrado/actualizado: ${count} ítems. PCDE quedó reservado.`);
+      setNote(`Banco base sembrado/actualizado: ${count} ítems.`);
       await load();
     } finally {
       setLoading(false);
@@ -229,7 +228,6 @@ function Inner() {
 
   const visibleItems = items.filter((it) => {
     if (it.module !== filterModule || it.cycle !== filterCycle) return false;
-    if (it.module === "pcde" && !showReservedPcde) return false;
     return true;
   });
 
@@ -249,7 +247,7 @@ function Inner() {
           Administra ítems CDEC-P y dilemas desde Firestore. Los expertos revisan todos los ítems activos, pero los estudiantes solo ven los que alcanzan el umbral de validación configurado. Desde v1.8.0, cada sesión nueva congela un snapshot del instrumento aplicado.
         </p>
         <p className="mt-2 text-xs text-slate-600">
-          Alcance tesis: {RESEARCH_SCOPE.thesisLabel}. {PCDE_RESERVED_NOTE}
+          Alcance tesis: {RESEARCH_SCOPE.thesisLabel}.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link className="underline text-sm font-medium" href="/admin">Panel docente</Link>
@@ -287,7 +285,7 @@ function Inner() {
       <Card>
         <H2>Estado del banco para tesis</H2>
         <p className="mt-2 text-sm text-slate-700">
-          Resumen rápido de preparación del instrumento visible de tesis. No incluye PCDE porque está reservado.
+          Resumen rápido de preparación del instrumento visible de tesis.
         </p>
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
           <Badge>Total tesis: {thesisItems.length}</Badge>
@@ -370,13 +368,6 @@ function Inner() {
           </div>
         ) : null}
 
-        {(draft.module ?? "cdec") === "pcde" ? (
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-            <b>PCDE reservado:</b> este módulo se conserva para futuro, pero no se muestra en el flujo principal de tesis. Puedes conservarlo en Firestore sin activarlo en sesiones.
-            <div className="mt-3"><Label>Texto PCDE</Label><Textarea rows={3} value={draft.text ?? ""} onChange={(e) => setDraft((d) => ({ ...d, text: e.target.value }))} /></div>
-          </div>
-        ) : null}
-
         <div className="mt-4 flex flex-wrap gap-2">
           <Button onClick={saveItem}>Guardar ítem</Button>
         </div>
@@ -390,7 +381,6 @@ function Inner() {
         <div className="mt-3 grid grid-cols-1 md:grid-cols-4 gap-3">
           <div><Label>Módulo</Label><select className={selectClass()} value={filterModule} onChange={(e) => setFilterModule(e.target.value as InstrumentModule)}>{modules.map((m) => <option key={m} value={m}>{m}</option>)}</select></div>
           <div><Label>Ciclo</Label><select className={selectClass()} value={filterCycle} onChange={(e) => setFilterCycle(e.target.value as Cycle)}>{cycles.map((c) => <option key={c} value={c}>{c === "45" ? "4º–5º" : "2º–3º"}</option>)}</select></div>
-          <div className="flex items-end"><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showReservedPcde} onChange={(e) => setShowReservedPcde(e.target.checked)} /> Mostrar PCDE reservado</label></div>
           <div className="flex flex-wrap items-end gap-2"><Badge>Total: {visibleItems.length}</Badge><Badge>Visibles estudiantes: {studentVisibleCount}</Badge></div>
         </div>
 

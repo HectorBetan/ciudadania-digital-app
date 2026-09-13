@@ -10,7 +10,7 @@ import type { CdecVersion, Cycle, SessionDoc, SubmissionDoc } from "@/lib/types"
 import { buildPcdeCdecCorrelations, buildPcdeCdecGroups } from "@/lib/analytics";
 import { downloadText, toCsv } from "@/lib/csv";
 import { ResponsiveContainer, BarChart, Bar, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts";
-import { PCDE_RESERVED_NOTE, RESEARCH_SCOPE } from "@/lib/researchConfig";
+import { RESEARCH_SCOPE } from "@/lib/researchConfig";
 
 function fmt(n: number | null | undefined, digits = 2) {
   if (n === null || n === undefined || !Number.isFinite(n)) return "—";
@@ -36,9 +36,9 @@ function PcdeCdecInner() {
     return (
       <main className="space-y-4">
         <Card>
-          <H1>PCDE reservado</H1>
+          <H1>Módulo no disponible</H1>
           <p className="mt-2 text-sm text-slate-700">
-            {PCDE_RESERVED_NOTE} Esta ruta queda conservada en el código para una fase futura, pero no forma parte de los análisis visibles de la tesis actual.
+            Esta ruta queda conservada para una fase futura, pero no forma parte de los análisis visibles de la tesis actual.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Link className="underline text-sm font-medium" href="/admin/analysis">Volver al centro de análisis</Link>

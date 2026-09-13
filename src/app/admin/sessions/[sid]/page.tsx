@@ -98,9 +98,6 @@ function Inner({ sid }: { sid: string }) {
           <Button variant="ghost" onClick={exportEthics} disabled={!(session as any)?.ethicsControl}>Export control ético</Button>
           <Link className="inline-flex" href="/admin"><Button variant="ghost">Volver</Button></Link>
         </div>
-        <p className="mt-2 text-xs text-slate-600">
-          Nota: El JSON incluye el payload completo disponible. PCDE puede aparecer solo en sesiones antiguas o reservadas; no forma parte visible del alcance actual de tesis.
-        </p>
       </Card>
 
       <Card>
@@ -113,7 +110,6 @@ function Inner({ sid }: { sid: string }) {
               <Badge>Umbral: {snapshot.validationThreshold}%</Badge>
               <Badge>CDEC: {snapshot.itemCounts.cdec}</Badge>
               <Badge>Dilemas: {snapshot.itemCounts.dilemmas}</Badge>
-              <Badge>PCDE: {snapshot.itemCounts.pcde}</Badge>
             </div>
             <p>
               Este snapshot conserva los ítems exactos que vio el estudiante. Si después cambias preguntas,
@@ -143,13 +139,11 @@ function Inner({ sid }: { sid: string }) {
               <Badge>Umbral: {session.readinessSnapshot.threshold}%</Badge>
               <Badge>CDEC: {session.readinessSnapshot.cdecCount}</Badge>
               <Badge>Dilemas: {session.readinessSnapshot.dilemmaCount}</Badge>
-              <Badge>PCDE reservado: {session.readinessSnapshot.pcdeCount}</Badge>
               <Badge>Alertas: {session.readinessSnapshot.warningCount ?? 0}</Badge>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
               <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">Fuente CDEC: <strong>{session.readinessSnapshot.source?.cdec ?? "—"}</strong></div>
               <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">Fuente dilemas: <strong>{session.readinessSnapshot.source?.dilemmas ?? "—"}</strong></div>
-              <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">Fuente PCDE: <strong>{session.readinessSnapshot.source?.pcde ?? "—"}</strong></div>
             </div>
             <p className="text-xs text-slate-600">
               Este registro permite documentar que, antes de aplicar, se verificó el estado del instrumento, el umbral de validación y la cantidad de ítems visibles. En sesiones antiguas puede no aparecer.

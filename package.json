@@ -1,13 +1,14 @@
 {
   "name": "gv-cdec-dilemas-app",
   "private": true,
-  "version": "1.16.0",
+  "version": "1.17.0",
   "packageManager": "pnpm@9.0.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "qa:routes": "node scripts/qa-routes.mjs"
   },
   "dependencies": {
     "firebase": "^10.12.4",

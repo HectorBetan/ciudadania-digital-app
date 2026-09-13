@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { AuthGate } from "@/components/auth";
 import { Card, H1, H2, Badge } from "@/components/ui";
-import { PCDE_RESERVED_NOTE, RESEARCH_SCOPE } from "@/lib/researchConfig";
+import { RESEARCH_SCOPE } from "@/lib/researchConfig";
 
 export default function AnalysisHomePage() {
   return (
@@ -16,7 +16,7 @@ export default function AnalysisHomePage() {
             Herramientas complementarias al dashboard general para revisar calidad psicométrica, dilemas ético-convivenciales, codificación cualitativa y reportes imprimibles.
           </p>
           <p className="mt-2 text-xs text-slate-600">
-            Alcance actual de tesis: {RESEARCH_SCOPE.primaryModules.join(" + ")}. {PCDE_RESERVED_NOTE}
+            Alcance actual de tesis: {RESEARCH_SCOPE.primaryModules.join(" + ")}.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Link className="underline text-sm font-medium" href="/admin">Panel docente</Link>

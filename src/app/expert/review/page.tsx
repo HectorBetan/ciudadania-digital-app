@@ -69,7 +69,8 @@ function scoreLabel(value?: number) {
 function Inner() {
   const sp = useSearchParams();
   const instId = sp.get("inst") ?? "";
-  const module = ((sp.get("module") as InstrumentModule | null) ?? "cdec");
+  const requestedModule = (sp.get("module") as InstrumentModule | null) ?? "cdec";
+  const module: InstrumentModule = requestedModule === "dilemmas" ? "dilemmas" : "cdec";
   const cycle = ((sp.get("cycle") as Cycle | null) ?? "45");
   const initialFilter = parseFilter(sp.get("filter"));
   const { user } = useAuth();

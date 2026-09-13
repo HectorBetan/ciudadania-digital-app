@@ -9,7 +9,7 @@ import { Card, H1, H2, Label, Button, Badge, Divider } from "@/components/ui";
 import type { CdecVersion, Cycle, SessionDoc, SubmissionDoc } from "@/lib/types";
 import { buildCdecItemAnalysis, buildCdecMatrix, buildPcdeCdecGroups, computeCdecScores, cronbachAlpha } from "@/lib/analytics";
 import { ResponsiveContainer, BarChart, Bar, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts";
-import { PCDE_RESERVED_NOTE, RESEARCH_SCOPE } from "@/lib/researchConfig";
+import { RESEARCH_SCOPE } from "@/lib/researchConfig";
 
 function fmt(n: number | null | undefined, digits = 2) {
   if (n === null || n === undefined || !Number.isFinite(n)) return "—";
@@ -307,13 +307,7 @@ function ReportsInner() {
             </table>
           </div>
         </Card>
-      ) : (
-        <Card>
-          <H2>Módulo PCDE reservado</H2>
-          <p className="mt-2 text-sm text-slate-700">{PCDE_RESERVED_NOTE}</p>
-          <p className="mt-2 text-xs text-slate-600">Por coherencia con el alcance actual de tesis, este reporte no incluye perfiles de consumo digital.</p>
-        </Card>
-      )}
+      ) : null}
 
       <Card>
         <H2>Alertas para revisión instrumental</H2>

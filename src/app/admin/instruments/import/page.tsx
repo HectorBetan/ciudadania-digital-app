@@ -82,7 +82,6 @@ function Inner() {
   React.useEffect(() => { load(); }, [load]);
 
   const thesisItems = items.filter((it) => it.module !== "pcde" && it.includeInThesis !== false);
-  const reservedItems = items.filter((it) => it.module === "pcde" || it.reserved);
 
   const exportAllCsv = () => downloadText(`instrument_bank_${instId}_all.csv`, instrumentItemsToCsv(items), "text/csv;charset=utf-8");
   const exportAllJson = () => downloadText(`instrument_bank_${instId}_all.json`, instrumentItemsToJson(items), "application/json;charset=utf-8");
@@ -141,7 +140,6 @@ function Inner() {
   const duplicateCount = preview.filter((r) => r.duplicate).length;
   const importableCount = preview.filter((r) => r.valid && (overwriteDuplicates || !r.duplicate)).length;
   const errorCount = preview.filter((r) => !r.valid).length;
-  const pcdeCount = preview.filter((r) => r.module === "pcde").length;
 
   return (
     <main className="space-y-4">
@@ -149,9 +147,6 @@ function Inner() {
         <H1>Importar y exportar banco de ítems</H1>
         <p className="mt-2 text-sm text-slate-700">
           Usa esta herramienta para ampliar el instrumento cuando algunos ítems no superen la validación experta. Los ítems nuevos se guardan activos, pero quedan pendientes de revisión y no aparecen a estudiantes hasta superar el umbral de validación de la institución.
-        </p>
-        <p className="mt-2 text-xs text-slate-600">
-          PCDE se conserva como módulo reservado: puede exportarse/importarse para futuro, pero no hace parte visible del flujo de tesis.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link className="underline text-sm font-medium" href="/admin/instruments">Volver al banco dinámico</Link>
@@ -185,7 +180,6 @@ function Inner() {
         <div className="flex flex-wrap gap-2 text-xs">
           <Badge>Ítems totales: {items.length}</Badge>
           <Badge>Tesis CDEC+dilemas: {thesisItems.length}</Badge>
-          <Badge>Reservados PCDE/futuro: {reservedItems.length}</Badge>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button onClick={exportThesisCsv} disabled={!items.length}>Exportar tesis CSV</Button>
@@ -224,7 +218,6 @@ function Inner() {
             <Badge>Importables: {importableCount}</Badge>
             <Badge>Duplicadas: {duplicateCount}</Badge>
             <Badge>Errores: {errorCount}</Badge>
-            <Badge>PCDE reservado: {pcdeCount}</Badge>
           </div>
         </div>
         <div className="mt-4 space-y-3">

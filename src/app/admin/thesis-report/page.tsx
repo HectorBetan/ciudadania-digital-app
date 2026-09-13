@@ -11,7 +11,7 @@ import { downloadText, toCsv } from "@/lib/csv";
 import type { CdecVersion, Cycle, DilemmaCodeDoc, SessionDoc, SubmissionDoc } from "@/lib/types";
 import { buildCdecItemAnalysis, buildCdecMatrix, computeCdecScores, cronbachAlpha } from "@/lib/analytics";
 import { DILEMMA_RUBRIC_DIMENSIONS, dilemmaScoreSum } from "@/lib/dilemmaRubric";
-import { PCDE_RESERVED_NOTE, RESEARCH_SCOPE } from "@/lib/researchConfig";
+import { RESEARCH_SCOPE } from "@/lib/researchConfig";
 import { buildDilemmaAgreement } from "@/lib/dilemmaAgreement";
 
 type ReviewDoc = {
@@ -412,7 +412,7 @@ function ThesisReportInner() {
             <p className="mt-2 text-sm text-slate-700">
               Integra CDEC-P, comparación pretest/postest, codificación de dilemas, CVI de expertos, calidad de ítems y narrativa metodológica exportable.
             </p>
-            <p className="mt-2 text-xs text-slate-600">Alcance visible de tesis: {RESEARCH_SCOPE.primaryModules.join(" + ")}. {PCDE_RESERVED_NOTE}</p>
+            <p className="mt-2 text-xs text-slate-600">Alcance visible de tesis: {RESEARCH_SCOPE.primaryModules.join(" + ")}.</p>
             <div className="mt-3 flex flex-wrap gap-2 no-print">
               <Link className="underline text-sm font-medium" href="/admin/analysis">Centro de análisis</Link>
               <Link className="underline text-sm font-medium" href="/admin/reports">Reporte por sesión</Link>
@@ -684,7 +684,6 @@ function ThesisReportInner() {
           <li>La comparación pareada depende de conservar el mismo anonId entre pretest y postest.</li>
           <li>La rúbrica de dilemas permite interpretar el razonamiento ético-convivencial, pero debe revisarse con criterios docentes y, si es posible, doble codificación.</li>
           <li>El CVI resume el juicio de expertos sobre claridad, pertinencia y representatividad. Los ítems con CVI bajo no se eliminan automáticamente; se mantienen para revisión y posible ajuste.</li>
-          <li>PCDE permanece como módulo reservado y no se presenta como componente visible de tesis en este reporte.</li>
         </ul>
       </Card>
     </main>

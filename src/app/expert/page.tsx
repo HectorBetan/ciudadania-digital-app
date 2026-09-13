@@ -5,8 +5,7 @@ import Link from "next/link";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { AuthGate, useAuth } from "@/components/auth";
-import { Card, H1, H2, Button, Badge, Divider } from "@/components/ui";
-import { PCDE_RESERVED_NOTE, RESEARCH_SCOPE } from "@/lib/researchConfig";
+import { Badge, Button, Card, Divider, H1, H2, ProgressBar, StatCard } from "@/components/ui";
 import { loadExpertProgressSummary, type ExpertProgressSummary } from "@/lib/expertProgress";
 
 export default function ExpertPage() {
@@ -29,7 +28,6 @@ function Inner() {
   const grantedInstOptions = grant?.institutionIds ?? [];
   const [instOptions, setInstOptions] = React.useState<string[]>(grantedInstOptions);
   const [instId, setInstId] = React.useState(grantedInstOptions[0] ?? "");
-  const [includeReserved, setIncludeReserved] = React.useState(false);
   const [summary, setSummary] = React.useState<ExpertProgressSummary | null>(null);
   const [loading, setLoading] = React.useState(false);
   const [note, setNote] = React.useState<string | null>(null);
@@ -57,16 +55,16 @@ function Inner() {
     setLoading(true);
     setNote(null);
     try {
-      const next = await loadExpertProgressSummary(instId, user.email, includeReserved);
+      const next = await loadExpertProgressSummary(instId, user.email, false);
       setSummary(next);
     } catch (err) {
       console.error(err);
       setSummary(null);
-      setNote("No se pudo cargar el avance. Revisa que el banco dinámico exista y que las reglas de Firestore estén publicadas.");
+      setNote("No se pudo cargar el avance. Revisa que el banco exista y que las reglas de Firestore estén publicadas.");
     } finally {
       setLoading(false);
     }
-  }, [instId, user?.email, includeReserved]);
+  }, [instId, user?.email]);
 
   React.useEffect(() => {
     loadProgress();
@@ -76,53 +74,52 @@ function Inner() {
 
   return (
     <main className="space-y-4">
-      <Card>
-        <H1>Portal de expertos</H1>
-        <p className="mt-2 text-sm text-slate-700">
-          Los expertos ingresan con Google/Firebase igual que los docentes. Deben existir previamente en <code className="text-xs">role_grants</code> con rol <code className="text-xs">expert</code>, creado por superadmin o por un docente autorizado de la institución.
-        </p>
-        <p className="mt-2 text-sm text-slate-700">
-          Este módulo permite emitir juicio de expertos sobre claridad, pertinencia y representatividad. Los ítems siguen apareciendo para expertos aunque no superen el umbral; para estudiantes solo se muestran cuando cumplen el porcentaje de validación configurado.
-        </p>
+      <Card className="p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <H1>Portal de expertos</H1>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-700">
+              Tu revisión ayuda a validar la claridad, pertinencia y representatividad del instrumento.
+              Revisa los pendientes y guarda una valoración por criterio.
+            </p>
+          </div>
+          {firstPending ? (
+            <Link href={firstPending.hrefPending}><Button disabled={!instId}>Continuar revisión</Button></Link>
+          ) : null}
+        </div>
 
-        <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
           <div>
             <H2>Institución</H2>
             <select
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
               value={instId}
-              onChange={(e) => setInstId(e.target.value)}
+              onChange={(event) => setInstId(event.target.value)}
             >
               {instOptions.map((id) => <option key={id} value={id}>{id}</option>)}
             </select>
           </div>
-          <div>
-            <H2>Alcance</H2>
-            <label className="mt-2 flex items-start gap-2 text-sm text-slate-700">
-              <input
-                type="checkbox"
-                className="mt-1"
-                checked={includeReserved}
-                onChange={(e) => setIncludeReserved(e.target.checked)}
-              />
-              <span>Mostrar también módulos reservados. Para la tesis actual, PCDE permanece oculto por defecto.</span>
-            </label>
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <H2>CDEC-P</H2>
+            <p className="mt-1 text-xs leading-5 text-slate-600">Escala tipo Likert para ciudadanía digital.</p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <H2>Dilemas</H2>
+            <p className="mt-1 text-xs leading-5 text-slate-600">Situaciones ético-convivenciales para validar.</p>
           </div>
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          {firstPending ? (
-            <Link href={firstPending.hrefPending}><Button disabled={!instId}>Continuar pendientes</Button></Link>
-          ) : null}
-          <Button variant="ghost" onClick={loadProgress} disabled={loading || !instId}>{loading ? "Actualizando…" : "Actualizar avance"}</Button>
+          <Button variant="ghost" onClick={loadProgress} disabled={loading || !instId}>
+            {loading ? "Actualizando..." : "Actualizar avance"}
+          </Button>
           <Link href="/admin/cvi"><Button variant="ghost">Ver CVI</Button></Link>
-          {(grant?.roles ?? []).some((r) => r === "teacher" || r === "superadmin") ? (
-            <Link href="/admin/instruments"><Button variant="ghost">Banco dinámico</Button></Link>
+          {(grant?.roles ?? []).some((role) => role === "teacher" || role === "superadmin") ? (
+            <Link href="/admin/instruments"><Button variant="ghost">Banco de instrumento</Button></Link>
           ) : null}
         </div>
 
         {note ? <p className="mt-3 text-sm text-amber-700">{note}</p> : null}
-        {!RESEARCH_SCOPE.pcdeVisibleInThesis ? <p className="mt-3 text-xs text-slate-600">{PCDE_RESERVED_NOTE}</p> : null}
       </Card>
 
       <Card>
@@ -132,28 +129,20 @@ function Inner() {
         </div>
         <Divider />
         {!summary && !loading ? (
-          <p className="text-sm text-slate-600">Selecciona una institución o siembra el banco dinámico para ver el avance.</p>
+          <p className="text-sm text-slate-600">Selecciona una institución o siembra el banco para ver el avance.</p>
         ) : null}
-        {loading ? <p className="text-sm text-slate-600">Cargando avance…</p> : null}
+        {loading ? <p className="text-sm text-slate-600">Cargando avance...</p> : null}
         {summary ? (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
-              <div className="rounded-xl border border-slate-200 p-3">
-                <div className="text-xs text-slate-500">Avance global</div>
-                <div className="mt-1 text-2xl font-bold">{summary.percent}%</div>
-              </div>
-              <div className="rounded-xl border border-slate-200 p-3">
-                <div className="text-xs text-slate-500">Pendientes</div>
-                <div className="mt-1 text-2xl font-bold">{summary.pendingItems}</div>
-              </div>
-              <div className="rounded-xl border border-slate-200 p-3">
-                <div className="text-xs text-slate-500">Con puntajes bajos</div>
-                <div className="mt-1 text-2xl font-bold">{summary.lowScores}</div>
-              </div>
-              <div className="rounded-xl border border-slate-200 p-3">
-                <div className="text-xs text-slate-500">Con comentario</div>
-                <div className="mt-1 text-2xl font-bold">{summary.withComments}</div>
-              </div>
+            <div className="grid grid-cols-1 gap-3 text-sm md:grid-cols-4">
+              <StatCard label="Avance global" value={`${summary.percent}%`} />
+              <StatCard label="Pendientes" value={summary.pendingItems} />
+              <StatCard label="Con puntajes bajos" value={summary.lowScores} />
+              <StatCard label="Con comentario" value={summary.withComments} />
+            </div>
+
+            <div className="mt-4">
+              <ProgressBar value={summary.percent} />
             </div>
 
             <div className="mt-4 space-y-3">

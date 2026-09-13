@@ -27,6 +27,7 @@ export type EthicsControl = {
 export type SessionDoc = {
   instId: string;
   sid: string;
+  sessionCode?: string;
   label?: string;
   cycle: Cycle;
   mode: Mode;

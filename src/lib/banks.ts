@@ -47,7 +47,7 @@ export function getDilemmasForSession(cycle: Cycle, form: DilemmaForm) {
     B: ["D4","D5","D6","D8","D13","D7"]
   } as const;
 
-  const wanted = (cycle === "45" ? map45[form] : map23[form]) as string[];
+  const wanted = [...(cycle === "45" ? map45[form] : map23[form])];
   const picked = wanted.map(id => all.find(d => d.id === id)).filter(Boolean);
   // Si por alguna razón falta alguno, completar con los primeros disponibles sin repetir
   const seen = new Set(picked.map((d: any) => d.id));

@@ -7,7 +7,7 @@ import { AuthGate, useAuth } from "@/components/auth";
 import { Card, H1, H2, Label, Button, Badge, Divider } from "@/components/ui";
 import { downloadText, toCsv } from "@/lib/csv";
 import { fleissKappaBinaryByItem } from "@/lib/analytics";
-import { PCDE_RESERVED_NOTE, RESEARCH_SCOPE } from "@/lib/researchConfig";
+import { RESEARCH_SCOPE } from "@/lib/researchConfig";
 
 const CRITERIA = [
   { key: "clarity", label: "Claridad" },
@@ -191,10 +191,6 @@ function Inner() {
         <p className="mt-2 text-xs text-slate-600">
           El acuerdo se calcula de forma exploratoria con categorías binarias: válido/relevante si la calificación es 3 o 4; no válido si es 1 o 2.
         </p>
-        {!RESEARCH_SCOPE.pcdeVisibleInThesis ? (
-          <p className="mt-2 text-xs text-slate-600">{PCDE_RESERVED_NOTE} Por eso no aparece en el selector principal de CVI para tesis.</p>
-        ) : null}
-
         <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
           <div>
             <Label>Institución</Label>

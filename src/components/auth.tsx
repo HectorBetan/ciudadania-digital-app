@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
-import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, User } from "firebase/auth";
+import { GoogleAuthProvider, User, onAuthStateChanged, signInWithPopup, signOut } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
-import { auth, db } from "@/lib/firebase";
-import type { RoleGrant } from "@/lib/types";
 import { Button, Card, H2, Badge } from "@/components/ui";
+import { auth, db } from "@/lib/firebase";
+import { roleLabel } from "@/lib/roles";
+import type { RoleGrant } from "@/lib/types";
 
 export type AuthState = {
   user: User | null;
@@ -39,36 +40,46 @@ export function useAuth() {
     await signInWithPopup(auth, provider);
   };
 
-  const logout = async () => { await signOut(auth); };
+  const logout = async () => {
+    await signOut(auth);
+  };
 
   return { ...state, login, logout };
 }
 
-export function AuthGate({ children, requireRoles }: { children: React.ReactNode; requireRoles: ("superadmin"|"teacher"|"expert")[] }) {
+export function AuthGate({
+  children,
+  requireRoles,
+}: {
+  children: React.ReactNode;
+  requireRoles: ("superadmin" | "teacher" | "expert")[];
+}) {
   const { user, loading, grant, login, logout } = useAuth();
 
-  if (loading) return <Card>Verificando acceso…</Card>;
+  if (loading) return <Card>Verificando acceso...</Card>;
 
   if (!user) {
     return (
       <Card>
         <H2>Acceso</H2>
-        <p className="mt-2 text-sm text-slate-700">Inicia sesión con tu cuenta autorizada para continuar.</p>
-        <div className="mt-3"><Button onClick={login}>Iniciar sesión con Google</Button></div>
+        <p className="mt-2 text-sm text-slate-700">Inicia sesión con la cuenta Google autorizada para continuar.</p>
+        <div className="mt-3">
+          <Button onClick={login}>Iniciar sesión con Google</Button>
+        </div>
       </Card>
     );
   }
 
   const roles = grant?.roles ?? [];
-  const ok = roles.some(r => requireRoles.includes(r));
+  const ok = roles.some((role) => requireRoles.includes(role));
   if (!ok) {
     return (
       <Card>
         <H2>Sin permisos</H2>
         <p className="mt-2 text-sm text-slate-700">
-          Tu cuenta no tiene permisos asignados en <code className="text-xs">role_grants/{user.email?.toLowerCase()}</code>.
+          Tu correo no tiene permisos asignados. Verifica con el administrador de la institución.
         </p>
-        <div className="mt-3 flex gap-2 items-center">
+        <div className="mt-3 flex items-center gap-2">
           <Button variant="ghost" onClick={logout}>Cerrar sesión</Button>
           <Badge>{user.email}</Badge>
         </div>
@@ -78,10 +89,10 @@ export function AuthGate({ children, requireRoles }: { children: React.ReactNode
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-sm text-slate-600">
           <span className="font-medium text-slate-900">{user.email}</span>{" "}
-          <span className="ml-2">({roles.join(", ")})</span>
+          <span className="ml-2">({roles.map(roleLabel).join(", ")})</span>
         </div>
         <Button variant="ghost" onClick={logout}>Cerrar sesión</Button>
       </div>

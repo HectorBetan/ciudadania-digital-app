@@ -28,10 +28,10 @@ import {
 import { randomId, sha256Hex } from "@/lib/crypto";
 import type { SessionDoc } from "@/lib/types";
 import type { InstrumentItemDoc } from "@/lib/instruments";
-import { PCDE_RESERVED_NOTE } from "@/lib/researchConfig";
 import { getInstrumentSettings, listInstrumentItems } from "@/lib/instruments";
 import { APPLIED_SNAPSHOT_ID, buildAndSaveInstrumentSnapshot } from "@/lib/instrumentSnapshots";
 import { evaluateSessionReadiness, type ReadinessSeverity } from "@/lib/instrumentQuality";
+import { generateUniqueSessionCode } from "@/lib/sessionAccess";
 
 async function hashWithSalt(password: string) {
   const salt = randomId(10);
@@ -67,9 +67,8 @@ function AdminInner() {
   );
   const [enableCdec, setEnableCdec] = React.useState(true);
   const [enableDilemmas, setEnableDilemmas] = React.useState(true);
-  const [enablePcde, setEnablePcde] = React.useState(false);
-  const [showReservedModules, setShowReservedModules] = React.useState(false);
-  const [pcdeGuardian23, setPcdeGuardian23] = React.useState(false);
+  const enablePcde = false;
+  const pcdeGuardian23 = false;
   const [allowMultiAttempts, setAllowMultiAttempts] = React.useState(false);
   const [expectedParticipants, setExpectedParticipants] = React.useState("");
   const [kioskMode, setKioskMode] = React.useState(true);
@@ -86,6 +85,13 @@ function AdminInner() {
   const [validationThreshold, setValidationThreshold] = React.useState<number>(50);
   const [readinessLoading, setReadinessLoading] = React.useState(false);
   const [note, setNote] = React.useState<string | null>(null);
+  const [lastCreatedAccess, setLastCreatedAccess] = React.useState<{
+    instId: string;
+    sid: string;
+    sessionCode: string;
+    password: string;
+    link: string;
+  } | null>(null);
 
   const isSuper = (grant?.roles ?? []).includes("superadmin");
   const grantedInstOptions = grant?.institutionIds ?? [];
@@ -164,6 +170,7 @@ function AdminInner() {
     : readiness.status === "warning"
       ? "Lista con alertas"
       : "No recomendada";
+  const visibleReadinessChecks = readiness.checks.filter((check) => !/pcde|reservad/i.test(`${check.title} ${check.detail}`.toLowerCase()));
 
   const createSession = async () => {
     if (!instId) {
@@ -176,6 +183,7 @@ function AdminInner() {
       return;
     }
 
+    const sessionCode = await generateUniqueSessionCode(instId);
     const { salt, hash } = await hashWithSalt(password.trim());
     const instrumentSettings = await getInstrumentSettings(instId);
     const token =
@@ -237,6 +245,7 @@ function AdminInner() {
     const docData: SessionDoc = {
       instId,
       sid: actualSid,
+      sessionCode,
       label: label.trim() || undefined,
       cycle,
       mode,
@@ -284,7 +293,9 @@ function AdminInner() {
       doc(db, "institutions", instId, "sessions", actualSid),
       docData,
     );
-    setNote(`✅ Sesión creada: ${actualSid}. Alistamiento: ${latestReadiness.status}. Snapshot congelado (${snapshot.itemCounts.cdec} CDEC, ${snapshot.itemCounts.dilemmas} dilemas). Token reinicio: ${token}`);
+    const link = `${window.location.origin}/s/${encodeURIComponent(instId)}/${encodeURIComponent(actualSid)}`;
+    setLastCreatedAccess({ instId, sid: actualSid, sessionCode, password: password.trim(), link });
+    setNote(`Sesión creada: ${actualSid}. Código para estudiantes: ${sessionCode}. Snapshot congelado (${snapshot.itemCounts.cdec} CDEC, ${snapshot.itemCounts.dilemmas} dilemas). Token reinicio: ${token}`);
     setSid("");
     setPassword("");
     setExpectedParticipants("");
@@ -351,77 +362,70 @@ function AdminInner() {
     setTimeout(() => setNote(null), 2500);
   };
 
+  const copyLastCreatedAccess = async () => {
+    if (!lastCreatedAccess) return;
+    await navigator.clipboard.writeText([
+      `Institución: ${lastCreatedAccess.instId}`,
+      `Código de sesión: ${lastCreatedAccess.sessionCode}`,
+      `Contraseña: ${lastCreatedAccess.password}`,
+      "Entra a la app y escribe estos datos para iniciar la actividad.",
+    ].join("\n"));
+    setNote("Datos de acceso copiados para estudiantes.");
+    setTimeout(() => setNote(null), 2500);
+  };
+
+  const roles = grant?.roles ?? [];
+  const actionCards = [
+    { title: "Crear sesión", text: "Configura pre/post, contraseña y snapshot aplicado.", href: "#crear-sesion" },
+    { title: "Banco de instrumento", text: "Edita ítems y revisa validación experta.", href: "/admin/instruments" },
+    { title: "Calidad del instrumento", text: "Verifica alistamiento antes de aplicar.", href: "/admin/instruments/quality" },
+    { title: "Dashboard", text: "Consulta envíos, resultados y filtros.", href: "/admin/dashboard" },
+    { title: "Reporte de tesis", text: "Genera narrativa metodológica y resultados.", href: "/admin/thesis-report" },
+    { title: "Control ético", text: "Revisa condiciones antes de aplicar.", href: "/admin/ethics" },
+    { title: "Validación CVI", text: "Calcula I-CVI, S-CVI y avances.", href: "/admin/cvi" },
+    { title: "Progreso expertos", text: "Mira pendientes y cobertura por experto.", href: "/admin/expert-progress" },
+  ];
+
   return (
     <main className="space-y-4">
-      <Card>
-        <H1>Panel docente</H1>
-        <p className="mt-2 text-sm text-slate-700">
-          Crear sesiones, copiar enlace, abrir/cerrar, ver envíos y exportar
-          resultados. Alcance tesis: CDEC-P + dilemas ético-convivenciales; PCDE queda reservado/oculto por defecto.
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Link
-            className="underline text-sm font-medium"
-            href="/admin/dashboard"
-          >
-            Dashboard
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/cvi">
-            Reporte CVI
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/operations">
-            Seguimiento operativo
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/analysis">
-            Análisis investigación
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/instruments">
-            Banco dinámico / validación
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/instruments/quality">
-            Calidad del instrumento
-          </Link>
-          <Link className="underline text-sm font-medium" href="/expert">
-            Portal de expertos
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/expert-progress">
-            Seguimiento de expertos
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/instruments/import">
-            Importar/exportar ítems
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/analysis/dilemmas">
-            Análisis de dilemas
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/analysis/dilemmas/coding">
-            Codificación de dilemas
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/analysis/dilemmas/agreement">
-            Acuerdo codificadores
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/thesis-report">
-            Reporte tesis
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/methodology-report">
-            Informe metodológico
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/ethics">
-            Control ético/documental
-          </Link>
-          <Link className="underline text-sm font-medium" href="/admin/reports">
-            Reportes PDF
-          </Link>
-          <Link
-            className="underline text-sm font-medium"
-            href="/admin/institutions"
-          >
-            Usuarios expertos y roles
-          </Link>
+      <Card className="p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <H1>Panel docente</H1>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-700">
+              Hola, {user?.email}. Rol activo: {roles.join(", ") || "docente"}. Primero crea la sesión,
+              comparte código y contraseña con estudiantes, y luego revisa resultados y reportes.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Badge>Institución: {instId || "por seleccionar"}</Badge>
+            <Link href="/expert"><Button variant="ghost">Portal expertos</Button></Link>
+          </div>
         </div>
-        {note ? <p className="mt-3 text-sm text-emerald-700">{note}</p> : null}
+        <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+          {actionCards.map((action) => (
+            <Link
+              key={action.href}
+              href={action.href}
+              className="rounded-2xl border border-slate-200 bg-slate-50 p-4 no-underline transition hover:border-slate-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"
+            >
+              <div className="text-sm font-bold text-slate-950">{action.title}</div>
+              <p className="mt-2 text-xs leading-5 text-slate-600">{action.text}</p>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-4 flex flex-wrap gap-3 text-sm">
+          <Link className="font-medium underline" href="/admin/analysis">Análisis</Link>
+          <Link className="font-medium underline" href="/admin/operations">Seguimiento operativo</Link>
+          <Link className="font-medium underline" href="/admin/instruments/import">Importar/exportar ítems</Link>
+          <Link className="font-medium underline" href="/admin/methodology-report">Informe metodológico</Link>
+          <Link className="font-medium underline" href="/admin/reports">Reportes PDF</Link>
+          <Link className="font-medium underline" href="/admin/institutions">Usuarios y roles</Link>
+        </div>
+        {note ? <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800 ring-1 ring-emerald-200">{note}</p> : null}
       </Card>
 
-      <Card>
+      <Card id="crear-sesion">
         <H2>Crear sesión</H2>
 
         <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -610,39 +614,6 @@ function AdminInner() {
               />{" "}
               Dilemas
             </label>
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <div className="text-xs font-semibold text-slate-700">Módulo reservado</div>
-              <p className="mt-1 text-xs text-slate-600">{PCDE_RESERVED_NOTE}</p>
-              <button
-                type="button"
-                className="mt-2 text-xs underline font-medium"
-                onClick={() => setShowReservedModules((v) => !v)}
-              >
-                {showReservedModules ? "Ocultar PCDE reservado" : "Mostrar PCDE reservado"}
-              </button>
-              {showReservedModules ? (
-                <div className="mt-3 space-y-2">
-                  <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={enablePcde}
-                      onChange={(e) => setEnablePcde(e.target.checked)}
-                    />{" "}
-                    Activar PCDE reservado en esta sesión
-                  </label>
-                  {enablePcde && cycle === "23" ? (
-                    <label className="flex items-center gap-2 text-sm">
-                      <input
-                        type="checkbox"
-                        checked={pcdeGuardian23}
-                        onChange={(e) => setPcdeGuardian23(e.target.checked)}
-                      />{" "}
-                      Incluir acudiente (2º–3º)
-                    </label>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
           </div>
         </div>
 
@@ -658,19 +629,17 @@ function AdminInner() {
               <span className="rounded-full bg-white/70 px-2 py-1 ring-1 ring-black/10">Umbral: {readiness.threshold}%</span>
               <span className="rounded-full bg-white/70 px-2 py-1 ring-1 ring-black/10">CDEC: {readiness.cdecCount}</span>
               <span className="rounded-full bg-white/70 px-2 py-1 ring-1 ring-black/10">Dilemas: {readiness.dilemmaCount}</span>
-              {enablePcde ? <span className="rounded-full bg-white/70 px-2 py-1 ring-1 ring-black/10">PCDE reservado: {readiness.pcdeCount}</span> : null}
             </div>
           </div>
 
-          <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+          <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
             <div className="rounded-xl bg-white/70 p-2 ring-1 ring-black/10">Fuente CDEC: <strong>{readiness.source.cdec}</strong></div>
             <div className="rounded-xl bg-white/70 p-2 ring-1 ring-black/10">Fuente dilemas: <strong>{readiness.source.dilemmas}</strong></div>
-            <div className="rounded-xl bg-white/70 p-2 ring-1 ring-black/10">Fuente PCDE: <strong>{readiness.source.pcde}</strong></div>
           </div>
 
           <div className="mt-3 space-y-2">
             {readinessLoading ? <p className="text-xs">Cargando alistamiento…</p> : null}
-            {readiness.checks.map((check, index) => (
+            {visibleReadinessChecks.map((check, index) => (
               <div key={`${check.title}-${index}`} className="rounded-xl bg-white/70 p-3 text-xs ring-1 ring-black/10">
                 <div className="font-semibold">
                   {check.severity === "critical" ? "🔴" : check.severity === "warning" ? "🟠" : "🟢"} {check.title}
@@ -697,6 +666,35 @@ function AdminInner() {
             <p className="mt-2 text-xs text-rose-700">Corrige las alertas críticas o revisa el banco antes de crear la sesión.</p>
           ) : null}
         </div>
+
+        {lastCreatedAccess ? (
+          <div className="mt-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50 p-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <H2>Datos para entregar al grupo</H2>
+                <p className="mt-2 text-sm text-emerald-900">
+                  Comparte estos datos con estudiantes. No deben escribir nombres ni datos personales.
+                </p>
+              </div>
+              <Badge className="bg-white text-emerald-800 ring-emerald-200">Sesión lista</Badge>
+            </div>
+            <div className="mt-3 grid grid-cols-1 gap-2 text-sm md:grid-cols-2">
+              <div className="rounded-xl bg-white p-3 ring-1 ring-emerald-100"><b>Enlace:</b> {lastCreatedAccess.link}</div>
+              <div className="rounded-xl bg-white p-3 ring-1 ring-emerald-100"><b>Institución:</b> {lastCreatedAccess.instId}</div>
+              <div className="rounded-xl bg-white p-3 ring-1 ring-emerald-100"><b>Código de sesión:</b> {lastCreatedAccess.sessionCode}</div>
+              <div className="rounded-xl bg-white p-3 ring-1 ring-emerald-100"><b>Contraseña:</b> {lastCreatedAccess.password}</div>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button variant="ghost" onClick={async () => { await navigator.clipboard.writeText(lastCreatedAccess.link); setNote("Enlace copiado."); }}>
+                Copiar enlace
+              </Button>
+              <Button onClick={copyLastCreatedAccess}>Copiar datos de acceso</Button>
+              <Link href={`/s/${encodeURIComponent(lastCreatedAccess.instId)}/${encodeURIComponent(lastCreatedAccess.sid)}`} target="_blank">
+                <Button variant="ghost">Abrir vista estudiante</Button>
+              </Link>
+            </div>
+          </div>
+        ) : null}
       </Card>
 
       <Card>
@@ -728,7 +726,7 @@ function AdminInner() {
                     <Badge>{s.mode}</Badge>
                     <Badge>forma {s.dilemmaForm}</Badge>
                     <Badge>{s.cdecVersion}</Badge>
-                    {s.enablePcde ? <Badge>PCDE reservado activo</Badge> : null}
+                    <Badge>Código: {s.sessionCode ?? s.sid}</Badge>
                     <Badge>{s.isOpen ? "abierta" : "cerrada"}</Badge>
                     {s.expectedParticipants ? <Badge>esperados: {s.expectedParticipants}</Badge> : null}
                     {s.validationThresholdSnapshot !== undefined ? <Badge>umbral: {s.validationThresholdSnapshot}%</Badge> : null}
@@ -751,6 +749,13 @@ function AdminInner() {
                   <Button variant="ghost" onClick={() => copyLink(s)}>
                     Copiar enlace
                   </Button>
+                  <Link
+                    className="inline-flex"
+                    href={`/s/${encodeURIComponent(s.instId)}/${encodeURIComponent(s.sid)}`}
+                    target="_blank"
+                  >
+                    <Button variant="ghost">Abrir vista estudiante</Button>
+                  </Link>
                   {!s.instrumentSnapshotHash ? (
                     <Button variant="ghost" onClick={() => freezeSessionSnapshot(s)}>
                       Congelar instrumento

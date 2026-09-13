@@ -10,7 +10,7 @@ import { downloadText, toCsv } from "@/lib/csv";
 import type { DilemmaCodeDoc, SessionDoc, SubmissionDoc } from "@/lib/types";
 import { getInstrumentSnapshot, type InstrumentSnapshotDoc } from "@/lib/instrumentSnapshots";
 import { getInstrumentSettings, listInstrumentItems, type InstrumentItemDoc } from "@/lib/instruments";
-import { PCDE_RESERVED_NOTE, RESEARCH_SCOPE } from "@/lib/researchConfig";
+import { RESEARCH_SCOPE } from "@/lib/researchConfig";
 import {
   buildAnnexRows,
   buildExcludedItems,
@@ -191,7 +191,7 @@ function Inner() {
           Documento de trazabilidad para anexos y metodología: sesión, snapshot, hash, umbral de validación, ítems incluidos/excluidos, CVI, alistamiento, envíos anónimos y codificación de dilemas.
         </p>
         <p className="mt-2 text-xs text-slate-600">
-          Alcance visible de tesis: {RESEARCH_SCOPE.primaryModules.join(" + ")}. {PCDE_RESERVED_NOTE}
+          Alcance visible de tesis: {RESEARCH_SCOPE.primaryModules.join(" + ")}.
         </p>
         <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 print:hidden">
           <div>
@@ -263,13 +263,11 @@ function Inner() {
               <Badge>Umbral: {snapshot.validationThreshold}%</Badge>
               <Badge>CDEC: {snapshot.itemCounts.cdec}</Badge>
               <Badge>Dilemas: {snapshot.itemCounts.dilemmas}</Badge>
-              <Badge>PCDE reservado: {snapshot.itemCounts.pcde}</Badge>
               <Badge>Banco: {snapshot.bankVersion}</Badge>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
               <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">Fuente CDEC: <strong>{snapshot.source.cdec}</strong></div>
               <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">Fuente dilemas: <strong>{snapshot.source.dilemmas}</strong></div>
-              <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">Fuente PCDE: <strong>{snapshot.source.pcde}</strong></div>
             </div>
             {snapshot.notes?.length ? <ul className="list-disc pl-5 text-xs text-amber-800">{snapshot.notes.map((n, i) => <li key={i}>{n}</li>)}</ul> : null}
           </div>
