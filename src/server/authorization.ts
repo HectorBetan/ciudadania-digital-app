@@ -3,6 +3,9 @@ import { adminAuth, adminDb } from "./firebaseAdmin";
 import { AppError, documentId } from "@/lib/contracts";
 import type { RoleGrant } from "@/lib/types";
 export type Actor = { email: string; grant: RoleGrant };
+function firebaseErrorCode(error: unknown): string {
+  return typeof error === "object" && error !== null && "code" in error && typeof error.code === "string" ? error.code : "";
+}
 export async function authenticate(request: Request): Promise<Actor> {
   const bearer = request.headers.get("authorization");
   if (!bearer?.startsWith("Bearer ")) throw new AppError("authorization", "Inicia sesión con una cuenta autorizada.", 401);
@@ -11,7 +14,14 @@ export async function authenticate(request: Request): Promise<Actor> {
   const auth = adminAuth();
   let email: string;
   try { const token = await auth.verifyIdToken(bearer.slice(7), true); if (!token.email || !token.email_verified) throw Error(); email = token.email.toLowerCase(); }
-  catch (e) { if (e instanceof AppError && e.code === "configuration") throw e; throw new AppError("authorization", "La sesión administrativa no es válida. Vuelve a iniciar sesión.", 401); }
+  catch (e) {
+    if (e instanceof AppError && e.code === "configuration") throw e;
+    const code = firebaseErrorCode(e);
+    if (code === "app/invalid-credential" || code === "auth/insufficient-permission") {
+      throw new AppError("configuration", "Firebase Admin no pudo validar sus credenciales del servidor.", 503);
+    }
+    throw new AppError("authorization", "La sesión administrativa no es válida. Vuelve a iniciar sesión.", 401);
+  }
   const grant = (await adminDb().doc(`role_grants/${email}`).get()).data() as RoleGrant | undefined;
   if (!grant) throw new AppError("authorization", "Tu cuenta no tiene permisos.", 403);
   return { email, grant };
