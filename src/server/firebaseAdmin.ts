@@ -1,4 +1,5 @@
 import "server-only";
+import { createPrivateKey } from "node:crypto";
 import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 import { getAuth } from "firebase-admin/auth";
@@ -20,6 +21,8 @@ function adminApp() {
   const clientEmail = process.env.FIREBASE_ADMIN_CLIENT_EMAIL;
   const privateKey = process.env.FIREBASE_ADMIN_PRIVATE_KEY?.replace(/\\n/g, "\n");
   if (!clientEmail || !privateKey) throw new AppError("configuration", "Faltan credenciales privadas del servidor.", 503);
+  try { createPrivateKey(privateKey); }
+  catch { throw new AppError("configuration", "La clave privada de Firebase Admin no tiene un formato válido.", 503); }
   return initializeApp({ credential: cert({ projectId, clientEmail, privateKey }), projectId }, "platform-server");
 }
 export const adminDb = () => getFirestore(adminApp());

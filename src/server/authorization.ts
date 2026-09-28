@@ -6,8 +6,11 @@ export type Actor = { email: string; grant: RoleGrant };
 export async function authenticate(request: Request): Promise<Actor> {
   const bearer = request.headers.get("authorization");
   if (!bearer?.startsWith("Bearer ")) throw new AppError("authorization", "Inicia sesión con una cuenta autorizada.", 401);
+  // Initialize Admin outside the token-validation catch. Server credential errors
+  // are configuration failures (503), not evidence that the user's session is invalid.
+  const auth = adminAuth();
   let email: string;
-  try { const token = await adminAuth().verifyIdToken(bearer.slice(7), true); if (!token.email || !token.email_verified) throw Error(); email = token.email.toLowerCase(); }
+  try { const token = await auth.verifyIdToken(bearer.slice(7), true); if (!token.email || !token.email_verified) throw Error(); email = token.email.toLowerCase(); }
   catch (e) { if (e instanceof AppError && e.code === "configuration") throw e; throw new AppError("authorization", "La sesión administrativa no es válida. Vuelve a iniciar sesión.", 401); }
   const grant = (await adminDb().doc(`role_grants/${email}`).get()).data() as RoleGrant | undefined;
   if (!grant) throw new AppError("authorization", "Tu cuenta no tiene permisos.", 403);
