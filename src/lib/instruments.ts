@@ -1,3 +1,8 @@
+import { auth } from "./firebase";
+import { api } from "./apiClient";
+import { withoutUndefined } from "./contracts";
+import { clampThreshold, calculateValidationSummary, cdecDocToBank, dilemmaDocToBank, itemIsVisibleForStudents } from "./instrumentDomain";
+export { clampThreshold, calculateValidationSummary, cdecDocToBank, dilemmaDocToBank, itemIsVisibleForStudents } from "./instrumentDomain";
 import {
   collection,
   doc,
@@ -80,12 +85,6 @@ export type ReviewScoreDoc = {
 
 export const DEFAULT_VALIDATION_THRESHOLD = 50;
 
-export function clampThreshold(value: unknown) {
-  const n = Number(value);
-  if (!Number.isFinite(n)) return DEFAULT_VALIDATION_THRESHOLD;
-  return Math.min(100, Math.max(0, Math.round(n)));
-}
-
 export function instrumentItemDocId(module: InstrumentModule, cycle: Cycle, itemId: string) {
   return `${module}_${cycle}_${itemId}`.replace(/[^a-zA-Z0-9_-]/g, "_");
 }
@@ -116,31 +115,6 @@ export async function listInstrumentItemsByModule(instId: string, module: Instru
     .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999) || a.itemId.localeCompare(b.itemId));
 }
 
-export function calculateValidationSummary(reviews: ReviewScoreDoc[], threshold: number): InstrumentValidationSummary {
-  let approvedCriteria = 0;
-  let totalCriteria = 0;
-  const experts = new Set<string>();
-  for (const r of reviews) {
-    if (r.expertEmail) experts.add(r.expertEmail.toLowerCase());
-    for (const key of ["clarity", "relevance", "representativeness"] as const) {
-      const val = Number(r[key]);
-      if ([1, 2, 3, 4].includes(val)) {
-        totalCriteria++;
-        if (val >= 3) approvedCriteria++;
-      }
-    }
-  }
-  const percent = totalCriteria ? Math.round((approvedCriteria / totalCriteria) * 100) : 0;
-  return {
-    percent,
-    reviewCount: experts.size || reviews.length,
-    approvedCriteria,
-    totalCriteria,
-    threshold: clampThreshold(threshold),
-    studentVisible: clampThreshold(threshold) <= 0 ? true : percent >= clampThreshold(threshold),
-  };
-}
-
 export async function getReviewsForItem(instId: string, module: InstrumentModule, cycle: Cycle, itemId: string) {
   const ref = collection(db, "institutions", instId, "expert_reviews");
   const q = query(ref, where("module", "==", module), where("cycle", "==", cycle), where("itemId", "==", itemId));
@@ -149,27 +123,12 @@ export async function getReviewsForItem(instId: string, module: InstrumentModule
 }
 
 export async function recalculateItemValidation(instId: string, module: InstrumentModule, cycle: Cycle, itemId: string) {
-  const [{ validationThreshold }, reviews] = await Promise.all([
-    getInstrumentSettings(instId),
-    getReviewsForItem(instId, module, cycle, itemId),
-  ]);
-  const summary = calculateValidationSummary(reviews, validationThreshold);
-  const itemDocId = instrumentItemDocId(module, cycle, itemId);
-  const itemRef = doc(db, "institutions", instId, "instrument_items", itemDocId);
-  const snap = await getDoc(itemRef);
-  if (snap.exists()) {
-    await updateDoc(itemRef, { validation: { ...summary, updatedAt: serverTimestamp() }, updatedAt: serverTimestamp() });
-  }
-  return summary;
+  const token = await auth.currentUser?.getIdToken();
+  return api<InstrumentValidationSummary>("/api/admin/reviews", { action: "recalculate", instId, module, cycle, itemId }, token);
 }
-
 export async function recalculateAllItemValidation(instId: string) {
   const items = await listInstrumentItems(instId);
-  const results: Record<string, InstrumentValidationSummary> = {};
-  for (const item of items) {
-    results[item.id] = await recalculateItemValidation(instId, item.module, item.cycle, item.itemId);
-  }
-  return results;
+  for (const item of items) await recalculateItemValidation(instId, item.module, item.cycle, item.itemId);
 }
 
 export function getBaseInstrumentItems(instId: string): InstrumentItemDoc[] {
@@ -255,61 +214,16 @@ export async function seedBaseInstrumentItems(instId: string, userEmail?: string
   const items = getBaseInstrumentItems(instId);
   const { validationThreshold } = await getInstrumentSettings(instId);
   for (const item of items) {
-    const reviews = await getReviewsForItem(instId, item.module, item.cycle, item.itemId);
-    const validation = calculateValidationSummary(reviews, validationThreshold);
-    await setDoc(doc(db, "institutions", instId, "instrument_items", item.id), {
+    const validation = { ...calculateValidationSummary([], validationThreshold), studentVisible: false };
+    await setDoc(doc(db, "institutions", instId, "instrument_items", item.id), withoutUndefined({
       ...item,
       validation: { ...validation, updatedAt: serverTimestamp() },
       updatedByRole: userEmail ? "authenticated" : null,
       updatedAt: serverTimestamp(),
       createdAt: serverTimestamp(),
-    }, { merge: true });
+    }), { merge: true });
   }
   return items.length;
-}
-
-export function cdecDocToBank(items: InstrumentItemDoc[], version: CdecVersion) {
-  const filtered = items
-    .filter((it) => it.active !== false && it.module === "cdec" && (it.cdecVersionEligibility ?? ["full"]).includes(version))
-    .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999) || a.itemId.localeCompare(b.itemId));
-  return {
-    scale: "likert4",
-    items: filtered.map((it) => ({
-      id: it.itemId,
-      text: it.text,
-      subscaleId: it.subscaleId ?? "SIN_SUBESCALA",
-      domain: it.domain ?? "Sin dominio",
-      subscaleName: it.subscaleName ?? "Sin subescala",
-      validation: it.validation,
-    })),
-  };
-}
-
-export function dilemmaDocToBank(items: InstrumentItemDoc[], cycle: Cycle, form: DilemmaForm) {
-  return items
-    .filter((it) => it.active !== false && it.module === "dilemmas" && it.cycle === cycle && (it.dilemmaForms ?? ["A", "B"]).includes(form))
-    .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999) || a.itemId.localeCompare(b.itemId))
-    .map((it) => ({
-      id: it.itemId,
-      title: it.title ?? it.itemId,
-      block: it.block ?? "",
-      situation23: it.situation23 ?? it.text,
-      situation45: it.situation45 ?? it.text,
-      questions: it.questions?.length ? it.questions : [
-        "¿Qué harías tú en ese momento?",
-        "¿Por qué harías eso?",
-        "¿Cómo ayudarías a resolver la situación?",
-      ],
-      codes: it.codes ?? [],
-      validation: it.validation,
-    }));
-}
-
-export function itemIsVisibleForStudents(item: InstrumentItemDoc, threshold: number) {
-  if (item.active === false) return false;
-  const t = clampThreshold(threshold);
-  if (t <= 0) return true;
-  return (item.validation?.percent ?? 0) >= t;
 }
 
 export async function loadCdecItemsForStudent(instId: string, cycle: Cycle, version: CdecVersion) {

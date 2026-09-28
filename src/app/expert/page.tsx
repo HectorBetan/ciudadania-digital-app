@@ -5,7 +5,7 @@ import Link from "next/link";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { AuthGate, useAuth } from "@/components/auth";
-import { Badge, Button, Card, Divider, H1, H2, ProgressBar, StatCard } from "@/components/ui";
+import { Badge, Button, Card, Divider, H1, H2, Label, ProgressBar, StatCard } from "@/components/ui";
 import { loadExpertProgressSummary, type ExpertProgressSummary } from "@/lib/expertProgress";
 
 export default function ExpertPage() {
@@ -90,8 +90,9 @@ function Inner() {
 
         <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
           <div>
-            <H2>Institución</H2>
+            <Label htmlFor="expert-institution">Institución</Label>
             <select
+              id="expert-institution"
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
               value={instId}
               onChange={(event) => setInstId(event.target.value)}

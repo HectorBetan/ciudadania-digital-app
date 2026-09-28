@@ -1,0 +1,1266 @@
+{
+  "id": "student-characterization",
+  "versionId": "student-characterization-v1",
+  "digitalVersion": 1,
+  "status": "draft",
+  "source": {
+    "file": "docs/encuestas/Encuesta diagnóstica estudiantes grado 5.docx",
+    "sha256": "8342dfd60b3ef8694be5d4b532315c895c2e134ca4f72d80384576d9f1646e3b",
+    "footer": "Encuesta diagnóstica para estudiantes - Paula Andrea Restrepo Castro y Héctor Hernán Betancourt Ramírez"
+  },
+  "title": "Encuesta diagnóstica sobre experiencias y hábitos digitales",
+  "audience": "Estudiantes de grado quinto",
+  "codeLabel": "Código anónimo: ____________________",
+  "dateLabel": "Fecha: ____ / ____ / ______",
+  "introduction": [
+    "Propósito. Queremos conocer cómo usan los estudiantes los celulares, internet, videojuegos, redes sociales y aplicaciones de comunicación. La información ayudará a preparar actividades sobre respeto, privacidad, cuidado y convivencia digital.",
+    "Importante. Esta encuesta no es un examen, no afecta tus notas y no se utilizará para castigarte. No escribas tu nombre. Responde según lo que realmente ocurre. Puedes dejar una pregunta sin responder o retirarte si te sientes incómodo."
+  ],
+  "participation": {
+    "text": "A. ¿Deseas participar después de haber recibido esta explicación?",
+    "yes": "Sí deseo participar.",
+    "no": "No deseo participar."
+  },
+  "closing": "Recuerda. Si deseas hablar de una situación personal, puedes solicitar apoyo mediante la tarjeta separada o acudir a una persona adulta de confianza. No escribas tu nombre en esta encuesta.",
+  "sections": [
+    {
+      "id": "A",
+      "title": "Sección A Acceso y formas de uso",
+      "instruction": "",
+      "sourceParagraph": 12
+    },
+    {
+      "id": "B",
+      "title": "Sección B Experiencias en espacios digitales",
+      "instruction": "Instrucción. Piensa en lo que te ha sucedido durante los últimos tres meses y marca una sola respuesta en cada afirmación.",
+      "sourceParagraph": 67
+    },
+    {
+      "id": "C",
+      "title": "Sección C Cuidado convivencia y pensamiento crítico",
+      "instruction": "Instrucción. Marca qué tan de acuerdo estás con cada afirmación.",
+      "sourceParagraph": 96
+    },
+    {
+      "id": "D",
+      "title": "Sección D Tu opinión",
+      "instruction": "",
+      "sourceParagraph": 119
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "sourceQuestionNumber": 1,
+      "sourceParagraph": 13,
+      "sectionId": "A",
+      "text": "1. ¿Qué dispositivo utilizas con mayor frecuencia?",
+      "type": "single",
+      "options": [
+        {
+          "id": "q01_o01",
+          "label": "No utilizo dispositivos.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 14
+        },
+        {
+          "id": "q01_o02",
+          "label": "Celular compartido con mi familia.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 15
+        },
+        {
+          "id": "q01_o03",
+          "label": "Celular propio.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 16
+        },
+        {
+          "id": "q01_o04",
+          "label": "Tableta.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 17
+        },
+        {
+          "id": "q01_o05",
+          "label": "Computador.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 18
+        },
+        {
+          "id": "q01_o06",
+          "label": "Consola de videojuegos.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 19
+        },
+        {
+          "id": "q01_o07",
+          "label": "Otro: ____________________",
+          "allowsText": true,
+          "nonResponse": false,
+          "sourceParagraph": 20
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "sourceQuestionNumber": 2,
+      "sourceParagraph": 22,
+      "sectionId": "A",
+      "text": "2. ¿Dónde utilizas internet con mayor frecuencia?",
+      "type": "single",
+      "options": [
+        {
+          "id": "q02_o01",
+          "label": "En mi casa.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 23
+        },
+        {
+          "id": "q02_o02",
+          "label": "En la casa de un familiar.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 24
+        },
+        {
+          "id": "q02_o03",
+          "label": "En la escuela.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 25
+        },
+        {
+          "id": "q02_o04",
+          "label": "En un lugar con wifi.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 26
+        },
+        {
+          "id": "q02_o05",
+          "label": "Uso datos móviles.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 27
+        },
+        {
+          "id": "q02_o06",
+          "label": "Casi nunca tengo acceso a internet.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 28
+        },
+        {
+          "id": "q02_o07",
+          "label": "Otro lugar: ____________________",
+          "allowsText": true,
+          "nonResponse": false,
+          "sourceParagraph": 29
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "sourceQuestionNumber": 3,
+      "sourceParagraph": 31,
+      "sectionId": "A",
+      "text": "3. En un día normal, fuera de las actividades escolares, ¿cuánto tiempo utilizas pantallas?",
+      "type": "single",
+      "options": [
+        {
+          "id": "q03_o01",
+          "label": "Menos de 30 minutos.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 32
+        },
+        {
+          "id": "q03_o02",
+          "label": "Entre 30 minutos y 1 hora.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 33
+        },
+        {
+          "id": "q03_o03",
+          "label": "Entre 1 y 2 horas.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 34
+        },
+        {
+          "id": "q03_o04",
+          "label": "Entre 2 y 4 horas.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 35
+        },
+        {
+          "id": "q03_o05",
+          "label": "Más de 4 horas.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 36
+        },
+        {
+          "id": "q03_o06",
+          "label": "No lo sé.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 37
+        },
+        {
+          "id": "q03_o07",
+          "label": "Prefiero no responder.",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 38
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "sourceQuestionNumber": 4,
+      "sourceParagraph": 40,
+      "sectionId": "A",
+      "text": "4. ¿Qué actividades realizas con mayor frecuencia? Puedes marcar varias opciones.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "q04_o01",
+          "label": "Ver videos.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 41
+        },
+        {
+          "id": "q04_o02",
+          "label": "Jugar.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 42
+        },
+        {
+          "id": "q04_o03",
+          "label": "Hacer tareas o buscar información.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 43
+        },
+        {
+          "id": "q04_o04",
+          "label": "Comunicarme con familiares.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 44
+        },
+        {
+          "id": "q04_o05",
+          "label": "Participar en grupos o chats.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 45
+        },
+        {
+          "id": "q04_o06",
+          "label": "Usar redes sociales.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 46
+        },
+        {
+          "id": "q04_o07",
+          "label": "Crear dibujos, videos, historias o música.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 47
+        },
+        {
+          "id": "q04_o08",
+          "label": "Usar herramientas de inteligencia artificial.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 48
+        },
+        {
+          "id": "q04_o09",
+          "label": "Otra: ____________________",
+          "allowsText": true,
+          "nonResponse": false,
+          "sourceParagraph": 49
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "sourceQuestionNumber": 5,
+      "sourceParagraph": 51,
+      "sectionId": "A",
+      "text": "5. Cuando utilizas internet o aplicaciones, generalmente estás:",
+      "type": "single",
+      "options": [
+        {
+          "id": "q05_o01",
+          "label": "Con una persona adulta acompañándome.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 52
+        },
+        {
+          "id": "q05_o02",
+          "label": "Cerca de una persona adulta, pero sin acompañamiento directo.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 53
+        },
+        {
+          "id": "q05_o03",
+          "label": "Con hermanos, primos o amigos.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 54
+        },
+        {
+          "id": "q05_o04",
+          "label": "Solo o sola.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 55
+        },
+        {
+          "id": "q05_o05",
+          "label": "Depende de la situación.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 56
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "sourceQuestionNumber": 6,
+      "sourceParagraph": 58,
+      "sectionId": "A",
+      "text": "6. Cuando tienes una duda o un problema en internet, ¿a quién acudes primero?",
+      "type": "single",
+      "options": [
+        {
+          "id": "q06_o01",
+          "label": "A mi madre, padre o acudiente.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 59
+        },
+        {
+          "id": "q06_o02",
+          "label": "A otro familiar adulto.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 60
+        },
+        {
+          "id": "q06_o03",
+          "label": "A mi docente u orientador.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 61
+        },
+        {
+          "id": "q06_o04",
+          "label": "A un hermano, primo o amigo.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 62
+        },
+        {
+          "id": "q06_o05",
+          "label": "Intento resolverlo solo.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 63
+        },
+        {
+          "id": "q06_o06",
+          "label": "No sé a quién acudir.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 64
+        },
+        {
+          "id": "q06_o07",
+          "label": "Prefiero no responder.",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 65
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "sourceQuestionNumber": 7,
+      "sourceParagraph": 69,
+      "sectionId": "B",
+      "text": "7. He recibido mensajes, comentarios o bromas digitales que me hicieron sentir mal.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q07_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 70
+        },
+        {
+          "id": "q07_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 70
+        },
+        {
+          "id": "q07_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 70
+        },
+        {
+          "id": "q07_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 70
+        },
+        {
+          "id": "q07_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 70
+        },
+        {
+          "id": "q07_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 70
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "sourceQuestionNumber": 8,
+      "sourceParagraph": 72,
+      "sectionId": "B",
+      "text": "8. Alguien compartió una foto, un video o una captura mía sin preguntarme.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q08_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 73
+        },
+        {
+          "id": "q08_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 73
+        },
+        {
+          "id": "q08_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 73
+        },
+        {
+          "id": "q08_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 73
+        },
+        {
+          "id": "q08_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 73
+        },
+        {
+          "id": "q08_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 73
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "sourceQuestionNumber": 9,
+      "sourceParagraph": 75,
+      "sectionId": "B",
+      "text": "9. He visto que se burlan de un compañero en un chat, juego, red social o grupo digital.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q09_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 76
+        },
+        {
+          "id": "q09_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 76
+        },
+        {
+          "id": "q09_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 76
+        },
+        {
+          "id": "q09_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 76
+        },
+        {
+          "id": "q09_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 76
+        },
+        {
+          "id": "q09_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 76
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "sourceQuestionNumber": 10,
+      "sourceParagraph": 78,
+      "sectionId": "B",
+      "text": "10. He visto que excluyen a alguien de un grupo digital para hacerlo sentir mal.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q10_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 79
+        },
+        {
+          "id": "q10_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 79
+        },
+        {
+          "id": "q10_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 79
+        },
+        {
+          "id": "q10_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 79
+        },
+        {
+          "id": "q10_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 79
+        },
+        {
+          "id": "q10_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 79
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "sourceQuestionNumber": 11,
+      "sourceParagraph": 81,
+      "sectionId": "B",
+      "text": "11. Me han escrito personas que no conozco.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q11_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 82
+        },
+        {
+          "id": "q11_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 82
+        },
+        {
+          "id": "q11_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 82
+        },
+        {
+          "id": "q11_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 82
+        },
+        {
+          "id": "q11_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 82
+        },
+        {
+          "id": "q11_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 82
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "sourceQuestionNumber": 12,
+      "sourceParagraph": 84,
+      "sectionId": "B",
+      "text": "12. He recibido información, imágenes o videos que me hicieron sentir incómodo, preocupado o confundido.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q12_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 85
+        },
+        {
+          "id": "q12_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 85
+        },
+        {
+          "id": "q12_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 85
+        },
+        {
+          "id": "q12_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 85
+        },
+        {
+          "id": "q12_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 85
+        },
+        {
+          "id": "q12_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 85
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "sourceQuestionNumber": 13,
+      "sourceParagraph": 87,
+      "sectionId": "B",
+      "text": "13. He compartido o reenviado algo y después pensé que podía afectar a otra persona.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q13_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 88
+        },
+        {
+          "id": "q13_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 88
+        },
+        {
+          "id": "q13_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 88
+        },
+        {
+          "id": "q13_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 88
+        },
+        {
+          "id": "q13_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 88
+        },
+        {
+          "id": "q13_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 88
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "sourceQuestionNumber": 14,
+      "sourceParagraph": 90,
+      "sectionId": "B",
+      "text": "14. Un problema iniciado en internet ha afectado la convivencia en el salón o en la escuela.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q14_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 91
+        },
+        {
+          "id": "q14_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 91
+        },
+        {
+          "id": "q14_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 91
+        },
+        {
+          "id": "q14_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 91
+        },
+        {
+          "id": "q14_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 91
+        },
+        {
+          "id": "q14_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 91
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "sourceQuestionNumber": 15,
+      "sourceParagraph": 93,
+      "sectionId": "B",
+      "text": "15. Cuando me ocurre algo incómodo en internet, se lo cuento a una persona adulta de confianza.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q15_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 94
+        },
+        {
+          "id": "q15_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 94
+        },
+        {
+          "id": "q15_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 94
+        },
+        {
+          "id": "q15_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 94
+        },
+        {
+          "id": "q15_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 94
+        },
+        {
+          "id": "q15_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 94
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "sourceQuestionNumber": 16,
+      "sourceParagraph": 98,
+      "sectionId": "C",
+      "text": "16. Antes de compartir una foto o información de otra persona, debo pedirle permiso.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q16_o01",
+          "label": "Totalmente en desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 99
+        },
+        {
+          "id": "q16_o02",
+          "label": "En desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 99
+        },
+        {
+          "id": "q16_o03",
+          "label": "No estoy seguro",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 99
+        },
+        {
+          "id": "q16_o04",
+          "label": "De acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 99
+        },
+        {
+          "id": "q16_o05",
+          "label": "Totalmente de acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 99
+        },
+        {
+          "id": "q16_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 99
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "sourceQuestionNumber": 17,
+      "sourceParagraph": 101,
+      "sectionId": "C",
+      "text": "17. Sé qué información personal no debo publicar o compartir.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q17_o01",
+          "label": "Totalmente en desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 102
+        },
+        {
+          "id": "q17_o02",
+          "label": "En desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 102
+        },
+        {
+          "id": "q17_o03",
+          "label": "No estoy seguro",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 102
+        },
+        {
+          "id": "q17_o04",
+          "label": "De acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 102
+        },
+        {
+          "id": "q17_o05",
+          "label": "Totalmente de acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 102
+        },
+        {
+          "id": "q17_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 102
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "sourceQuestionNumber": 18,
+      "sourceParagraph": 104,
+      "sectionId": "C",
+      "text": "18. Sé qué puedo hacer si veo que se burlan o molestan a alguien en un espacio digital.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q18_o01",
+          "label": "Totalmente en desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 105
+        },
+        {
+          "id": "q18_o02",
+          "label": "En desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 105
+        },
+        {
+          "id": "q18_o03",
+          "label": "No estoy seguro",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 105
+        },
+        {
+          "id": "q18_o04",
+          "label": "De acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 105
+        },
+        {
+          "id": "q18_o05",
+          "label": "Totalmente de acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 105
+        },
+        {
+          "id": "q18_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 105
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "sourceQuestionNumber": 19,
+      "sourceParagraph": 107,
+      "sectionId": "C",
+      "text": "19. Antes de compartir una noticia o un video, trato de saber si la información es verdadera.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q19_o01",
+          "label": "Totalmente en desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 108
+        },
+        {
+          "id": "q19_o02",
+          "label": "En desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 108
+        },
+        {
+          "id": "q19_o03",
+          "label": "No estoy seguro",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 108
+        },
+        {
+          "id": "q19_o04",
+          "label": "De acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 108
+        },
+        {
+          "id": "q19_o05",
+          "label": "Totalmente de acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 108
+        },
+        {
+          "id": "q19_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 108
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "sourceQuestionNumber": 20,
+      "sourceParagraph": 110,
+      "sectionId": "C",
+      "text": "20. Creo que lo que hacemos en internet puede afectar los sentimientos y los derechos de otras personas.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q20_o01",
+          "label": "Totalmente en desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 111
+        },
+        {
+          "id": "q20_o02",
+          "label": "En desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 111
+        },
+        {
+          "id": "q20_o03",
+          "label": "No estoy seguro",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 111
+        },
+        {
+          "id": "q20_o04",
+          "label": "De acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 111
+        },
+        {
+          "id": "q20_o05",
+          "label": "Totalmente de acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 111
+        },
+        {
+          "id": "q20_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 111
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "sourceQuestionNumber": 21,
+      "sourceParagraph": 113,
+      "sectionId": "C",
+      "text": "21. En mi familia hablamos sobre cómo usar internet, los juegos y las redes de manera segura.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q21_o01",
+          "label": "Totalmente en desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 114
+        },
+        {
+          "id": "q21_o02",
+          "label": "En desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 114
+        },
+        {
+          "id": "q21_o03",
+          "label": "No estoy seguro",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 114
+        },
+        {
+          "id": "q21_o04",
+          "label": "De acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 114
+        },
+        {
+          "id": "q21_o05",
+          "label": "Totalmente de acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 114
+        },
+        {
+          "id": "q21_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 114
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "sourceQuestionNumber": 22,
+      "sourceParagraph": 116,
+      "sectionId": "C",
+      "text": "22. En la escuela necesitamos aprender más sobre privacidad, respeto y solución de conflictos digitales.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q22_o01",
+          "label": "Totalmente en desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 117
+        },
+        {
+          "id": "q22_o02",
+          "label": "En desacuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 117
+        },
+        {
+          "id": "q22_o03",
+          "label": "No estoy seguro",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 117
+        },
+        {
+          "id": "q22_o04",
+          "label": "De acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 117
+        },
+        {
+          "id": "q22_o05",
+          "label": "Totalmente de acuerdo",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 117
+        },
+        {
+          "id": "q22_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 117
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "sourceQuestionNumber": 23,
+      "sourceParagraph": 120,
+      "sectionId": "D",
+      "text": "23. Sin escribir nombres, cuenta brevemente una situación que pueda causar problemas entre estudiantes en internet, chats, juegos o redes sociales.",
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "q24",
+      "sourceQuestionNumber": 24,
+      "sourceParagraph": 125,
+      "sectionId": "D",
+      "text": "24. ¿Qué te gustaría aprender en la escuela para sentirte más seguro y actuar mejor en los espacios digitales?",
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "q25",
+      "sourceQuestionNumber": 25,
+      "sourceParagraph": 132,
+      "sectionId": "D",
+      "text": "25. Si tuvieras un problema en internet, ¿qué necesitarías de los adultos para sentirte apoyado?",
+      "type": "text",
+      "options": []
+    }
+  ]
+}

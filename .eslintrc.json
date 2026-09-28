@@ -1,0 +1,12 @@
+{
+  "extends": "next/core-web-vitals",
+  "ignorePatterns": [
+    "convivencia-digital/",
+    "node_modules/",
+    ".next/"
+  ],
+  "rules": {
+    "react/no-unescaped-entities": "off",
+    "@next/next/no-assign-module-variable": "off"
+  }
+}

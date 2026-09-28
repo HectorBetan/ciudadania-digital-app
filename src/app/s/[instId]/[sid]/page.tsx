@@ -1,15 +1,14 @@
 "use client";
 
 import React from "react";
-import { doc, getDoc, collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "@/lib/firebase";
-import { hashPassword, randomId } from "@/lib/crypto";
+import { api } from "@/lib/apiClient";
+import { AppError, withoutUndefined } from "@/lib/contracts";
+import type { LegacyPublicSession, LegacyInstrument } from "@/lib/legacyContract";
+import { randomId } from "@/lib/crypto";
 import type { SessionDoc, SubmissionDoc } from "@/lib/types";
 import { lsGet, lsSet, lsRemove } from "@/lib/storage";
 import { downloadText } from "@/lib/csv";
 import { getPcdeForm } from "@/lib/banks";
-import { loadCdecItemsForStudent, loadDilemmasForStudent } from "@/lib/instruments";
-import { getInstrumentSnapshot } from "@/lib/instrumentSnapshots";
 import { BANK_HASHES, BANK_VERSION, INSTRUMENT_VERSION } from "@/lib/bankMeta";
 import { APP_VERSION } from "@/lib/appMeta";
 import { detectQualityFlags } from "@/lib/quality";
@@ -69,15 +68,15 @@ function defaultProgress(): Progress {
 }
 
 async function trySubmit(p: PendingSubmission) {
-  const ref = collection(db, "institutions", p.instId, "submissions");
-  // serverTimestamp must be generated at write-time (cannot be reliably serialized in localStorage)
-  const { clientCreatedAtISO, clientCreatedAtMs, ...rest } = p;
-  await addDoc(ref, { ...rest, clientCreatedAtISO, clientCreatedAtMs, createdAt: serverTimestamp() } as any);
+  const token = sessionStorage.getItem(studentAccessProofKey(p.instId, p.sid));
+  if (!token) throw new AppError("authorization", "Vuelve a entrar con la contraseña para confirmar el envío.", 401);
+  const result = await api<{received: boolean; attemptId: string}>("/api/participation/legacy", { action: "submit", token, submission: withoutUndefined(p) });
+  if (result.received !== true || result.attemptId !== p.attemptId) throw new AppError("internal", "Falta una confirmación válida para este intento. Reintenta el mismo envío.", 502);
 }
 
 function enqueuePending(p: PendingSubmission) {
   const list = lsGet<PendingSubmission[]>(pendingKey(), []);
-  list.push(p);
+  if (!list.some(x => x.attemptId === p.attemptId)) list.push(withoutUndefined(p));
   lsSet(pendingKey(), list);
 }
 
@@ -85,12 +84,13 @@ function pendingCountForSession(instId: string, sid: string) {
   return lsGet<PendingSubmission[]>(pendingKey(), []).filter((p) => p.instId === instId && p.sid === sid).length;
 }
 
-async function flushPending() {
+async function flushPending(instId: string, sid: string) {
   const list = lsGet<PendingSubmission[]>(pendingKey(), []);
   if (!list.length) return { ok: true, flushed: 0 };
   const remaining: PendingSubmission[] = [];
   let flushed = 0;
   for (const sub of list) {
+    if (sub.instId !== instId || sub.sid !== sid) { remaining.push(sub); continue; }
     try {
       await trySubmit(sub);
       flushed++;
@@ -148,10 +148,12 @@ export default function StudentSession({ params }: Props) {
   const { instId, sid } = params;
   const deviceId = useDeviceId();
 
-  const [session, setSession] = React.useState<SessionDoc | null>(null);
+  const [session, setSession] = React.useState<LegacyPublicSession | null>(null);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
 
+  const sending = React.useRef(false);
+  const [isSending, setIsSending] = React.useState(false);
   const [password, setPassword] = React.useState("");
   const [unlocked, setUnlocked] = React.useState(false);
   const [anonId, setAnonId] = React.useState<string | null>(null);
@@ -179,14 +181,13 @@ export default function StudentSession({ params }: Props) {
   React.useEffect(() => {
     (async () => {
       try {
-        const ref = doc(db, "institutions", instId, "sessions", sid);
-        const snap = await getDoc(ref);
-        if (!snap.exists()) { setError("Sesión no encontrada."); setLoading(false); return; }
-        const s = snap.data() as SessionDoc;
+        const result = await api<{session: LegacyPublicSession; instrument: LegacyInstrument; info: typeof dynamicInfo}>("/api/participation/legacy", {action: "describe", instId, sid});
+        const s = result.session;
         setSession(s);
+        setStudentCdec(result.instrument.cdec); setStudentDilemmas(result.instrument.dilemmas); setStudentPcdeQs([]); setDynamicInfo(result.info);
         setPendingCount(pendingCountForSession(instId, sid));
         const locked = localStorage.getItem(lockKey(instId, sid)) === "1";
-        setLock(locked && !s.allowMultiAttempts);
+        setLock(locked && !s.allowMultiAttempts && pendingCountForSession(instId, sid) === 0);
         const saved = lsGet<Progress>(progressKey(instId, sid), defaultProgress());
         setProgress(saved);
         const anonSessionKey = `cdec_anon:${instId}:${sid}`;
@@ -210,94 +211,22 @@ export default function StudentSession({ params }: Props) {
   // Flush pending when online
   React.useEffect(() => {
     const run = async () => {
-      const r = await flushPending();
+      const r = await flushPending(instId, sid);
       setPendingCount(pendingCountForSession(instId, sid));
-      if (r.flushed > 0) setSavingNote(`Se enviaron ${r.flushed} envío(s) pendiente(s).`);
+      if (r.flushed > 0) { setSavingNote(`Se confirmaron ${r.flushed} envío(s) pendiente(s).`); setLock(true); setUnlocked(false); lsRemove(progressKey(instId, sid)); }
       setTimeout(() => setSavingNote(null), 3500);
     };
     run();
     const onOnline = () => run();
     window.addEventListener("online", onOnline);
     return () => window.removeEventListener("online", onOnline);
-  }, []);
+  }, [instId, sid]);
 
   // Autosave
   React.useEffect(() => {
     if (!session) return;
     lsSet(progressKey(instId, sid), progress);
   }, [progress, session, instId, sid]);
-
-  // Load the exact student-facing instrument.
-  // If the session has a frozen snapshot, students use that immutable snapshot.
-  // Otherwise, legacy sessions fall back to the dynamic bank filtered by the current threshold.
-  React.useEffect(() => {
-    if (!session) return;
-    let alive = true;
-    setInstrumentLoading(true);
-    (async () => {
-      try {
-        const info: {
-          validationThreshold?: number;
-          usingDynamicBank: { cdec?: boolean; dilemmas?: boolean; pcde?: boolean };
-          usingFrozenSnapshot?: boolean;
-          instrumentSnapshotId?: string;
-          instrumentSnapshotHash?: string;
-          instrumentSnapshotItemCounts?: { cdec: number; dilemmas: number; pcde: number };
-        } = { usingDynamicBank: {} };
-
-        if (session.instrumentSnapshotId) {
-          const snapshot = await getInstrumentSnapshot(instId, sid, session.instrumentSnapshotId);
-          if (!alive) return;
-          if (snapshot) {
-            setStudentCdec(session.enableCdec ? (snapshot.modules.cdec ?? { scale: "likert4", items: [] }) : null);
-            setStudentDilemmas(session.enableDilemmas ? (snapshot.modules.dilemmas ?? []) : []);
-            setStudentPcdeQs(session.enablePcde && RESEARCH_SCOPE.pcdeVisibleInThesis ? (snapshot.modules.pcde ?? []) : []);
-            setDynamicInfo({
-              validationThreshold: snapshot.validationThreshold,
-              usingDynamicBank: {
-                cdec: snapshot.source.cdec === "dynamic",
-                dilemmas: snapshot.source.dilemmas === "dynamic",
-                pcde: false,
-              },
-              usingFrozenSnapshot: true,
-              instrumentSnapshotId: snapshot.id,
-              instrumentSnapshotHash: snapshot.hash,
-              instrumentSnapshotItemCounts: snapshot.itemCounts,
-            });
-            return;
-          }
-        }
-
-        const fallbackInfo: typeof info = { usingDynamicBank: {}, usingFrozenSnapshot: false };
-        if (session.enableCdec) {
-          const c = await loadCdecItemsForStudent(instId, session.cycle, session.cdecVersion);
-          if (!alive) return;
-          setStudentCdec(c);
-          fallbackInfo.validationThreshold = c.validationThreshold;
-          fallbackInfo.usingDynamicBank.cdec = c.usingDynamicBank;
-        } else {
-          setStudentCdec(null);
-        }
-        if (session.enableDilemmas) {
-          const d = await loadDilemmasForStudent(instId, session.cycle, session.dilemmaForm);
-          if (!alive) return;
-          setStudentDilemmas(d.items);
-          fallbackInfo.validationThreshold = fallbackInfo.validationThreshold ?? d.validationThreshold;
-          fallbackInfo.usingDynamicBank.dilemmas = d.usingDynamicBank;
-        } else {
-          setStudentDilemmas([]);
-        }
-        setStudentPcdeQs([]);
-        setDynamicInfo(fallbackInfo);
-      } catch {
-        if (!alive) return;
-        setError("No se pudo cargar el instrumento aplicado. Verifica conexión o configuración del banco.");
-      } finally {
-        if (alive) setInstrumentLoading(false);
-      }
-    })();
-    return () => { alive = false; };
-  }, [session, instId, sid]);
 
   // Start timer once unlocked
   React.useEffect(() => {
@@ -383,56 +312,21 @@ export default function StudentSession({ params }: Props) {
   };
 
   const canEnter = async () => {
-    if (!session) return;
-    const cleanPassword = password.trim();
-    const computed = await hashPassword(cleanPassword, session.passwordSalt);
-    if (computed !== session.passwordHash) {
-      setError("Contraseña incorrecta.");
-      return;
-    }
-    setError(null);
-    setUnlocked(true);
-    sessionStorage.setItem(studentAccessProofKey(instId, sid), computed);
-    sessionStorage.removeItem(legacyStudentPasswordKey(instId, sid));
-    if (!anonId) {
-      const anonInstKey = `cdec_anon:${instId}`;
-      const anonSessionKey = `cdec_anon:${instId}:${sid}`;
-      const existing = localStorage.getItem(anonInstKey);
-      const id = existing ?? `anon_${randomId(8)}_${Date.now().toString(36)}`;
-      setAnonId(id);
-      localStorage.setItem(anonInstKey, id);
-      localStorage.setItem(anonSessionKey, id);
-    }
+    try {
+      const result = await api<{token: string}>("/api/participation/legacy", {action: "admit", instId, sid, password: password.trim()});
+      sessionStorage.setItem(studentAccessProofKey(instId, sid), result.token);
+      sessionStorage.removeItem(legacyStudentPasswordKey(instId, sid));
+      setError(null); setUnlocked(true); ensureAnonId();
+      const r = await flushPending(instId, sid); setPendingCount(pendingCountForSession(instId, sid));
+      if (r.flushed) { setSavingNote("Envío recibido y confirmado."); setLock(true); setUnlocked(false); }
+    } catch (err) { setError(err instanceof Error ? err.message : "No se pudo entrar."); }
   };
 
   React.useEffect(() => {
     if (!session || unlocked || lock) return;
-    const storedProof = sessionStorage.getItem(studentAccessProofKey(instId, sid));
-    if (storedProof === session.passwordHash) {
-      setError(null);
-      setUnlocked(true);
-      ensureAnonId();
-      return;
-    }
-
-    const storedPassword = sessionStorage.getItem(legacyStudentPasswordKey(instId, sid));
-    if (!storedPassword) return;
-    let alive = true;
-    (async () => {
-      const cleanPassword = storedPassword.trim();
-      const computed = await hashPassword(cleanPassword, session.passwordSalt);
-      if (!alive) return;
-      if (computed !== session.passwordHash) {
-        sessionStorage.removeItem(legacyStudentPasswordKey(instId, sid));
-        return;
-      }
-      sessionStorage.setItem(studentAccessProofKey(instId, sid), computed);
-      sessionStorage.removeItem(legacyStudentPasswordKey(instId, sid));
-      setError(null);
-      setUnlocked(true);
-      ensureAnonId();
-    })();
-    return () => { alive = false; };
+    const token = sessionStorage.getItem(studentAccessProofKey(instId, sid));
+    // The server validates this signed admission on every submission.
+    if (token?.includes(".")) { setUnlocked(true); ensureAnonId(); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session, unlocked, lock, instId, sid]);
 
@@ -459,13 +353,9 @@ export default function StudentSession({ params }: Props) {
     setAnonId(null);
   };
 
-  const tryUnlockDevice = () => {
-    if (!session?.resetToken) return;
-    if (resetToken.trim() === session.resetToken.trim()) {
-      fullResetDevice();
-    } else {
-      setError("Token de reinicio incorrecto.");
-    }
+  const tryUnlockDevice = async () => {
+    try { await api("/api/participation/legacy", {action: "reset", instId, sid, resetToken}); fullResetDevice(); }
+    catch (err) { setError(err instanceof Error ? err.message : "No se pudo reiniciar."); }
   };
 
   if (loading) return <Card>Cargando…</Card>;
@@ -474,7 +364,7 @@ export default function StudentSession({ params }: Props) {
   }
   if (!session) return <Card>Sesión inválida.</Card>;
 
-  if (!session.isOpen) {
+  if (!session.isOpen && !session.allowLateOfflineSubmissions) {
     return (
       <Card>
         <H1>Sesión cerrada</H1>
@@ -489,7 +379,7 @@ export default function StudentSession({ params }: Props) {
           <Button
             variant="ghost"
             onClick={async () => {
-              const r = await flushPending();
+              const r = await flushPending(instId, sid);
               setPendingCount(pendingCountForSession(instId, sid));
               setSavingNote(r.flushed ? `Se enviaron ${r.flushed} pendiente(s).` : "No hay pendientes o aún no se pudieron enviar.");
               setTimeout(() => setSavingNote(null), 3500);
@@ -503,7 +393,7 @@ export default function StudentSession({ params }: Props) {
     );
   }
 
-  if ((session as any).ethicsControl?.requireBeforeStart && !(session as any).ethicsControl?.applicationEnabled && !unlocked) {
+  if (!session.participationEnabled) {
     return (
       <Card>
         <H1>Sesión pendiente de habilitación</H1>
@@ -526,7 +416,8 @@ export default function StudentSession({ params }: Props) {
         <p className="mt-2 text-sm text-slate-700">
           Para evitar reenvíos, esta sesión quedó bloqueada en este dispositivo.
         </p>
-        {session.resetToken ? (
+        {error ? <p role="alert">{error}</p> : null}
+        {session.hasResetToken ? (
           <div className="mt-4 space-y-2">
             <Label>Token de reinicio (solo docente)</Label>
             <Input value={resetToken} onChange={(e) => setResetToken(e.target.value)} placeholder="Ej: 482159" />
@@ -560,6 +451,16 @@ export default function StudentSession({ params }: Props) {
 
   if (unlocked && instrumentLoading) {
     return <Card>Cargando instrumento validado para estudiantes…</Card>;
+  }
+
+  if (unlocked && pendingCount > 0) {
+    return <Card className="space-y-4"><H1>Envío pendiente de confirmación</H1><p>Se conserva el mismo intento. No edites ni crees otra respuesta mientras confirmamos si llegó.</p>{savingNote ? <p role="status">{savingNote}</p> : null}<Button disabled={isSending} onClick={async () => {
+      if (sending.current) return; sending.current = true; setIsSending(true);
+      try { const r = await flushPending(instId, sid); const count = pendingCountForSession(instId, sid); setPendingCount(count);
+        if (r.flushed) { setLock(true); setUnlocked(false); lsRemove(progressKey(instId, sid)); setSavingNote("Recepción confirmada."); }
+        else { setSavingNote("No se confirmó la recepción. Comprueba la conexión y vuelve a entrar con la contraseña. Se conserva el intento."); setUnlocked(false); }
+      } finally { sending.current = false; setIsSending(false); }
+    }}>Reintentar envío pendiente</Button><Button variant="ghost" onClick={() => downloadText(`pendiente_${instId}_${sid}.json`, JSON.stringify(lsGet<PendingSubmission[]>(pendingKey(), []).filter(p => p.instId === instId && p.sid === sid), null, 2), "application/json")}>Descargar copia pendiente</Button></Card>;
   }
 
   // Determine enabled modules & banks
@@ -679,7 +580,7 @@ export default function StudentSession({ params }: Props) {
   };
 
   const submit = async () => {
-    if (!deviceId || !anonId) return;
+    if (!deviceId || !anonId || sending.current) return;
     if (!instrumentHasRequiredContent) { setSavingNote("⚠️ Esta sesión no tiene ítems suficientes visibles para estudiantes. El docente debe revisar el umbral o el snapshot."); setTimeout(() => setSavingNote(null), 5500); return; }
     if (totalPending > 0) { setSavingNote(`⚠️ Aún tienes ${totalPending} pendiente(s). Completa antes de enviar.`); setTimeout(() => setSavingNote(null), 4500); return; }
     setSavingNote("Enviando…");
@@ -699,7 +600,7 @@ export default function StudentSession({ params }: Props) {
       ? [...notes, `Modo kiosko: ${kioskExitWarnings} aviso(s) por salida/cambio de ventana.`]
       : notes;
 
-    const pending: PendingSubmission = {
+    const pending: PendingSubmission = withoutUndefined({
       attemptId,
       instId,
       sid,
@@ -743,22 +644,22 @@ export default function StudentSession({ params }: Props) {
         dilemmas: session.enableDilemmas ? dilemmasPayload : undefined,
         pcde: pcdeActive ? progress.pcde : undefined
       }
-    };
+    });
 
+    const savedAttempt = lsGet<PendingSubmission[]>(pendingKey(), []).find(p => p.instId === instId && p.sid === sid) ?? pending;
+    enqueuePending(savedAttempt);
     try {
-      await trySubmit(pending);
+      await trySubmit(savedAttempt);
+      lsSet(pendingKey(), lsGet<PendingSubmission[]>(pendingKey(), []).filter(p => p.attemptId !== savedAttempt.attemptId));
       localStorage.setItem(lockKey(instId, sid), "1");
       setPendingCount(pendingCountForSession(instId, sid));
       setSavingNote("✅ Enviado. Gracias.");
-      // Keep progress, but you can optionally clear.
+      lsRemove(progressKey(instId, sid)); setLock(true); setUnlocked(false);
     } catch (e) {
-      enqueuePending(pending);
       setPendingCount(pendingCountForSession(instId, sid));
-      // Lock even if queued, to prevent duplicates.
-      localStorage.setItem(lockKey(instId, sid), "1");
-      setSavingNote("⚠️ Sin conexión o error. Tus respuestas quedaron guardadas y se enviarán cuando vuelva internet.");
-    }
-    setTimeout(() => setSavingNote(null), 4500);
+      setSavingNote(`${e instanceof Error ? e.message : "Error interno."} Envío pendiente de confirmación; reintenta el mismo envío.`);
+      if (e instanceof AppError && e.code === "authorization") { sessionStorage.removeItem(studentAccessProofKey(instId, sid)); setUnlocked(false); }
+    } finally { sending.current = false; setIsSending(false); }
   };
 
   const scaleOptions = cdec?.scale === "emoji4"
@@ -998,11 +899,11 @@ export default function StudentSession({ params }: Props) {
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button onClick={submit} disabled={totalPending > 0 || !instrumentHasRequiredContent}>Enviar respuestas</Button>
+              <Button onClick={submit} disabled={isSending || totalPending > 0 || !instrumentHasRequiredContent}>{isSending ? "Enviando…" : pendingCount ? "Reintentar el envío pendiente" : "Enviar respuestas"}</Button>
             <Button variant="ghost" onClick={downloadCopy}>Descargar copia (JSON)</Button>
               {totalPending > 0 ? <Button variant="ghost" onClick={goToFirstPending}>Ir a pendientes</Button> : null}
               <Button variant="ghost" onClick={async () => {
-              const r = await flushPending();
+              const r = await flushPending(instId, sid);
               setPendingCount(pendingCountForSession(instId, sid));
               setSavingNote(r.flushed ? `Se enviaron ${r.flushed} pendiente(s).` : "No hay pendientes.");
               setTimeout(() => setSavingNote(null), 3000);

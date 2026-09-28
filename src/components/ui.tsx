@@ -2,7 +2,7 @@ import React from "react";
 
 export function Card({ children, className = "", ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={`rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 ${className}`} {...props}>
+    <div className={`platform-card min-w-0 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5 ${className}`} {...props}>
       {children}
     </div>
   );
@@ -12,7 +12,7 @@ export function Button(props: React.ButtonHTMLAttributes<HTMLButtonElement> & { 
   const { className = "", variant = "primary", ...rest } = props;
   const base = "inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50";
   const variants: Record<string,string> = {
-    primary: "bg-slate-900 text-white hover:bg-slate-800",
+    primary: "bg-[var(--platform-blue)] text-white hover:bg-[var(--platform-navy)]",
     ghost: "bg-slate-100 text-slate-900 hover:bg-slate-200",
     danger: "bg-rose-600 text-white hover:bg-rose-700"
   };
@@ -40,7 +40,7 @@ export function Badge({ children, className = "" }: { children: React.ReactNode;
 export function Divider() { return <div className="my-4 h-px bg-slate-200" />; }
 
 export function H1({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <h1 className={`text-2xl font-bold tracking-tight ${className}`}>{children}</h1>;
+  return <h1 className={`text-2xl font-bold tracking-tight text-[var(--platform-navy)] sm:text-3xl ${className}`}>{children}</h1>;
 }
 
 export function H2({ children, className = "" }: { children: React.ReactNode; className?: string }) {

@@ -1,0 +1,1340 @@
+{
+  "id": "family-characterization",
+  "versionId": "family-characterization-v1",
+  "digitalVersion": 1,
+  "status": "draft",
+  "source": {
+    "file": "docs/encuestas/Encuesta diagnostica familias grado quinto.docx",
+    "sha256": "cbcd8b66323172fb2cdc2181a9f3ee94e6ee3cf69897219d399bbc6f46d63388",
+    "footer": "Encuesta diagnóstica para familias - Paula Andrea Restrepo Castro y Héctor Hernán Betancourt Ramírez"
+  },
+  "title": "Encuesta familiar sobre acompañamiento y convivencia digital",
+  "audience": "Familias y acudientes de estudiantes de grado quinto",
+  "codeLabel": "Código anónimo: ____________________",
+  "dateLabel": "Fecha: ____ / ____ / ______",
+  "introduction": [
+    "Propósito. Esta encuesta busca conocer cómo acceden los estudiantes a los medios digitales, qué acompañamiento reciben y qué situaciones preocupan a las familias. No es una evaluación de la crianza ni pretende juzgar las decisiones familiares.",
+    "Confidencialidad. No escriba nombres, teléfonos, direcciones, correos, usuarios de redes sociales ni datos que permitan identificar al estudiante. Las respuestas se analizarán de manera grupal y se utilizarán exclusivamente con fines académicos y pedagógicos. Puede omitir cualquier pregunta o retirarse sin consecuencias."
+  ],
+  "participation": null,
+  "closing": null,
+  "sections": [
+    {
+      "id": "A",
+      "title": "Sección A Acceso y hábitos digitales",
+      "instruction": "",
+      "sourceParagraph": 8
+    },
+    {
+      "id": "B",
+      "title": "Sección B Acompañamiento familiar",
+      "instruction": "Instrucción. Marque una sola opción en cada afirmación.",
+      "sourceParagraph": 64
+    },
+    {
+      "id": "C",
+      "title": "Sección C Situaciones observadas por la familia",
+      "instruction": "Instrucción. Piense en los últimos tres meses y marque una sola respuesta.",
+      "sourceParagraph": 90
+    },
+    {
+      "id": "D",
+      "title": "Sección D Necesidades de formación",
+      "instruction": "",
+      "sourceParagraph": 116
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "sourceQuestionNumber": 1,
+      "sourceParagraph": 9,
+      "sectionId": "A",
+      "text": "1. ¿Qué relación tiene con el estudiante?",
+      "type": "single",
+      "options": [
+        {
+          "id": "q01_o01",
+          "label": "Madre.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 10
+        },
+        {
+          "id": "q01_o02",
+          "label": "Padre.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 11
+        },
+        {
+          "id": "q01_o03",
+          "label": "Abuela o abuelo.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 12
+        },
+        {
+          "id": "q01_o04",
+          "label": "Otro familiar.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 13
+        },
+        {
+          "id": "q01_o05",
+          "label": "Acudiente.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 14
+        },
+        {
+          "id": "q01_o06",
+          "label": "Prefiero no responder.",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 15
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "sourceQuestionNumber": 2,
+      "sourceParagraph": 17,
+      "sectionId": "A",
+      "text": "2. ¿A qué dispositivos tiene acceso el estudiante en el hogar? Puedes marcar varias opciones.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "q02_o01",
+          "label": "No tiene acceso habitual.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 18
+        },
+        {
+          "id": "q02_o02",
+          "label": "Celular compartido.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 19
+        },
+        {
+          "id": "q02_o03",
+          "label": "Celular propio.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 20
+        },
+        {
+          "id": "q02_o04",
+          "label": "Tableta.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 21
+        },
+        {
+          "id": "q02_o05",
+          "label": "Computador.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 22
+        },
+        {
+          "id": "q02_o06",
+          "label": "Consola de videojuegos.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 23
+        },
+        {
+          "id": "q02_o07",
+          "label": "Televisor con acceso a internet.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 24
+        },
+        {
+          "id": "q02_o08",
+          "label": "Otro: ____________________",
+          "allowsText": true,
+          "nonResponse": false,
+          "sourceParagraph": 25
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "sourceQuestionNumber": 3,
+      "sourceParagraph": 27,
+      "sectionId": "A",
+      "text": "3. ¿Cómo es el acceso a internet en el hogar?",
+      "type": "single",
+      "options": [
+        {
+          "id": "q03_o01",
+          "label": "Permanente y estable.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 28
+        },
+        {
+          "id": "q03_o02",
+          "label": "Permanente, pero inestable.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 29
+        },
+        {
+          "id": "q03_o03",
+          "label": "Solamente mediante datos móviles.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 30
+        },
+        {
+          "id": "q03_o04",
+          "label": "Se utiliza wifi prestado o de otro lugar.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 31
+        },
+        {
+          "id": "q03_o05",
+          "label": "No hay acceso habitual.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 32
+        },
+        {
+          "id": "q03_o06",
+          "label": "Prefiero no responder.",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 33
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "sourceQuestionNumber": 4,
+      "sourceParagraph": 35,
+      "sectionId": "A",
+      "text": "4. Aproximadamente, ¿cuánto tiempo utiliza el estudiante pantallas fuera de las actividades escolares?",
+      "type": "single",
+      "options": [
+        {
+          "id": "q04_o01",
+          "label": "Menos de 30 minutos diarios.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 36
+        },
+        {
+          "id": "q04_o02",
+          "label": "Entre 30 minutos y 1 hora.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 37
+        },
+        {
+          "id": "q04_o03",
+          "label": "Entre 1 y 2 horas.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 38
+        },
+        {
+          "id": "q04_o04",
+          "label": "Entre 2 y 4 horas.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 39
+        },
+        {
+          "id": "q04_o05",
+          "label": "Más de 4 horas.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 40
+        },
+        {
+          "id": "q04_o06",
+          "label": "No lo sé.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 41
+        },
+        {
+          "id": "q04_o07",
+          "label": "Depende del día.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 42
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "sourceQuestionNumber": 5,
+      "sourceParagraph": 44,
+      "sectionId": "A",
+      "text": "5. ¿Para qué utiliza principalmente los medios digitales? Puedes marcar varias opciones.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "q05_o01",
+          "label": "Tareas y búsqueda de información.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 45
+        },
+        {
+          "id": "q05_o02",
+          "label": "Videos o entretenimiento.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 46
+        },
+        {
+          "id": "q05_o03",
+          "label": "Videojuegos.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 47
+        },
+        {
+          "id": "q05_o04",
+          "label": "Comunicación familiar.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 48
+        },
+        {
+          "id": "q05_o05",
+          "label": "Chats o grupos.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 49
+        },
+        {
+          "id": "q05_o06",
+          "label": "Redes sociales.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 50
+        },
+        {
+          "id": "q05_o07",
+          "label": "Creación de contenidos.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 51
+        },
+        {
+          "id": "q05_o08",
+          "label": "Herramientas de inteligencia artificial.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 52
+        },
+        {
+          "id": "q05_o09",
+          "label": "No lo sé.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 53
+        },
+        {
+          "id": "q05_o10",
+          "label": "Otra actividad: ____________________",
+          "allowsText": true,
+          "nonResponse": false,
+          "sourceParagraph": 54
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "sourceQuestionNumber": 6,
+      "sourceParagraph": 56,
+      "sectionId": "A",
+      "text": "6. ¿Con qué frecuencia utiliza dispositivos sin acompañamiento directo de una persona adulta?",
+      "type": "single",
+      "options": [
+        {
+          "id": "q06_o01",
+          "label": "Nunca.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 57
+        },
+        {
+          "id": "q06_o02",
+          "label": "Casi nunca.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 58
+        },
+        {
+          "id": "q06_o03",
+          "label": "Algunas veces.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 59
+        },
+        {
+          "id": "q06_o04",
+          "label": "Muchas veces.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 60
+        },
+        {
+          "id": "q06_o05",
+          "label": "Casi siempre.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 61
+        },
+        {
+          "id": "q06_o06",
+          "label": "No lo sé.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 62
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "sourceQuestionNumber": 7,
+      "sourceParagraph": 66,
+      "sectionId": "B",
+      "text": "7. En casa conversamos sobre lo que el estudiante hace en internet.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q07_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 67
+        },
+        {
+          "id": "q07_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 67
+        },
+        {
+          "id": "q07_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 67
+        },
+        {
+          "id": "q07_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 67
+        },
+        {
+          "id": "q07_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 67
+        },
+        {
+          "id": "q07_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 67
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "sourceQuestionNumber": 8,
+      "sourceParagraph": 69,
+      "sectionId": "B",
+      "text": "8. Tenemos acuerdos sobre horarios y momentos de uso de pantallas.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q08_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 70
+        },
+        {
+          "id": "q08_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 70
+        },
+        {
+          "id": "q08_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 70
+        },
+        {
+          "id": "q08_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 70
+        },
+        {
+          "id": "q08_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 70
+        },
+        {
+          "id": "q08_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 70
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "sourceQuestionNumber": 9,
+      "sourceParagraph": 72,
+      "sectionId": "B",
+      "text": "9. Hablamos sobre información personal, fotografías y privacidad.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q09_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 73
+        },
+        {
+          "id": "q09_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 73
+        },
+        {
+          "id": "q09_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 73
+        },
+        {
+          "id": "q09_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 73
+        },
+        {
+          "id": "q09_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 73
+        },
+        {
+          "id": "q09_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 73
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "sourceQuestionNumber": 10,
+      "sourceParagraph": 75,
+      "sectionId": "B",
+      "text": "10. Revisamos juntos si una noticia, un video o una información es confiable.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q10_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 76
+        },
+        {
+          "id": "q10_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 76
+        },
+        {
+          "id": "q10_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 76
+        },
+        {
+          "id": "q10_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 76
+        },
+        {
+          "id": "q10_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 76
+        },
+        {
+          "id": "q10_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 76
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "sourceQuestionNumber": 11,
+      "sourceParagraph": 78,
+      "sectionId": "B",
+      "text": "11. El estudiante nos cuenta cuando algo en internet lo incomoda o preocupa.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q11_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 79
+        },
+        {
+          "id": "q11_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 79
+        },
+        {
+          "id": "q11_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 79
+        },
+        {
+          "id": "q11_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 79
+        },
+        {
+          "id": "q11_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 79
+        },
+        {
+          "id": "q11_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 79
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "sourceQuestionNumber": 12,
+      "sourceParagraph": 81,
+      "sectionId": "B",
+      "text": "12. Sabemos a quién acudir en la institución cuando surge un conflicto digital.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q12_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 82
+        },
+        {
+          "id": "q12_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 82
+        },
+        {
+          "id": "q12_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 82
+        },
+        {
+          "id": "q12_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 82
+        },
+        {
+          "id": "q12_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 82
+        },
+        {
+          "id": "q12_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 82
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "sourceQuestionNumber": 13,
+      "sourceParagraph": 84,
+      "sectionId": "B",
+      "text": "13. Conocemos las aplicaciones, juegos o redes que utiliza el estudiante.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q13_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 85
+        },
+        {
+          "id": "q13_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 85
+        },
+        {
+          "id": "q13_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 85
+        },
+        {
+          "id": "q13_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 85
+        },
+        {
+          "id": "q13_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 85
+        },
+        {
+          "id": "q13_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 85
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "sourceQuestionNumber": 14,
+      "sourceParagraph": 87,
+      "sectionId": "B",
+      "text": "14. Nos sentimos preparados para orientar al estudiante sobre inteligencia artificial y contenidos digitales.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q14_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 88
+        },
+        {
+          "id": "q14_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 88
+        },
+        {
+          "id": "q14_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 88
+        },
+        {
+          "id": "q14_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 88
+        },
+        {
+          "id": "q14_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 88
+        },
+        {
+          "id": "q14_o06",
+          "label": "Prefiero no responder",
+          "allowsText": false,
+          "nonResponse": true,
+          "sourceParagraph": 88
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "sourceQuestionNumber": 15,
+      "sourceParagraph": 92,
+      "sectionId": "C",
+      "text": "15. El estudiante se ha sentido triste, enojado o preocupado por algo sucedido en internet.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q15_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 93
+        },
+        {
+          "id": "q15_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 93
+        },
+        {
+          "id": "q15_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 93
+        },
+        {
+          "id": "q15_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 93
+        },
+        {
+          "id": "q15_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 93
+        },
+        {
+          "id": "q15_o06",
+          "label": "No lo sé o prefiero no responder",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 93
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "sourceQuestionNumber": 16,
+      "sourceParagraph": 95,
+      "sectionId": "C",
+      "text": "16. Un conflicto ocurrido en un chat, juego o red social ha afectado sus relaciones escolares.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q16_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 96
+        },
+        {
+          "id": "q16_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 96
+        },
+        {
+          "id": "q16_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 96
+        },
+        {
+          "id": "q16_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 96
+        },
+        {
+          "id": "q16_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 96
+        },
+        {
+          "id": "q16_o06",
+          "label": "No lo sé o prefiero no responder",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 96
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "sourceQuestionNumber": 17,
+      "sourceParagraph": 98,
+      "sectionId": "C",
+      "text": "17. El estudiante ha recibido mensajes o contactos de personas desconocidas.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q17_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 99
+        },
+        {
+          "id": "q17_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 99
+        },
+        {
+          "id": "q17_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 99
+        },
+        {
+          "id": "q17_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 99
+        },
+        {
+          "id": "q17_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 99
+        },
+        {
+          "id": "q17_o06",
+          "label": "No lo sé o prefiero no responder",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 99
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "sourceQuestionNumber": 18,
+      "sourceParagraph": 101,
+      "sectionId": "C",
+      "text": "18. Se han compartido fotografías, videos o capturas del estudiante sin autorización.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q18_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 102
+        },
+        {
+          "id": "q18_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 102
+        },
+        {
+          "id": "q18_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 102
+        },
+        {
+          "id": "q18_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 102
+        },
+        {
+          "id": "q18_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 102
+        },
+        {
+          "id": "q18_o06",
+          "label": "No lo sé o prefiero no responder",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 102
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "sourceQuestionNumber": 19,
+      "sourceParagraph": 104,
+      "sectionId": "C",
+      "text": "19. El estudiante ha presenciado o comentado burlas, exclusiones o agresiones en espacios digitales.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q19_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 105
+        },
+        {
+          "id": "q19_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 105
+        },
+        {
+          "id": "q19_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 105
+        },
+        {
+          "id": "q19_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 105
+        },
+        {
+          "id": "q19_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 105
+        },
+        {
+          "id": "q19_o06",
+          "label": "No lo sé o prefiero no responder",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 105
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "sourceQuestionNumber": 20,
+      "sourceParagraph": 107,
+      "sectionId": "C",
+      "text": "20. El uso de dispositivos ha generado discusiones familiares por horarios, contenidos o incumplimiento de acuerdos.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q20_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 108
+        },
+        {
+          "id": "q20_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 108
+        },
+        {
+          "id": "q20_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 108
+        },
+        {
+          "id": "q20_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 108
+        },
+        {
+          "id": "q20_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 108
+        },
+        {
+          "id": "q20_o06",
+          "label": "No lo sé o prefiero no responder",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 108
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "sourceQuestionNumber": 21,
+      "sourceParagraph": 110,
+      "sectionId": "C",
+      "text": "21. El estudiante ha creído o compartido información digital que después resultó falsa o dudosa.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q21_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 111
+        },
+        {
+          "id": "q21_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 111
+        },
+        {
+          "id": "q21_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 111
+        },
+        {
+          "id": "q21_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 111
+        },
+        {
+          "id": "q21_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 111
+        },
+        {
+          "id": "q21_o06",
+          "label": "No lo sé o prefiero no responder",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 111
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "sourceQuestionNumber": 22,
+      "sourceParagraph": 113,
+      "sectionId": "C",
+      "text": "22. La familia ha necesitado orientación para manejar una situación relacionada con internet o redes sociales.",
+      "type": "single",
+      "options": [
+        {
+          "id": "q22_o01",
+          "label": "Nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 114
+        },
+        {
+          "id": "q22_o02",
+          "label": "Casi nunca",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 114
+        },
+        {
+          "id": "q22_o03",
+          "label": "Algunas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 114
+        },
+        {
+          "id": "q22_o04",
+          "label": "Muchas veces",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 114
+        },
+        {
+          "id": "q22_o05",
+          "label": "Casi siempre",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 114
+        },
+        {
+          "id": "q22_o06",
+          "label": "No lo sé o prefiero no responder",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 114
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "sourceQuestionNumber": 23,
+      "sourceParagraph": 117,
+      "sectionId": "D",
+      "text": "23. ¿Sobre cuáles temas considera que la escuela debería orientar a los estudiantes? Puedes marcar varias opciones.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "q23_o01",
+          "label": "Protección de datos personales.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 118
+        },
+        {
+          "id": "q23_o02",
+          "label": "Privacidad y consentimiento para compartir imágenes.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 119
+        },
+        {
+          "id": "q23_o03",
+          "label": "Uso respetuoso de chats y redes sociales.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 120
+        },
+        {
+          "id": "q23_o04",
+          "label": "Prevención y actuación frente al ciberacoso.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 121
+        },
+        {
+          "id": "q23_o05",
+          "label": "Manejo de emociones en conflictos digitales.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 122
+        },
+        {
+          "id": "q23_o06",
+          "label": "Verificación de información.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 123
+        },
+        {
+          "id": "q23_o07",
+          "label": "Uso responsable de inteligencia artificial.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 124
+        },
+        {
+          "id": "q23_o08",
+          "label": "Tiempo de pantalla y hábitos saludables.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 125
+        },
+        {
+          "id": "q23_o09",
+          "label": "Comunicación y acompañamiento familiar.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 126
+        },
+        {
+          "id": "q23_o10",
+          "label": "Todos los anteriores.",
+          "allowsText": false,
+          "nonResponse": false,
+          "sourceParagraph": 127
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "sourceQuestionNumber": 24,
+      "sourceParagraph": 129,
+      "sectionId": "D",
+      "text": "24. ¿Sobre qué temas necesitarían orientación las familias?",
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "q25",
+      "sourceQuestionNumber": 25,
+      "sourceParagraph": 134,
+      "sectionId": "D",
+      "text": "25. ¿Qué recomendación daría a la escuela para promover una convivencia digital más segura y respetuosa?",
+      "type": "text",
+      "options": []
+    }
+  ]
+}

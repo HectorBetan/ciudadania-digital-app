@@ -203,7 +203,7 @@ function Inner() {
       inputType: draft.inputType,
       section: draft.section,
       sectionTitle: draft.sectionTitle,
-      validation: draft.validation,
+      validation: { percent: 0, reviewCount: 0, approvedCriteria: 0, totalCriteria: 0, threshold: 50, studentVisible: false },
       createdAt: draft.createdAt ?? serverTimestamp(),
       updatedAt: serverTimestamp(),
       createdByRole: draft.createdByRole ?? "authenticated",

@@ -4,7 +4,12 @@ const timeoutMs = Number(process.env.QA_TIMEOUT_MS || 15000);
 const requiredRoutes = [
   "/",
   "/s",
+  "/participar",
   "/admin",
+  "/admin/sessions",
+  "/admin/surveys",
+  "/admin/family-surveys",
+  "/admin/tools",
   "/admin/institutions",
   "/admin/instruments",
   "/admin/instruments/quality",
@@ -47,7 +52,7 @@ async function checkRoute(route) {
       signal: timer.signal,
       headers: { "User-Agent": "ciudadania-digital-qa-routes" },
     });
-    const ok = response.status >= 200 && response.status < 500;
+    const ok = response.status >= 200 && response.status < 400;
     return { route, url, ok, status: response.status };
   } catch (error) {
     return { route, url, ok: false, status: error instanceof Error ? error.message : String(error) };

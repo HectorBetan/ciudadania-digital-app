@@ -1,4 +1,5 @@
-import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
+import { doc, getDoc, runTransaction, serverTimestamp } from "firebase/firestore";
+import { withoutUndefined } from "@/lib/contracts";
 import { db } from "@/lib/firebase";
 import type { CdecVersion, Cycle, DilemmaForm, Mode, SessionDoc } from "@/lib/types";
 import { sha256Hex } from "@/lib/crypto";
@@ -73,18 +74,6 @@ export type SnapshotBuildInput = Pick<
 
 export const APPLIED_SNAPSHOT_ID = "applied";
 
-
-function stripUndefined(value: any): any {
-  if (Array.isArray(value)) return value.map(stripUndefined);
-  if (value && typeof value === "object") {
-    return Object.keys(value).reduce((acc: Record<string, any>, key) => {
-      const v = value[key];
-      if (v !== undefined) acc[key] = stripUndefined(v);
-      return acc;
-    }, {});
-  }
-  return value;
-}
 
 function stable(value: any): any {
   if (Array.isArray(value)) return value.map(stable);
@@ -192,16 +181,17 @@ export async function buildInstrumentSnapshot(input: SnapshotBuildInput): Promis
   return { ...withoutHash, hash };
 }
 
-export async function saveInstrumentSnapshot(snapshot: InstrumentSnapshotDoc, userEmail?: string | null) {
-  await setDoc(
-    doc(db, "institutions", snapshot.instId, "sessions", snapshot.sid, "instrument_snapshots", snapshot.id),
-    stripUndefined({
-      ...snapshot,
-      createdByRole: userEmail ? "authenticated" : null,
-      createdAt: serverTimestamp(),
-    }),
-    { merge: false },
-  );
+export async function saveInstrumentSnapshot(snapshot: InstrumentSnapshotDoc, userEmail?: string | null, newSession?: SessionDoc) {
+  const parent = doc(db, "institutions", snapshot.instId, "sessions", snapshot.sid);
+  const ref = doc(parent, "instrument_snapshots", snapshot.id);
+  await runTransaction(db, async tx => {
+    const [existing, session] = await Promise.all([tx.get(ref), tx.get(parent)]);
+    if (existing.exists() || (newSession && session.exists())) throw new Error("La sesión o su versión ya existe. Usa un identificador nuevo.");
+    if (!newSession && (!session.exists() || session.data().instrumentSnapshotId)) throw new Error("No se puede sustituir una versión aplicada.");
+    tx.set(ref, { ...withoutUndefined(snapshot), createdByRole: userEmail ? "authenticated" : null, createdAt: serverTimestamp() });
+    if (newSession) tx.set(parent, withoutUndefined(newSession));
+    else tx.update(parent, { instrumentSnapshotId: snapshot.id, instrumentSnapshotHash: snapshot.hash, instrumentSnapshotItemCounts: snapshot.itemCounts, validationThresholdSnapshot: snapshot.validationThreshold });
+  });
 }
 
 export async function getInstrumentSnapshot(instId: string, sid: string, snapshotId = APPLIED_SNAPSHOT_ID) {
@@ -212,6 +202,9 @@ export async function getInstrumentSnapshot(instId: string, sid: string, snapsho
 
 export async function buildAndSaveInstrumentSnapshot(input: SnapshotBuildInput, userEmail?: string | null) {
   const snapshot = await buildInstrumentSnapshot(input);
+  snapshot.notes = [...(snapshot.notes ?? []), "Reconstrucción desde el banco vigente para una sesión legacy sin snapshot. No prueba qué contenido se aplicó a respuestas históricas anteriores a su creación."];
+  const { hash: previousHash, createdAt, createdBy, createdByRole, ...content } = snapshot;
+  snapshot.hash = await hashSnapshotContent(content);
   await saveInstrumentSnapshot(snapshot, userEmail);
   return snapshot;
 }

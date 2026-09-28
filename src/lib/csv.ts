@@ -1,15 +1,17 @@
+export function csvCell(value: unknown) {
+  if (value === null || value === undefined) return "";
+  let s = String(value);
+  // Neutralize spreadsheet formulas without changing the stored value.
+  if (typeof value === "string" && /^[\s\u0000-\u001f]*[=+@-]|^[\t\r\n]/.test(s)) s = "'" + s;
+  return /[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+}
+
 export function toCsv(rows: Record<string, any>[]) {
   if (!rows.length) return "";
   const headers = Array.from(new Set(rows.flatMap(r => Object.keys(r))));
-  const esc = (v: any) => {
-    if (v === null || v === undefined) return "";
-    const s = String(v);
-    if (/[",\n]/.test(s)) return `"${s.replaceAll('"','""')}"`;
-    return s;
-  };
   const lines = [
-    headers.join(","),
-    ...rows.map(r => headers.map(h => esc(r[h])).join(","))
+    headers.map(csvCell).join(","),
+    ...rows.map(r => headers.map(h => csvCell(r[h])).join(","))
   ];
   return lines.join("\n");
 }

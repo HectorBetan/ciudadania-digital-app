@@ -1,12 +1,13 @@
 "use client";
 
 import React from "react";
+import { api } from "@/lib/apiClient";
 import { useSearchParams } from "next/navigation";
 import { collection, doc, getDocs, query, setDoc, where, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useAuth, AuthGate } from "@/components/auth";
 import { Card, H1, H2, Label, Button, Badge, Divider, Textarea } from "@/components/ui";
-import { downloadText } from "@/lib/csv";
+import { downloadText, csvCell } from "@/lib/csv";
 import { loadReviewItemsForExpert, recalculateItemValidation, type InstrumentModule } from "@/lib/instruments";
 import type { Cycle } from "@/lib/types";
 import {
@@ -182,8 +183,7 @@ function Inner() {
         updatedAt: serverTimestamp(),
         comment: trimmedComment,
       };
-      await setDoc(doc(db, "institutions", instId, "expert_reviews", reviewId), payload, { merge: true });
-      await recalculateItemValidation(instId, module, cycle, currentItem.itemId);
+      await api("/api/admin/reviews", { action: "save", instId, module, cycle, itemId: currentItem.itemId, clarity, relevance, representativeness: represent, recommendation, comment: trimmedComment }, await user.getIdToken());
       setReviews((prev) => {
         const next = new Map(prev);
         next.set(expertReviewKey(module, cycle, currentItem.itemId), payload);
@@ -227,7 +227,7 @@ function Inner() {
       return;
     }
     const header = ["module", "cycle", "itemId", "clarity", "relevance", "representativeness", "recommendation", "comment"];
-    const csv = [header.join(",")].concat(list.map((row) => header.map((key) => JSON.stringify((row as any)[key] ?? "")).join(","))).join("\n");
+    const csv = [header.join(",")].concat(list.map((row) => header.map((key) => csvCell((row as any)[key])).join(","))).join("\n");
     downloadText(`mis_reviews_${instId}_${module}_${cycle}.csv`, csv, "text/csv;charset=utf-8");
   };
 

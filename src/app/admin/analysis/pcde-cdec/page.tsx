@@ -30,7 +30,6 @@ export default function PcdeCdecPage() {
 }
 
 function PcdeCdecInner() {
-  const { grant } = useAuth();
 
   if (!RESEARCH_SCOPE.pcdeVisibleInThesis) {
     return (
@@ -49,6 +48,11 @@ function PcdeCdecInner() {
     );
   }
 
+  return <AvailablePcdeCdec />;
+}
+
+function AvailablePcdeCdec() {
+  const { grant } = useAuth();
   const isSuper = (grant?.roles ?? []).includes("superadmin");
   const teacherInstIds = grant?.institutionIds ?? [];
 

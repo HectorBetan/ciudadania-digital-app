@@ -119,7 +119,7 @@ function Inner() {
         await setDoc(doc(db, "institutions", instId, "instrument_items", item.id), {
           ...item,
           instId,
-          validation: item.validation,
+          validation: { percent: 0, reviewCount: 0, approvedCriteria: 0, totalCriteria: 0, threshold: 50, studentVisible: false },
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
           createdByRole: user?.email ? "authenticated" : null,

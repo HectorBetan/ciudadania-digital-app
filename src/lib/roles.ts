@@ -7,7 +7,7 @@ export function hasRole(grant: RoleGrant | null | undefined, role: AppRole) {
 }
 
 export function roleLabel(role: AppRole) {
-  if (role === "superadmin") return "superadmin";
+  if (role === "superadmin") return "administración";
   if (role === "teacher") return "docente";
   return "experto";
 }

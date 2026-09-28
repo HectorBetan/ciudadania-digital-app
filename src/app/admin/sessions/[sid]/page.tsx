@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { collection, doc, getDoc, getDocs, orderBy, query } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, orderBy, query, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { AuthGate } from "@/components/auth";
 import { Card, H1, H2, Button, Badge } from "@/components/ui";
@@ -31,7 +31,7 @@ function Inner({ sid }: { sid: string }) {
     if (!inst) return;
     const [sessionSnap, submissionsSnap] = await Promise.all([
       getDoc(doc(db, "institutions", inst, "sessions", sid)),
-      getDocs(query(collection(db, "institutions", inst, "submissions"), orderBy("createdAt", "desc"))),
+      getDocs(query(collection(db, "institutions", inst, "submissions"), where("sid", "==", sid), orderBy("createdAt", "desc"))),
     ]);
     const sessionDoc = sessionSnap.exists() ? (sessionSnap.data() as SessionDoc) : null;
     setSession(sessionDoc);

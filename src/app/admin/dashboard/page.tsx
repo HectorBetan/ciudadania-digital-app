@@ -219,7 +219,7 @@ function DashboardInner() {
     if (cdecVerFilter) list = list.filter(s => (s as any).cdecVersion === cdecVerFilter);
     if (excludeLowQuality) list = list.filter(s => !isLowQuality(s));
     return list;
-  }, [subs, cycleFilter, modeFilter, cdecVerFilter, excludeLowQuality]);
+  }, [subs, sidFilter, cycleFilter, modeFilter, cdecVerFilter, excludeLowQuality]);
 
   const cdecOnly = React.useMemo(() => effectiveSubs.filter(s => !!s.payload?.cdec), [effectiveSubs]);
 
@@ -686,8 +686,8 @@ function DashboardInner() {
           </div>
 
           <div>
-            <Label>Institución</Label>
-            <select className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            <Label htmlFor="dashboard-institution">Institución</Label>
+            <select id="dashboard-institution" className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
               value={instId}
               onChange={(e) => setInstId(e.target.value)}
               disabled={instMode !== "single"}
@@ -700,8 +700,8 @@ function DashboardInner() {
           </div>
 
           <div>
-            <Label>Sesión (SID) opcional</Label>
-            <select className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            <Label htmlFor="dashboard-session-filter">Sesión (SID) opcional</Label>
+            <select id="dashboard-session-filter" className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
               value={sidFilter}
               onChange={(e) => setSidFilter(e.target.value)}
             >

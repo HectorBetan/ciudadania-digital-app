@@ -6,7 +6,7 @@ import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { AuthGate, useAuth } from "@/components/auth";
 import { Card, H1, H2, Button, Badge, Divider } from "@/components/ui";
-import { downloadText } from "@/lib/csv";
+import { downloadText, csvCell } from "@/lib/csv";
 import { listInstrumentItems } from "@/lib/instruments";
 import { buildExpertProgressSummary, type ExpertProgressSummary, type ExpertReviewDoc } from "@/lib/expertProgress";
 
@@ -91,7 +91,7 @@ function Inner() {
       row.pendingItems,
       row.lowScores,
       row.withComments,
-    ].map((value) => JSON.stringify(value ?? "")).join(","));
+    ].map(csvCell).join(","));
     downloadText(`avance_expertos_${instId}.csv`, [header.join(","), ...lines].join("\n"), "text/csv;charset=utf-8");
   };
 

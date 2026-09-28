@@ -1,137 +1,96 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    function email() {
-      return request.auth != null ? request.auth.token.email : null;
+    function email() { return request.auth != null && request.auth.token.email_verified == true ? request.auth.token.email.lower() : null; }
+    function grant() { return get(/databases/$(database)/documents/role_grants/$(email())).data; }
+    function role(r) { return email() != null && grant().roles.hasAny([r]); }
+    function member(inst) { return email() != null && grant().institutionIds.hasAny([inst]); }
+    function teacher(inst) { return role('superadmin') || (member(inst) && role('teacher')); }
+    function reviewer(inst) { return teacher(inst) || (member(inst) && role('expert')); }
+    function zeroValidation() {
+      return !request.resource.data.keys().hasAny(['validation']) ||
+        (request.resource.data.validation.percent == 0 && request.resource.data.validation.reviewCount == 0
+          && request.resource.data.validation.approvedCriteria == 0 && request.resource.data.validation.totalCriteria == 0
+          && request.resource.data.validation.studentVisible == false);
     }
-
-    function grant() {
-      return email() != null
-        ? get(/databases/$(database)/documents/role_grants/$(email().toLowerCase())).data
-        : null;
-    }
-
-    function hasRole(role) {
-      return grant() != null && grant().roles.hasAny([role]);
-    }
-
-    function inInstitution(instId) {
-      return grant() != null && grant().institutionIds.hasAny([instId]);
-    }
-
-    function sessionPath(instId, sid) {
-      return /databases/$(database)/documents/institutions/$(instId)/sessions/$(sid);
-    }
-
-    function grantInstitutionIdsContainAll(ids) {
-      return grant() != null && grant().institutionIds.hasAll(ids);
-    }
-
-    function teacherCanCreateExpertGrant() {
-      return request.resource.data.keys().hasOnly(['roles', 'institutionIds'])
-        && request.resource.data.roles is list
+    match /role_grants/{address} {
+      allow read: if role('superadmin') || (email() != null && email() == address);
+      allow create: if role('superadmin') || (
+        role('teacher') && email() != address
+        && request.resource.data.keys().hasOnly(['roles', 'institutionIds'])
+        && request.resource.data.roles == ['expert']
         && request.resource.data.institutionIds is list
-        && request.resource.data.roles.hasOnly(['expert'])
-        && grantInstitutionIdsContainAll(request.resource.data.institutionIds);
+        && request.resource.data.institutionIds.size() > 0
+        && grant().institutionIds.hasAll(request.resource.data.institutionIds));
+      allow update, delete: if role('superadmin');
     }
-
-    function canReceiveSubmission(instId, sid) {
-      return exists(sessionPath(instId, sid)) && (
-        get(sessionPath(instId, sid)).data.isOpen == true ||
-        (
-          get(sessionPath(instId, sid)).data.allowLateOfflineSubmissions == true &&
-          get(sessionPath(instId, sid)).data.lateSubmissionUntil is timestamp &&
-          request.time <= get(sessionPath(instId, sid)).data.lateSubmissionUntil
-        )
-      );
-    }
-
-    // Public read of sessions (student needs it)
-    match /institutions/{instId} {
-      allow read: if request.auth != null && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')));
-      allow create, update: if request.auth != null && hasRole('superadmin');
+    match /institutions/{inst} {
+      allow read: if teacher(inst);
+      allow create, update: if role('superadmin');
       allow delete: if false;
-
-      match /settings/{settingId} {
-        // Public read: students need non-sensitive instrument settings such as validation threshold.
-        allow read: if true;
-        allow write: if request.auth != null && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')));
+      match /settings/{id} {
+        allow read: if reviewer(inst);
+        allow write: if teacher(inst);
       }
-
-      match /instrument_items/{itemId} {
-        // Public read: item documents must not contain expert emails or student PII.
-        // Student client filters by active status and validation.percent >= configured threshold.
-        allow read: if true;
-        allow create: if request.auth != null
-          && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')))
-          && request.resource.data.instId == instId
-          && !request.resource.data.keys().hasAny(['name','nombre','studentName','emailEstudiante','correoEstudiante','phone','telefono','photo','foto']);
-        allow update: if request.auth != null && (
-          (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher'))) ||
-          (inInstitution(instId) && hasRole('expert') && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['validation','updatedAt']))
-        );
+      match /instrument_items/{id} {
+        allow read: if reviewer(inst);
+        allow create: if teacher(inst) && request.resource.data.instId == inst && zeroValidation();
+        allow update: if teacher(inst) && request.resource.data.instId == inst
+          && (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active','includeInThesis','reserved','updatedAt','updatedByRole']) || zeroValidation());
         allow delete: if false;
       }
-
       match /sessions/{sid} {
-        allow read: if true;
-        allow write: if request.auth != null && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')));
-
-        match /instrument_snapshots/{snapshotId} {
-          // Public read: students need the frozen, non-identifying instrument content for the session.
-          allow read: if true;
-          allow create, update: if request.auth != null
-            && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')))
-            && request.resource.data.instId == instId
-            && request.resource.data.sid == sid
-            && !request.resource.data.keys().hasAny(['name','nombre','studentName','emailEstudiante','correoEstudiante','phone','telefono','photo','foto']);
-          allow delete: if false;
+        allow read: if teacher(inst);
+        allow create: if teacher(inst) && request.resource.data.instId == inst && request.resource.data.sid == sid
+          && request.resource.data.instrumentSnapshotId == 'applied'
+          && getAfter(/databases/$(database)/documents/institutions/$(inst)/sessions/$(sid)/instrument_snapshots/applied).data.hash == request.resource.data.instrumentSnapshotHash;
+        allow update: if teacher(inst) && (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'isOpen','closedAt','reopenedAt','allowLateOfflineSubmissions','lateSubmissionUntil','ethicsControl','updatedAt'
+          ]) || (
+            !resource.data.keys().hasAny(['instrumentSnapshotId'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['instrumentSnapshotId','instrumentSnapshotHash','instrumentSnapshotItemCounts','validationThresholdSnapshot'])
+            && request.resource.data.instrumentSnapshotId == 'applied'
+            && getAfter(/databases/$(database)/documents/institutions/$(inst)/sessions/$(sid)/instrument_snapshots/applied).data.hash == request.resource.data.instrumentSnapshotHash
+          ));
+        allow delete: if false;
+        match /instrument_snapshots/{id} {
+          allow read: if teacher(inst);
+          allow create: if teacher(inst) && id == 'applied'
+            && request.resource.data.instId == inst && request.resource.data.sid == sid
+            && getAfter(/databases/$(database)/documents/institutions/$(inst)/sessions/$(sid)).data.instrumentSnapshotHash == request.resource.data.hash;
+          allow update, delete: if false;
         }
       }
-
-      match /submissions/{docId} {
-        // Students submit anonymously; we still require that the session exists and is open.
-        allow create: if request.auth == null
-          && request.resource.data.instId == instId
-          && request.resource.data.sid is string
-          && !request.resource.data.keys().hasAny(['name','nombre','email','correo','phone','telefono','photo','foto'])
-          && canReceiveSubmission(instId, request.resource.data.sid);
-
-        // Teachers/superadmin can read submissions from their institution.
-        allow read: if request.auth != null && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')));
-        allow update, delete: if false;
+      match /submissions/{id} {
+        allow read: if teacher(inst);
+        allow write: if false; // Validated, idempotent server admission only.
       }
-
-
-      match /dilemma_codes/{codeId} {
-        allow create, update: if request.auth != null
-          && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')))
-          && request.resource.data.instId == instId
-          && !request.resource.data.keys().hasAny(['name','nombre','studentName','emailEstudiante','correoEstudiante','phone','telefono','photo','foto']);
-        allow read: if request.auth != null
-          && (hasRole('superadmin') || (inInstitution(instId) && hasRole('teacher')));
+      match /expert_reviews/{id} {
+        allow read: if reviewer(inst);
+        allow write: if false; // Server derives author and validation aggregates.
+      }
+      match /dilemma_codes/{id} {
+        allow read: if teacher(inst);
+        allow create: if teacher(inst) && request.resource.data.instId == inst && request.resource.data.coderEmail == email();
+        allow update: if teacher(inst) && resource.data.coderEmail == email()
+          && request.resource.data.coderEmail == email() && request.resource.data.instId == inst;
         allow delete: if false;
       }
-
-      match /expert_reviews/{reviewId} {
-        allow create, update: if request.auth != null
-          && (hasRole('superadmin') || (inInstitution(instId) && (hasRole('expert') || hasRole('teacher'))));
-        allow read: if request.auth != null
-          && (hasRole('superadmin') || (inInstitution(instId) && (hasRole('expert') || hasRole('teacher'))));
-        allow delete: if false;
+      match /survey_sessions/{sid} {
+        allow read: if teacher(inst);
+        allow write: if false;
+        match /responses/{id} {
+          allow read: if teacher(inst);
+          allow write: if false;
+        }
       }
     }
-
-    match /role_grants/{emailDoc} {
-      allow read: if request.auth != null && (
-        hasRole('superadmin') ||
-        (email() != null && email().toLowerCase() == emailDoc)
-      );
-      allow write: if request.auth != null && (
-        hasRole('superadmin') ||
-        (hasRole('teacher') && teacherCanCreateExpertGrant())
-      );
+    match /survey_definitions/{id}/versions/{version} {
+      allow read: if role('superadmin') || role('teacher') || role('expert');
+      allow write: if false;
     }
+    match /access_codes/{code} { allow read, write: if false; }
+    match /{path=**}/submissions/{id} { allow read: if role('superadmin'); }
   }
 }

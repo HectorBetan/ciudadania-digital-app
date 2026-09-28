@@ -101,13 +101,11 @@ function Inner() {
       const allowed = insts.every((id) => grantedInstIds.includes(id));
       if (!allowed) return setNote("Solo puedes asignar expertos a tus instituciones asociadas.");
     }
-    await setDoc(
-      doc(db, "role_grants", em),
-      { roles: rs, institutionIds: insts },
-      { merge: true },
-    );
-    setNote("✅ role_grant actualizado.");
-    await loadAdminLists();
+    try {
+      await setDoc(doc(db, "role_grants", em), { roles: rs, institutionIds: insts }, { merge: true });
+      setNote(isSuper ? "Permisos actualizados." : "Experto registrado. Para modificar un acceso existente, contacta al superadmin.");
+      await loadAdminLists();
+    } catch { setNote("No se pudo guardar. Un docente solo puede crear un experto nuevo en sus instituciones; no puede reemplazar permisos existentes. Revisa también la conexión."); }
   };
 
   const fillGrant = (g: GrantRow) => {

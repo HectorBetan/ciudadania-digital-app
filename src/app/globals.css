@@ -2,8 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
+:root {
+  color-scheme: light;
+  --platform-ink: #19253f;
+  --platform-navy: #173d6b;
+  --platform-blue: #1c4fae;
+  --platform-violet: #7357c8;
+  --platform-page: #f3f4fb;
+  --platform-line: #d8dff0;
+}
 
 html, body { height: 100%; }
 
 a { text-underline-offset: 3px; }
+
+@layer base {
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--platform-ink);
+    background: var(--platform-page);
+  }
+  :where(a, button, input, textarea, select, summary):focus-visible {
+    outline: 3px solid var(--platform-blue);
+    outline-offset: 3px;
+  }
+  select { min-height: 44px; max-width: 100%; }
+  summary { cursor: pointer; padding-block: 0.75rem; }
+  :where(h1, h2, h3) { overflow-wrap: anywhere; }
+}
+
+@layer components {
+  .platform-card { border-color: var(--platform-line); box-shadow: 0 6px 18px rgb(38 52 91 / 6%); }
+  .platform-hero { background: linear-gradient(120deg, #edf5ff, #f0ecff 75%, #e5f7f4); }
+  .platform-link { @apply inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold; }
+  .platform-link-primary { background: var(--platform-blue); color: white; }
+  .platform-link-primary:hover { background: var(--platform-navy); }
+  .platform-nav-link { @apply flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100; }
+  .platform-nav-link[aria-current="page"] { background: #edf5ff; color: var(--platform-blue); box-shadow: inset 3px 0 var(--platform-blue); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+@media print {
+  .platform-chrome { display: none !important; }
+  body { background: white; }
+}
