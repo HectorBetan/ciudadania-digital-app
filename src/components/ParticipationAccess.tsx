@@ -4,8 +4,6 @@ import { useRouter } from "next/navigation";
 import { Button, Input, Label } from "@/components/ui";
 import { api } from "@/lib/apiClient";
 import { AppError } from "@/lib/contracts";
-import type { SurveyAccess } from "@/lib/surveys/definition";
-import { surveyCatalog, type SurveyId } from "@/lib/surveys/catalog";
 import { isSurveyAccessCode, normalizeInstitutionCode, normalizeSessionAccessCode, studentAccessProofKey } from "@/lib/accessCodes";
 
 export function ParticipationAccess() {
@@ -30,9 +28,8 @@ export function ParticipationAccess() {
     working.current = true; setBusy(true);
     try {
       if (!legacy) {
-        const access = await api<SurveyAccess>("/api/participation/survey", { action: "resolve", code: normalized });
-        if (access.definition.id !== "student-characterization" && access.definition.id !== "family-characterization") throw new Error("Esta actividad no está disponible.");
-        router.push(`${surveyCatalog[access.definition.id as SurveyId].participantPath}/${encodeURIComponent(normalized.toUpperCase())}`);
+        const access = await api<{ path: string }>("/api/participation/resolve", { code: normalized });
+        router.push(access.path);
       } else {
         const admitted = await api<{ instId: string; sid: string; token: string }>("/api/participation/legacy", { action: "admit", instId: normalizeInstitutionCode(institution), code: normalized, password: password.trim() });
         try { sessionStorage.setItem(studentAccessProofKey(admitted.instId, admitted.sid), admitted.token); }

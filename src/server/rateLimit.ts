@@ -2,7 +2,8 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { AppError } from "@/lib/contracts";
 
-// Process-local protection, keyed only by session/code, never by participant identity/IP.
+// Process-local protection, scoped to access codes/sessions or a random unit attempt.
+// No IP address, account identity, or identifier shared between activities is used.
 // A shared deployment limiter is still needed for protection across server instances.
 const buckets = new Map<string, { until: number; count: number }>();
 export function limitAdmission(scope: string, key: unknown, limit = 120, now = Date.now()) {

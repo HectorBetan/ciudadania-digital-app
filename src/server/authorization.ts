@@ -2,6 +2,8 @@ import "server-only";
 import { adminAuth, adminDb } from "./firebaseAdmin";
 import { AppError, documentId } from "@/lib/contracts";
 import type { RoleGrant } from "@/lib/types";
+import { validRoleGrant } from "@/lib/roles";
+export { validRoleGrant } from "@/lib/roles";
 export type Actor = { email: string; grant: RoleGrant };
 function firebaseErrorCode(error: unknown): string {
   return typeof error === "object" && error !== null && "code" in error && typeof error.code === "string" ? error.code : "";
@@ -22,12 +24,13 @@ export async function authenticate(request: Request): Promise<Actor> {
     }
     throw new AppError("authorization", "La sesión administrativa no es válida. Vuelve a iniciar sesión.", 401);
   }
-  const grant = (await adminDb().doc(`role_grants/${email}`).get()).data() as RoleGrant | undefined;
-  if (!grant) throw new AppError("authorization", "Tu cuenta no tiene permisos.", 403);
+  const grant = (await adminDb().doc(`role_grants/${email}`).get()).data();
+  if (!validRoleGrant(grant)) throw new AppError("authorization", "Tu cuenta no tiene permisos válidos.", 403);
   return { email, grant };
 }
 export function authorize(actor: Actor, inst: unknown, roles: RoleGrant["roles"] = ["teacher"]): string {
   const instId = documentId(inst);
+  if (!validRoleGrant(actor.grant)) throw new AppError("authorization", "Tu cuenta no tiene permisos válidos.", 403);
   if (actor.grant.roles.includes("superadmin") || (actor.grant.institutionIds.includes(instId) && roles.some(r => actor.grant.roles.includes(r)))) return instId;
   throw new AppError("authorization", "No tienes acceso a esta institución.", 403);
 }

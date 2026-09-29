@@ -18,6 +18,7 @@ import type { SubmissionDoc, SessionDoc } from "@/lib/types";
 import { computeCdecScores, getCdecCodebook, normalizeLikert, buildCdecCodebookCsv, buildCdecMatrix, cronbachAlpha } from "@/lib/analytics";
 import { downloadText, toCsv } from "@/lib/csv";
 import { RESEARCH_SCOPE } from "@/lib/researchConfig";
+import { LegacyAnalysisNotice } from "@/components/LegacyAnalysisNotice";
 
 import {
   ResponsiveContainer,
@@ -382,7 +383,7 @@ function DashboardInner() {
   const paired = React.useMemo(() => {
     if (!pairBank.ready) return { pairs: [] as any[], note: "Selecciona un ciclo y una versión CDEC (full/short) para emparejar." };
 
-    let pool = subs.filter(s => !!s.payload?.cdec);
+    let pool = subs.filter(s => !!s.payload?.cdec && s.analysisMode !== "independent");
     // Apply bank constraints
     pool = pool.filter(s => s.cycle === pairBank.cycle && s.cdecVersion === pairBank.ver);
 
@@ -670,6 +671,7 @@ function DashboardInner() {
         </div>
       </Card>
 
+      <LegacyAnalysisNotice />
       <Card>
         <H2>Filtros</H2>
         <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -850,7 +852,7 @@ function DashboardInner() {
       <Card>
         <H2>Análisis pareado pre/post (mismo anonId)</H2>
         <p className="mt-2 text-sm text-slate-700">
-          Útil para comparar cambios entre un <b>pre</b> y un <b>post</b> usando el mismo identificador anónimo. Para que funcione bien, el mismo estudiante debe conservar su anonId entre mediciones (idealmente, mismo dispositivo).
+          Disponible para registros históricos que conservan un identificador compartido. Un identificador de navegador no demuestra que haya respondido la misma persona. Las sesiones nuevas mantienen resultados independientes y se excluyen del pareado.
         </p>
 
         {!pairBank.ready ? (

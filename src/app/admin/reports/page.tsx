@@ -5,6 +5,7 @@ import Link from "next/link";
 import { collection, getDocs, orderBy, query, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { AuthGate, useAuth } from "@/components/auth";
+import { LegacyAnalysisNotice } from "@/components/LegacyAnalysisNotice";
 import { Card, H1, H2, Label, Button, Badge, Divider } from "@/components/ui";
 import type { CdecVersion, Cycle, SessionDoc, SubmissionDoc } from "@/lib/types";
 import { buildCdecItemAnalysis, buildCdecMatrix, buildPcdeCdecGroups, computeCdecScores, cronbachAlpha } from "@/lib/analytics";
@@ -183,6 +184,7 @@ function ReportsInner() {
         </div>
       </Card>
 
+      <LegacyAnalysisNotice />
       <Card>
         <H2>Configuración del reporte</H2>
         <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 no-print">

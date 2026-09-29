@@ -10,6 +10,7 @@ export function WorkspaceNavigation({ roles }: { roles: AppRole[] }) {
     { href: "/admin", label: "Mi panel", exact: true },
     { href: "/admin/surveys", label: "Encuesta estudiantil" },
     { href: "/admin/family-surveys", label: "Encuesta de familias" },
+    { href: "/admin/units", label: "Unidades didácticas" },
     { href: "/admin/sessions", label: "Sesiones pre/post" },
     { href: "/admin/dashboard", label: "Resultados pre/post" },
     { href: "/admin/tools", label: "Herramientas" },

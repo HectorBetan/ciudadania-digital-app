@@ -9,6 +9,8 @@ const requiredRoutes = [
   "/admin/sessions",
   "/admin/surveys",
   "/admin/family-surveys",
+  "/admin/units",
+  "/admin/units/que-harias-tu",
   "/admin/tools",
   "/admin/institutions",
   "/admin/instruments",

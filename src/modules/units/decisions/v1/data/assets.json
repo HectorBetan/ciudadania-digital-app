@@ -1,0 +1,82 @@
+[
+  {
+    "path": "/units/decisions/v1/images/img01.png",
+    "sha256": "5613663fd0184584adc408ee92dc7c1ebf6fb282ab8ad2ee753fd6cb17ad3cbf",
+    "bytes": 2089463,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "path": "/units/decisions/v1/images/img02.png",
+    "sha256": "f3c2026198ac0fad23e99f623c35b42affda2c1bd54192819cf3d731a61b9f6d",
+    "bytes": 1981471,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "path": "/units/decisions/v1/images/img03.png",
+    "sha256": "4b3f833b41841f4be3e5eaf0bcfaf4bd649f73f33ae4ef69efcd9a463fe01ceb",
+    "bytes": 2144970,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "path": "/units/decisions/v1/images/img04.png",
+    "sha256": "9695e7e5d07955fde1fbf6cf0fef136c36e9343dceb2865d47caf55242ee23e5",
+    "bytes": 2093078,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "path": "/units/decisions/v1/images/img05.png",
+    "sha256": "b2feb6eb7dc8661e882f2356f96631add3e1ecc80b0c1260383d3f356a80fb64",
+    "bytes": 2052090,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "path": "/units/decisions/v1/images/img06.png",
+    "sha256": "f901b1b73a838c37de6c62d4cccb4c43a7f71066a38cf85995105e9bd9552447",
+    "bytes": 1982868,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "path": "/units/decisions/v1/images/img07.png",
+    "sha256": "5486e3fc57ed08924ad61ace9da8274ff4956521ee744e7dd33bdfe748a2f8eb",
+    "bytes": 1890473,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "path": "/units/decisions/v1/images/img08.png",
+    "sha256": "533e5fe86a0ad4f0a1ba00f2b8555546b3d0fbad467b3ea889e098152946bd15",
+    "bytes": 1932169,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "path": "/units/decisions/v1/images/img09.png",
+    "sha256": "e797e6c202f2c1ebd7fe8a5f899986a257629503a2f79accd55c6ac518b15671",
+    "bytes": 2280455,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "path": "/units/decisions/v1/images/img10.png",
+    "sha256": "504046fb897e4154f978be295d00fdcc90e702940a6d964c5f12d4e490f624c3",
+    "bytes": 2174558,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "path": "/units/decisions/v1/audio/decidir-tambien-es-convivir-Voz-Femenina.mp3",
+    "sha256": "36706bda531c11d5027e78bc2fdcefb7c55d34869f68dd003870aca183635ff8",
+    "bytes": 5008334
+  },
+  {
+    "path": "/units/decisions/v1/audio/decidir-tambien-es-convivir-Voz-Masculina.mp3",
+    "sha256": "792be859ed4cdbeecefe5171291ca989398e342d4edddb07ba92c437506efc46",
+    "bytes": 5050548
+  }
+]

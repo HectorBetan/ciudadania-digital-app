@@ -10,6 +10,7 @@ import { Card, H1, H2, Button, Badge } from "@/components/ui";
 import { downloadText, toCsv } from "@/lib/csv";
 import type { SessionDoc, SubmissionDoc } from "@/lib/types";
 import { getInstrumentSnapshot, InstrumentSnapshotDoc } from "@/lib/instrumentSnapshots";
+import { legacyExportRow } from "@/lib/legacyExport";
 
 export default function SessionSubmissionsPage({ params }: { params: { sid: string } }) {
   return (
@@ -56,13 +57,14 @@ function Inner({ sid }: { sid: string }) {
       form: r.dilemmaForm,
       cdecVersion: r.cdecVersion,
       createdAt: (r as any).createdAt?.toDate?.()?.toISOString?.() ?? "",
-      deviceId: r.deviceId
+      analysisMode: r.analysisMode ?? "legacy",
+      instrumentSnapshotHash: r.meta?.instrumentSnapshotHash ?? "",
     }));
     downloadText(`submissions_${inst}_${sid}.csv`, toCsv(flat), "text/csv");
   };
 
   const exportJson = () => {
-    downloadText(`submissions_${inst}_${sid}.json`, JSON.stringify(rows, null, 2), "application/json");
+    downloadText(`submissions_${inst}_${sid}.json`, JSON.stringify(rows.map(legacyExportRow), null, 2), "application/json");
   };
 
   const exportSnapshot = () => {
@@ -92,7 +94,7 @@ function Inner({ sid }: { sid: string }) {
         <div className="mt-4 flex flex-wrap gap-2">
           <Button variant="ghost" onClick={load}>Recargar</Button>
           <Button onClick={exportCsv} disabled={!rows.length}>Export CSV (metadatos)</Button>
-          <Button onClick={exportJson} disabled={!rows.length}>Export JSON (completo)</Button>
+          <Button onClick={exportJson} disabled={!rows.length}>Export JSON (respuestas)</Button>
           <Button variant="ghost" onClick={exportSnapshot} disabled={!snapshot}>Export snapshot instrumento</Button>
           <Button variant="ghost" onClick={exportReadiness} disabled={!session?.readinessSnapshot}>Export alistamiento</Button>
           <Button variant="ghost" onClick={exportEthics} disabled={!(session as any)?.ethicsControl}>Export control ético</Button>

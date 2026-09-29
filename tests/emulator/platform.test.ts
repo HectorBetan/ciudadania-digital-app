@@ -2,7 +2,7 @@ import { beforeAll, afterAll, describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { initializeTestEnvironment, assertFails, assertSucceeds, type RulesTestEnvironment } from "@firebase/rules-unit-testing";
-import { collection, doc, getDoc, getDocs, setDoc, updateDoc, writeBatch } from "firebase/firestore";
+import { collection, collectionGroup, doc, getDoc, getDocs, setDoc, updateDoc, writeBatch } from "firebase/firestore";
 import { adminDb, adminAuth } from "@/server/firebaseAdmin";
 import { createSurveySession, resolveSurvey, receiveSurvey, manageSurveySessions, surveyResults } from "@/server/surveys";
 import { admitLegacy, describeLegacy, receiveLegacy } from "@/server/legacy";
@@ -49,7 +49,8 @@ describe("Firestore security boundary",()=>{
   });
   it("freezes session and snapshot atomically and denies replacements",async()=>{
     const db=client(teacher.email),parent=doc(db,"institutions/A/sessions/FROZEN"),snapshot=doc(parent,"instrument_snapshots/applied");
-    const batch=writeBatch(db);batch.set(parent,{instId:"A",sid:"FROZEN",instrumentSnapshotId:"applied",instrumentSnapshotHash:"hash"});batch.set(snapshot,{instId:"A",sid:"FROZEN",hash:"hash"});await assertSucceeds(batch.commit());
+    const batch=writeBatch(db);batch.set(parent,{instId:"A",sid:"FROZEN",analysisMode:"independent",instrumentSnapshotId:"applied",instrumentSnapshotHash:"hash"});batch.set(snapshot,{instId:"A",sid:"FROZEN",hash:"hash"});await assertSucceeds(batch.commit());
+    await assertFails(updateDoc(parent,{analysisMode:"paired"}));
     await assertFails(setDoc(snapshot,{instId:"A",sid:"FROZEN",hash:"different"}));await assertFails(updateDoc(parent,{instrumentSnapshotHash:"different"}));await assertSucceeds(updateDoc(parent,{isOpen:false}));
     await assertFails(setDoc(doc(db,"institutions/A/sessions/ORPHAN"),{instId:"A",sid:"ORPHAN",instrumentSnapshotId:"applied",instrumentSnapshotHash:"hash"}));
   });
@@ -152,9 +153,40 @@ describe("Independent family survey persistence", () => {
     expect(Object.keys(saved.answers)).toHaveLength(25);
     expect(saved.receivedAt.toDate()).toBeInstanceOf(Date);
   });
+  it("denies unverified accounts, malformed grants and global teacher response queries",async()=>{
+    const unverified=env.authenticatedContext("unverified",{email:teacher.email,email_verified:false}).firestore();
+    await assertFails(getDoc(doc(unverified,"institutions/A/submissions/old")));
+    await adminDb().doc("role_grants/malformed@example.test").set({roles:"superadmin",institutionIds:[]});
+    await assertFails(getDoc(doc(client("malformed@example.test"),"institutions/A/submissions/old")));
+    await assertFails(getDocs(collectionGroup(client(teacher.email),"submissions")));
+    await assertSucceeds(getDocs(collectionGroup(client("super@example.test"),"submissions")));
+  });
 });
 
 describe("Legacy admission and expert authorship",()=>{
+  it("keeps new pre/post sessions independent even if a client reuses historical identifiers",async()=>{
+    const content={id:"applied",instId:"A",source:{cdec:"base-fallback"},bankVersion:"historical-bank",bankHashes:{overall:"historical-hash"},instrumentVersion:{cdec:"historical-cdec"},validationThreshold:50,modules:{cdec:{scale:"likert4",items:[{id:"Q1",text:"Contenido aplicado"}]}},itemCounts:{cdec:1,dilemmas:0,pcde:0}};
+    const ids:string[]=[];
+    for (const mode of ["pre","post"]) {
+      const sid=`INDEPENDENT_${mode}`;const applied={...content,sid,mode,cycle:"45",cdecVersion:"short",dilemmaForm:"A"};const hash=digest(applied);
+      const parent=adminDb().doc(`institutions/A/sessions/${sid}`);
+      await parent.set({instId:"A",sid,mode,cycle:"45",cdecVersion:"short",dilemmaForm:"A",analysisMode:"independent",isOpen:true,enableCdec:true,enableDilemmas:false,passwordSalt:"salt",passwordHash:createHash("sha256").update("salt:password").digest("hex"),instrumentSnapshotId:"applied",instrumentSnapshotHash:hash});
+      await parent.collection("instrument_snapshots").doc("applied").set({...applied,hash});
+      const access=await admitLegacy({instId:"A",sid,password:"password"});
+      const body={attemptId:`att_independent_${mode}`,instId:"A",sid,mode,cycle:"45",cdecVersion:"short",dilemmaForm:"A",anonId:"anon_reused",deviceId:"dev_reused",payload:{cdec:{Q1:2}}};
+      await receiveLegacy(access.token,body);
+      const stored=(await adminDb().doc(`institutions/A/submissions/${body.attemptId}`).get()).data()!;
+      expect(stored).toMatchObject({analysisMode:"independent",meta:{bankVersion:"historical-bank",bankHashOverall:"historical-hash",instrumentVersion:{cdec:"historical-cdec"}}});
+      expect(stored).not.toHaveProperty("deviceId");expect(stored.anonId).not.toBe(body.anonId);ids.push(stored.anonId);
+      expect((await receiveLegacy(access.token,{...body,anonId:undefined,deviceId:undefined})).duplicate).toBe(true);
+    }
+    expect(new Set(ids).size).toBe(2);
+  });
+  it("rejects an intact snapshot assigned to a different session configuration",async()=>{
+    const applied={instId:"B",sid:"MISASSIGNED",source:{cdec:"base-fallback"},modules:{cdec:{scale:"likert4",items:[{id:"Q1",text:"Otra institución"}]}}};const hash=digest(applied);
+    const parent=adminDb().doc("institutions/A/sessions/MISASSIGNED");await parent.set({instId:"A",sid:"MISASSIGNED",cycle:"45",mode:"pre",cdecVersion:"short",dilemmaForm:"A",enableCdec:true,instrumentSnapshotId:"applied",instrumentSnapshotHash:hash});await parent.collection("instrument_snapshots").doc("applied").set({...applied,hash});
+    await expect(describeLegacy("A","MISASSIGNED")).rejects.toMatchObject({code:"version"});
+  });
   it("uses frozen content despite bank changes and rejects a corrupted snapshot",async()=>{
     const content={id:"applied",instId:"A",sid:"SNAP",source:{cdec:"dynamic"},validationThreshold:50,modules:{cdec:{scale:"likert4",items:[{id:"Q1",text:"Contenido aplicado"}]}},itemCounts:{cdec:1,dilemmas:0,pcde:0}};
     const hash=digest(content);const parent=adminDb().doc("institutions/A/sessions/SNAP");const snapshot=parent.collection("instrument_snapshots").doc("applied");

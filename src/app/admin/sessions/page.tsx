@@ -32,6 +32,7 @@ import { getInstrumentSettings, listInstrumentItems } from "@/lib/instruments";
 import { APPLIED_SNAPSHOT_ID, buildInstrumentSnapshot, buildAndSaveInstrumentSnapshot, saveInstrumentSnapshot } from "@/lib/instrumentSnapshots";
 import { evaluateSessionReadiness, type ReadinessSeverity } from "@/lib/instrumentQuality";
 import { generateUniqueSessionCode } from "@/lib/sessionAccess";
+import { SessionAccessShare } from "@/components/SessionAccessShare";
 
 async function hashWithSalt(password: string) {
   const salt = randomId(10);
@@ -88,6 +89,8 @@ function AdminInner() {
   const [lastCreatedAccess, setLastCreatedAccess] = React.useState<{
     instId: string;
     sid: string;
+    label: string;
+    isOpen: boolean;
     sessionCode: string;
     password: string;
     link: string;
@@ -248,6 +251,7 @@ function AdminInner() {
     });
 
     const docData: SessionDoc = {
+      analysisMode: "independent",
       instId,
       sid: actualSid,
       sessionCode,
@@ -296,7 +300,7 @@ function AdminInner() {
 
     await saveInstrumentSnapshot(snapshot, user?.email, docData);
     const link = `${window.location.origin}/s/${encodeURIComponent(instId)}/${encodeURIComponent(actualSid)}`;
-    setLastCreatedAccess({ instId, sid: actualSid, sessionCode, password: password.trim(), link });
+    setLastCreatedAccess({ instId, sid: actualSid, label: label.trim() || "Sesión sin nombre", isOpen, sessionCode, password: password.trim(), link });
     setNote(`Sesión creada: ${actualSid}. Código para estudiantes: ${sessionCode}. Snapshot congelado (${snapshot.itemCounts.cdec} CDEC, ${snapshot.itemCounts.dilemmas} dilemas). Token reinicio: ${token}`);
     setSid("");
     setPassword("");
@@ -353,20 +357,14 @@ function AdminInner() {
     await loadSessions();
   };
 
-  const copyLink = async (s: SessionDoc) => {
-    const link = `${window.location.origin}/s/${encodeURIComponent(s.instId)}/${encodeURIComponent(s.sid)}`;
-    await navigator.clipboard.writeText(link);
-    setNote("Enlace copiado.");
-    setTimeout(() => setNote(null), 2500);
-  };
-
   const copyLastCreatedAccess = async () => {
     if (!lastCreatedAccess) return;
     await navigator.clipboard.writeText([
       `Institución: ${lastCreatedAccess.instId}`,
       `Código de sesión: ${lastCreatedAccess.sessionCode}`,
       `Contraseña: ${lastCreatedAccess.password}`,
-      "Entra a la app y escribe estos datos para iniciar la actividad.",
+      `Enlace: ${lastCreatedAccess.link}`,
+      "Abre el enlace o escanea el QR y escribe la contraseña para iniciar la actividad.",
     ].join("\n"));
     setNote("Datos de acceso copiados para estudiantes.");
     setTimeout(() => setNote(null), 2500);
@@ -382,6 +380,7 @@ function AdminInner() {
               Prepara el instrumento, comparte el acceso y consulta los envíos del grupo.
               La encuesta de caracterización tiene su propio espacio en el panel.
             </p>
+            <p className="mt-2 text-sm text-slate-600">Las sesiones nuevas comparan resultados del grupo sin emparejar respuestas de una persona entre pretest y postest.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Badge>Institución: {instId || "por seleccionar"}</Badge>
@@ -658,15 +657,11 @@ function AdminInner() {
               <Badge className="bg-white text-emerald-800 ring-emerald-200">Sesión lista</Badge>
             </div>
             <div className="mt-3 grid grid-cols-1 gap-2 text-sm md:grid-cols-2">
-              <div className="rounded-xl bg-white p-3 ring-1 ring-emerald-100"><b>Enlace:</b> {lastCreatedAccess.link}</div>
               <div className="rounded-xl bg-white p-3 ring-1 ring-emerald-100"><b>Institución:</b> {lastCreatedAccess.instId}</div>
-              <div className="rounded-xl bg-white p-3 ring-1 ring-emerald-100"><b>Código de sesión:</b> {lastCreatedAccess.sessionCode}</div>
               <div className="rounded-xl bg-white p-3 ring-1 ring-emerald-100"><b>Contraseña:</b> {lastCreatedAccess.password}</div>
             </div>
+            <div className="mt-3"><SessionAccessShare code={lastCreatedAccess.sessionCode} participantPath={`/s/${encodeURIComponent(lastCreatedAccess.instId)}/${encodeURIComponent(lastCreatedAccess.sid)}`} label={lastCreatedAccess.label} requiresPassword isOpen={sessions.find(s => s.instId === lastCreatedAccess.instId && s.sid === lastCreatedAccess.sid)?.isOpen ?? lastCreatedAccess.isOpen} /></div>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button variant="ghost" onClick={async () => { await navigator.clipboard.writeText(lastCreatedAccess.link); setNote("Enlace copiado."); }}>
-                Copiar enlace
-              </Button>
               <Button onClick={copyLastCreatedAccess}>Copiar datos de acceso</Button>
               <Link href={`/s/${encodeURIComponent(lastCreatedAccess.instId)}/${encodeURIComponent(lastCreatedAccess.sid)}`} target="_blank">
                 <Button variant="ghost">Abrir vista estudiante</Button>
@@ -702,6 +697,7 @@ function AdminInner() {
                     <Badge>{s.cdecVersion}</Badge>
                     <Badge>Código: {s.sessionCode ?? s.sid}</Badge>
                     <Badge>{s.isOpen ? "abierta" : "cerrada"}</Badge>
+                    <Badge>{s.analysisMode === "independent" ? "Resultados independientes" : "Identificadores históricos"}</Badge>
                     {s.expectedParticipants ? <Badge>esperados: {s.expectedParticipants}</Badge> : null}
                     {s.validationThresholdSnapshot !== undefined ? <Badge>umbral: {s.validationThresholdSnapshot}%</Badge> : null}
                     <Badge>{s.instrumentSnapshotHash ? "Versión guardada" : "Versión pendiente"}</Badge>
@@ -720,9 +716,6 @@ function AdminInner() {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  <Button variant="ghost" onClick={() => copyLink(s)}>
-                    Copiar enlace
-                  </Button>
                   <Link
                     className="inline-flex"
                     href={`/s/${encodeURIComponent(s.instId)}/${encodeURIComponent(s.sid)}`}
@@ -761,6 +754,7 @@ function AdminInner() {
                   </Link>
                 </div>
               </div>
+              <div className="mt-3"><SessionAccessShare code={s.sessionCode ?? s.sid} participantPath={`/s/${encodeURIComponent(s.instId)}/${encodeURIComponent(s.sid)}`} label={s.label || "Sesión sin nombre"} requiresPassword isOpen={s.isOpen} /></div>
               <details className="mt-2 break-all text-xs text-slate-600">
                 <summary>Detalles de soporte y reinicio</summary>
                 <p>Identificador: {s.sid}</p>

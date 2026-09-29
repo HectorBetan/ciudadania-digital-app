@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { AppError, canonical } from "@/lib/contracts";
 export const digest = (data: unknown) => createHash("sha256").update(canonical(data)).digest("hex");
-export type Admission = { scope: "survey" | "legacy"; instId: string; sid: string; version: string; expires: number };
+export type Admission = { scope: "survey" | "legacy" | "unit"; instId: string; sid: string; version: string; participantId?: string; expires: number };
 function secret() {
   const value = process.env.PARTICIPATION_SECRET;
   if (!value || value.length < 32) throw new AppError("configuration", "Falta configurar la admisión segura del servidor.", 503);
@@ -19,8 +19,15 @@ export function verifyAdmission(token: unknown, scope: Admission["scope"]): Admi
   if (!/^[A-Za-z0-9_-]+$/.test(encoded) || !/^[A-Za-z0-9_-]+$/.test(signature)) throw new AppError("authorization", "Acceso inválido.", 401);
   const expected = createHmac("sha256", secret()).update(encoded).digest("base64url");
   if (!signature || signature.length !== expected.length || !timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) throw new AppError("authorization", "Acceso inválido.", 401);
-  let data: Admission;
+  let data: unknown;
   try { data = JSON.parse(Buffer.from(encoded, "base64url").toString()); } catch { throw new AppError("authorization", "Acceso inválido.", 401); }
-  if (data.scope !== scope || !Number.isFinite(data.expires) || data.expires < Date.now()) throw new AppError("authorization", "El acceso venció. Vuelve a entrar; el borrador se conserva.", 401);
-  return data;
+  if (!data || typeof data !== "object") throw new AppError("authorization", "Acceso inválido.", 401);
+  const admission = data as Partial<Admission>;
+  const id = (value: unknown) => typeof value === "string" && /^[A-Za-z0-9_-]{1,120}$/.test(value);
+  if (admission.scope !== scope || !id(admission.instId) || !id(admission.sid)
+    || typeof admission.version !== "string" || admission.version.length < 1 || admission.version.length > 128
+    || (scope === "unit" && (typeof admission.participantId !== "string" || !/^[a-f0-9]{32}$/.test(admission.participantId)))
+    || (scope !== "unit" && admission.participantId !== undefined)) throw new AppError("authorization", "Acceso inválido.", 401);
+  if (typeof admission.expires !== "number" || !Number.isFinite(admission.expires) || admission.expires <= Date.now()) throw new AppError("authorization", "El acceso venció. Vuelve a entrar; el borrador se conserva.", 401);
+  return admission as Admission;
 }

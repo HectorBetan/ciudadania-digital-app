@@ -2,6 +2,15 @@ import type { RoleGrant } from "@/lib/types";
 
 export type AppRole = RoleGrant["roles"][number];
 
+export function validRoleGrant(value: unknown): value is RoleGrant {
+  if (!value || typeof value !== "object") return false;
+  const grant = value as Partial<RoleGrant>;
+  return Array.isArray(grant.roles) && grant.roles.length > 0
+    && grant.roles.every(role => ["superadmin", "teacher", "expert"].includes(role))
+    && Array.isArray(grant.institutionIds)
+    && grant.institutionIds.every(id => typeof id === "string" && /^[A-Za-z0-9_-]{1,120}$/.test(id));
+}
+
 export function hasRole(grant: RoleGrant | null | undefined, role: AppRole) {
   return (grant?.roles ?? []).includes(role);
 }

@@ -15,19 +15,22 @@ import { detectQualityFlags } from "@/lib/quality";
 import { Card, H1, H2, Button, Input, Badge, Divider, Label, Textarea, ProgressBar } from "@/components/ui";
 import { RESEARCH_SCOPE } from "@/lib/researchConfig";
 import { legacyStudentPasswordKey, studentAccessProofKey } from "@/lib/sessionAccess";
+import Link from "next/link";
+import { LocalDraftRecovery } from "@/components/LocalDraftRecovery";
 
 type Props = { params: { instId: string; sid: string } };
 
-function useDeviceId() {
+function useDeviceId(session: LegacyPublicSession | null) {
   const key = "cdec_deviceId";
   const [id, setId] = React.useState<string | null>(null);
   React.useEffect(() => {
+    if (!session || session.analysisMode === "independent") { setId(null); return; }
     const existing = typeof window !== "undefined" ? localStorage.getItem(key) : null;
     if (existing) { setId(existing); return; }
     const newId = `dev_${randomId(12)}`;
     localStorage.setItem(key, newId);
     setId(newId);
-  }, []);
+  }, [session]);
   return id;
 }
 
@@ -45,7 +48,8 @@ function formatTs(ts: any) {
   return d.toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" });
 }
 
-type PendingSubmission = Omit<SubmissionDoc, "createdAt"> & {
+type PendingSubmission = Omit<SubmissionDoc, "createdAt" | "anonId"> & {
+  anonId?: string;
   clientCreatedAtISO: string;
   clientCreatedAtMs: number;
 };
@@ -146,9 +150,8 @@ function finalizeDurations(p: Progress) {
 
 export default function StudentSession({ params }: Props) {
   const { instId, sid } = params;
-  const deviceId = useDeviceId();
-
   const [session, setSession] = React.useState<LegacyPublicSession | null>(null);
+  const deviceId = useDeviceId(session);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -159,9 +162,12 @@ export default function StudentSession({ params }: Props) {
   const [anonId, setAnonId] = React.useState<string | null>(null);
 
   const [progress, setProgress] = React.useState<Progress>(() => defaultProgress());
+  const [recovered, setRecovered] = React.useState<Progress | null>(null);
   const [savingNote, setSavingNote] = React.useState<string | null>(null);
   const [pendingCount, setPendingCount] = React.useState(0);
   const [readMode, setReadMode] = React.useState(false);
+  const [admitting, setAdmitting] = React.useState(false);
+  const admissionWorking = React.useRef(false);
   const [lock, setLock] = React.useState(false);
   const [resetToken, setResetToken] = React.useState("");
   const [instrumentLoading, setInstrumentLoading] = React.useState(false);
@@ -189,15 +195,18 @@ export default function StudentSession({ params }: Props) {
         const locked = localStorage.getItem(lockKey(instId, sid)) === "1";
         setLock(locked && !s.allowMultiAttempts && pendingCountForSession(instId, sid) === 0);
         const saved = lsGet<Progress>(progressKey(instId, sid), defaultProgress());
-        setProgress(saved);
+        const hasAnswers = Object.values(saved.cdec ?? {}).some(value => value !== null)
+          || Object.values(saved.dilemmas ?? {}).some(value => Object.values(value).some(text => !!text))
+          || Object.keys(saved.pcde ?? {}).length > 0;
+        if ((!locked && hasAnswers) || pendingCountForSession(instId, sid) > 0) setRecovered(saved);
         const anonSessionKey = `cdec_anon:${instId}:${sid}`;
         const anonInstKey = `cdec_anon:${instId}`;
         const storedAnonSession = localStorage.getItem(anonSessionKey);
-        const storedAnonInst = localStorage.getItem(anonInstKey);
+        const storedAnonInst = s.analysisMode === "independent" ? null : localStorage.getItem(anonInstKey);
         const storedAnon = storedAnonSession || storedAnonInst;
         if (storedAnon) {
           setAnonId(storedAnon);
-          // Backfill session key for convenience (keeps pairing consistent across sessions on the same device)
+          // Historical sessions retain their previous identifier; new sessions use only their own key.
           if (!storedAnonSession) localStorage.setItem(anonSessionKey, storedAnon);
         }
         setLoading(false);
@@ -210,6 +219,7 @@ export default function StudentSession({ params }: Props) {
 
   // Flush pending when online
   React.useEffect(() => {
+    if (!unlocked || recovered) return;
     const run = async () => {
       const r = await flushPending(instId, sid);
       setPendingCount(pendingCountForSession(instId, sid));
@@ -220,13 +230,13 @@ export default function StudentSession({ params }: Props) {
     const onOnline = () => run();
     window.addEventListener("online", onOnline);
     return () => window.removeEventListener("online", onOnline);
-  }, [instId, sid]);
+  }, [instId, sid, unlocked, recovered]);
 
   // Autosave
   React.useEffect(() => {
-    if (!session) return;
+    if (!session || !unlocked || recovered || lock) return;
     lsSet(progressKey(instId, sid), progress);
-  }, [progress, session, instId, sid]);
+  }, [progress, session, instId, sid, unlocked, recovered, lock]);
 
   // Start timer once unlocked
   React.useEffect(() => {
@@ -304,31 +314,32 @@ export default function StudentSession({ params }: Props) {
     if (anonId) return;
     const anonInstKey = `cdec_anon:${instId}`;
     const anonSessionKey = `cdec_anon:${instId}:${sid}`;
-    const existing = localStorage.getItem(anonInstKey);
+    const existing = localStorage.getItem(anonSessionKey) ?? (session?.analysisMode === "independent" ? null : localStorage.getItem(anonInstKey));
     const id = existing ?? `anon_${randomId(8)}_${Date.now().toString(36)}`;
     setAnonId(id);
-    localStorage.setItem(anonInstKey, id);
+    if (session?.analysisMode !== "independent") localStorage.setItem(anonInstKey, id);
     localStorage.setItem(anonSessionKey, id);
   };
 
   const canEnter = async () => {
+    if (admissionWorking.current) return;
+    admissionWorking.current = true; setAdmitting(true); setError(null);
     try {
       const result = await api<{token: string}>("/api/participation/legacy", {action: "admit", instId, sid, password: password.trim()});
       sessionStorage.setItem(studentAccessProofKey(instId, sid), result.token);
       sessionStorage.removeItem(legacyStudentPasswordKey(instId, sid));
       setError(null); setUnlocked(true); ensureAnonId();
-      const r = await flushPending(instId, sid); setPendingCount(pendingCountForSession(instId, sid));
-      if (r.flushed) { setSavingNote("Envío recibido y confirmado."); setLock(true); setUnlocked(false); }
     } catch (err) { setError(err instanceof Error ? err.message : "No se pudo entrar."); }
+    finally { admissionWorking.current = false; setAdmitting(false); }
   };
 
   React.useEffect(() => {
-    if (!session || unlocked || lock) return;
+    if (!session || unlocked || lock || recovered) return;
     const token = sessionStorage.getItem(studentAccessProofKey(instId, sid));
     // The server validates this signed admission on every submission.
     if (token?.includes(".")) { setUnlocked(true); ensureAnonId(); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session, unlocked, lock, instId, sid]);
+  }, [session, unlocked, lock, recovered, instId, sid]);
 
   const resetProgress = () => {
     lsRemove(progressKey(instId, sid));
@@ -336,20 +347,20 @@ export default function StudentSession({ params }: Props) {
     localStorage.removeItem(anonSessionKey);
     localStorage.removeItem(lockKey(instId, sid));
     setProgress(defaultProgress());
-    // Keep institution-level anonId so the same participant can retry without breaking pre/post pairing.
     const anonInstKey = `cdec_anon:${instId}`;
-    const keep = localStorage.getItem(anonInstKey);
+    const keep = session?.analysisMode === "independent" ? null : localStorage.getItem(anonInstKey);
     setAnonId(keep);
     setLock(false);
     setUnlocked(false);
     setPassword("");
+    sessionStorage.removeItem(studentAccessProofKey(instId, sid));
   };
 
   const fullResetDevice = () => {
     resetProgress();
     // Also reset the institution-level anonId (useful when a different student will use this device).
     const anonInstKey = `cdec_anon:${instId}`;
-    localStorage.removeItem(anonInstKey);
+    if (session?.analysisMode !== "independent") localStorage.removeItem(anonInstKey);
     setAnonId(null);
   };
 
@@ -358,11 +369,14 @@ export default function StudentSession({ params }: Props) {
     catch (err) { setError(err instanceof Error ? err.message : "No se pudo reiniciar."); }
   };
 
-  if (loading) return <Card>Cargando…</Card>;
-  if (error && !unlocked) {
-    // show error but still allow UI
-  }
-  if (!session) return <Card>Sesión inválida.</Card>;
+  if (loading) return <Card role="status">Cargando sesión…</Card>;
+  if (!session) return <Card className="space-y-3"><H1>No se pudo abrir la sesión</H1><p role="alert">{error || "Comprueba el enlace que te entregó tu docente."}</p><Button onClick={() => window.location.reload()}>Reintentar acceso</Button><Link href="/participar" className="platform-link">Volver al acceso</Link></Card>;
+  if (recovered) return <LocalDraftRecovery title="Hay un envío o borrador en este equipo" continueLabel="Continuar mi borrador" pending={pendingCount > 0} onContinue={() => { setProgress(recovered); setRecovered(null); }} onDiscard={() => {
+    try {
+      lsSet(pendingKey(), lsGet<PendingSubmission[]>(pendingKey(), []).filter(p => p.instId !== instId || p.sid !== sid));
+      fullResetDevice(); setPendingCount(0); setRecovered(null); return true;
+    } catch { return false; }
+  }} />;
 
   if (!session.isOpen && !session.allowLateOfflineSubmissions) {
     return (
@@ -419,11 +433,12 @@ export default function StudentSession({ params }: Props) {
         {error ? <p role="alert">{error}</p> : null}
         {session.hasResetToken ? (
           <div className="mt-4 space-y-2">
-            <Label>Token de reinicio (solo docente)</Label>
-            <Input value={resetToken} onChange={(e) => setResetToken(e.target.value)} placeholder="Ej: 482159" />
+            <Label htmlFor="legacy-reset">Clave de reinicio (solo docente)</Label>
+            <Input id="legacy-reset" value={resetToken} onChange={(e) => setResetToken(e.target.value)} placeholder="Ej: 482159" />
             <Button variant="ghost" onClick={tryUnlockDevice}>Reiniciar</Button>
           </div>
         ) : null}
+        <Link href="/participar" className="platform-link mt-4">Volver al acceso</Link>
       </Card>
     );
   }
@@ -433,18 +448,15 @@ export default function StudentSession({ params }: Props) {
       <Card>
         <H1>Ingresar a la sesión</H1>
         <p className="mt-2 text-sm text-slate-700">
-          Escribe la contraseña de la sesión. Tus respuestas son anónimas.
+          Escribe la contraseña que te entregó tu docente. No se piden nombres ni datos personales.
         </p>
-        <div className="mt-4 space-y-2">
-          <Label>Contraseña</Label>
-          <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
-          <div className="flex gap-2">
-            <Button onClick={canEnter}>Entrar</Button>
-            <Button variant="ghost" onClick={() => setError(null)}>Limpiar aviso</Button>
-          </div>
-          {error ? <p className="text-sm text-rose-700">{error}</p> : null}
-          {savingNote ? <p className="text-sm text-emerald-700">{savingNote}</p> : null}
-        </div>
+        <form className="mt-4 space-y-3" aria-busy={admitting} onSubmit={e => { e.preventDefault(); void canEnter(); }}>
+          <Label htmlFor="legacy-password">Contraseña</Label>
+          <Input id="legacy-password" type="password" required maxLength={256} disabled={admitting} value={password} onChange={(e) => { setPassword(e.target.value); setError(null); }} />
+          <div className="flex flex-wrap gap-3"><Button disabled={admitting}>{admitting ? "Entrando…" : "Entrar"}</Button><Link href="/participar" className="platform-link bg-slate-100">Volver al acceso</Link></div>
+          {error ? <p role="alert" className="text-sm text-rose-700">{error}</p> : null}
+          {savingNote ? <p role="status" className="text-sm text-emerald-700">{savingNote}</p> : null}
+        </form>
       </Card>
     );
   }
@@ -544,7 +556,7 @@ export default function StudentSession({ params }: Props) {
     const copy = {
       instId,
       sid,
-      anonId,
+      anonId: session.analysisMode === "independent" ? undefined : anonId,
       cycle: session.cycle,
       mode: session.mode,
       dilemmaForm: session.dilemmaForm,
@@ -580,7 +592,7 @@ export default function StudentSession({ params }: Props) {
   };
 
   const submit = async () => {
-    if (!deviceId || !anonId || sending.current) return;
+    if ((!deviceId && session.analysisMode !== "independent") || !anonId || sending.current) return;
     if (!instrumentHasRequiredContent) { setSavingNote("⚠️ Esta sesión no tiene ítems suficientes visibles para estudiantes. El docente debe revisar el umbral o el snapshot."); setTimeout(() => setSavingNote(null), 5500); return; }
     if (totalPending > 0) { setSavingNote(`⚠️ Aún tienes ${totalPending} pendiente(s). Completa antes de enviar.`); setTimeout(() => setSavingNote(null), 4500); return; }
     setSavingNote("Enviando…");
@@ -604,14 +616,14 @@ export default function StudentSession({ params }: Props) {
       attemptId,
       instId,
       sid,
-      anonId,
+      anonId: session.analysisMode === "independent" ? undefined : anonId,
       cycle: session.cycle,
       mode: session.mode,
       dilemmaForm: session.dilemmaForm,
       cdecVersion: session.cdecVersion,
       clientCreatedAtISO,
       clientCreatedAtMs,
-      deviceId,
+      deviceId: session.analysisMode === "independent" ? undefined : deviceId!,
       meta: {
         appVersion: APP_VERSION,
         bankVersion: BANK_VERSION,
@@ -673,7 +685,7 @@ export default function StudentSession({ params }: Props) {
           <div>
             <H1>Mi actividad</H1>
             <p className="mt-1 text-sm text-slate-700">
-              Responde con sinceridad. Esta actividad no es una nota y tus respuestas son anónimas.
+              Responde con sinceridad. Esta actividad no es una nota. Evita escribir nombres o datos personales.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -708,10 +720,10 @@ export default function StudentSession({ params }: Props) {
           ))}
         </div>
 
-        <div className="mt-4 flex gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           <Button variant="ghost" onClick={prevStep} disabled={stepIndex <= 0}>Atrás</Button>
           <Button onClick={nextStep} disabled={stepIndex >= stepOrder.length - 1}>Siguiente</Button>
-          <Button variant="danger" onClick={resetProgress}>Borrar progreso (este dispositivo)</Button>
+          <Button variant="danger" onClick={() => { setRecovered(progress); setUnlocked(false); }}>Borrar progreso (este dispositivo)</Button>
         </div>
       </Card>
 
@@ -744,19 +756,15 @@ export default function StudentSession({ params }: Props) {
                         key={lab}
                         className="justify-start text-left"
                         variant={val === (i + 1) ? "primary" : "ghost"}
+                        aria-pressed={val === (i + 1)}
                         onClick={() => setCdecAnswer(it.id, i + 1)}
                       >
                         {lab}
                       </Button>
                     ))}
-                    <Button className="justify-start text-left" variant="ghost" onClick={() => setProgress(p => ({ ...p, cdec: { ...p.cdec, [it.id]: null } }))}>
+                    <Button className="justify-start text-left" aria-pressed={val == null} variant="ghost" onClick={() => setProgress(p => ({ ...p, cdec: { ...p.cdec, [it.id]: null } }))}>
                       Dejar en blanco
                     </Button>
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-2 text-xs text-slate-600">
-                    <Badge>{it.domain}</Badge>
-                    <Badge>{it.subscaleId}</Badge>
-                    <Badge>{it.subscaleName}</Badge>
                   </div>
                 </div>
                 {((idx + 1) % 12 === 0 && (idx + 1) < cdec.items.length) ? (
@@ -882,12 +890,11 @@ export default function StudentSession({ params }: Props) {
         <Card>
           <H2>Revisar y enviar</H2>
           <p className="mt-2 text-sm text-slate-700">
-            Al enviar, tus respuestas quedan guardadas en la institución. Si no hay internet, se enviarán luego automáticamente.
+            Tus respuestas quedan recibidas cuando aparece la confirmación. Si no hay conexión, este equipo conserva el mismo envío para que puedas reintentarlo.
           </p>
           <Divider />
           <div className="space-y-2 text-sm text-slate-700">
-            <div><b>AnonId:</b> {anonId}</div>
-            <div><b>Dispositivo:</b> {deviceId ?? "…"}</div>
+            <p>{session.analysisMode === "independent" ? "Esta sesión guarda tus respuestas sin enlazarlas con las de otras sesiones." : "Esta sesión conserva el sistema de identificadores usado en aplicaciones anteriores."}</p>
           </div>
           <div className="mt-4 space-y-3">
             <div className="text-sm text-slate-700">

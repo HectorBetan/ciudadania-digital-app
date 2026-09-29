@@ -3,7 +3,9 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function email() { return request.auth != null && request.auth.token.email_verified == true ? request.auth.token.email.lower() : null; }
     function grant() { return get(/databases/$(database)/documents/role_grants/$(email())).data; }
-    function role(r) { return email() != null && grant().roles.hasAny([r]); }
+    function role(r) { return email() != null && grant().roles is list
+      && grant().roles.size() > 0 && grant().roles.hasOnly(['superadmin','teacher','expert'])
+      && grant().institutionIds is list && grant().roles.hasAny([r]); }
     function member(inst) { return email() != null && grant().institutionIds.hasAny([inst]); }
     function teacher(inst) { return role('superadmin') || (member(inst) && role('teacher')); }
     function reviewer(inst) { return teacher(inst) || (member(inst) && role('expert')); }
@@ -42,6 +44,7 @@ service cloud.firestore {
       match /sessions/{sid} {
         allow read: if teacher(inst);
         allow create: if teacher(inst) && request.resource.data.instId == inst && request.resource.data.sid == sid
+          && request.resource.data.analysisMode == 'independent'
           && request.resource.data.instrumentSnapshotId == 'applied'
           && getAfter(/databases/$(database)/documents/institutions/$(inst)/sessions/$(sid)/instrument_snapshots/applied).data.hash == request.resource.data.instrumentSnapshotHash;
         allow update: if teacher(inst) && (
@@ -85,12 +88,24 @@ service cloud.firestore {
           allow write: if false;
         }
       }
+      match /unit_sessions/{sid} {
+        allow read: if teacher(inst);
+        allow write: if false;
+        match /runs/{participantId} {
+          allow read: if teacher(inst);
+          allow write: if false;
+        }
+      }
     }
     match /survey_definitions/{id}/versions/{version} {
       allow read: if role('superadmin') || role('teacher') || role('expert');
       allow write: if false;
     }
     match /access_codes/{code} { allow read, write: if false; }
+    match /unit_definitions/{id}/versions/{version} {
+      allow read: if role('superadmin') || role('teacher');
+      allow write: if false;
+    }
     match /{path=**}/submissions/{id} { allow read: if role('superadmin'); }
   }
 }

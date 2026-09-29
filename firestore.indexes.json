@@ -3,9 +3,32 @@
     { "collectionGroup": "submissions", "queryScope": "COLLECTION", "fields": [
       { "fieldPath": "sid", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }
     ] },
+    { "collectionGroup": "submissions", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "cycle", "order": "ASCENDING" }, { "fieldPath": "cdecVersion", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }
+    ] },
+    { "collectionGroup": "submissions", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "cycle", "order": "ASCENDING" }, { "fieldPath": "cdecVersion", "order": "ASCENDING" }, { "fieldPath": "sid", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }
+    ] },
+    { "collectionGroup": "submissions", "queryScope": "COLLECTION_GROUP", "fields": [
+      { "fieldPath": "cycle", "order": "ASCENDING" }, { "fieldPath": "cdecVersion", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }
+    ] },
     { "collectionGroup": "survey_sessions", "queryScope": "COLLECTION", "fields": [
       { "fieldPath": "type", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }
+    ] },
+    { "collectionGroup": "unit_sessions", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "unitId", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }
     ] }
   ],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    { "collectionGroup": "submissions", "fieldPath": "createdAt", "indexes": [
+      { "order": "ASCENDING", "queryScope": "COLLECTION" },
+      { "order": "DESCENDING", "queryScope": "COLLECTION" },
+      { "order": "DESCENDING", "queryScope": "COLLECTION_GROUP" }
+    ] },
+    { "collectionGroup": "submissions", "fieldPath": "payload", "indexes": [] },
+    { "collectionGroup": "responses", "fieldPath": "answers", "indexes": [] },
+    { "collectionGroup": "runs", "fieldPath": "progress", "indexes": [] },
+    { "collectionGroup": "versions", "fieldPath": "definition", "indexes": [] },
+    { "collectionGroup": "instrument_snapshots", "fieldPath": "modules", "indexes": [] }
+  ]
 }

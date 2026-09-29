@@ -13,6 +13,7 @@ import { buildCdecItemAnalysis, buildCdecMatrix, computeCdecScores, cronbachAlph
 import { DILEMMA_RUBRIC_DIMENSIONS, dilemmaScoreSum } from "@/lib/dilemmaRubric";
 import { RESEARCH_SCOPE } from "@/lib/researchConfig";
 import { buildDilemmaAgreement } from "@/lib/dilemmaAgreement";
+import { LegacyAnalysisNotice } from "@/components/LegacyAnalysisNotice";
 
 type ReviewDoc = {
   instId: string;
@@ -66,6 +67,7 @@ function toDateMs(v: any) {
 function latestByAnonMode(subs: SubmissionDoc[]) {
   const map = new Map<string, SubmissionDoc>();
   for (const s of subs) {
+    if (s.analysisMode === "independent") continue;
     const key = `${s.anonId}__${s.mode}`;
     const prev = map.get(key);
     if (!prev || toDateMs((s as any).createdAt) >= toDateMs((prev as any).createdAt)) map.set(key, s);
@@ -202,7 +204,7 @@ function buildNarrative(args: {
     const direction = (args.deltaMean ?? 0) > 0 ? "un aumento" : (args.deltaMean ?? 0) < 0 ? "una disminución" : "un cambio neutro";
     paragraphs.push(`La comparación pareada por anonId incluye ${args.pairedN} participante(s) anónimo(s) con pretest y postest. El cambio promedio es ${fmt(args.deltaMean)}, lo que describe ${direction} en la tendencia grupal. Cohen dz se estima en ${fmt(args.dz)}, solo como indicador exploratorio del tamaño del cambio dentro del grupo.`);
   } else {
-    paragraphs.push("Todavía no hay suficientes pares pretest/postest por anonId para estimar cambio pareado. Esto puede ocurrir si las aplicaciones se hicieron con dispositivos distintos, si no se conservaron los códigos anónimos o si solo se ha aplicado una medición.");
+    paragraphs.push("No hay suficientes registros históricos emparejables para estimar cambio pareado. Las sesiones nuevas comparan resultados de grupo y se excluyen del pareado. El identificador histórico del navegador no acredita que haya respondido la misma persona.");
   }
   if (args.alphaPre !== null || args.alphaPost !== null) {
     paragraphs.push(`La consistencia interna exploratoria muestra α pretest = ${fmt(args.alphaPre)} y α postest = ${fmt(args.alphaPost)}. Estos valores deben leerse junto con el análisis por ítems y la validación por expertos, no como criterio único de calidad del instrumento.`);
@@ -430,6 +432,7 @@ function ThesisReportInner() {
         </div>
       </Card>
 
+      <LegacyAnalysisNotice />
       <Card>
         <H2>Configuración del reporte</H2>
         <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 no-print">
@@ -681,7 +684,7 @@ function ThesisReportInner() {
         <H2>Notas metodológicas y éticas</H2>
         <ul className="mt-2 list-disc pl-5 text-sm leading-6 text-slate-700">
           <li>El reporte describe tendencias grupales; no demuestra causalidad estricta porque el diseño es de grupo único pretest/postest.</li>
-          <li>La comparación pareada depende de conservar el mismo anonId entre pretest y postest.</li>
+          <li>El pareado usa únicamente registros históricos; un identificador de navegador no acredita identidad. Las sesiones nuevas son independientes.</li>
           <li>La rúbrica de dilemas permite interpretar el razonamiento ético-convivencial, pero debe revisarse con criterios docentes y, si es posible, doble codificación.</li>
           <li>El CVI resume el juicio de expertos sobre claridad, pertinencia y representatividad. Los ítems con CVI bajo no se eliminan automáticamente; se mantienen para revisión y posible ajuste.</li>
         </ul>

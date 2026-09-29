@@ -8,6 +8,7 @@ import { validateSurveySubmission } from "@/lib/surveys/validation";
 import { Button, Card, H1, H2, Input } from "@/components/ui";
 import { SurveyQuestion } from "./SurveyQuestion";
 import { surveyCatalog, type SurveyId } from "@/lib/surveys/catalog";
+import { LocalDraftRecovery } from "@/components/LocalDraftRecovery";
 
 type Draft = { schema: 1; sid: string; versionId: string; responseId: string; date: string; answers: SurveyAnswers; step: number; expires: number; pending?: ReturnType<typeof validateSurveySubmission> & { participation: "yes" } };
 const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, "0")).join("");
@@ -78,7 +79,7 @@ export function SurveyRunner({ code, surveyId = "student-characterization" }: { 
   if (ended) return <Card><H1>Has salido de la encuesta</H1><p className="my-4">No se enviaron respuestas. {storageNote.startsWith("No se puede") ? "No se pudo borrar el almacenamiento local. Borra los datos de este sitio antes de compartir el equipo." : "El borrador de este dispositivo se borró."}</p><Link href="/participar">Volver al acceso</Link></Card>;
   if (!access) return <Card><H1>{surveyCatalog[surveyId].shortTitle}</H1><p role="status" className="my-4">{error || "Cargando encuesta…"}</p>{error ? <div className="flex flex-wrap gap-3"><Button onClick={() => window.location.reload()}>Reintentar</Button><Link className="platform-link" href="/participar">Volver al acceso</Link></div> : null}</Card>;
   const def = access.definition;
-  if (recovered) return <Card><H1>Hay un envío o borrador en este equipo</H1><p className="my-4">En un equipo compartido, continúa solo si es tuyo.</p>{recovered.pending ? <p className="mb-4">Hay un envío pendiente de confirmación. Primero confirma ese envío para evitar duplicarlo.</p> : null}<div className="flex flex-wrap gap-3"><Button onClick={() => { setDraft(recovered); setRecovered(undefined); }}>Continuar mi borrador</Button>{!recovered.pending ? <Button variant="ghost" onClick={() => { persist(null); setRecovered(undefined); }}>Borrar y comenzar de nuevo</Button> : null}</div></Card>;
+  if (recovered) return <LocalDraftRecovery title="Hay un envío o borrador en este equipo" continueLabel="Continuar mi borrador" pending={!!recovered.pending} onContinue={() => { setDraft(recovered); setRecovered(undefined); }} onDiscard={() => { if (!persist(null)) return false; setRecovered(undefined); return true; }} />;
   if (!draft) return <Card className="space-y-5"><H1>{def.title}</H1><p>{def.audience}</p><p className="text-sm">Sesión: {access.session.label}</p>{def.introduction.map(p => <p key={p}>{p}</p>)}{def.participation ? <H2>{def.participation.text}</H2> : <p className="text-sm text-slate-600">Puedes comenzar o salir sin enviar respuestas.</p>}{!access.session.isOpen ? <p role="alert">Esta encuesta está cerrada. Consulta al docente.</p> : <div className="flex flex-wrap gap-3"><Button onClick={start}>{def.participation?.yes ?? "Comenzar encuesta"}</Button><Button variant="ghost" onClick={withdraw}>{def.participation?.no ?? "Salir sin responder"}</Button></div>}{def.closing ? <p className="text-sm text-slate-600">{def.closing}</p> : null}<p className="text-xs text-slate-500">{def.source.footer}</p></Card>;
   const review = draft.step >= def.sections.length;
   const section = def.sections[draft.step];

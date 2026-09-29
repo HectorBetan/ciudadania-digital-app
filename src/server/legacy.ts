@@ -14,7 +14,7 @@ import { digest, signAdmission, verifyAdmission } from "./tokens";
 const path = (inst: string, sid: string) => `institutions/${documentId(inst)}/sessions/${documentId(sid)}`;
 function publicSession(s: SessionDoc): LegacyPublicSession {
   return withoutUndefined({ instId:s.instId,sid:s.sid,cycle:s.cycle,mode:s.mode,dilemmaForm:s.dilemmaForm,cdecVersion:s.cdecVersion,enableCdec:s.enableCdec,enableDilemmas:s.enableDilemmas,enablePcde:false,pcdeIncludeGuardian23:false,isOpen:s.isOpen,allowMultiAttempts:s.allowMultiAttempts,kioskMode:s.kioskMode,
-    allowLateOfflineSubmissions:s.allowLateOfflineSubmissions,lateSubmissionUntil:s.lateSubmissionUntil?.toDate?.().toISOString(),participationEnabled:!s.ethicsControl?.requireBeforeStart || s.ethicsControl?.applicationEnabled === true,hasResetToken:!!s.resetToken });
+    analysisMode:s.analysisMode,allowLateOfflineSubmissions:s.allowLateOfflineSubmissions,lateSubmissionUntil:s.lateSubmissionUntil?.toDate?.().toISOString(),participationEnabled:!s.ethicsControl?.requireBeforeStart || s.ethicsControl?.applicationEnabled === true,hasResetToken:!!s.resetToken });
 }
 function permitted(s: SessionDoc, late = false) {
   if (!publicSession(s).participationEnabled) throw new AppError("ethics", "La actividad todavía no está habilitada. Consulta al docente.",409);
@@ -24,26 +24,31 @@ export async function legacyDescription(inst: unknown, sidInput: unknown) {
   const instId = documentId(inst), sid = documentId(sidInput); const db = adminDb();
   const data = (await db.doc(path(instId,sid)).get()).data(); if (!data) throw new AppError("session", "Sesión no encontrada.",404);
   const s = { ...data, instId, sid } as SessionDoc;
+  if (s.analysisMode !== undefined && s.analysisMode !== "independent") throw new AppError("version", "La política de análisis de esta sesión no está habilitada.",409);
   let instrument: LegacyInstrument; let info;
   if (s.instrumentSnapshotId) {
     const snapshot = (await db.doc(`${path(instId,sid)}/instrument_snapshots/${documentId(s.instrumentSnapshotId)}`).get()).data();
     if (!snapshot || snapshot.hash !== s.instrumentSnapshotHash) throw new AppError("version", "No se pudo verificar el instrumento aplicado. Consulta al docente.",409);
     const { hash, createdAt, createdBy, createdByRole, ...snapshotContent } = snapshot;
     if (digest(snapshotContent) !== hash) throw new AppError("version", "El contenido del snapshot no coincide con su huella. Consulta al docente.",409);
+    for (const key of ["instId", "sid", "cycle", "mode", "cdecVersion", "dilemmaForm"] as const) {
+      if (snapshot[key] !== undefined && snapshot[key] !== s[key]) throw new AppError("version", "El snapshot pertenece a otra configuración de sesión.",409);
+    }
+    if (!snapshot.modules || !snapshot.source || typeof snapshot.modules !== "object" || typeof snapshot.source !== "object") throw new AppError("version", "La versión aplicada está incompleta.",409);
     instrument = { cdec:s.enableCdec ? snapshot.modules.cdec ?? null : null,dilemmas:s.enableDilemmas ? snapshot.modules.dilemmas ?? [] : [],pcde:[] };
-    info = { validationThreshold:snapshot.validationThreshold,usingDynamicBank:{cdec:snapshot.source.cdec === "dynamic",dilemmas:snapshot.source.dilemmas === "dynamic"},usingFrozenSnapshot:true,instrumentSnapshotId:s.instrumentSnapshotId,instrumentSnapshotHash:snapshot.hash,instrumentSnapshotItemCounts:snapshot.itemCounts };
+    info = withoutUndefined({ validationThreshold:snapshot.validationThreshold,usingDynamicBank:{cdec:snapshot.source.cdec === "dynamic",dilemmas:snapshot.source.dilemmas === "dynamic"},usingFrozenSnapshot:true,instrumentSnapshotId:s.instrumentSnapshotId,instrumentSnapshotHash:snapshot.hash,instrumentSnapshotItemCounts:snapshot.itemCounts,bankVersion:snapshot.bankVersion,bankHashOverall:snapshot.bankHashes?.overall,instrumentVersion:snapshot.instrumentVersion });
   } else {
     const [settings, bank] = await Promise.all([db.doc(`institutions/${instId}/settings/instrument`).get(), db.collection(`institutions/${instId}/instrument_items`).get()]);
     const threshold = settings.data()?.validationThreshold ?? 50; const all = bank.docs.map(d => d.data() as InstrumentItemDoc).filter(i => i.cycle === s.cycle);
     const c = all.filter(i => i.module === "cdec"); const d = all.filter(i => i.module === "dilemmas");
     instrument = { cdec:s.enableCdec ? c.length ? cdecDocToBank(c.filter(i => itemIsVisibleForStudents(i,threshold)),s.cdecVersion) : getCdecItems(s.cycle,s.cdecVersion) : null,
       dilemmas:s.enableDilemmas ? d.length ? dilemmaDocToBank(d.filter(i => itemIsVisibleForStudents(i,threshold)),s.cycle,s.dilemmaForm) : getDilemmasForSession(s.cycle,s.dilemmaForm) : [],pcde:[] };
-    info = { validationThreshold:threshold,usingDynamicBank:{cdec:!!c.length,dilemmas:!!d.length},usingFrozenSnapshot:false };
+    info = { validationThreshold:threshold,usingDynamicBank:{cdec:!!c.length,dilemmas:!!d.length},usingFrozenSnapshot:false,bankVersion:BANK_VERSION,bankHashOverall:BANK_HASHES.overall,instrumentVersion:INSTRUMENT_VERSION };
   }
   // Whitelist the public instrument, including no author or administrative metadata.
   instrument = { cdec: instrument.cdec ? { scale:instrument.cdec.scale,items:instrument.cdec.items.map(i => ({id:i.id,text:i.text})) } : null,
     dilemmas:instrument.dilemmas.map(i => ({id:i.id,title:i.title,questions:i.questions,situation23:i.situation23,situation45:i.situation45})),pcde:[] };
-  return { session:publicSession(s),instrument:withoutUndefined(instrument),info,privateSession:s,version:digest({ passwordHash:s.passwordHash,instrument:withoutUndefined(instrument) }) };
+  return { session:publicSession(s),instrument:withoutUndefined(instrument),info,privateSession:s,version:digest(withoutUndefined({ passwordHash:s.passwordHash,instrument:withoutUndefined(instrument),analysisMode:s.analysisMode })) };
 }
 export async function describeLegacy(inst: unknown, sid: unknown) {
   const { session,instrument,info } = await legacyDescription(inst,sid); return { session,instrument,info };
@@ -80,9 +85,10 @@ export async function receiveLegacy(token: unknown,input: unknown) {
     }
     if (!current.exists) throw new AppError("session","Sesión inexistente.",404);
     const currentSession = current.data() as SessionDoc;
-    if (currentSession.passwordHash !== d.privateSession.passwordHash || currentSession.instrumentSnapshotHash !== d.privateSession.instrumentSnapshotHash) throw new AppError("version","La sesión cambió durante el envío.",409);
+    if (currentSession.passwordHash !== d.privateSession.passwordHash || currentSession.instrumentSnapshotHash !== d.privateSession.instrumentSnapshotHash || currentSession.analysisMode !== d.privateSession.analysisMode) throw new AppError("version","La sesión cambió durante el envío.",409);
     permitted(currentSession,true);
-    tx.create(ref,withoutUndefined({ ...normalized,meta:{...normalized.meta,...d.info,bankVersion:BANK_VERSION,bankHashOverall:BANK_HASHES.overall,instrumentVersion:INSTRUMENT_VERSION,administeredItemIds:{cdec:d.instrument.cdec?.items.map(i => i.id) ?? [],dilemmas:d.instrument.dilemmas.map(i => i.id),pcde:[]}},requestHash,createdAt:FieldValue.serverTimestamp() }));
+    const independent = currentSession.analysisMode === "independent";
+    tx.create(ref,withoutUndefined({ ...normalized,analysisMode:independent ? "independent" : "legacy",anonId:independent ? `anon_${digest({instId:a.instId,sid:a.sid,attemptId:normalized.attemptId}).slice(0,32)}` : normalized.anonId,meta:{...normalized.meta,...d.info,administeredItemIds:{cdec:d.instrument.cdec?.items.map(i => i.id) ?? [],dilemmas:d.instrument.dilemmas.map(i => i.id),pcde:[]}},requestHash,createdAt:FieldValue.serverTimestamp() }));
     return { received:true,duplicate:false,attemptId:normalized.attemptId };
   });
 }

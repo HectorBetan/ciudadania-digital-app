@@ -60,7 +60,7 @@ function Inner() {
     } catch (err) {
       console.error(err);
       setSummary(null);
-      setNote("No se pudo cargar el avance. Revisa que el banco exista y que las reglas de Firestore estén publicadas.");
+      setNote("No se pudo consultar tu avance. Reintenta; si continúa, avisa a la administración de tu institución.");
     } finally {
       setLoading(false);
     }
@@ -120,7 +120,7 @@ function Inner() {
           ) : null}
         </div>
 
-        {note ? <p className="mt-3 text-sm text-amber-700">{note}</p> : null}
+        {note ? <p role="alert" className="mt-3 text-sm text-amber-700">{note}</p> : null}
       </Card>
 
       <Card>
@@ -130,9 +130,9 @@ function Inner() {
         </div>
         <Divider />
         {!summary && !loading ? (
-          <p className="text-sm text-slate-600">Selecciona una institución o siembra el banco para ver el avance.</p>
+          <p className="text-sm text-slate-600">Selecciona tu institución. Si no hay preguntas disponibles, solicita a la administración que prepare el instrumento.</p>
         ) : null}
-        {loading ? <p className="text-sm text-slate-600">Cargando avance...</p> : null}
+        {loading ? <p role="status" className="text-sm text-slate-600">Cargando avance…</p> : null}
         {summary ? (
           <>
             <div className="grid grid-cols-1 gap-3 text-sm md:grid-cols-4">

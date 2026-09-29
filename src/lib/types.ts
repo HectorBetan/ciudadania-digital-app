@@ -39,6 +39,8 @@ export type SessionDoc = {
   pcdeIncludeGuardian23: boolean;
   isOpen: boolean;
   allowMultiAttempts: boolean;
+  /** Nuevas sesiones: comparación de grupos, sin emparejamiento entre personas. Ausencia = comportamiento histórico. */
+  analysisMode?: "independent";
   /** Conteo esperado aproximado para seguimiento operativo agregado; no identifica estudiantes. */
   expectedParticipants?: number;
   /** Modo operativo para aplicación en sala: muestra controles de pantalla completa y registra salidas de pestaña. */
@@ -87,6 +89,7 @@ export type SubmissionDoc = {
   instId: string;
   sid: string;
   anonId: string;
+  analysisMode?: "independent" | "legacy";
   cycle: Cycle;
   mode: Mode;
   dilemmaForm: DilemmaForm;
@@ -95,7 +98,7 @@ export type SubmissionDoc = {
   // For offline queue / traceability
   clientCreatedAtISO?: string;
   clientCreatedAtMs?: number;
-  deviceId: string;
+  deviceId?: string;
   meta?: {
     appVersion?: string;
     bankVersion?: string;

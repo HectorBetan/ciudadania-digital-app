@@ -12,7 +12,7 @@ Cada fase será ejecutada de manera independiente mediante instrucciones especí
 
 ---
 La segunda aplicación, que contiene actualmente la unidad didáctica “¿Qué harías tú? Decisiones que cambian la historia”, está dentro de este mismo repositorio en:
-ciudadania-digital/
+convivencia-digital/
 
 Los documentos Word originales de las encuestas están en:
 docs/encuestas/
@@ -104,6 +104,7 @@ Características principales:
 - aplicada antes o al inicio del proceso investigativo;
 - el docente crea una sesión;
 - la sesión genera un código de acceso;
+- también muestra un QR y un enlace directo a la misma sesión;
 - el estudiante entra mediante el código;
 - no requiere cuenta del estudiante;
 - las respuestas se almacenan en Firebase/Firestore;
@@ -131,7 +132,7 @@ Características:
 - independiente de la encuesta estudiantil;
 - independiente del pretest/postest;
 - el docente crea una sesión;
-- se genera un código y, cuando sea conveniente, un enlace directo;
+- se genera un código, un enlace directo y un QR para abrir la misma sesión;
 - las familias pueden responder desde celular sin iniciar sesión;
 - las respuestas se almacenan en Firestore;
 - el docente puede consultar resultados;
@@ -159,6 +160,7 @@ Debe conservar:
 - anonimato;
 - sesiones;
 - códigos;
+- enlaces directos y QR de acceso, conservando la contraseña cuando corresponda;
 - versionado;
 - persistencia;
 - resultados;
@@ -360,6 +362,8 @@ Estos nombres son únicamente orientativos.
 Codex deberá estudiar el modelo existente antes de decidir la implementación final.
 
 No se debe reescribir una arquitectura que ya funciona si puede extenderse de manera limpia.
+
+Cada sesión debe ofrecer su código y un QR que abra el mismo enlace de participación. El QR se genera dentro de la aplicación y se puede descargar para compartirlo. Debe respetar el estado abierto/cerrado y los requisitos de acceso de cada actividad. Los tipos actualmente implementados son encuestas de estudiantes, encuestas de familias, sesiones pretest/postest y unidades didácticas; comparten la presentación de código, enlace y QR descargable.
 
 ---
 
@@ -944,16 +948,57 @@ Las decisiones estructurales deben tomarse después de inspeccionar el código r
 
 # ESTADO ACTUAL
 
-Actualización de seguimiento: 28 de septiembre de 2026. Las secciones anteriores conservan la visión general; el orden real de ejecución se ajustó mediante instrucciones específicas.
+Actualización de seguimiento: 29 de septiembre de 2026. Las secciones anteriores conservan la visión general; el orden real de ejecución se ajustó mediante instrucciones específicas.
 
 | Bloque | Estado y evidencia |
 | --- | --- |
 | Fase 1 | Auditoría realizada: `docs/platform-audit-and-migration-plan.md`. |
 | Fase 2A | Fundaciones críticas y encuesta estudiantil implementadas localmente: `docs/phase-2a-implementation-report.md`. Adelantó el alcance funcional de la Fase 3. |
 | Fase 2B | Continuación de las fundaciones UI/UX de la Fase 2, solicitada después del cierre de 2A. Navegación, paneles por roles y acceso: `docs/phase-2b-implementation-report.md`. |
-| Fase 3 | Definición, sesiones, recepción en Firestore, resultados y exportación cubiertos en 2A y conservados en 2B. La publicación en producción sigue pendiente. |
-| Fases 4–8 | Pendientes; no se ejecutan automáticamente al cerrar 2B. |
+| Fase 3 | Implementada localmente desde 2A: definición, sesiones, recepción en Firestore, resultados y exportación. Verificada junto con la encuesta de familias; incorpora QR de acceso. La publicación en producción sigue pendiente. |
+| Fase 4 | Encuesta de familias ya presente en el código: 25 preguntas, sesiones independientes, acceso público, persistencia, resultados y exportación. Revisada en esta entrega contra su Word y las pruebas locales: [informe de Fase 4 y QR](phase-4-and-session-qr-report.md). Publicación pendiente. |
+| Acceso por QR | Implementado para encuestas estudiantiles, familiares, sesiones pretest/postest nuevas y existentes y unidades didácticas. Código, enlace, QR en pantalla y descarga PNG comparten el mismo destino. |
+| Fase 5 | Banco de unidades y primera unidad integrados en Next.js, con sesiones, progreso en Firestore, recuperación, resultados y exportación independientes: [informe de Fase 5](phase-5-implementation-report.md). Validación local completada; publicación pendiente. |
+| Fase 6 | Auditoría local de Firebase, datos y privacidad realizada, con correcciones de permisos, índices, recepción versionada y exportaciones: [modelo y privacidad](data-model-and-privacy.md). Nuevas sesiones pre/post independientes; históricos preservados. Revocación de credenciales expuestas y límites metodológicos/operativos pendientes antes de producción. |
+| Fase 7 | Auditoría UX integral completada localmente: [informe UX](ux-audit-final.md). Recuperación explícita en equipos compartidos, errores con reintento, formularios/permisos comprensibles y resultados separados por actividad. |
+| Fase 8 | Pendiente. Siguiente bloque: QA, refactor y preparación para producción; entregable `docs/next-development-roadmap.md`. |
 
-La segunda aplicación real está en **`convivencia-digital/`**, según la auditoría. Las referencias iniciales a `ciudadania-digital/` no describen la ubicación presente.
+La fuente original de la unidad permanece en **`convivencia-digital/`** como referencia. La plataforma utiliza su versión integrada en `src/modules/units/decisions/v1/`, con assets en `public/units/decisions/v1/`; el recorrido ya funciona dentro de Next.js.
 
-El siguiente bloque funcional del roadmap es la encuesta de familias (Fase 4), después de revisar la entrega actual y sus decisiones pendientes. No se ha iniciado su digitalización ni la migración de la segunda aplicación.
+El seguimiento anterior todavía marcaba la encuesta familiar como pendiente, aunque su definición, rutas, servicios y pruebas ya existían. Esa diferencia quedó corregida en el informe de Fase 4 y QR. Después se integró la Fase 5, se auditó el modelo en Fase 6 y esta continuación completa la Fase 7, sin repetir la digitalización de los instrumentos.
+
+La **Fase 5** deja disponibles:
+
+1. Inventario y decisiones de migración de componentes, contenido, assets, estilos, navegación y persistencia.
+2. Catálogo versionado y rutas de banco, exploración docente y participación dentro de Next.js.
+3. «¿Qué harías tú? Decisiones que cambian la historia», con audios, transcripción, decisiones, apoyos y recursos imprimibles de las tres sesiones pedagógicas.
+4. Sesiones y progreso de intervención en Firestore, con reintentos, cierre, resultados y exportación separados de encuestas y pre/post.
+5. Código, enlace y QR de sesión, comprobados junto con permisos y recorrido en celular, tableta y escritorio.
+
+La **Fase 6** deja documentado el modelo resultante en `docs/data-model-and-privacy.md` y aporta:
+
+1. Inventario de colecciones, matriz de permisos, consultas/índices, recepción, versiones, exportaciones y almacenamiento local.
+2. Sesiones pre/post nuevas con resultados independientes: sin identificador de dispositivo ni enlace automático entre mediciones. Los registros históricos se conservan y se excluyen las respuestas nuevas del pareado.
+3. Grants y tokens validados en servidor; metadata de recepción tomada del snapshot aplicado y exportaciones de respuestas con campos explícitos.
+4. Índices faltantes declarados y verificación local ampliada de aislamiento, recuperación, idempotencia y QR.
+5. `.env.example` saneado y comprobación local de secretos. **La clave privada expuesta en el historial debe revocarse y el secreto de participación reemplazarse en los entornos donde se usaron. Esa acción externa sigue pendiente.**
+
+Verificación de Fase 6: 76 pruebas unitarias, 25 de reglas/persistencia y 27 de navegador aprobadas; comprobación de secretos, TypeScript y build correctos. Lint sin errores, con 16 advertencias existentes. La evidencia y sus límites se detallan en el informe.
+
+La auditoría no da por resueltos H09 (analítica histórica con banco base actual), la decisión definitiva sobre vinculación longitudinal, retención de datos, límites distribuidos o despliegue de índices reales. El informe detalla estas condiciones antes de publicación.
+
+La **Fase 7** deja documentada la auditoría UX en `docs/ux-audit-final.md` y aporta:
+
+1. Recuperación explícita antes de mostrar respuestas guardadas y limpieza local confirmada para encuestas, pre/post y unidades. Lo recibido en el servidor se conserva.
+2. Distinción entre carga, lista vacía y error con reintento; consulta de resultados sin conservar los de otra sesión al fallar.
+3. Entrada con teclado, etiquetas asociadas, selección anunciada y navegación estrecha; formularios de permisos comprensibles y registros inválidos sin romper la pantalla.
+4. Accesos a resultados de cada actividad y aviso del límite de analítica histórica antes de interpretar dashboard/informes. H09 sigue pendiente.
+5. Verificación ampliada por roles y tamaños, con 35 casos distintos de navegador aprobados (34 en la suite integral y 1 comprobación posterior de formularios/permisos). El informe registra el resto de comprobaciones y sus límites.
+
+Verificación de Fase 7: 76 pruebas unitarias, 25 de reglas/persistencia y 35 casos distintos de navegador aprobados. Comprobación de secretos, TypeScript y build correctos; lint sin errores y con las mismas 16 advertencias existentes.
+
+**Recordatorio para Codex en el otro PC:** el usuario pidió el 29 de septiembre de 2026 aplazar lo de Firebase y `PARTICIPATION_SECRET` mientras continúa el trabajo local. La nota persistente está en [AGENTS.md](../AGENTS.md). Al retomar, recordar brevemente la revocación/sustitución pendiente antes de publicar; no bloquear el roadmap local ni marcarla como resuelta sin evidencia. La otra copia del repositorio debe incorporar estos archivos para disponer del recordatorio.
+
+El siguiente bloque es la **Fase 8 — QA, refactor y preparación para producción**, con entregable adicional `docs/next-development-roadmap.md`. Debe partir de los pendientes de Firebase/datos, límites metodológicos, consultas históricas, advertencias de hooks y pruebas de accesibilidad/rendimiento documentados en los informes. No se ejecuta automáticamente en esta entrega.
+
+Los requisitos de configuración, despliegue coordinado y decisiones metodológicas pendientes del informe 2A siguen vigentes. La validación de esta entrega utiliza emuladores locales; la plataforma todavía requiere publicación coordinada en producción.
