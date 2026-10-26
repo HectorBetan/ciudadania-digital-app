@@ -14,7 +14,7 @@ import { buildResearchSummary, researchDilemmaRows, researchIntegrationRows } fr
 import { collection, getDocs, limit, onSnapshot, orderBy, query } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
-type Session = { instId: string; sid: string; code: string; label: string; phase: "pretest" | "postest"; isOpen: boolean; instrumentVersion: string; instrumentHash: string; reviewStatus?: string; responseCount: number; createdAt?: string };
+type Session = { instId: string; sid: string; code: string; label: string; phase: "pretest" | "postest"; isOpen: boolean; instrumentVersion: string; instrumentHash: string; responseCount: number; createdAt?: string };
 const adminApi = async <T,>(action: string, data: unknown) => api<T>("/api/research", { action, data }, await auth.currentUser?.getIdToken());
 
 export default function ResearchAdminPage() { return <AuthGate requireRoles={["teacher", "superadmin"]}><ResearchAdmin /></AuthGate>; }
@@ -127,7 +127,7 @@ function ResearchAdmin() {
   const worklist = selected && definition ? researchDilemmaRows(definition, responses, codings, new Set(exclusions.filter(row => row.excluded).map(row => String(row.attemptId)))) : [];
 
   return <main className="space-y-5">
-    <Card className="space-y-3"><H1>Pretest y postest de investigación</H1><p className="text-sm text-slate-700">Instrumento consolidado de quinto grado. Cada sesión guarda su versión exacta. El postest se crea cerrado y requiere activación docente.</p><p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">La versión recibida continúa pendiente de aprobación técnico-pedagógica interna de los dos investigadores. La plataforma no declara validación externa ni la usa como bloqueo automático.</p>
+    <Card className="space-y-3"><H1>Pretest y postest de investigación</H1><p className="text-sm text-slate-700">Instrumento consolidado de quinto grado. Cada sesión guarda su versión exacta. El postest se crea cerrado y requiere activación docente.</p>
       <div><Label htmlFor="research-inst">Institución</Label><select id="research-inst" className="min-h-11 w-full rounded-xl border border-slate-300 bg-white p-2" value={instId} onChange={e => setInstId(e.target.value)}>{institutions.map(id => <option key={id}>{id}</option>)}</select></div>
       {message ? <p role="status" className="rounded-xl bg-blue-50 p-3 text-sm">{message}</p> : null}
     </Card>

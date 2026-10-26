@@ -40,7 +40,7 @@ export async function createResearchSession(actor: Actor, input: unknown) {
     const codeRef = db.doc(`access_codes/${code}`);
     const vref = db.doc(versionPath(researchVersion));
     const isOpen = phase === "pretest";
-    const session = { instId, sid, code, label, phase, grade: 5, site, modality, isOpen, instrumentVersion: researchVersion, instrumentHash: contentHash, reviewStatus: researchInstrument.meta.status, responseCount: 0 };
+    const session = { instId, sid, code, label, phase, grade: 5, site, modality, isOpen, instrumentVersion: researchVersion, instrumentHash: contentHash, responseCount: 0 };
     const saved = await db.runTransaction(async tx => {
       const [institution, existingCode, existingVersion] = await Promise.all([tx.get(db.doc(`institutions/${instId}`)), tx.get(codeRef), tx.get(vref)]);
       if (!institution.exists) throw new AppError("session", "La institución no existe.", 404);

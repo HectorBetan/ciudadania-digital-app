@@ -10,7 +10,7 @@
 | Requisitos recibidos para la continuación | [Instrucciones](instrucciones/Instrucciones.md) |
 | Datos, permisos, privacidad y credenciales pendientes | [Modelo y privacidad](data-model-and-privacy.md) |
 
-El instrumento aplicado por el flujo nuevo se toma del JSON de `instrucciones`. Los bancos, formularios y análisis de las fases anteriores no sustituyen ese contenido. La aprobación académica interna y la publicación del flujo nuevo siguen pendientes; la verificación documentada es local.
+El instrumento aplicado por el flujo nuevo se toma del JSON de `instrucciones`. Los bancos, formularios y análisis de las fases anteriores no sustituyen ese contenido. La matriz de revisión académica se lleva fuera de la app y no bloquea sesiones. El flujo completo se verificó con emuladores; las comprobaciones de producción y la publicación manual de reglas constan en la guía operativa.
 
 ## Informes de implementación y auditoría
 
