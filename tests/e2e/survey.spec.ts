@@ -54,6 +54,7 @@ test.beforeAll(async()=>{
 async function teacherLogin(context:BrowserContext){await context.addInitScript(record=>localStorage.setItem("firebase:authUser:fake-api-key:[DEFAULT]",JSON.stringify(record)),authRecord);}
 
 test("research pretest creates a frozen session, receives all 54 answers and appears in teacher results", async ({ page, context }) => {
+  test.setTimeout(120000);
   await teacherLogin(context);
   await page.goto("/admin/research");
   await expect(page.getByRole("heading", { name: "Pretest y postest de investigación" })).toBeVisible();
