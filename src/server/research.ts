@@ -40,7 +40,7 @@ export async function createResearchSession(actor: Actor, input: unknown) {
     const codeRef = db.doc(`access_codes/${code}`);
     const vref = db.doc(versionPath(researchVersion));
     const isOpen = phase === "pretest";
-    const session = { instId, sid, code, label, phase, grade: 5, site, modality, isOpen, instrumentVersion: researchVersion, instrumentHash: contentHash, responseCount: 0 };
+    const session = { instId, sid, code, label, phase, grade: 5, site, modality, isOpen, codePolicy: "session", instrumentVersion: researchVersion, instrumentHash: contentHash, responseCount: 0 };
     const saved = await db.runTransaction(async tx => {
       const [institution, existingCode, existingVersion] = await Promise.all([tx.get(db.doc(`institutions/${instId}`)), tx.get(codeRef), tx.get(vref)]);
       if (!institution.exists) throw new AppError("session", "La institución no existe.", 404);
@@ -59,12 +59,15 @@ export async function createResearchSession(actor: Actor, input: unknown) {
 }
 
 export async function generateResearchCodes(actor: Actor, input: unknown) {
-  const b = record(input); keys(b, ["instId", "quantity"]);
+  const b = record(input); keys(b, ["instId", "sid", "quantity"]);
   const instId = authorize(actor, b.instId);
+  const sid = documentId(b.sid);
   const quantity = b.quantity;
   if (!Number.isInteger(quantity) || (quantity as number) < 1 || (quantity as number) > 100) throw new AppError("validation", "Genera entre 1 y 100 códigos por lote.");
   const db = adminDb();
-  if (!(await db.doc(`institutions/${instId}`).get()).exists) throw new AppError("session", "La institución no existe.", 404);
+  const session = (await db.doc(sessionPath(instId, sid)).get()).data();
+  if (!session) throw new AppError("session", "La sesión no existe.", 404);
+  const phase = phaseValue(session.phase);
   const codes: string[] = [];
   for (let i = 0; i < (quantity as number); i++) {
     let made = false;
@@ -73,7 +76,7 @@ export async function generateResearchCodes(actor: Actor, input: unknown) {
       const ref = db.doc(`institutions/${instId}/research_codes/${code}`);
       made = await db.runTransaction(async tx => {
         if ((await tx.get(ref)).exists) return false;
-        tx.create(ref, { code, createdAt: FieldValue.serverTimestamp(), createdBy: actor.email, status: "issued" });
+        tx.create(ref, { code, sessionId: sid, phase, createdAt: FieldValue.serverTimestamp(), createdBy: actor.email, status: "issued" });
         return true;
       });
       if (made) codes.push(code);
@@ -84,15 +87,25 @@ export async function generateResearchCodes(actor: Actor, input: unknown) {
 }
 
 export async function listResearchCodes(actor: Actor, input: unknown) {
-  const b = record(input); keys(b, ["instId", "cursor"]);
+  const b = record(input); keys(b, ["instId", "sid", "cursor"]);
   const instId = authorize(actor, b.instId);
+  const sid = documentId(b.sid);
+  const session = (await adminDb().doc(sessionPath(instId, sid)).get()).data();
+  if (!session) throw new AppError("session", "La sesión no existe.", 404);
   let query = adminDb().collection(`institutions/${instId}/research_codes`).orderBy("__name__").limit(250);
   if (b.cursor) query = query.startAfter(documentId(b.cursor));
   const page = await query.get();
   return {
-    codes: page.docs.map(doc => ({ code: doc.id, createdAt: dateISO(doc.data().createdAt) })),
+    codes: page.docs.filter(doc => codeBelongsToSession(doc.data(), session, sid)).map(doc => ({ code: doc.id, createdAt: dateISO(doc.data().createdAt) })),
     nextCursor: page.size === 250 ? page.docs[page.size - 1].id : null
   };
+}
+
+function codeBelongsToSession(code: Record<string, any> | undefined, session: Record<string, any>, sid: string): boolean {
+  if (!code || code.status !== "issued") return false;
+  if (code.sessionId === sid && code.phase === session.phase) return true;
+  // Previously issued unscoped codes remain usable only in pretest sessions created before this policy.
+  return !session.codePolicy && session.phase === "pretest" && !code.sessionId && !code.phase;
 }
 
 export async function listResearchSessions(actor: Actor, input: unknown) {
@@ -146,8 +159,9 @@ export async function checkResearchCode(token: unknown, input: unknown) {
     db.doc(`institutions/${admission.instId}/research_codes/${participantCode}`).get(),
     db.doc(`institutions/${admission.instId}/research_claims/${phase}_${participantCode}`).get()
   ]);
-  if (!codeSnap.exists || codeSnap.data()?.status !== "issued") throw new AppError("authorization", "Ese código no fue emitido para esta institución. Consulta al docente.", 403);
   const claim = claimSnap.data();
+  const existingAttempt = claim && claim.sessionId === admission.sid && claim.attemptId === pendingAttemptId;
+  if (!codeBelongsToSession(codeSnap.data(), session, admission.sid) && !existingAttempt) throw new AppError("authorization", "Ese código no fue emitido para esta sesión. Consulta al docente.", 403);
   if (claim && (claim.sessionId !== admission.sid || claim.attemptId !== pendingAttemptId)) throw new AppError("conflict", "Este código ya tiene una respuesta registrada para esta fase. Consulta al docente.", 409);
   if (!session.isOpen && !pendingAttemptId) throw new AppError("closed", "La sesión está cerrada. Consulta al docente.", 409);
   return { valid: true };
@@ -202,11 +216,11 @@ export async function receiveResearch(token: unknown, input: unknown) {
     const responseRef = ref.collection("responses").doc(normalized.attemptId);
     recovery = { path: responseRef.path, requestHash, attemptId: normalized.attemptId };
     const [code, claim, prior] = await Promise.all([tx.get(codeRef), tx.get(claimRef), tx.get(responseRef)]);
-    if (!code.exists || code.data()?.status !== "issued") throw new AppError("authorization", "Ese código de investigación no está disponible. Consulta al docente.", 403);
     if (prior.exists) {
       if (prior.data()?.requestHash !== requestHash) throw new AppError("conflict", "El intento ya existe con otro contenido.", 409);
       return { received: true, duplicate: true, attemptId: normalized.attemptId };
     }
+    if (!codeBelongsToSession(code.data(), session, admission.sid)) throw new AppError("authorization", "Ese código de investigación no está disponible para esta sesión. Consulta al docente.", 403);
     if (claim.exists) throw new AppError("conflict", "Este código ya tiene una respuesta registrada para esta fase. Consulta al docente.", 409);
     if (!session.isOpen) throw new AppError("closed", "La sesión está cerrada. La respuesta no fue recibida.", 409);
     tx.create(responseRef, { ...normalized, submissionId: normalized.attemptId, institutionId: admission.instId, sessionId: admission.sid, phase: session.phase, instrumentVersion: session.instrumentVersion, instrumentHash: session.instrumentHash, applicationContext: { site: session.site, modality: session.modality, grade: session.grade }, responseCount: 54, missingCount: 0, status: "complete", requestHash, serverSubmittedAt: FieldValue.serverTimestamp() });

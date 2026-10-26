@@ -1,6 +1,6 @@
 # Fase 6 — Modelo de datos, Firebase y privacidad
 
-> **Actualización del 25 de octubre de 2026:** este informe describe el modelo anterior de Fase 6. El nuevo flujo de investigación usa códigos seudónimos estables para parear pretest y postest y colecciones `research_*` separadas, según la [guía operativa vigente](research-prepost-operations.md). Las sesiones previas con `analysisMode: independent` y sus resultados no se convierten ni se emparejan retroactivamente. La revocación de credenciales de la sección 9 sigue pendiente.
+> **Actualización del 26 de octubre de 2026:** este informe describe el modelo anterior de Fase 6. El flujo de investigación vigente usa códigos aleatorios por sesión y compara resultados agregados sin parear estudiantes, según la [guía operativa vigente](research-prepost-operations.md). Las respuestas anteriores no se convierten ni se reescriben retroactivamente. La revocación de credenciales de la sección 9 sigue pendiente.
 
 Fecha de revisión: 28 de septiembre de 2026.
 

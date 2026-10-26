@@ -18,26 +18,18 @@ export function buildResearchSummary(definition: ResearchInstrument, responses: 
   const complete = responses.filter(response => response.status === "complete");
   const pre = complete.filter(response => response.phase === "pretest");
   const post = complete.filter(response => response.phase === "postest");
-  const postByCode = new Map(post.map(response => [response.participantCode, response]));
-  const pairs = pre.flatMap(response => { const match = postByCode.get(response.participantCode); return match ? [{ pre: response, post: match }] : []; });
+  const groupDifference = (preMean: number | null, postMean: number | null) => preMean === null || postMean === null ? null : postMean - preMean;
   const dimensions = definition.research.dimensions.map(dimension => {
     const itemIds = definition.likert.items.filter(item => item.dimensionId === dimension.id).map(item => item.id);
     const minimum = (definition.likert.scoring.minValidItemsByDimension as Record<string, number>)[dimension.id] ?? 1;
     const measures = (list: ResearchResponse[]) => list.map(response => likertMeasurement(response, itemIds, minimum));
     const preMeasures = measures(pre), postMeasures = measures(post);
     const mean = (list: Measurement[]) => average(list.flatMap(row => row.mean === null ? [] : [row.mean]));
-    const pairedScores = pairs.flatMap(pair => {
-      const a = likertMeasurement(pair.pre, itemIds, minimum).mean;
-      const b = likertMeasurement(pair.post, itemIds, minimum).mean;
-      return a === null || b === null ? [] : [{ pre: a, post: b }];
-    });
-    const pairedMeanChange = average(pairedScores.map(pair => pair.post - pair.pre));
-    const pairedBaselineMean = average(pairedScores.map(pair => pair.pre));
+    const preMean = mean(preMeasures), postMean = mean(postMeasures);
     return { id: dimension.id, name: dimension.name, variableId: dimension.variableId, itemCount: itemIds.length, minimum,
-      preMean: mean(preMeasures), postMean: mean(postMeasures), preValidParticipants: preMeasures.filter(row => row.mean !== null).length, postValidParticipants: postMeasures.filter(row => row.mean !== null).length,
+      preMean, postMean, groupMeanDifference: groupDifference(preMean, postMean), preValidParticipants: preMeasures.filter(row => row.mean !== null).length, postValidParticipants: postMeasures.filter(row => row.mean !== null).length,
       notApplicablePre: preMeasures.reduce((sum, row) => sum + row.notApplicable, 0), notApplicablePost: postMeasures.reduce((sum, row) => sum + row.notApplicable, 0),
-      missingPre: preMeasures.reduce((sum, row) => sum + row.missing, 0), missingPost: postMeasures.reduce((sum, row) => sum + row.missing, 0), pairedCount: pairedScores.length, pairedMeanChange,
-      pairedBaselineMean, pairedRelativeChangePercent: pairedMeanChange !== null && pairedBaselineMean !== null && pairedBaselineMean > 0 ? pairedMeanChange / pairedBaselineMean * 100 : null };
+      missingPre: preMeasures.reduce((sum, row) => sum + row.missing, 0), missingPost: postMeasures.reduce((sum, row) => sum + row.missing, 0) };
   });
   const rubric = definition.rubric.criteria.map(criterion => {
     const minimum = definition.rubric.scoring.minimumValidCasesPerDimension;
@@ -47,13 +39,10 @@ export function buildResearchSummary(definition: ResearchInstrument, responses: 
     const postValues = post.flatMap(response => valuesFor(response));
     const preMeans = pre.flatMap(response => { const value = scoreFor(response); return value === null ? [] : [value]; });
     const postMeans = post.flatMap(response => { const value = scoreFor(response); return value === null ? [] : [value]; });
-    const pairedScores = pairs.flatMap(pair => { const a = scoreFor(pair.pre), b = scoreFor(pair.post); return a === null || b === null ? [] : [{ pre: a, post: b }]; });
-    const pairedMeanChange = average(pairedScores.map(pair => pair.post - pair.pre));
-    const pairedBaselineMean = average(pairedScores.map(pair => pair.pre));
+    const preMean = average(preMeans), postMean = average(postMeans);
     return { id: criterion.dimensionId, name: definition.research.dimensions.find(d => d.id === criterion.dimensionId)?.name ?? criterion.dimensionId,
-      minimum, preMean: average(preMeans), postMean: average(postMeans), preCodedCases: preValues.length, postCodedCases: postValues.length,
-      preValidParticipants: preMeans.length, postValidParticipants: postMeans.length, pairedCount: pairedScores.length, pairedMeanChange,
-      pairedBaselineMean, pairedRelativeChangePercent: pairedMeanChange !== null && pairedBaselineMean !== null && pairedBaselineMean > 0 ? pairedMeanChange / pairedBaselineMean * 100 : null };
+      minimum, preMean, postMean, groupMeanDifference: groupDifference(preMean, postMean), preCodedCases: preValues.length, postCodedCases: postValues.length,
+      preValidParticipants: preMeans.length, postValidParticipants: postMeans.length };
   });
   const items = definition.likert.items.map(item => {
     const counts = (list: ResearchResponse[]) => {
@@ -62,23 +51,18 @@ export function buildResearchSummary(definition: ResearchInstrument, responses: 
       return { n0: valid.filter(value => value === 0).length, n1: valid.filter(value => value === 1).length, n2: valid.filter(value => value === 2).length, n3: valid.filter(value => value === 3).length,
         valid: valid.length, notApplicable: answers.filter(value => value === null).length, missing: answers.filter(value => value === undefined).length, mean: average(valid) };
     };
-    return { id: item.id, text: item.text, variableId: item.variableId, dimensionId: item.dimensionId, indicatorIds: item.indicatorIds.join("|"), pre: counts(pre), post: counts(post) };
+    const preCounts = counts(pre), postCounts = counts(post);
+    return { id: item.id, text: item.text, variableId: item.variableId, dimensionId: item.dimensionId, indicatorIds: item.indicatorIds.join("|"), pre: preCounts, post: postCounts, groupMeanDifference: groupDifference(preCounts.mean, postCounts.mean) };
   });
   const indicators = definition.research.indicators.map(indicator => {
     const ids = definition.likert.items.filter(item => item.indicatorIds.includes(indicator.id)).map(item => item.id);
     const values = (list: ResearchResponse[]) => list.flatMap(response => { const measurement = likertMeasurement(response, ids, 1); return measurement.mean === null ? [] : [measurement.mean]; });
     const preValues = values(pre), postValues = values(post);
+    const preMean = average(preValues), postMean = average(postValues);
     return { id: indicator.id, description: indicator.description, variableId: indicator.variableId, dimensionId: indicator.dimensionId, itemCount: ids.length,
-      preMean: average(preValues), postMean: average(postValues), preValidParticipants: preValues.length, postValidParticipants: postValues.length };
+      preMean, postMean, groupMeanDifference: groupDifference(preMean, postMean), preValidParticipants: preValues.length, postValidParticipants: postValues.length };
   });
-  const pairedRows = pairs.map(pair => ({ participantCode: pair.pre.participantCode, preAttemptId: pair.pre.attemptId, postAttemptId: pair.post.attemptId,
-    ...Object.fromEntries(definition.research.dimensions.flatMap(dimension => {
-      const ids = definition.likert.items.filter(item => item.dimensionId === dimension.id).map(item => item.id);
-      const minimum = (definition.likert.scoring.minValidItemsByDimension as Record<string, number>)[dimension.id] ?? 1;
-      const preScore = likertMeasurement(pair.pre, ids, minimum).mean, postScore = likertMeasurement(pair.post, ids, minimum).mean;
-      return [[`${dimension.id}_pre`, preScore], [`${dimension.id}_post`, postScore], [`${dimension.id}_change`, preScore === null || postScore === null ? null : postScore - preScore]];
-    })) }));
-  return { preCount: pre.length, postCount: post.length, pairedParticipants: pairs.length, preOnly: pre.length - pairs.length, postOnly: post.length - pairs.length, dimensions, rubric, items, indicators, pairedRows };
+  return { preCount: pre.length, postCount: post.length, dimensions, rubric, items, indicators };
 }
 
 export function researchIntegrationRows(summary: ReturnType<typeof buildResearchSummary>) {
@@ -88,12 +72,10 @@ export function researchIntegrationRows(summary: ReturnType<typeof buildResearch
       variable_id: dimension.variableId, dimension_id: dimension.id, dimension: dimension.name,
       likert_pre_mean_0_3: dimension.preMean, likert_pre_n: dimension.preValidParticipants,
       likert_post_mean_0_3: dimension.postMean, likert_post_n: dimension.postValidParticipants,
-      likert_paired_change: dimension.pairedMeanChange, likert_paired_n: dimension.pairedCount,
-      likert_paired_baseline: dimension.pairedBaselineMean, likert_paired_relative_change_percent: dimension.pairedRelativeChangePercent,
+      likert_group_mean_difference: dimension.groupMeanDifference,
       rubric_pre_mean_0_2: rubric?.preMean ?? null, rubric_pre_n: rubric?.preValidParticipants ?? null,
       rubric_post_mean_0_2: rubric?.postMean ?? null, rubric_post_n: rubric?.postValidParticipants ?? null,
-      rubric_paired_change: rubric?.pairedMeanChange ?? null, rubric_paired_n: rubric?.pairedCount ?? null,
-      rubric_paired_baseline: rubric?.pairedBaselineMean ?? null, rubric_paired_relative_change_percent: rubric?.pairedRelativeChangePercent ?? null,
+      rubric_group_mean_difference: rubric?.groupMeanDifference ?? null,
       anonymized_excerpt_reviewed: "", unit_evidence_reviewed: "", researcher_observation: "",
       relationship_between_sources: "", contextual_interpretation: "", methodological_limitations: ""
     };

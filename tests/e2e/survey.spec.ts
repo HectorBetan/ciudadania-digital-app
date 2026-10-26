@@ -55,19 +55,19 @@ async function teacherLogin(context:BrowserContext){await context.addInitScript(
 
 test("research pretest creates a frozen session, receives all 54 answers and appears in teacher results", async ({ page, context }) => {
   await teacherLogin(context);
-  const generated = await page.request.post("/api/research", { headers: { authorization: `Bearer ${token}` }, data: { action: "codes", data: { instId: "E2E", quantity: 1 } } });
-  expect(generated.ok()).toBe(true);
-  const participantCode = (await generated.json()).codes[0] as string;
   await page.goto("/admin/research");
   await expect(page.getByRole("heading", { name: "Pretest y postest de investigación" })).toBeVisible();
-  await page.getByRole("button", { name: "Consultar códigos ya emitidos" }).click();
-  await expect(page.getByRole("button", { name: "Descargar todos los códigos emitidos" })).toBeVisible();
   await page.getByLabel("Grupo o nombre de sesión").fill("Pretest de navegador");
   await page.getByRole("button", { name: "Crear sesión versionada" }).click();
   await expect(page.getByText("Pretest creado. Código:", { exact: false })).toBeVisible();
   const listed = await page.request.post("/api/research", { headers: { authorization: `Bearer ${token}` }, data: { action: "list", data: { instId: "E2E" } } });
   const session = (await listed.json()).sessions.find((row: {label: string}) => row.label === "Pretest de navegador");
   expect(session.instrumentHash).toMatch(/^[a-f0-9]{64}$/);
+  const generated = await page.request.post("/api/research", { headers: { authorization: `Bearer ${token}` }, data: { action: "codes", data: { instId: "E2E", sid: session.sid, quantity: 1 } } });
+  expect(generated.ok()).toBe(true);
+  const participantCode = (await generated.json()).codes[0] as string;
+  await page.getByRole("button", { name: "Consultar códigos de esta sesión" }).click();
+  await expect(page.getByRole("button", { name: "Descargar códigos de esta sesión" })).toBeVisible();
   const teacherPage = await context.newPage();
   await teacherPage.goto("/admin/research");
   await expect(teacherPage.getByText("0 recibidos")).toBeVisible();
@@ -152,8 +152,8 @@ test("research pretest creates a frozen session, receives all 54 answers and app
   await expect(page.getByText("Codificación guardada con codificador", { exact: false })).toBeVisible();
   await expect(page.getByText("5 casos encontrados · 5 pendientes · 0 codificados.")).toBeVisible();
   await page.getByRole("button", { name: "Cargar análisis verificado" }).click();
-  await expect(page.getByText("Pretest: 1")).toBeVisible();
-  await expect(page.getByText("Postest: 0")).toBeVisible();
+  await expect(page.getByText("Respuestas pretest: 1")).toBeVisible();
+  await expect(page.getByText("Respuestas postest: 0")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Comparación visual por dimensión" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Exportar matriz de integración CSV" })).toBeVisible();
   await page.getByLabel("Envío", { exact: true }).selectOption(rows[0].attemptId);

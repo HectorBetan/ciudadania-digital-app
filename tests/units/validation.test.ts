@@ -22,8 +22,8 @@ describe("unit migration and progress boundaries", () => {
       "sessionThree.ts": "b52bfc33bb1701e68ad706d6b6dc64440c952037660aff2284313fd4f9ca59f9"
     };
     for (const [file, expected] of Object.entries(sourceTextHashes)) {
-      const bytes = readFileSync(`src/modules/units/decisions/v1/data/${file}`);
-      expect(createHash("sha256").update(bytes).digest("hex")).toBe(expected);
+      const text = readFileSync(`src/modules/units/decisions/v1/data/${file}`, "utf8").replace(/\r\n/g, "\n");
+      expect(createHash("sha256").update(text).digest("hex")).toBe(expected);
     }
   });
   it("scopes every migrated CSS rule to the educational experience", () => {

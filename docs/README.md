@@ -12,6 +12,8 @@
 
 El instrumento aplicado por el flujo nuevo se toma del JSON de `instrucciones`. Los bancos, formularios y análisis de las fases anteriores no sustituyen ese contenido. La matriz de revisión académica se lleva fuera de la app y no bloquea sesiones. El flujo completo se verificó con emuladores; las comprobaciones de producción y la publicación manual de reglas constan en la guía operativa.
 
+La decisión posterior del 26 de octubre de 2026 sustituyó el pareado individual descrito en los documentos recibidos por comparación de medias de grupo con códigos distintos por sesión. El JSON del instrumento aplicado permanece intacto para conservar la huella de las versiones; consultar la guía operativa para el protocolo vigente.
+
 ## Informes de implementación y auditoría
 
 Estos archivos conservan decisiones y resultados de sus fechas. Algunas descripciones de pantallas pre/post y revisión experta son históricas; para operar el instrumento nuevo usar la guía vigente anterior.

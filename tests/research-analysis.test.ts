@@ -3,7 +3,7 @@ import { buildResearchSummary, researchDilemmaRows, researchIntegrationRows, typ
 import { researchInstrument } from "@/lib/researchInstrument";
 
 describe("research analysis denominators", () => {
-  it("uses valid 0–3 values, excludes not applicable and pairs only equal codes", () => {
+  it("compares group means without linking submissions even if historical codes match", () => {
     const ids = researchInstrument.likert.items.filter(item => item.dimensionId === "CD_PRIV").map(item => item.id);
     const base = (phase: "pretest" | "postest", participantCode: string, attemptId: string): ResearchResponse => ({ phase, participantCode, attemptId, status: "complete", likert: Object.fromEntries(researchInstrument.likert.items.map(item => [item.id, 1])), dilemmas: {} });
     const pre = base("pretest", "AAAAAAAA", "att_a"); const post = base("postest", "AAAAAAAA", "att_b"); const unmatched = base("postest", "BBBBBBBB", "att_c");
@@ -13,17 +13,17 @@ describe("research analysis denominators", () => {
     researchInstrument.likert.items.filter(item => item.dimensionId === otherDimension.id).forEach(item => { post.likert[item.id] = 2; });
     const summary = buildResearchSummary(researchInstrument, [pre, post, unmatched], []);
     const privacy = summary.dimensions.find(row => row.id === "CD_PRIV")!;
-    expect(summary.pairedParticipants).toBe(1);
-    expect(summary.postOnly).toBe(1);
+    expect(summary.preCount).toBe(1);
+    expect(summary.postCount).toBe(2);
+    expect(summary).not.toHaveProperty("pairedParticipants");
     expect(privacy.notApplicablePre).toBe(2);
     expect(privacy.preMean).toBeNull();
-    expect(privacy.pairedCount).toBe(0);
-    expect(summary.dimensions.find(row => row.id === otherDimension.id)?.pairedRelativeChangePercent).toBe(100);
+    expect(privacy.groupMeanDifference).toBeNull();
+    expect(summary.dimensions.find(row => row.id === otherDimension.id)?.groupMeanDifference).toBe(0.5);
     expect(summary.rubric.every(row => row.preMean === null && row.postMean === null)).toBe(true);
     expect(summary.items).toHaveLength(36);
     expect(summary.indicators).toHaveLength(27);
-    expect(summary.pairedRows).toHaveLength(1);
-    expect(summary.pairedRows[0].CD_PRIV_change).toBeNull();
+    expect(summary).not.toHaveProperty("pairedRows");
   });
   it("requires enough coded dilemmas and keeps rubric 0–2 separate from Likert", () => {
     const make = (phase: "pretest" | "postest", attemptId: string): ResearchResponse => ({ phase, participantCode: "CCCCCCCC", attemptId, status: "complete", likert: Object.fromEntries(researchInstrument.likert.items.map(item => [item.id, 3])), dilemmas: {} });
@@ -39,17 +39,16 @@ describe("research analysis denominators", () => {
     const damage = full.rubric.find(row => row.id === "REC_DANO")!;
     expect(damage.preMean).toBe(0);
     expect(damage.postMean).toBe(2);
-    expect(damage.pairedMeanChange).toBe(2);
-    expect(damage.pairedRelativeChangePercent).toBeNull();
+    expect(damage.groupMeanDifference).toBe(2);
     expect(full.dimensions.find(row => row.id === "REC_DANO")?.preMean).toBe(3);
-    expect(full.pairedRows[0].REC_DANO_change).toBe(0);
-    expect(full.dimensions.find(row => row.id === "REC_DANO")?.pairedRelativeChangePercent).toBe(0);
+    expect(full.dimensions.find(row => row.id === "REC_DANO")?.groupMeanDifference).toBe(0);
     const matrix = researchIntegrationRows(full);
     expect(matrix).toHaveLength(11);
     expect(matrix.find(row => row.dimension_id === "REC_DANO")).toMatchObject({
-      likert_pre_mean_0_3: 3, rubric_pre_mean_0_2: 0, rubric_post_mean_0_2: 2,
+      likert_pre_mean_0_3: 3, rubric_pre_mean_0_2: 0, rubric_post_mean_0_2: 2, rubric_group_mean_difference: 2,
       anonymized_excerpt_reviewed: "", unit_evidence_reviewed: "", contextual_interpretation: ""
     });
+    expect(matrix[0]).not.toHaveProperty("likert_paired_change");
   });
   it("exports each open case with its original question IDs and a coding work status", () => {
     const dilemma = researchInstrument.dilemmas.items.find(item => item.form === "pretest")!;

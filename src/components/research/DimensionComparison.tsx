@@ -23,7 +23,7 @@ export function DimensionComparison({ rows }: { rows: Dimension[] }) {
         <figcaption className="font-semibold">{row.name} <span className="text-xs font-normal text-slate-600">({row.variableId})</span></figcaption>
         <MeanBar label="Pretest" mean={row.preMean} count={row.preValidParticipants} color="bg-sky-700" />
         <MeanBar label="Postest" mean={row.postMean} count={row.postValidParticipants} color="bg-teal-700" />
-        <p className="text-xs text-slate-600">Cambio pareado: {row.pairedMeanChange === null ? "Aún no disponible" : `${row.pairedMeanChange > 0 ? "+" : ""}${row.pairedMeanChange.toFixed(2)} · n=${row.pairedCount}`}. Relativo a la media inicial de esos pares: {row.pairedRelativeChangePercent === null ? "No calculable" : `${row.pairedRelativeChangePercent.toFixed(1)} %`}.</p>
+        <p className="text-xs text-slate-600">Diferencia de medias grupales: {row.groupMeanDifference === null ? "Aún no disponible" : `${row.groupMeanDifference > 0 ? "+" : ""}${row.groupMeanDifference.toFixed(2)}`}. Los grupos pueden tener distinta composición.</p>
       </figure>)}
     </div>
   </Card>;

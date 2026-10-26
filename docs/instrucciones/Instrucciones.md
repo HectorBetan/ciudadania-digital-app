@@ -1,5 +1,7 @@
 ## Instrumento multimodal de investigación — Pretest, postest, análisis de tesis y plataforma de unidades didácticas OVA
 
+> **Actualización metodológica del 26 de octubre de 2026:** esta instrucción recibida planteaba códigos estables y comparación individual pareada. Posteriormente, los investigadores decidieron comparar solo resultados agregados de grupo, con códigos aleatorios diferentes para cada sesión y sin vincular pretest y postest por estudiante. La implementación y guía vigentes están en [`../research-prepost-operations.md`](../research-prepost-operations.md). Se conservan los requisitos originales siguientes como antecedente; los apartados de código estable, pareado y exportación de pares han sido sustituidos por esa decisión. La matriz académica externa debe registrar el cambio.
+
 
 
 Actúa como **arquitecto senior de software, desarrollador full-stack, especialista en Firebase/Firestore, UI/UX educativo y sistemas de investigación con métodos mixtos**.

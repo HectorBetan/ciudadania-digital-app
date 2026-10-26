@@ -2,6 +2,7 @@ import { beforeAll, afterAll, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { initializeTestEnvironment, assertFails, assertSucceeds, type RulesTestEnvironment } from "@firebase/rules-unit-testing";
 import { doc, getDoc, setDoc } from "firebase/firestore";
+import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "@/server/firebaseAdmin";
 import type { Actor } from "@/server/authorization";
 import { checkResearchCode, createResearchSession, generateResearchCodes, listResearchCodes, receiveResearch, researchResults, resolveResearch, setResearchSessionState, saveResearchCoding, researchCodings, setResearchExclusion, researchExclusions } from "@/server/research";
@@ -24,10 +25,10 @@ beforeAll(async () => {
 afterAll(async () => { await env?.cleanup(); });
 describe("versioned research pre/post persistence", () => {
   it("stores exactly one complete pretest with server time, verifies retries and preserves the applied version", async () => {
-    const [participantCode] = (await generateResearchCodes(teacher, { instId: "RA", quantity: 1 })).codes;
-    expect((await listResearchCodes(teacher, { instId: "RA" })).codes.some(item => item.code === participantCode)).toBe(true);
-    await expect(listResearchCodes(outsider, { instId: "RA" })).rejects.toMatchObject({ code: "authorization" });
     const s = await createResearchSession(teacher, { instId: "RA", label: "Pretest local", phase: "pretest", site: "Sede", modality: "presencial" });
+    const [participantCode] = (await generateResearchCodes(teacher, { instId: "RA", sid: s.sid, quantity: 1 })).codes;
+    expect((await listResearchCodes(teacher, { instId: "RA", sid: s.sid })).codes.some(item => item.code === participantCode)).toBe(true);
+    await expect(listResearchCodes(outsider, { instId: "RA", sid: s.sid })).rejects.toMatchObject({ code: "authorization" });
     const access = await resolveResearch(s.code);
     expect(access.form.likert).toHaveLength(36); expect(access.form.dilemmas).toHaveLength(6);
     expect(JSON.stringify(access.form)).not.toContain("rubric");
@@ -71,15 +72,31 @@ describe("versioned research pre/post persistence", () => {
     const authorized = env.authenticatedContext(teacher.email, { email: teacher.email, email_verified: true }).firestore();
     await assertSucceeds(getDoc(doc(authorized, `institutions/RA/research_sessions/${s.sid}/responses/${submission.attemptId}`)));
   });
-  it("starts postest closed and pairs only through the same issued code", async () => {
-    const [participantCode] = (await generateResearchCodes(teacher, { instId: "RA", quantity: 1 })).codes;
+  it("starts postest closed and accepts only its own one-use codes", async () => {
     const s = await createResearchSession(teacher, { instId: "RA", label: "Postest local", phase: "postest" });
+    const [participantCode] = (await generateResearchCodes(teacher, { instId: "RA", sid: s.sid, quantity: 1 })).codes;
+    const pre = await createResearchSession(teacher, { instId: "RA", label: "Otro pretest", phase: "pretest" });
+    const [preCode] = (await generateResearchCodes(teacher, { instId: "RA", sid: pre.sid, quantity: 1 })).codes;
+    const anotherPre = await createResearchSession(teacher, { instId: "RA", label: "Pretest paralelo", phase: "pretest" });
+    await expect(checkResearchCode((await resolveResearch(anotherPre.code)).token, { participantCode: preCode })).rejects.toMatchObject({ code: "authorization" });
     const access = await resolveResearch(s.code);
     expect(access.session.isOpen).toBe(false);
+    await expect(checkResearchCode(access.token, { participantCode: preCode })).rejects.toMatchObject({ code: "authorization" });
     await expect(receiveResearch(access.token, body("postest", participantCode, "att_bbbbbbbbbbbbbbbbbbbb"))).rejects.toMatchObject({ code: "closed" });
     await setResearchSessionState(teacher, { instId: "RA", sid: s.sid, isOpen: true, reason: "Aplicación autorizada" });
+    await expect(receiveResearch(access.token, body("postest", preCode, "att_ffffffffffffffffffff"))).rejects.toMatchObject({ code: "authorization" });
     await expect(receiveResearch(access.token, body("postest", participantCode, "att_bbbbbbbbbbbbbbbbbbbb"))).resolves.toMatchObject({ received: true });
     await expect(receiveResearch(access.token, body("postest", participantCode, "att_cccccccccccccccccccc"))).rejects.toMatchObject({ code: "conflict" });
     await expect(receiveResearch(access.token, body("postest", "AAAAAAAA", "att_dddddddddddddddddddd"))).rejects.toMatchObject({ code: "authorization" });
+    expect((await listResearchCodes(teacher, { instId: "RA", sid: s.sid })).codes.some(row => row.code === preCode)).toBe(false);
+  });
+  it("keeps previously issued unscoped codes usable only in legacy pretest sessions", async () => {
+    const pre = await createResearchSession(teacher, { instId: "RA", label: "Pretest anterior", phase: "pretest" });
+    await adminDb().doc(`institutions/RA/research_sessions/${pre.sid}`).update({ codePolicy: FieldValue.delete() });
+    const legacyCode = "GHJKLMNP";
+    await adminDb().doc(`institutions/RA/research_codes/${legacyCode}`).set({ code: legacyCode, status: "issued" });
+    await expect(checkResearchCode((await resolveResearch(pre.code)).token, { participantCode: legacyCode })).resolves.toEqual({ valid: true });
+    const post = await createResearchSession(teacher, { instId: "RA", label: "Postest nuevo", phase: "postest" });
+    await expect(checkResearchCode((await resolveResearch(post.code)).token, { participantCode: legacyCode })).rejects.toMatchObject({ code: "authorization" });
   });
 });
