@@ -1,7 +1,7 @@
 import type { ResearchInstrument, ResearchPhase } from "./researchInstrument";
 
 export type ResearchResponse = { attemptId: string; participantCode: string; phase: ResearchPhase; status: string; likert: Record<string, number | null>; dilemmas: Record<string, Record<string, string>> };
-export type ResearchCoding = { attemptId: string; dilemmaId: string; scores: Record<string, number>; notes?: string; coderEmail?: string; updatedAt?: string; revision?: number };
+export type ResearchCoding = { attemptId: string; dilemmaId: string; scores: Record<string, number | null>; notes?: string; coderEmail?: string; updatedAt?: string; revision?: number };
 type Measurement = { mean: number | null; valid: number; notApplicable: number; missing: number };
 
 function likertMeasurement(response: ResearchResponse, itemIds: string[], minimum: number): Measurement {
@@ -31,9 +31,20 @@ export function buildResearchSummary(definition: ResearchInstrument, responses: 
       notApplicablePre: preMeasures.reduce((sum, row) => sum + row.notApplicable, 0), notApplicablePost: postMeasures.reduce((sum, row) => sum + row.notApplicable, 0),
       missingPre: preMeasures.reduce((sum, row) => sum + row.missing, 0), missingPost: postMeasures.reduce((sum, row) => sum + row.missing, 0) };
   });
+  const variables = definition.research.variables.map(variable => {
+    const rows = dimensions.filter(dimension => dimension.variableId === variable.id);
+    const score = (phase: "pre" | "post") => rows.length && rows.every(row => row[`${phase}Mean`] !== null)
+      ? average(rows.map(row => row[`${phase}Mean`] as number)) : null;
+    const preMean = score("pre"), postMean = score("post");
+    return { id: variable.id, name: variable.name, dimensionCount: rows.length,
+      preMean, postMean, groupMeanDifference: groupDifference(preMean, postMean) };
+  });
   const rubric = definition.rubric.criteria.map(criterion => {
     const minimum = definition.rubric.scoring.minimumValidCasesPerDimension;
-    const valuesFor = (response: ResearchResponse) => codings.filter(coding => coding.attemptId === response.attemptId).flatMap(coding => typeof coding.scores[criterion.dimensionId] === "number" ? [coding.scores[criterion.dimensionId]] : []);
+    const valuesFor = (response: ResearchResponse) => codings.filter(coding => coding.attemptId === response.attemptId).flatMap(coding => {
+      const score = coding.scores[criterion.dimensionId];
+      return typeof score === "number" && [0, 1, 2].includes(score) ? [score] : [];
+    });
     const scoreFor = (response: ResearchResponse) => { const values = valuesFor(response); return values.length >= minimum ? average(values) : null; };
     const preValues = pre.flatMap(response => valuesFor(response));
     const postValues = post.flatMap(response => valuesFor(response));
@@ -62,7 +73,7 @@ export function buildResearchSummary(definition: ResearchInstrument, responses: 
     return { id: indicator.id, description: indicator.description, variableId: indicator.variableId, dimensionId: indicator.dimensionId, itemCount: ids.length,
       preMean, postMean, groupMeanDifference: groupDifference(preMean, postMean), preValidParticipants: preValues.length, postValidParticipants: postValues.length };
   });
-  return { preCount: pre.length, postCount: post.length, dimensions, rubric, items, indicators };
+  return { preCount: pre.length, postCount: post.length, variables, dimensions, rubric, items, indicators };
 }
 
 export function researchIntegrationRows(summary: ReturnType<typeof buildResearchSummary>) {
@@ -89,7 +100,7 @@ export function researchDilemmaRows(definition: ResearchInstrument, responses: R
     if (!dilemma) throw new Error(`Dilema ${dilemmaId} ausente de la versión aplicada.`);
     const coding = codingByCase.get(`${response.attemptId}:${dilemmaId}`);
     const expected = dilemma.scoredDimensionIds;
-    const coded = expected.every(id => typeof coding?.scores[id] === "number" && [0, 1, 2].includes(coding.scores[id]));
+    const coded = expected.every(id => coding && Object.prototype.hasOwnProperty.call(coding.scores, id) && (coding.scores[id] === null || [0, 1, 2].includes(coding.scores[id] as number)));
     return {
       participant_code: response.participantCode, attempt_id: response.attemptId, phase: response.phase,
       dilemma_id: dilemmaId, dilemma_title: dilemma.title, response_status: response.status,

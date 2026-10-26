@@ -3,13 +3,13 @@ import React from "react";
 import Link from "next/link";
 import { api } from "@/lib/apiClient";
 import { randomId } from "@/lib/crypto";
+import { LocalDraftRecovery } from "@/components/LocalDraftRecovery";
 import type { PublicResearchForm } from "@/lib/researchInstrument";
-import { Badge, Button, Card, H1, H2, Input, Label, ProgressBar, Textarea } from "@/components/ui";
+import { Badge, Button, Card, H1, H2, Label, ProgressBar, Textarea } from "@/components/ui";
 
 type Access = { session: { code: string; label: string; phase: "pretest" | "postest"; isOpen: boolean; instrumentVersion: string; instrumentHash: string }; form: PublicResearchForm; token: string };
 type Submission = { attemptId: string; participantCode: string; likert: Record<string, number | null>; dilemmas: Record<string, Record<string, string>> };
 type Draft = { participantCode: string; likert: Submission["likert"]; dilemmas: Submission["dilemmas"]; pending?: Submission };
-const codePattern = /^[A-HJ-NP-Z2-9]{8}$/;
 
 export default function ResearchPage({ params }: { params: { code: string } }) {
   const code = params.code.toUpperCase();
@@ -44,23 +44,27 @@ export default function ResearchPage({ params }: { params: { code: string } }) {
   async function enter() {
     if (!access || enteringRef.current) return;
     setError("");
-    const normalized = participantCode.trim().toUpperCase();
-    if (!codePattern.test(normalized)) { setError("Escribe el código de investigación de ocho caracteres que te entregó el docente."); return; }
-    if (savedDraft && savedDraft.participantCode !== normalized) {
-      setError("Este equipo tiene un borrador de otro código. Pide ayuda al docente antes de comenzar uno nuevo."); return;
-    }
     enteringRef.current = true; setEntering(true);
     try {
-      await api<{valid: boolean}>("/api/participation/research", { action: "check", token: access.token, participantCode: normalized, ...(savedDraft?.pending ? { pendingAttemptId: savedDraft.pending.attemptId } : {}) });
-      if (savedDraft) { setLikert(savedDraft.likert ?? {}); setDilemmas(savedDraft.dilemmas ?? {}); setPending(savedDraft.pending ?? null); }
-      setParticipantCode(normalized); setEntered(true);
-    } catch (e) { setError(e instanceof Error ? e.message : "No se pudo verificar el código. Reintenta o consulta al docente."); }
+      if (savedDraft) {
+        await api<{valid: boolean}>("/api/participation/research", { action: "check", token: access.token, participantCode: savedDraft.participantCode, ...(savedDraft.pending ? { pendingAttemptId: savedDraft.pending.attemptId } : {}) });
+        setLikert(savedDraft.likert ?? {}); setDilemmas(savedDraft.dilemmas ?? {}); setPending(savedDraft.pending ?? null);
+        setParticipantCode(savedDraft.participantCode);
+      } else {
+        const issued = await api<{participantCode: string}>("/api/participation/research", { action: "begin", token: access.token });
+        const fresh: Draft = { participantCode: issued.participantCode, likert: {}, dilemmas: {} };
+        try { localStorage.setItem(draftKey, JSON.stringify(fresh)); setDraftStorageAvailable(true); } catch { setDraftStorageAvailable(false); }
+        setParticipantCode(issued.participantCode);
+      }
+      setEntered(true);
+    } catch (e) { setError(e instanceof Error ? e.message : "No se pudo preparar el acceso. Reintenta o consulta al docente."); }
     finally { enteringRef.current = false; setEntering(false); }
   }
 
   function discardDraft() {
-    try { localStorage.removeItem(draftKey); } catch { setError("No se pudo borrar la copia local."); return; }
+    try { localStorage.removeItem(draftKey); } catch { return false; }
     setSavedDraft(null); setPending(null); setLikert({}); setDilemmas({}); setError("");
+    return true;
   }
 
   async function submit() {
@@ -85,8 +89,9 @@ export default function ResearchPage({ params }: { params: { code: string } }) {
   if (loading) return <Card role="status">Cargando instrumento…</Card>;
   if (!access) return <Card className="space-y-3"><H1>No se pudo abrir la sesión</H1><p role="alert">{error}</p><Button onClick={() => window.location.reload()}>Reintentar</Button><Link href="/participar" className="platform-link">Volver al acceso</Link></Card>;
   if (!access.session.isOpen && !savedDraft?.pending && !pending && !done) return <Card><H1>Sesión cerrada</H1><p className="mt-2">El docente debe abrirla antes de que puedas responder.</p><Link href="/participar" className="platform-link mt-3">Volver</Link></Card>;
-  if (done) return <Card className="space-y-3"><H1>Respuesta recibida</H1><p role="status">El servidor confirmó el guardado de tu {access.session.phase}. En la siguiente aplicación recibirás otro código.</p><Link href="/participar" className="platform-link">Terminar</Link></Card>;
-  if (!entered) return <Card className="space-y-4"><Badge>{access.session.phase === "pretest" ? "Evaluación inicial" : "Evaluación final"}</Badge><H1>{access.session.label}</H1><p className="leading-7">Esta actividad no es una nota. Responde con sinceridad y no escribas nombres reales en las situaciones. Introduce el código que recibiste para esta aplicación; no necesitas memorizarlo para la siguiente.</p><p className="text-sm text-slate-700">La escala tiene 36 afirmaciones y luego seis situaciones con tres preguntas cada una. Puedes volver atrás antes de enviar.</p>{storageWarning}{savedDraft ? <p className="rounded-xl bg-amber-50 p-3 text-sm">Hay un borrador o envío sin confirmar en este equipo. Escribe tu mismo código para continuarlo. Si este equipo lo usará otra persona, pide al docente que confirme el estado antes de borrar la copia.</p> : null}<Label htmlFor="participant-code">Código de investigación</Label><Input id="participant-code" maxLength={8} autoComplete="off" autoCapitalize="characters" spellCheck={false} value={participantCode} onChange={e => setParticipantCode(e.target.value.toUpperCase())} /><Button disabled={entering} onClick={() => void enter()}>{entering ? "Verificando código…" : "Comenzar o continuar"}</Button>{savedDraft ? <Button variant="ghost" disabled={entering} onClick={discardDraft}>Borrar copia local tras verificar el envío</Button> : null}{error ? <p role="alert" className="text-rose-700">{error}</p> : null}</Card>;
+  if (done) return <Card className="space-y-3"><H1>Respuesta recibida</H1><p role="status">El servidor confirmó el guardado de tu {access.session.phase}. Para la siguiente aplicación se generará otro código automáticamente.</p><Link href="/participar" className="platform-link">Terminar</Link></Card>;
+  if (!entered && savedDraft) return <LocalDraftRecovery title="Hay un borrador en este equipo" continueLabel="Continuar mi borrador" pending={!!savedDraft.pending} busy={entering} error={error} onContinue={enter} onDiscard={discardDraft} />;
+  if (!entered) return <Card className="space-y-4"><Badge>{access.session.phase === "pretest" ? "Evaluación inicial" : "Evaluación final"}</Badge><H1>{access.session.label}</H1><p className="leading-7">Esta actividad no es una nota. Responde con sinceridad y no escribas nombres reales en las situaciones. Al comenzar, la aplicación genera tu código aleatorio automáticamente; no tienes que escribirlo ni recordarlo para el postest.</p><p className="text-sm text-slate-700">La escala tiene 36 afirmaciones y luego seis situaciones con tres preguntas cada una. Puedes volver atrás antes de enviar.</p>{storageWarning}<Button disabled={entering} onClick={() => void enter()}>{entering ? "Preparando acceso…" : "Comenzar"}</Button>{error ? <p role="alert" className="text-rose-700">{error}</p> : null}</Card>;
   if (pending) return <Card className="space-y-3"><H1>Envío pendiente de confirmación</H1><p>Tus respuestas quedaron preparadas con un identificador de intento. El servidor pudo haberlas recibido aunque se haya perdido la confirmación. Reintenta exactamente el mismo envío.</p>{storageWarning}<p className="text-sm">Código de investigación: <strong>{participantCode}</strong></p><Button disabled={sending} onClick={submit}>{sending ? "Confirmando…" : "Confirmar el mismo envío"}</Button>{error ? <p role="alert" className="text-rose-700">{error}</p> : null}</Card>;
 
   const form = access.form;

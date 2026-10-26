@@ -5,7 +5,7 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "@/server/firebaseAdmin";
 import type { Actor } from "@/server/authorization";
-import { checkResearchCode, createResearchSession, generateResearchCodes, listResearchCodes, receiveResearch, researchResults, resolveResearch, setResearchSessionState, saveResearchCoding, researchCodings, setResearchExclusion, researchExclusions } from "@/server/research";
+import { beginResearch, checkResearchCode, createResearchSession, generateResearchCodes, listResearchCodes, receiveResearch, researchResults, resolveResearch, setResearchSessionState, saveResearchCoding, researchCodings, setResearchExclusion, researchExclusions } from "@/server/research";
 import { researchForm, researchInstrument } from "@/lib/researchInstrument";
 
 const teacher: Actor = { email: "research-teacher@example.test", grant: { roles: ["teacher"], institutionIds: ["RA"] } };
@@ -24,6 +24,28 @@ beforeAll(async () => {
 });
 afterAll(async () => { await env?.cleanup(); });
 describe("versioned research pre/post persistence", () => {
+  it("issues unique random codes when participants start, only while their session is open", async () => {
+    const pre = await createResearchSession(teacher, { instId: "RA", label: "Acceso automático", phase: "pretest" });
+    const access = await resolveResearch(pre.code);
+    const [first, second] = await Promise.all([beginResearch(access.token), beginResearch(access.token)]);
+    expect(first.participantCode).toMatch(/^[A-HJ-NP-Z2-9]{8}$/);
+    expect(second.participantCode).not.toBe(first.participantCode);
+    expect((await adminDb().doc(`institutions/RA/research_codes/${first.participantCode}`).get()).data()).toMatchObject({ sessionId: pre.sid, phase: "pretest", issuedBy: "participant" });
+    await expect(checkResearchCode(access.token, first)).resolves.toEqual({ valid: true });
+    const other = await createResearchSession(teacher, { instId: "RA", label: "Otro grupo", phase: "pretest" });
+    await expect(checkResearchCode((await resolveResearch(other.code)).token, first)).rejects.toMatchObject({ code: "authorization" });
+    await expect(receiveResearch(access.token, body("pretest", first.participantCode, "att_11111111111111111111"))).resolves.toMatchObject({ received: true });
+    await expect(receiveResearch(access.token, body("pretest", first.participantCode, "att_22222222222222222222"))).rejects.toMatchObject({ code: "conflict" });
+    await setResearchSessionState(teacher, { instId: "RA", sid: pre.sid, isOpen: false, reason: "Fin de prueba" });
+    await expect(beginResearch(access.token)).rejects.toMatchObject({ code: "closed" });
+    const post = await createResearchSession(teacher, { instId: "RA", label: "Postest automático", phase: "postest" });
+    const postAccess = await resolveResearch(post.code);
+    await expect(beginResearch(postAccess.token)).rejects.toMatchObject({ code: "closed" });
+    await setResearchSessionState(teacher, { instId: "RA", sid: post.sid, isOpen: true, reason: "Inicio de postest" });
+    const postCode = (await beginResearch(postAccess.token)).participantCode;
+    await expect(checkResearchCode(postAccess.token, first)).rejects.toMatchObject({ code: "authorization" });
+    await expect(checkResearchCode(postAccess.token, { participantCode: postCode })).resolves.toEqual({ valid: true });
+  });
   it("stores exactly one complete pretest with server time, verifies retries and preserves the applied version", async () => {
     const s = await createResearchSession(teacher, { instId: "RA", label: "Pretest local", phase: "pretest", site: "Sede", modality: "presencial" });
     const [participantCode] = (await generateResearchCodes(teacher, { instId: "RA", sid: s.sid, quantity: 1 })).codes;
@@ -47,8 +69,11 @@ describe("versioned research pre/post persistence", () => {
     const scores = Object.fromEntries(dilemma.scoredDimensionIds.map(id => [id, 1]));
     expect((await saveResearchCoding(teacher, { instId: "RA", sid: s.sid, attemptId: submission.attemptId, dilemmaId: dilemma.id, scores, notes: "Valoración local" })).revision).toBe(1);
     expect((await saveResearchCoding(teacher, { instId: "RA", sid: s.sid, attemptId: submission.attemptId, dilemmaId: dilemma.id, scores, notes: "Revisión documentada" })).revision).toBe(2);
+    const unevaluable = { ...scores, [dilemma.scoredDimensionIds[0]]: null };
+    expect((await saveResearchCoding(teacher, { instId: "RA", sid: s.sid, attemptId: submission.attemptId, dilemmaId: dilemma.id, scores: unevaluable, notes: "Respuesta insuficiente para este criterio" })).revision).toBe(3);
+    expect((await researchCodings(teacher, { instId: "RA", sid: s.sid })).codings[0].scores[dilemma.scoredDimensionIds[0]]).toBeNull();
     expect((await researchCodings(teacher, { instId: "RA", sid: s.sid })).codings).toHaveLength(1);
-    expect((await ref.collection("audit_events").where("dilemmaId", "==", dilemma.id).get()).size).toBe(2);
+    expect((await ref.collection("audit_events").where("dilemmaId", "==", dilemma.id).get()).size).toBe(3);
     await expect(saveResearchCoding(teacher, { instId: "RA", sid: s.sid, attemptId: submission.attemptId, dilemmaId: dilemma.id, scores: { ...scores, invalid: 2 } })).rejects.toMatchObject({ code: "validation" });
     expect((await setResearchExclusion(teacher, { instId: "RA", sid: s.sid, attemptId: submission.attemptId, excluded: true, reason: "Solicitud documentada" })).revision).toBe(1);
     expect((await researchExclusions(teacher, { instId: "RA", sid: s.sid })).exclusions[0].excluded).toBe(true);

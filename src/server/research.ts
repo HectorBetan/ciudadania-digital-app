@@ -143,6 +143,27 @@ export async function resolveResearch(codeInput: unknown) {
     form: researchForm(definition, phaseValue(session.phase)), token: signAdmission({ scope: "research", instId: session.instId, sid: session.sid, version: session.instrumentHash }) };
 }
 
+export async function beginResearch(token: unknown) {
+  const admission = verifyAdmission(token, "research");
+  const db = adminDb();
+  const sessionRef = db.doc(sessionPath(admission.instId, admission.sid));
+  for (let retry = 0; retry < 8; retry++) {
+    const participantCode = randomCode(8);
+    const codeRef = db.doc(`institutions/${admission.instId}/research_codes/${participantCode}`);
+    const issued = await db.runTransaction(async tx => {
+      const [sessionSnap, codeSnap] = await Promise.all([tx.get(sessionRef), tx.get(codeRef)]);
+      const session = sessionSnap.data();
+      if (!session || session.instrumentHash !== admission.version) throw new AppError("version", "La sesión cambió. Vuelve a entrar con el enlace del docente.", 409);
+      if (!session.isOpen) throw new AppError("closed", "La sesión está cerrada. Consulta al docente.", 409);
+      if (codeSnap.exists) return false;
+      tx.create(codeRef, { code: participantCode, sessionId: admission.sid, phase: phaseValue(session.phase), createdAt: FieldValue.serverTimestamp(), issuedBy: "participant" , status: "issued" });
+      return true;
+    });
+    if (issued) return { participantCode };
+  }
+  throw new AppError("internal", "No se pudo preparar tu acceso. Reintenta.", 503);
+}
+
 export async function checkResearchCode(token: unknown, input: unknown) {
   const admission = verifyAdmission(token, "research");
   const b = record(input); keys(b, ["participantCode", "pendingAttemptId"]);
@@ -331,7 +352,7 @@ export async function saveResearchCoding(actor: Actor, input: unknown) {
     const response = (await tx.get(ref.collection("responses").doc(attemptId))).data();
     if (!response || response.status !== "complete" || !response.dilemmas?.[dilemmaId]) throw new AppError("validation", "Respuesta no evaluable.");
     const required = item.scoredDimensionIds;
-    if (Object.keys(scores).length !== required.length || Object.keys(scores).some(id => !required.includes(id)) || required.some(id => !Number.isInteger(scores[id]) || ![0, 1, 2].includes(scores[id] as number))) throw new AppError("validation", "Puntúa solo los criterios aplicables, de 0 a 2.");
+    if (Object.keys(scores).length !== required.length || Object.keys(scores).some(id => !required.includes(id)) || required.some(id => scores[id] !== null && (!Number.isInteger(scores[id]) || ![0, 1, 2].includes(scores[id] as number)))) throw new AppError("validation", "Puntúa de 0 a 2 o marca sin evidencia evaluable en cada criterio aplicable.");
     const codingRef = ref.collection("codings").doc(`${attemptId}_${dilemmaId}`);
     const previous = (await tx.get(codingRef)).data();
     const revision = (previous?.revision ?? 0) + 1;

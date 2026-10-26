@@ -20,6 +20,7 @@ describe("research analysis denominators", () => {
     expect(privacy.preMean).toBeNull();
     expect(privacy.groupMeanDifference).toBeNull();
     expect(summary.dimensions.find(row => row.id === otherDimension.id)?.groupMeanDifference).toBe(0.5);
+    expect(summary.variables.find(row => row.id === "CD")?.preMean).toBeNull();
     expect(summary.rubric.every(row => row.preMean === null && row.postMean === null)).toBe(true);
     expect(summary.items).toHaveLength(36);
     expect(summary.indicators).toHaveLength(27);
@@ -42,6 +43,8 @@ describe("research analysis denominators", () => {
     expect(damage.groupMeanDifference).toBe(2);
     expect(full.dimensions.find(row => row.id === "REC_DANO")?.preMean).toBe(3);
     expect(full.dimensions.find(row => row.id === "REC_DANO")?.groupMeanDifference).toBe(0);
+    expect(full.variables).toHaveLength(2);
+    expect(full.variables.every(row => row.preMean === 3 && row.postMean === 3 && row.groupMeanDifference === 0)).toBe(true);
     const matrix = researchIntegrationRows(full);
     expect(matrix).toHaveLength(11);
     expect(matrix.find(row => row.dimension_id === "REC_DANO")).toMatchObject({
@@ -60,5 +63,14 @@ describe("research analysis denominators", () => {
     expect(rows[0]).toMatchObject({ dilemma_id: dilemma.id, question_1_id: dilemma.questionIds[0], answer_1: "Una respuesta sin datos personales.", coding_status: "coded", excluded_from_analysis: true, coding_notes: "Revisión manual" });
     expect(rows[0][`rubric_${dilemma.scoredDimensionIds[0]}_0_2`]).toBe(0);
     expect(rows.slice(1).every(row => row.coding_status === "pending")).toBe(true);
+  });
+  it("keeps an explicitly unevaluable rubric criterion distinct from zero", () => {
+    const dilemma = researchInstrument.dilemmas.items.find(item => item.form === "pretest")!;
+    const response: ResearchResponse = { attemptId: "att_null", participantCode: "ABCDEFGH", phase: "pretest", status: "complete", likert: {}, dilemmas: {} };
+    const scores = Object.fromEntries(dilemma.scoredDimensionIds.map(id => [id, null]));
+    const rows = researchDilemmaRows(researchInstrument, [response], [{ attemptId: response.attemptId, dilemmaId: dilemma.id, scores }]);
+    expect(rows[0].coding_status).toBe("coded");
+    expect(rows[0][`rubric_${dilemma.scoredDimensionIds[0]}_0_2`]).toBeNull();
+    expect(buildResearchSummary(researchInstrument, [response], [{ attemptId: response.attemptId, dilemmaId: dilemma.id, scores }]).rubric.find(row => row.id === dilemma.scoredDimensionIds[0])?.preMean).toBeNull();
   });
 });
