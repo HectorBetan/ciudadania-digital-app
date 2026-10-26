@@ -25,6 +25,8 @@ const decisionsDefinition = {
 // Keep historical definitions and renderers when adding a new version.
 export const unitVersions: UnitRegistration[] = [{ current: true, definition: decisionsDefinition, initialProgress, validateProgress: validateDecisionProgress, exportEvidence: exportDecisionEvidence }];
 export const unitCatalog = unitVersions.filter(entry => entry.current);
+// Reserved positions carry no invented pedagogical content and cannot be opened.
+export const plannedUnitSlots = [2, 3, 4, 5, 6].map(position => ({ position, status: "pending_content" as const }));
 export function getUnit(id: unknown, versionId?: unknown) {
   const unit = (versionId === undefined ? unitCatalog : unitVersions).find(entry => entry.definition.id === id && (versionId === undefined || entry.definition.versionId === versionId));
   if (!unit) throw new AppError("version", "Esta unidad o versión no está disponible.", 409);

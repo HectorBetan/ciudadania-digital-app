@@ -9,6 +9,7 @@ import { auth, db } from "@/lib/firebase";
 import { roleLabel, validRoleGrant } from "@/lib/roles";
 import type { RoleGrant } from "@/lib/types";
 import { WorkspaceNavigation } from "@/components/WorkspaceNavigation";
+import { platformFeatures } from "@/lib/platformFeatures";
 
 export type AuthState = {
   user: User | null;
@@ -92,7 +93,7 @@ export function AuthGate({
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Button variant="ghost" onClick={() => runAuth(logout)}>Cerrar sesión</Button>
           <Badge>{user.email}</Badge>
-          {(grant?.roles ?? []).some(role => role === "teacher" || role === "superadmin") ? <Link href="/admin" className="platform-link bg-slate-100">Volver a mi panel</Link> : grant?.roles.includes("expert") ? <Link href="/expert" className="platform-link bg-slate-100">Volver a mi revisión</Link> : null}
+          {(grant?.roles ?? []).some(role => role === "teacher" || role === "superadmin") ? <Link href="/admin" className="platform-link bg-slate-100">Volver a mi panel</Link> : grant?.roles.includes("expert") && platformFeatures.expertReview ? <Link href="/expert" className="platform-link bg-slate-100">Volver a mi revisión</Link> : null}
           <Link href="/participar" className="platform-link bg-slate-100">Participar con un código</Link>
         </div>
         {authError ? <p role="alert" className="mt-3 text-rose-700">{authError}</p> : null}

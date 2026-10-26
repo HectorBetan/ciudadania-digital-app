@@ -1,5 +1,7 @@
 # Fase 6 — Modelo de datos, Firebase y privacidad
 
+> **Actualización del 25 de octubre de 2026:** este informe describe el modelo anterior de Fase 6. El nuevo flujo de investigación usa códigos seudónimos estables para parear pretest y postest y colecciones `research_*` separadas, según la [guía operativa vigente](research-prepost-operations.md). Las sesiones previas con `analysisMode: independent` y sus resultados no se convierten ni se emparejan retroactivamente. La revocación de credenciales de la sección 9 sigue pendiente.
+
 Fecha de revisión: 28 de septiembre de 2026.
 
 La auditoría cubre el código resultante de las fases 2A–5 y las correcciones locales de esta entrega. El modelo mantiene cuatro dominios: pretest/postest, caracterización estudiantil, caracterización familiar e intervención didáctica. Las pruebas usan exclusivamente Firebase Auth y Firestore locales, con el proyecto `demo-ciudadania-phase2a`.
@@ -152,7 +154,7 @@ Los códigos y QR contienen el destino de participación, sin contraseña, token
 
 El borrado del navegador no retira una respuesta recibida en Firestore. No existe un flujo completo de borrado/retención de datos del servidor ni TTL aprobado. Tampoco se ha verificado la retención de logs, backups o archivos exportados del alojamiento. Antes de publicación deben fijarse responsables, plazos por dominio, tratamiento de pendientes, procedimiento de retirada cuando sea viable y manejo de equipos compartidos. No se inventó un plazo de conservación ni se eliminaron datos de investigación para cumplir una política no acordada.
 
-Actualización de Fase 7 (29 de septiembre de 2026): encuestas, pre/post y unidades comparten una recuperación explícita y confirmación de limpieza local. Los pendientes no se reanudan antes de la elección en pre/post o unidad. El alcance y límites del equipo compartido están en [la auditoría UX](ux-audit-final.md#equipos-compartidos-y-recuperación); los plazos de conservación siguen sin cambiar.
+Actualización de Fase 7 (29 de septiembre de 2026): encuestas, pre/post y unidades comparten una recuperación explícita y confirmación de limpieza local. Los pendientes no se reanudan antes de la elección en pre/post o unidad. El alcance y límites del equipo compartido están en [la auditoría UX](historico/fases/ux-audit-final.md#equipos-compartidos-y-recuperación); los plazos de conservación siguen sin cambiar.
 
 El anonimato tiene límites por texto abierto, tiempos exactos, grupos pequeños y correlación externa por quien conoce el contexto. Las cuentas de docentes/experto son identificadas; sus datos administrativos deben mantenerse separados al compartir datasets. No se afirma anonimato absoluto frente a toda la infraestructura de red.
 
@@ -186,4 +188,4 @@ Las pruebas de separación incluyen un navegador que ya tiene identificadores hi
 
 Al cerrar Fase 6, el siguiente bloque previsto era **Fase 7 — Auditoría UX integral**, con entregable `ux-audit-final.md` y revisión de recuperación/limpieza en equipo compartido, visibilidad de resultados independientes/históricos y mensajes de confirmación. Antes de producción siguen pendientes la revocación externa, la decisión metodológica longitudinal y reproducibilidad histórica, retención, protección distribuida, prueba de consultas con índices reales y publicación coordinada de aplicación/reglas/índices. La Fase 8 deberá tomar estos hallazgos como requisitos, no como problemas ya resueltos.
 
-La verificación anterior corresponde al cierre de Fase 6. La Fase 7 ya se completó localmente y registra sus cambios y comprobaciones en [ux-audit-final.md](ux-audit-final.md). El siguiente bloque vigente es Fase 8, según el master roadmap.
+La verificación anterior corresponde al cierre de Fase 6. La Fase 7 ya se completó localmente y registra sus cambios y comprobaciones en [su informe histórico](historico/fases/ux-audit-final.md). El siguiente bloque vigente es Fase 8, según el master roadmap.

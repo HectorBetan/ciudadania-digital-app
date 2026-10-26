@@ -6,6 +6,7 @@ import { db } from "@/lib/firebase";
 import { AuthGate, useAuth } from "@/components/auth";
 import { Card, H1, H2, Label, Input, Button, Badge } from "@/components/ui";
 import { roleLabel, validRoleGrant, type AppRole } from "@/lib/roles";
+import { platformFeatures } from "@/lib/platformFeatures";
 
 type InstitutionRow = { id: string; name?: string };
 type GrantRow = { email: string; roles: AppRole[]; institutionIds: string[]; invalid: boolean };
@@ -96,6 +97,7 @@ function Inner() {
 
   const upsertGrant = async () => {
     if (writeInProgress.current) return;
+    if (!platformFeatures.expertReview && (!isSuper || roles.expert)) return setNote("La asignación de expertos está reservada para una fase futura.");
     const em = email.trim().toLowerCase();
     if (!/^[^\s/@]+@[^\s/]+\.[^\s/]+$/.test(em)) return setNote("Escribe un correo válido para la cuenta autorizada.");
     const insts = institutionIds
@@ -131,6 +133,8 @@ function Inner() {
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  if (!isSuper && !platformFeatures.expertReview) return <main><Card className="space-y-3"><H1>Funcionalidad histórica no disponible</H1><p>La revisión experta está fuera del flujo actual. Usa el pretest y postest de investigación o consulta a la administración para permisos docentes.</p></Card></main>;
 
   return (
     <main className="space-y-4">
@@ -219,7 +223,7 @@ function Inner() {
             />{" "}
             Docente
           </label>
-          <label className="flex items-center gap-2">
+          {platformFeatures.expertReview ? <label className="flex items-center gap-2">
             <input
               type="checkbox"
               checked={isSuper ? roles.expert : true}
@@ -229,7 +233,7 @@ function Inner() {
               }
             />{" "}
             Experto
-          </label>
+          </label> : null}
           <label className="flex items-center gap-2">
             <input
               type="checkbox"

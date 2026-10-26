@@ -88,6 +88,16 @@ service cloud.firestore {
           allow write: if false;
         }
       }
+      match /research_sessions/{sid} {
+        allow read: if teacher(inst);
+        allow write: if false;
+        match /responses/{id} { allow read: if teacher(inst); allow write: if false; }
+        match /audit_events/{id} { allow read: if teacher(inst); allow write: if false; }
+        match /codings/{id} { allow read: if teacher(inst); allow write: if false; }
+        match /exclusions/{id} { allow read: if teacher(inst); allow write: if false; }
+      }
+      match /research_codes/{code} { allow read: if teacher(inst); allow write: if false; }
+      match /research_claims/{id} { allow read: if teacher(inst); allow write: if false; }
       match /unit_sessions/{sid} {
         allow read: if teacher(inst);
         allow write: if false;
@@ -102,6 +112,7 @@ service cloud.firestore {
       allow write: if false;
     }
     match /access_codes/{code} { allow read, write: if false; }
+    match /research_instruments/{version} { allow read: if role('superadmin') || role('teacher'); allow write: if false; }
     match /unit_definitions/{id}/versions/{version} {
       allow read: if role('superadmin') || role('teacher');
       allow write: if false;

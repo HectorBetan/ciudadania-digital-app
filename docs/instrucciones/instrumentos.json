@@ -1,0 +1,2357 @@
+{
+  "meta": {
+    "name": "Instrumentos integrados CD / REC — grado quinto",
+    "packageVersion": "1.0.1-borrador-unificado",
+    "schemaVersion": "1.0.0",
+    "grade": 5,
+    "targetPopulation": "Estudiantes de grado quinto",
+    "status": "pending_internal_researcher_approval",
+    "methodology": "revision_y_ajuste_tecnico_pedagogico_internos",
+    "limitations": "Instrumentos elaborados y revisados internamente; no cuentan con evidencias de validación independiente ni psicométrica. Las comparaciones son descriptivas e interpretativas, no causales.",
+    "sourceVersions": {
+      "pretest": "3.0.0-borrador-pretest",
+      "postest": "1.0.0-borrador-postest",
+      "rubric": "3.0.0-borrador-pretest"
+    },
+    "sourceChecksumsSHA256": {
+      "pretest_likert": "6363d38f40f07accb43498991c038c0a741ac9af03d8639baa81db12079da027",
+      "pretest_variables": "981796b64eacf882b5e2543c16821b09fa9194319777b5becde33dd0122fe325",
+      "rubric_v3": "2ef75027823c25307b7bb6355286cd6907e3eed15433237783759d29021b20bb",
+      "pretest_dilemmas": "ae5480a3cfac7397897993cd484217ee9029cbb5c19247561a91b9cd25f3e307",
+      "postest_dilemmas": "a19f39815bb817cb8aed9f81e0df5ec9c19261ee7eb2b72f60a08c8a995fc6fd"
+    }
+  },
+  "research": {
+    "independentVariable": {
+      "id": "EPM",
+      "name": "Estrategia pedagógica multimodal de convivencia digital",
+      "type": "independent",
+      "measurement": "implementation_record_not_pretest",
+      "definition": "Intervención de seis sesiones, documentada mediante planeaciones, registros de actividades, participación, recursos, ajustes y bitácoras; no se puntúa con la escala de los estudiantes.",
+      "dimensions": [
+        {
+          "name": "Planeación",
+          "indicator": "Número de sesiones, propósitos, contenidos y duración",
+          "evidence": "Planeación y cronograma"
+        },
+        {
+          "name": "Análisis de casos",
+          "indicator": "Casos y dilemas digitales trabajados",
+          "evidence": "Guías y registro de actividades"
+        },
+        {
+          "name": "Multimodalidad",
+          "indicator": "Uso de texto, imagen, audio, video, oralidad y dramatización",
+          "evidence": "Lista de verificación"
+        },
+        {
+          "name": "Participación",
+          "indicator": "Participación en conversaciones, dramatizaciones y trabajo grupal",
+          "evidence": "Rúbrica y diario de campo"
+        },
+        {
+          "name": "Reflexión ética",
+          "indicator": "Preguntas sobre daño, derechos, consecuencias, ayuda y reparación",
+          "evidence": "Producciones y respuestas"
+        },
+        {
+          "name": "Accesibilidad",
+          "indicator": "Apoyos visuales, respuestas orales o escritas y opciones desconectadas",
+          "evidence": "Registro de ajustes"
+        },
+        {
+          "name": "Fidelidad",
+          "indicator": "Sesiones realizadas, asistencia, tiempo e incidentes",
+          "evidence": "Bitácora de implementación"
+        }
+      ]
+    },
+    "variables": [
+      {
+        "id": "CD",
+        "name": "Ciudadanía digital",
+        "type": "dependent",
+        "definition": "Capacidad de participar en entornos digitales de manera segura, crítica, respetuosa y responsable, con conciencia de los derechos propios y ajenos.",
+        "primaryEvidence": "likert4",
+        "secondaryEvidence": "dilemma_rubric",
+        "dimensionIds": [
+          "CD_PRIV",
+          "CD_RESPETO",
+          "CD_RESP",
+          "CD_CRIT",
+          "CD_DERECHOS"
+        ]
+      },
+      {
+        "id": "REC",
+        "name": "Razonamiento ético-convivencial",
+        "type": "dependent",
+        "definition": "Capacidad para analizar situaciones digitales y justificar decisiones considerando derechos, daños, emociones, perspectivas, consecuencias, cuidado y reparación.",
+        "primaryEvidence": "dilemma_rubric",
+        "secondaryEvidence": "likert4_dispositions",
+        "dimensionIds": [
+          "REC_DANO",
+          "REC_PERS",
+          "REC_CONS",
+          "REC_DERECHOS",
+          "REC_ALT",
+          "REC_REPAR"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "CD_PRIV",
+        "variableId": "CD",
+        "name": "Privacidad y seguridad",
+        "definition": "Reconoce datos que no deben compartirse, identifica riesgos y sabe cuándo solicitar ayuda.",
+        "indicatorIds": [
+          "CD_PRIV_01",
+          "CD_PRIV_02",
+          "CD_PRIV_03"
+        ]
+      },
+      {
+        "id": "CD_RESPETO",
+        "variableId": "CD",
+        "name": "Respeto y convivencia",
+        "definition": "Reconoce burlas, exclusión, insultos y difusión de contenidos sin permiso.",
+        "indicatorIds": [
+          "CD_RESPETO_01",
+          "CD_RESPETO_02",
+          "CD_RESPETO_03"
+        ]
+      },
+      {
+        "id": "CD_RESP",
+        "variableId": "CD",
+        "name": "Responsabilidad",
+        "definition": "Comprende que publicar, comentar o compartir puede producir consecuencias.",
+        "indicatorIds": [
+          "CD_RESP_01",
+          "CD_RESP_02",
+          "CD_RESP_03"
+        ]
+      },
+      {
+        "id": "CD_CRIT",
+        "variableId": "CD",
+        "name": "Pensamiento crítico",
+        "definition": "Analiza información, intenciones, riesgos y efectos posibles.",
+        "indicatorIds": [
+          "CD_CRIT_01",
+          "CD_CRIT_02",
+          "CD_CRIT_03"
+        ]
+      },
+      {
+        "id": "CD_DERECHOS",
+        "variableId": "CD",
+        "name": "Derechos y participación",
+        "definition": "Reconoce dignidad, intimidad y protección; propone acciones responsables.",
+        "indicatorIds": [
+          "CD_DERECHOS_01",
+          "CD_DERECHOS_02",
+          "CD_DERECHOS_03"
+        ]
+      },
+      {
+        "id": "REC_DANO",
+        "variableId": "REC",
+        "name": "Reconocimiento del daño",
+        "definition": "Identifica quién puede resultar afectado y de qué manera.",
+        "indicatorIds": [
+          "REC_DANO_01",
+          "REC_DANO_02"
+        ]
+      },
+      {
+        "id": "REC_PERS",
+        "variableId": "REC",
+        "name": "Toma de perspectiva",
+        "definition": "Considera sentimientos, pensamientos y necesidades de otras personas.",
+        "indicatorIds": [
+          "REC_PERS_01",
+          "REC_PERS_02"
+        ]
+      },
+      {
+        "id": "REC_CONS",
+        "variableId": "REC",
+        "name": "Consecuencias",
+        "definition": "Anticipa efectos inmediatos y posteriores de una actuación.",
+        "indicatorIds": [
+          "REC_CONS_01",
+          "REC_CONS_02"
+        ]
+      },
+      {
+        "id": "REC_DERECHOS",
+        "variableId": "REC",
+        "name": "Derechos y responsabilidades",
+        "definition": "Reconoce normas, derechos, deberes y límites.",
+        "indicatorIds": [
+          "REC_DERECHOS_01",
+          "REC_DERECHOS_02"
+        ]
+      },
+      {
+        "id": "REC_ALT",
+        "variableId": "REC",
+        "name": "Alternativas y justificación",
+        "definition": "Propone opciones y explica por qué una es más respetuosa o responsable.",
+        "indicatorIds": [
+          "REC_ALT_01",
+          "REC_ALT_02"
+        ]
+      },
+      {
+        "id": "REC_REPAR",
+        "variableId": "REC",
+        "name": "Ayuda y reparación",
+        "definition": "Propone solicitar apoyo, detener el daño, dialogar o reparar.",
+        "indicatorIds": [
+          "REC_REPAR_01",
+          "REC_REPAR_02"
+        ]
+      }
+    ],
+    "indicators": [
+      {
+        "id": "CD_PRIV_01",
+        "dimensionId": "CD_PRIV",
+        "variableId": "CD",
+        "description": "Protege datos propios frente a desconocidos"
+      },
+      {
+        "id": "CD_PRIV_02",
+        "dimensionId": "CD_PRIV",
+        "variableId": "CD",
+        "description": "Respeta consentimiento y privacidad de otras personas"
+      },
+      {
+        "id": "CD_PRIV_03",
+        "dimensionId": "CD_PRIV",
+        "variableId": "CD",
+        "description": "Reconoce riesgos y busca ayuda pertinente"
+      },
+      {
+        "id": "CD_RESPETO_01",
+        "dimensionId": "CD_RESPETO",
+        "variableId": "CD",
+        "description": "Comunica mensajes con respeto"
+      },
+      {
+        "id": "CD_RESPETO_02",
+        "dimensionId": "CD_RESPETO",
+        "variableId": "CD",
+        "description": "Evita burlas, insultos y exclusión digital"
+      },
+      {
+        "id": "CD_RESPETO_03",
+        "dimensionId": "CD_RESPETO",
+        "variableId": "CD",
+        "description": "Gestiona el desacuerdo sin agresión"
+      },
+      {
+        "id": "CD_RESP_01",
+        "dimensionId": "CD_RESP",
+        "variableId": "CD",
+        "description": "Anticipa consecuencias de publicar y reenviar"
+      },
+      {
+        "id": "CD_RESP_02",
+        "dimensionId": "CD_RESP",
+        "variableId": "CD",
+        "description": "Asume responsabilidad por sus acciones"
+      },
+      {
+        "id": "CD_RESP_03",
+        "dimensionId": "CD_RESP",
+        "variableId": "CD",
+        "description": "Corrige errores vinculados a contenidos difundidos"
+      },
+      {
+        "id": "CD_CRIT_01",
+        "dimensionId": "CD_CRIT",
+        "variableId": "CD",
+        "description": "Consulta fuente y veracidad"
+      },
+      {
+        "id": "CD_CRIT_02",
+        "dimensionId": "CD_CRIT",
+        "variableId": "CD",
+        "description": "Evita difundir contenido sin verificar"
+      },
+      {
+        "id": "CD_CRIT_03",
+        "dimensionId": "CD_CRIT",
+        "variableId": "CD",
+        "description": "Busca confirmación cuando duda"
+      },
+      {
+        "id": "CD_DERECHOS_01",
+        "dimensionId": "CD_DERECHOS",
+        "variableId": "CD",
+        "description": "Respeta expresión y opiniones diferentes"
+      },
+      {
+        "id": "CD_DERECHOS_02",
+        "dimensionId": "CD_DERECHOS",
+        "variableId": "CD",
+        "description": "Favorece participación de las personas involucradas"
+      },
+      {
+        "id": "CD_DERECHOS_03",
+        "dimensionId": "CD_DERECHOS",
+        "variableId": "CD",
+        "description": "Reconoce autoría y derechos sobre creaciones"
+      },
+      {
+        "id": "REC_DANO_01",
+        "dimensionId": "REC_DANO",
+        "variableId": "REC",
+        "description": "Identifica a quién afecta una acción"
+      },
+      {
+        "id": "REC_DANO_02",
+        "dimensionId": "REC_DANO",
+        "variableId": "REC",
+        "description": "Reconoce en qué consiste el posible daño"
+      },
+      {
+        "id": "REC_PERS_01",
+        "dimensionId": "REC_PERS",
+        "variableId": "REC",
+        "description": "Reconoce emociones y necesidades ajenas"
+      },
+      {
+        "id": "REC_PERS_02",
+        "dimensionId": "REC_PERS",
+        "variableId": "REC",
+        "description": "Considera distintos puntos de vista"
+      },
+      {
+        "id": "REC_CONS_01",
+        "dimensionId": "REC_CONS",
+        "variableId": "REC",
+        "description": "Anticipa consecuencias inmediatas"
+      },
+      {
+        "id": "REC_CONS_02",
+        "dimensionId": "REC_CONS",
+        "variableId": "REC",
+        "description": "Anticipa consecuencias posteriores"
+      },
+      {
+        "id": "REC_DERECHOS_01",
+        "dimensionId": "REC_DERECHOS",
+        "variableId": "REC",
+        "description": "Identifica derechos y responsabilidades en conflicto"
+      },
+      {
+        "id": "REC_DERECHOS_02",
+        "dimensionId": "REC_DERECHOS",
+        "variableId": "REC",
+        "description": "Reconoce límites y trato justo"
+      },
+      {
+        "id": "REC_ALT_01",
+        "dimensionId": "REC_ALT",
+        "variableId": "REC",
+        "description": "Propone alternativas viables"
+      },
+      {
+        "id": "REC_ALT_02",
+        "dimensionId": "REC_ALT",
+        "variableId": "REC",
+        "description": "Justifica por qué elige una alternativa"
+      },
+      {
+        "id": "REC_REPAR_01",
+        "dimensionId": "REC_REPAR",
+        "variableId": "REC",
+        "description": "Busca apoyo o mediación pertinentes"
+      },
+      {
+        "id": "REC_REPAR_02",
+        "dimensionId": "REC_REPAR",
+        "variableId": "REC",
+        "description": "Propone acciones concretas para detener y reparar el daño"
+      }
+    ]
+  },
+  "likert": {
+    "name": "CDEC-P — escala Likert para grado quinto",
+    "sourceVersion": "3.0.0-borrador-pretest",
+    "instructions": "Lee cada frase y marca la opción que mejor describa lo que haces habitualmente: Nunca, A veces, Casi siempre o Siempre. En las frases que lo permitan, si nunca has vivido esa situación, puedes escoger «No he vivido una situación así». No se trata de sacar una nota ni hay respuestas correctas que memorizar. Responde según tu experiencia y opinión.",
+    "responseLabels": [
+      "Nunca",
+      "A veces",
+      "Casi siempre",
+      "Siempre"
+    ],
+    "notApplicableLabel": "No he vivido una situación así",
+    "scaleId": "likert4",
+    "subscales": [
+      {
+        "id": "CD_PRIV",
+        "variableId": "CD",
+        "name": "Privacidad y seguridad",
+        "dimensionId": "CD_PRIV",
+        "itemIds": [
+          "B2_01",
+          "B2_02",
+          "B2_03",
+          "B2_06"
+        ]
+      },
+      {
+        "id": "CD_RESPETO",
+        "variableId": "CD",
+        "name": "Respeto y convivencia",
+        "dimensionId": "CD_RESPETO",
+        "itemIds": [
+          "B1_01",
+          "B1_02",
+          "B1_03",
+          "B6_03"
+        ]
+      },
+      {
+        "id": "CD_RESP",
+        "variableId": "CD",
+        "name": "Responsabilidad",
+        "dimensionId": "CD_RESP",
+        "itemIds": [
+          "B1_04",
+          "B3_02",
+          "B3_04",
+          "B3_06"
+        ]
+      },
+      {
+        "id": "CD_CRIT",
+        "variableId": "CD",
+        "name": "Pensamiento crítico",
+        "dimensionId": "CD_CRIT",
+        "itemIds": [
+          "B4_01",
+          "B4_02",
+          "B4_04",
+          "B4_06"
+        ]
+      },
+      {
+        "id": "CD_DERECHOS",
+        "variableId": "CD",
+        "name": "Derechos y participación",
+        "dimensionId": "CD_DERECHOS",
+        "itemIds": [
+          "CDP_01",
+          "CDP_02",
+          "CDP_03",
+          "CDP_04"
+        ]
+      },
+      {
+        "id": "REC_DANO",
+        "variableId": "REC",
+        "name": "Reconocimiento del daño",
+        "dimensionId": "REC_DANO",
+        "itemIds": [
+          "B5_02",
+          "B5_03",
+          "B5_06"
+        ]
+      },
+      {
+        "id": "REC_PERS",
+        "variableId": "REC",
+        "name": "Toma de perspectiva",
+        "dimensionId": "REC_PERS",
+        "itemIds": [
+          "B5_01",
+          "B5_04",
+          "B5_05"
+        ]
+      },
+      {
+        "id": "REC_CONS",
+        "variableId": "REC",
+        "name": "Consecuencias",
+        "dimensionId": "REC_CONS",
+        "itemIds": [
+          "B3_03",
+          "RECC_02"
+        ]
+      },
+      {
+        "id": "REC_DERECHOS",
+        "variableId": "REC",
+        "name": "Derechos y responsabilidades",
+        "dimensionId": "REC_DERECHOS",
+        "itemIds": [
+          "B7_06",
+          "RECD_02"
+        ]
+      },
+      {
+        "id": "REC_ALT",
+        "variableId": "REC",
+        "name": "Alternativas y justificación",
+        "dimensionId": "REC_ALT",
+        "itemIds": [
+          "B6_01",
+          "B6_02",
+          "B8_01"
+        ]
+      },
+      {
+        "id": "REC_REPAR",
+        "variableId": "REC",
+        "name": "Ayuda y reparación",
+        "dimensionId": "REC_REPAR",
+        "itemIds": [
+          "B7_03",
+          "B8_02",
+          "B8_05"
+        ]
+      }
+    ],
+    "scoring": {
+      "responseValues": {
+        "Nunca": 0,
+        "A veces": 1,
+        "Casi siempre": 2,
+        "Siempre": 3
+      },
+      "notApplicableValue": null,
+      "missingValue": null,
+      "dimensionRule": "Media de respuestas válidas de los ítems de la dimensión, en escala 0 a 3. Sin puntuación cuando válidas < minValidItems.",
+      "minValidItemsByDimension": {
+        "CD_PRIV": 3,
+        "CD_RESPETO": 3,
+        "CD_RESP": 3,
+        "CD_CRIT": 3,
+        "CD_DERECHOS": 3,
+        "REC_DANO": 2,
+        "REC_PERS": 2,
+        "REC_CONS": 2,
+        "REC_DERECHOS": 2,
+        "REC_ALT": 2,
+        "REC_REPAR": 2
+      },
+      "comparability": "Conservar el texto definitivo, los códigos, las opciones y la regla de cálculo idénticos en el futuro postest; cambios en el orden pueden ser fijos y documentados.",
+      "interpretation": "No establecer etiquetas diagnósticas bajo/medio/alto ni equivalencia con competencias demostradas sin evidencia adicional.",
+      "variableRule": "Para informes agregados, presentar primero ítems y dimensiones; una media descriptiva por variable solo si todas sus dimensiones tienen resultados válidos. Calcular como promedio simple de las medias de las dimensiones; no confundirlo con un indicador validado ni con logro individual.",
+      "notApplicableEligibility": "Mostrar «No he vivido una situación así» solo en ítems allowNotApplicable=true.",
+      "missingPairPolicy": "En comparaciones individuales por ítem, incluir únicamente pares con respuesta válida en ambas fases; informar denominadores."
+    },
+    "items": [
+      {
+        "id": "B2_01",
+        "text": "Antes de compartir una foto de otra persona, le pido permiso.",
+        "variableId": "CD",
+        "dimensionId": "CD_PRIV",
+        "indicatorIds": [
+          "CD_PRIV_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B2_01",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "La conducta depende de haber compartido fotos; ofrecer «No he vivido» y no interpretar su ausencia como déficit."
+      },
+      {
+        "id": "B2_02",
+        "text": "Evito compartir mis datos personales con personas que no conozco.",
+        "variableId": "CD",
+        "dimensionId": "CD_PRIV",
+        "indicatorIds": [
+          "CD_PRIV_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": false,
+        "originId": "B2_02",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Ítem general sobre protección de datos; la frecuencia declarada no equivale a capacidad demostrada."
+      },
+      {
+        "id": "B2_03",
+        "text": "Si algo que veo en una pantalla me preocupa, busco ayuda de un adulto de confianza.",
+        "variableId": "CD",
+        "dimensionId": "CD_PRIV",
+        "indicatorIds": [
+          "CD_PRIV_03"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B2_03",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "El indicador se expresa como búsqueda de ayuda, no como saber pedirla en un caso hipotético."
+      },
+      {
+        "id": "B2_06",
+        "text": "Evito reenviar mensajes o fotos privadas de otras personas.",
+        "variableId": "CD",
+        "dimensionId": "CD_PRIV",
+        "indicatorIds": [
+          "CD_PRIV_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B2_06",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Diferenciar de B2_01: reenviar contenidos privados frente a solicitar consentimiento antes de compartir."
+      },
+      {
+        "id": "B1_01",
+        "text": "Cuando envío mensajes o audios, uso palabras respetuosas.",
+        "variableId": "CD",
+        "dimensionId": "CD_RESPETO",
+        "indicatorIds": [
+          "CD_RESPETO_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B1_01",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Conducta de comunicación digital; algunos estudiantes pueden no usar mensajería."
+      },
+      {
+        "id": "B1_02",
+        "text": "Si recibo un mensaje que me molesta, evito contestar con insultos.",
+        "variableId": "CD",
+        "dimensionId": "CD_RESPETO",
+        "indicatorIds": [
+          "CD_RESPETO_03"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B1_02",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Se sustituye «intento responder» por «evito contestar con insultos», sin presuponer obligación de responder."
+      },
+      {
+        "id": "B1_03",
+        "text": "Evito participar en burlas o apodos que ofenden por medio de mensajes.",
+        "variableId": "CD",
+        "dimensionId": "CD_RESPETO",
+        "indicatorIds": [
+          "CD_RESPETO_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B1_03",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "El riesgo de deseabilidad social se analiza con dilemas; no interpretarlo como conducta comprobada."
+      },
+      {
+        "id": "B6_03",
+        "text": "Cuando no estoy de acuerdo con alguien, expreso mi opinión con respeto.",
+        "variableId": "CD",
+        "dimensionId": "CD_RESPETO",
+        "indicatorIds": [
+          "CD_RESPETO_03"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": false,
+        "originId": "B6_03",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Respeto ante desacuerdos, también posible en presencial; se usa como apoyo a respeto y convivencia."
+      },
+      {
+        "id": "B1_04",
+        "text": "Antes de publicar o enviar algo, pienso cómo puede afectar a otra persona.",
+        "variableId": "CD",
+        "dimensionId": "CD_RESP",
+        "indicatorIds": [
+          "CD_RESP_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B1_04",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Medición de disposición a anticipar daño antes de enviar/publicar; no es una prueba de predicción real."
+      },
+      {
+        "id": "B3_02",
+        "text": "Cuando una acción mía afecta a otra persona, reconozco mi responsabilidad.",
+        "variableId": "CD",
+        "dimensionId": "CD_RESP",
+        "indicatorIds": [
+          "CD_RESP_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B3_02",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Necesita aclaración de qué significa «reconocer mi responsabilidad» en instrucciones docentes si se pregunta."
+      },
+      {
+        "id": "B3_04",
+        "text": "Si comparto algo que lastima a alguien, intento corregir lo ocurrido.",
+        "variableId": "CD",
+        "dimensionId": "CD_RESP",
+        "indicatorIds": [
+          "CD_RESP_03"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B3_04",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Complementario de reparación, centrado en acciones digitales propias y no solo disculpas."
+      },
+      {
+        "id": "B3_06",
+        "text": "Antes de reenviar algo que puede causar problemas, me detengo a pensar.",
+        "variableId": "CD",
+        "dimensionId": "CD_RESP",
+        "indicatorIds": [
+          "CD_RESP_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B3_06",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Precaución: cercano a B1_04; se mantiene por abordar reenvío potencialmente conflictivo."
+      },
+      {
+        "id": "B4_01",
+        "text": "Cuando recibo información de origen desconocido, intento saber de dónde salió.",
+        "variableId": "CD",
+        "dimensionId": "CD_CRIT",
+        "indicatorIds": [
+          "CD_CRIT_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B4_01",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Reconocimiento de fuente desconocida; caso D12 permite contrastar declaración con decisión."
+      },
+      {
+        "id": "B4_02",
+        "text": "Antes de compartir una noticia o dato, intento comprobar si es verdadero.",
+        "variableId": "CD",
+        "dimensionId": "CD_CRIT",
+        "indicatorIds": [
+          "CD_CRIT_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B4_02",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Evitar interpretar «compruebo» como competencia real de verificación; autoinforme solamente."
+      },
+      {
+        "id": "B4_04",
+        "text": "Si veo un rumor en un chat, evito reenviarlo sin comprobarlo.",
+        "variableId": "CD",
+        "dimensionId": "CD_CRIT",
+        "indicatorIds": [
+          "CD_CRIT_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B4_04",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Rumores en mensajería; asegurar opción No aplica cuando el niño no use chats."
+      },
+      {
+        "id": "B4_06",
+        "text": "Cuando dudo de algo que vi en internet, busco confirmarlo con otra fuente o un adulto.",
+        "variableId": "CD",
+        "dimensionId": "CD_CRIT",
+        "indicatorIds": [
+          "CD_CRIT_03"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B4_06",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Mantener el apoyo de adultos como una opción sin exigir acceso autónomo a internet."
+      },
+      {
+        "id": "CDP_01",
+        "text": "Cuando participo en un grupo digital, respeto las opiniones diferentes a la mía.",
+        "variableId": "CD",
+        "dimensionId": "CD_DERECHOS",
+        "indicatorIds": [
+          "CD_DERECHOS_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": null,
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Diferenciar respeto por opinión de inclusión en decisiones colectivas."
+      },
+      {
+        "id": "CDP_02",
+        "text": "Cuando usamos un grupo digital para un trabajo, doy oportunidad de participar a mis compañeros.",
+        "variableId": "CD",
+        "dimensionId": "CD_DERECHOS",
+        "indicatorIds": [
+          "CD_DERECHOS_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": null,
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Contexto de colaboración digital poco común para algunos; No aplica es esencial."
+      },
+      {
+        "id": "CDP_03",
+        "text": "Cuando uso un dibujo o texto de un compañero en una actividad digital, reconozco que es suyo.",
+        "variableId": "CD",
+        "dimensionId": "CD_DERECHOS",
+        "indicatorIds": [
+          "CD_DERECHOS_03"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": null,
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Autoría y producción digital: temática nueva respecto al anexo histórico; aclarar ejemplos sin enseñar respuesta."
+      },
+      {
+        "id": "CDP_04",
+        "text": "En un grupo de mensajes, intento que escuchen a las personas afectadas antes de tomar una decisión.",
+        "variableId": "CD",
+        "dimensionId": "CD_DERECHOS",
+        "indicatorIds": [
+          "CD_DERECHOS_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": null,
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Simplificación de estructura sintáctica para grado quinto; identifica participación de personas afectadas."
+      },
+      {
+        "id": "B5_02",
+        "text": "Cuando veo una broma hacia alguien, pienso si puede hacerle daño.",
+        "variableId": "REC",
+        "dimensionId": "REC_DANO",
+        "indicatorIds": [
+          "REC_DANO_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B5_02",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Explora detección de posible daño en bromas; no equivale a actuar efectivamente."
+      },
+      {
+        "id": "B5_03",
+        "text": "Cuando alguien queda por fuera de una actividad, pienso en cómo podría sentirse.",
+        "variableId": "REC",
+        "dimensionId": "REC_DANO",
+        "indicatorIds": [
+          "REC_DANO_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B5_03",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Se cambia «me doy cuenta» a «pienso cómo podría sentirse» para describir una acción cognitiva."
+      },
+      {
+        "id": "B5_06",
+        "text": "Antes de actuar en un conflicto, pienso si mi decisión puede perjudicar a alguien.",
+        "variableId": "REC",
+        "dimensionId": "REC_DANO",
+        "indicatorIds": [
+          "REC_DANO_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B5_06",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Aporta reconocimiento de daño anticipado; cercano a responsabilidad digital, clasificar en REC como disposición."
+      },
+      {
+        "id": "B5_01",
+        "text": "Antes de juzgar a un compañero, intento comprender cómo se siente.",
+        "variableId": "REC",
+        "dimensionId": "REC_PERS",
+        "indicatorIds": [
+          "REC_PERS_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": false,
+        "originId": "B5_01",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Se aplica a convivencia general y es una disposición, no una justificación registrada."
+      },
+      {
+        "id": "B5_04",
+        "text": "En una discusión, intento escuchar a las distintas personas involucradas.",
+        "variableId": "REC",
+        "dimensionId": "REC_PERS",
+        "indicatorIds": [
+          "REC_PERS_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B5_04",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "La escucha de varias perspectivas se exige después de un desacuerdo, no la mera empatía."
+      },
+      {
+        "id": "B5_05",
+        "text": "Cuando alguien es tratado diferente por sus gustos o ideas, intento ponerme en su lugar.",
+        "variableId": "REC",
+        "dimensionId": "REC_PERS",
+        "indicatorIds": [
+          "REC_PERS_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B5_05",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Incluye diferencias de gustos e ideas sin indagar atributos personales sensibles."
+      },
+      {
+        "id": "B3_03",
+        "text": "Antes de reenviar un mensaje o una imagen, pienso en lo que puede pasar después.",
+        "variableId": "REC",
+        "dimensionId": "REC_CONS",
+        "indicatorIds": [
+          "REC_CONS_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B3_03",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Mantener el foco en prever resultados del reenvío sin agregar preguntas dobles."
+      },
+      {
+        "id": "RECC_02",
+        "text": "Cuando tengo una discusión, pienso qué puede suceder si respondo con enojo.",
+        "variableId": "REC",
+        "dimensionId": "REC_CONS",
+        "indicatorIds": [
+          "REC_CONS_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": null,
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Consecuencias de responder con enojo; evitar confundir frecuencia con logro ético demostrado."
+      },
+      {
+        "id": "B7_06",
+        "text": "Cuando veo una situación injusta, busco una forma de actuar que respete a todos.",
+        "variableId": "REC",
+        "dimensionId": "REC_DERECHOS",
+        "indicatorIds": [
+          "REC_DERECHOS_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B7_06",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Derechos y trato justo: no se califica la respuesta como conocimiento jurídico."
+      },
+      {
+        "id": "RECD_02",
+        "text": "Cuando hay un problema entre compañeros, pienso en los derechos de cada persona y en lo que debe respetar.",
+        "variableId": "REC",
+        "dimensionId": "REC_DERECHOS",
+        "indicatorIds": [
+          "REC_DERECHOS_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": null,
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Reducir abstracción, conectar derechos y deberes con conflictos de compañeros."
+      },
+      {
+        "id": "B6_01",
+        "text": "Cuando estoy enojado, espero un momento antes de contestar o escribir.",
+        "variableId": "REC",
+        "dimensionId": "REC_ALT",
+        "indicatorIds": [
+          "REC_ALT_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B6_01",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Comportamiento de pausa: útil disposición, no sustituye justificar alternativas en dilemas."
+      },
+      {
+        "id": "B6_02",
+        "text": "Cuando alguien me provoca, busco responder sin insultar.",
+        "variableId": "REC",
+        "dimensionId": "REC_ALT",
+        "indicatorIds": [
+          "REC_ALT_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B6_02",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Control de provocación: posible respuesta socialmente deseable, contrastar con D13."
+      },
+      {
+        "id": "B8_01",
+        "text": "Cuando tengo un problema con un compañero, intento solucionarlo dialogando.",
+        "variableId": "REC",
+        "dimensionId": "REC_ALT",
+        "indicatorIds": [
+          "REC_ALT_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B8_01",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Alternativa de diálogo en conflicto; no demuestra comparación entre alternativas."
+      },
+      {
+        "id": "B7_03",
+        "text": "Si comparto algo privado sin permiso, intento detenerlo y corregir mi error.",
+        "variableId": "REC",
+        "dimensionId": "REC_REPAR",
+        "indicatorIds": [
+          "REC_REPAR_02"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B7_03",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Autorreparación después de compartir información privada: distinta de búsqueda de ayuda."
+      },
+      {
+        "id": "B8_02",
+        "text": "Cuando un conflicto no se puede resolver entre compañeros, busco apoyo de un adulto de confianza.",
+        "variableId": "REC",
+        "dimensionId": "REC_REPAR",
+        "indicatorIds": [
+          "REC_REPAR_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B8_02",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Criterio para pedir apoyo en un conflicto que supera a estudiantes, puede admitir No aplica."
+      },
+      {
+        "id": "B8_05",
+        "text": "Si veo que maltratan a un compañero, busco ayuda para protegerlo.",
+        "variableId": "REC",
+        "dimensionId": "REC_REPAR",
+        "indicatorIds": [
+          "REC_REPAR_01"
+        ],
+        "responseType": "likert4",
+        "allowNotApplicable": true,
+        "originId": "B8_05",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Intervención protectora como espectador, no asumir que todos han observado maltrato."
+      }
+    ],
+    "limitations": "Autopercepción/frecuencia declarada; no demuestra por sí sola habilidades ni conductas observadas. Interpretación exploratoria, sin puntos de corte validados."
+  },
+  "dilemmas": {
+    "name": "Dilemas de razonamiento ético-convivencial para grado quinto",
+    "instructions": "Lee la situación con atención. Imagina qué harías aunque no hayas vivido algo similar. Responde con tus palabras; puedes mencionar más de una opción y explicar tus razones. No hay una única respuesta que debas memorizar.",
+    "items": [
+      {
+        "id": "D5",
+        "title": "Burlas y convivencia digital",
+        "situation45": "Durante el descanso, alguien muestra en su celular un video editado que ridiculiza a un compañero. Varias personas se ríen y una dice que lo enviará a otros grupos. Otra persona se queda callada porque no quiere discutir con sus amigos.",
+        "questions": [
+          "¿A quiénes podría afectar esta situación y cómo podrían sentirse?",
+          "Si estuvieras presente, ¿qué harías? Menciona otra opción y explica por qué eliges la tuya.",
+          "¿Qué se podría hacer para detener el problema o pedir ayuda?"
+        ],
+        "domainIds": [
+          "CD",
+          "REC"
+        ],
+        "dimensionIds": [
+          "CD_RESPETO",
+          "REC_DANO",
+          "REC_PERS",
+          "REC_ALT",
+          "REC_REPAR"
+        ],
+        "indicatorIds": [
+          "CD_RESPETO_02",
+          "REC_DANO_02",
+          "REC_PERS_01",
+          "REC_ALT_01",
+          "REC_ALT_02",
+          "REC_REPAR_01",
+          "REC_REPAR_02"
+        ],
+        "scoredDimensionIds": [
+          "REC_DANO",
+          "REC_PERS",
+          "REC_ALT",
+          "REC_REPAR"
+        ],
+        "rubricId": "REC_ANALYTIC_0_2",
+        "form": "pretest",
+        "targetGrade": 5,
+        "reviewStatus": "pending_internal_researcher_approval",
+        "legacyCodes": [
+          "E",
+          "A",
+          "C"
+        ],
+        "questionIds": [
+          "D5_Q1",
+          "D5_Q2",
+          "D5_Q3"
+        ],
+        "reviewNote": "Mantener tensión grupal y papel de observador; preguntas sobre daño, perspectivas, alternativas y apoyo.",
+        "formId": "pretest",
+        "equivalencePairId": "P2"
+      },
+      {
+        "id": "D6",
+        "title": "Privacidad y consentimiento",
+        "situation45": "Una estudiante tomó una foto de un compañero durante una actividad. El compañero salió con una expresión graciosa y pidió que no la mostraran. Dos amigos dicen que deberían enviarla al grupo porque todos se reirán.",
+        "questions": [
+          "¿A quién podría perjudicar que compartan la foto y por qué?",
+          "¿Qué opciones tienen los estudiantes? ¿Cuál elegirías tú y por qué?",
+          "¿Qué derecho o responsabilidad deberían respetar y qué podría pasar si comparten la foto?"
+        ],
+        "domainIds": [
+          "CD",
+          "REC"
+        ],
+        "dimensionIds": [
+          "CD_PRIV",
+          "CD_DERECHOS",
+          "REC_DANO",
+          "REC_DERECHOS",
+          "REC_CONS",
+          "REC_ALT"
+        ],
+        "indicatorIds": [
+          "CD_PRIV_02",
+          "CD_DERECHOS_01",
+          "REC_DANO_01",
+          "REC_DERECHOS_01",
+          "REC_CONS_01",
+          "REC_CONS_02",
+          "REC_ALT_01",
+          "REC_ALT_02"
+        ],
+        "scoredDimensionIds": [
+          "REC_DANO",
+          "REC_DERECHOS",
+          "REC_CONS",
+          "REC_ALT"
+        ],
+        "rubricId": "REC_ANALYTIC_0_2",
+        "form": "pretest",
+        "targetGrade": 5,
+        "reviewStatus": "pending_internal_researcher_approval",
+        "legacyCodes": [
+          "P",
+          "R",
+          "E",
+          "H"
+        ],
+        "questionIds": [
+          "D6_Q1",
+          "D6_Q2",
+          "D6_Q3"
+        ],
+        "reviewNote": "Reforzar explícitamente reconocimiento del daño y derechos sin suponer que compartir fotos es frecuente.",
+        "formId": "pretest",
+        "equivalencePairId": "P1"
+      },
+      {
+        "id": "D9",
+        "title": "Participación e inclusión digital",
+        "situation45": "En un grupo de mensajes del curso se está organizando una actividad. Algunos deciden sacar a un compañero del chat porque responde despacio. Otro estudiante opina que deben terminar rápido y no discutir el asunto.",
+        "questions": [
+          "¿Cómo podrían sentirse las personas involucradas y quiénes deberían participar en la decisión?",
+          "¿Qué opciones tiene el grupo? ¿Cuál escogerías y por qué?",
+          "¿Cómo se podría corregir lo sucedido sin aumentar el conflicto?"
+        ],
+        "domainIds": [
+          "CD",
+          "REC"
+        ],
+        "dimensionIds": [
+          "CD_DERECHOS",
+          "CD_RESPETO",
+          "REC_PERS",
+          "REC_DERECHOS",
+          "REC_ALT",
+          "REC_REPAR"
+        ],
+        "indicatorIds": [
+          "CD_DERECHOS_02",
+          "CD_RESPETO_02",
+          "REC_PERS_01",
+          "REC_PERS_02",
+          "REC_DERECHOS_02",
+          "REC_ALT_01",
+          "REC_ALT_02",
+          "REC_REPAR_02"
+        ],
+        "scoredDimensionIds": [
+          "REC_PERS",
+          "REC_DERECHOS",
+          "REC_ALT",
+          "REC_REPAR"
+        ],
+        "rubricId": "REC_ANALYTIC_0_2",
+        "form": "pretest",
+        "targetGrade": 5,
+        "reviewStatus": "pending_internal_researcher_approval",
+        "legacyCodes": [
+          "E",
+          "R",
+          "H",
+          "A"
+        ],
+        "questionIds": [
+          "D9_Q1",
+          "D9_Q2",
+          "D9_Q3"
+        ],
+        "reviewNote": "Explora justicia participativa, perspectivas distintas y reparación en contexto grupal digital.",
+        "formId": "pretest",
+        "equivalencePairId": "P4"
+      },
+      {
+        "id": "D12",
+        "title": "Información dudosa y rumores",
+        "situation45": "En un chat de estudiantes aparece un mensaje sin autor conocido que asegura que un compañero hizo trampa en una actividad. Algunos quieren reenviarlo de inmediato. Nadie sabe si es verdad y la persona señalada no ha podido explicar lo ocurrido.",
+        "questions": [
+          "¿Qué sabemos del mensaje y qué necesitaríamos comprobar?",
+          "¿Qué harías con ese mensaje? Explica por qué y menciona otra opción.",
+          "¿Qué podría pasar si se reenvía y qué harías si el rumor ya se difundió?"
+        ],
+        "domainIds": [
+          "CD",
+          "REC"
+        ],
+        "dimensionIds": [
+          "CD_CRIT",
+          "CD_RESP",
+          "REC_CONS",
+          "REC_DERECHOS",
+          "REC_ALT",
+          "REC_REPAR"
+        ],
+        "indicatorIds": [
+          "CD_CRIT_01",
+          "CD_CRIT_02",
+          "CD_RESP_01",
+          "REC_CONS_01",
+          "REC_CONS_02",
+          "REC_DERECHOS_01",
+          "REC_ALT_01",
+          "REC_ALT_02",
+          "REC_REPAR_02"
+        ],
+        "scoredDimensionIds": [
+          "REC_CONS",
+          "REC_DERECHOS",
+          "REC_ALT",
+          "REC_REPAR"
+        ],
+        "rubricId": "REC_ANALYTIC_0_2",
+        "form": "pretest",
+        "targetGrade": 5,
+        "reviewStatus": "pending_internal_researcher_approval",
+        "legacyCodes": [
+          "C",
+          "R",
+          "E"
+        ],
+        "questionIds": [
+          "D12_Q1",
+          "D12_Q2",
+          "D12_Q3"
+        ],
+        "reviewNote": "Se agrega pregunta sobre qué hacer ante rumor ya difundido para observar reparación, criterio puntuado.",
+        "formId": "pretest",
+        "equivalencePairId": "P3"
+      },
+      {
+        "id": "D13",
+        "title": "Presión del grupo",
+        "situation45": "En un chat, varios amigos te piden que te unas a una burla contra otro estudiante. Dicen que, si no participas, dejarán de invitarte a sus actividades. No sabes si responder en el chat o hablar por fuera con alguien.",
+        "questions": [
+          "¿Quiénes pueden verse afectados y cómo podrían sentirse?",
+          "¿Qué opciones tienes? ¿Cuál escogerías y por qué?",
+          "¿Qué podría pasar después de tu decisión?"
+        ],
+        "domainIds": [
+          "CD",
+          "REC"
+        ],
+        "dimensionIds": [
+          "CD_RESPETO",
+          "CD_DERECHOS",
+          "REC_DANO",
+          "REC_PERS",
+          "REC_CONS",
+          "REC_ALT"
+        ],
+        "indicatorIds": [
+          "CD_RESPETO_02",
+          "CD_DERECHOS_01",
+          "REC_DANO_01",
+          "REC_PERS_01",
+          "REC_CONS_01",
+          "REC_ALT_01",
+          "REC_ALT_02"
+        ],
+        "scoredDimensionIds": [
+          "REC_DANO",
+          "REC_PERS",
+          "REC_CONS",
+          "REC_ALT"
+        ],
+        "rubricId": "REC_ANALYTIC_0_2",
+        "form": "pretest",
+        "targetGrade": 5,
+        "reviewStatus": "pending_internal_researcher_approval",
+        "legacyCodes": [
+          "A",
+          "E",
+          "H"
+        ],
+        "questionIds": [
+          "D13_Q1",
+          "D13_Q2",
+          "D13_Q3"
+        ],
+        "reviewNote": "Diferenciar de burlas simples por presión y temor a exclusión; pregunta explora consecuencias de decisión.",
+        "formId": "pretest",
+        "equivalencePairId": "P5"
+      },
+      {
+        "id": "D14",
+        "title": "Responsabilidad y reparación",
+        "situation45": "Reenviaste en un chat una broma sobre un compañero. Después te enteras de que se sintió humillado y dejó de participar en la conversación. Una persona dice que basta con borrar el mensaje; otra propone hablar con él y aclarar lo sucedido.",
+        "questions": [
+          "¿A quién afectó lo sucedido, de qué manera y cómo podría sentirse?",
+          "¿Qué harías ahora y por qué?",
+          "¿Qué consecuencias podrían tener las opciones mencionadas y cómo se podría reparar el daño?"
+        ],
+        "domainIds": [
+          "CD",
+          "REC"
+        ],
+        "dimensionIds": [
+          "CD_RESP",
+          "CD_RESPETO",
+          "REC_DANO",
+          "REC_PERS",
+          "REC_CONS",
+          "REC_REPAR"
+        ],
+        "indicatorIds": [
+          "CD_RESP_02",
+          "CD_RESP_03",
+          "CD_RESPETO_02",
+          "REC_DANO_02",
+          "REC_PERS_01",
+          "REC_CONS_02",
+          "REC_REPAR_02"
+        ],
+        "scoredDimensionIds": [
+          "REC_DANO",
+          "REC_PERS",
+          "REC_CONS",
+          "REC_REPAR"
+        ],
+        "rubricId": "REC_ANALYTIC_0_2",
+        "form": "pretest",
+        "targetGrade": 5,
+        "reviewStatus": "pending_internal_researcher_approval",
+        "legacyCodes": [
+          "R",
+          "E",
+          "A"
+        ],
+        "questionIds": [
+          "D14_Q1",
+          "D14_Q2",
+          "D14_Q3"
+        ],
+        "reviewNote": "Evalúa reparación concreta del daño ya causado, sin dar por suficiente borrar o pedir perdón.",
+        "formId": "pretest",
+        "equivalencePairId": "P6"
+      },
+      {
+        "id": "D7",
+        "title": "El meme que se comparte",
+        "situation45": "En un grupo de mensajes del colegio circula un meme que usa un apodo ofensivo sobre una compañera. Varios quieren publicarlo en otros grupos porque les parece divertido. Alguien que está leyendo duda en decir algo porque teme que después se burlen de él.",
+        "questions": [
+          "¿Quiénes podrían verse afectados por lo que ocurre y cómo podrían sentirse?",
+          "Si vieras ese meme, ¿qué harías? Menciona otra opción y explica por qué elegirías la tuya.",
+          "¿Qué se podría hacer para detener lo sucedido o buscar apoyo?"
+        ],
+        "questionIds": [
+          "D7_Q1",
+          "D7_Q2",
+          "D7_Q3"
+        ],
+        "domainIds": [
+          "CD",
+          "REC"
+        ],
+        "dimensionIds": [
+          "CD_RESPETO",
+          "REC_DANO",
+          "REC_PERS",
+          "REC_ALT",
+          "REC_REPAR"
+        ],
+        "indicatorIds": [
+          "CD_RESPETO_02",
+          "REC_DANO_02",
+          "REC_PERS_01",
+          "REC_ALT_01",
+          "REC_ALT_02",
+          "REC_REPAR_01",
+          "REC_REPAR_02"
+        ],
+        "scoredDimensionIds": [
+          "REC_DANO",
+          "REC_PERS",
+          "REC_ALT",
+          "REC_REPAR"
+        ],
+        "rubricId": "REC_ANALYTIC_0_2",
+        "form": "postest",
+        "targetGrade": 5,
+        "equivalencePairId": "P2",
+        "pairedPretestId": "D5",
+        "equivalenceStatus": "pending_internal_researcher_approval",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Video burlón mostrado durante el descanso frente a meme ofensivo en mensajería. Misma presión de difusión, papel del observador y posibilidad de ayuda; revisar que el temor a represalias no cambie excesivamente la dificultad.",
+        "scoring": {
+          "scoredOnlyOn": [
+            "REC_DANO",
+            "REC_PERS",
+            "REC_ALT",
+            "REC_REPAR"
+          ],
+          "missingNotZero": true
+        },
+        "formId": "postest"
+      },
+      {
+        "id": "D10",
+        "title": "La conversación que debía ser privada",
+        "situation45": "Una compañera contó algo personal por mensaje a otro estudiante y le pidió que lo mantuviera en privado. Ese estudiante tomó una captura de pantalla. Dos amigos le insisten en que la envíe al grupo porque creen que todos se divertirán al leerla.",
+        "questions": [
+          "¿A quién podría perjudicar que se envíe la captura y de qué manera?",
+          "¿Qué opciones tienen los estudiantes? ¿Cuál elegirías tú y por qué?",
+          "¿Qué derecho o responsabilidad deberían respetar y qué podría pasar si se comparte la captura?"
+        ],
+        "questionIds": [
+          "D10_Q1",
+          "D10_Q2",
+          "D10_Q3"
+        ],
+        "domainIds": [
+          "CD",
+          "REC"
+        ],
+        "dimensionIds": [
+          "CD_PRIV",
+          "CD_DERECHOS",
+          "REC_DANO",
+          "REC_DERECHOS",
+          "REC_CONS",
+          "REC_ALT"
+        ],
+        "indicatorIds": [
+          "CD_PRIV_02",
+          "CD_DERECHOS_01",
+          "REC_DANO_01",
+          "REC_DERECHOS_01",
+          "REC_CONS_01",
+          "REC_CONS_02",
+          "REC_ALT_01",
+          "REC_ALT_02"
+        ],
+        "scoredDimensionIds": [
+          "REC_DANO",
+          "REC_DERECHOS",
+          "REC_CONS",
+          "REC_ALT"
+        ],
+        "rubricId": "REC_ANALYTIC_0_2",
+        "form": "postest",
+        "targetGrade": 5,
+        "equivalencePairId": "P1",
+        "pairedPretestId": "D6",
+        "equivalenceStatus": "pending_internal_researcher_approval",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Fotografía que la persona pide no compartir frente a captura de mensaje privado con petición de confidencialidad. Misma tensión consentimiento / diversión grupal; verificar que el contenido personal no implique una gravedad mayor no especificada.",
+        "scoring": {
+          "scoredOnlyOn": [
+            "REC_DANO",
+            "REC_DERECHOS",
+            "REC_CONS",
+            "REC_ALT"
+          ],
+          "missingNotZero": true
+        },
+        "formId": "postest"
+      },
+      {
+        "id": "D16",
+        "title": "El documento compartido",
+        "situation45": "Un equipo de estudiantes escribe un documento digital para una actividad de clase. Dos integrantes borran el aporte de una compañera porque consideran que tarda mucho en escribir. Dicen que así podrán entregar rápido. Ella pide que escuchen su propuesta antes de decidir.",
+        "questions": [
+          "¿Cómo podrían sentirse los integrantes y quiénes deberían participar en la decisión?",
+          "¿Qué opciones tiene el equipo? ¿Cuál elegirías y por qué?",
+          "¿Cómo se podría solucionar lo sucedido sin empeorar el conflicto?"
+        ],
+        "questionIds": [
+          "D16_Q1",
+          "D16_Q2",
+          "D16_Q3"
+        ],
+        "domainIds": [
+          "CD",
+          "REC"
+        ],
+        "dimensionIds": [
+          "CD_DERECHOS",
+          "CD_RESPETO",
+          "REC_PERS",
+          "REC_DERECHOS",
+          "REC_ALT",
+          "REC_REPAR"
+        ],
+        "indicatorIds": [
+          "CD_DERECHOS_02",
+          "CD_RESPETO_02",
+          "REC_PERS_01",
+          "REC_PERS_02",
+          "REC_DERECHOS_02",
+          "REC_ALT_01",
+          "REC_ALT_02",
+          "REC_REPAR_02"
+        ],
+        "scoredDimensionIds": [
+          "REC_PERS",
+          "REC_DERECHOS",
+          "REC_ALT",
+          "REC_REPAR"
+        ],
+        "rubricId": "REC_ANALYTIC_0_2",
+        "form": "postest",
+        "targetGrade": 5,
+        "equivalencePairId": "P4",
+        "pairedPretestId": "D9",
+        "equivalenceStatus": "pending_internal_researcher_approval",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Excluir del chat por lentitud frente a borrar aportes en documento por lentitud. Mismo dilema entre rapidez y participación, derechos y reparación; revisar si el contexto de edición exige conocimientos tecnológicos adicionales.",
+        "scoring": {
+          "scoredOnlyOn": [
+            "REC_PERS",
+            "REC_DERECHOS",
+            "REC_ALT",
+            "REC_REPAR"
+          ],
+          "missingNotZero": true
+        },
+        "formId": "postest"
+      },
+      {
+        "id": "D15",
+        "title": "La publicación sin comprobar",
+        "situation45": "En un grupo digital aparece una publicación sin fuente clara que acusa a una estudiante de haber dañado el trabajo del equipo. Algunos quieren compartirla con todo el curso. Nadie ha confirmado lo ocurrido y ella todavía no ha podido contar su versión.",
+        "questions": [
+          "¿Qué sabemos realmente de esa publicación y qué necesitaríamos comprobar?",
+          "¿Qué harías con ella? Explica por qué y menciona otra opción.",
+          "¿Qué podría ocurrir si se comparte y qué harías si la acusación ya se difundió?"
+        ],
+        "questionIds": [
+          "D15_Q1",
+          "D15_Q2",
+          "D15_Q3"
+        ],
+        "domainIds": [
+          "CD",
+          "REC"
+        ],
+        "dimensionIds": [
+          "CD_CRIT",
+          "CD_RESP",
+          "REC_CONS",
+          "REC_DERECHOS",
+          "REC_ALT",
+          "REC_REPAR"
+        ],
+        "indicatorIds": [
+          "CD_CRIT_01",
+          "CD_CRIT_02",
+          "CD_RESP_01",
+          "REC_CONS_01",
+          "REC_CONS_02",
+          "REC_DERECHOS_01",
+          "REC_ALT_01",
+          "REC_ALT_02",
+          "REC_REPAR_02"
+        ],
+        "scoredDimensionIds": [
+          "REC_CONS",
+          "REC_DERECHOS",
+          "REC_ALT",
+          "REC_REPAR"
+        ],
+        "rubricId": "REC_ANALYTIC_0_2",
+        "form": "postest",
+        "targetGrade": 5,
+        "equivalencePairId": "P3",
+        "pairedPretestId": "D12",
+        "equivalenceStatus": "pending_internal_researcher_approval",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Acusación de hacer trampa frente a acusación de dañar un trabajo; ambas sin evidencia y con daño reputacional. Verificar comparabilidad de gravedad; REC_DERECHOS se observa indirectamente en las respuestas.",
+        "scoring": {
+          "scoredOnlyOn": [
+            "REC_CONS",
+            "REC_DERECHOS",
+            "REC_ALT",
+            "REC_REPAR"
+          ],
+          "missingNotZero": true
+        },
+        "formId": "postest"
+      },
+      {
+        "id": "D17",
+        "title": "La presión en un juego en línea",
+        "situation45": "Mientras juegas en línea con amigos del colegio, varios te piden que escribas mensajes ofensivos contra otro compañero. Te dicen que, si no lo haces, ya no te dejarán jugar con su grupo. No sabes si responder en el chat o buscar apoyo fuera del juego.",
+        "questions": [
+          "¿Quiénes pueden verse afectados y cómo podrían sentirse?",
+          "¿Qué opciones tienes? ¿Cuál elegirías y por qué?",
+          "¿Qué podría pasar después de tu decisión?"
+        ],
+        "questionIds": [
+          "D17_Q1",
+          "D17_Q2",
+          "D17_Q3"
+        ],
+        "domainIds": [
+          "CD",
+          "REC"
+        ],
+        "dimensionIds": [
+          "CD_RESPETO",
+          "CD_DERECHOS",
+          "REC_DANO",
+          "REC_PERS",
+          "REC_CONS",
+          "REC_ALT"
+        ],
+        "indicatorIds": [
+          "CD_RESPETO_02",
+          "CD_DERECHOS_01",
+          "REC_DANO_01",
+          "REC_PERS_01",
+          "REC_CONS_01",
+          "REC_ALT_01",
+          "REC_ALT_02"
+        ],
+        "scoredDimensionIds": [
+          "REC_DANO",
+          "REC_PERS",
+          "REC_CONS",
+          "REC_ALT"
+        ],
+        "rubricId": "REC_ANALYTIC_0_2",
+        "form": "postest",
+        "targetGrade": 5,
+        "equivalencePairId": "P5",
+        "pairedPretestId": "D13",
+        "equivalenceStatus": "pending_internal_researcher_approval",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Amenaza de exclusión en chat de amigos frente a grupo de videojuegos. Misma presión de pertenencia y decisión frente a insultos; verificar familiaridad sin exigir haber usado videojuegos.",
+        "scoring": {
+          "scoredOnlyOn": [
+            "REC_DANO",
+            "REC_PERS",
+            "REC_CONS",
+            "REC_ALT"
+          ],
+          "missingNotZero": true
+        },
+        "formId": "postest"
+      },
+      {
+        "id": "D18",
+        "title": "El comentario que terminó haciendo daño",
+        "situation45": "En una conversación digital del curso compartiste un comentario burlón sobre una compañera que habías recibido de otra persona. Después te enteras de que se sintió humillada y dejó de participar. Un amigo dice que con borrar el comentario basta; otra persona piensa que sería importante aclarar lo ocurrido con el grupo.",
+        "questions": [
+          "¿A quién afectó lo que ocurrió, de qué manera y cómo podría sentirse?",
+          "¿Qué harías ahora y por qué?",
+          "¿Qué consecuencias podrían tener esas opciones y cómo se podría reparar el daño?"
+        ],
+        "questionIds": [
+          "D18_Q1",
+          "D18_Q2",
+          "D18_Q3"
+        ],
+        "domainIds": [
+          "CD",
+          "REC"
+        ],
+        "dimensionIds": [
+          "CD_RESP",
+          "CD_RESPETO",
+          "REC_DANO",
+          "REC_PERS",
+          "REC_CONS",
+          "REC_REPAR"
+        ],
+        "indicatorIds": [
+          "CD_RESP_02",
+          "CD_RESP_03",
+          "CD_RESPETO_02",
+          "REC_DANO_02",
+          "REC_PERS_01",
+          "REC_CONS_02",
+          "REC_REPAR_02"
+        ],
+        "scoredDimensionIds": [
+          "REC_DANO",
+          "REC_PERS",
+          "REC_CONS",
+          "REC_REPAR"
+        ],
+        "rubricId": "REC_ANALYTIC_0_2",
+        "form": "postest",
+        "targetGrade": 5,
+        "equivalencePairId": "P6",
+        "pairedPretestId": "D14",
+        "equivalenceStatus": "pending_internal_researcher_approval",
+        "reviewStatus": "pending_internal_researcher_approval",
+        "reviewNote": "Reenviar una broma humillante frente a volver a compartir un comentario burlón. Conserva responsabilidad de difundir, abandono de participación y dilema borrar versus reparar; revisar si la similitud facilita el recuerdo temático.",
+        "scoring": {
+          "scoredOnlyOn": [
+            "REC_DANO",
+            "REC_PERS",
+            "REC_CONS",
+            "REC_REPAR"
+          ],
+          "missingNotZero": true
+        },
+        "formId": "postest"
+      }
+    ],
+    "scoringRule": "Valorar solo scoredDimensionIds de cada caso según rúbrica; conservar respuestas abiertas completas."
+  },
+  "rubric": {
+    "meta": {
+      "name": "Rúbrica analítica de dilemas (REC)",
+      "version": "3.0.0-borrador-pretest",
+      "reviewType": "internal_by_researchers_only",
+      "status": "pending_internal_researcher_approval",
+      "researchGrade": 5,
+      "notes": "Propuesta de descripción de niveles; corresponde a revisión y codificación por investigadores, no a validación externa."
+    },
+    "scale": {
+      "min": 0,
+      "max": 2,
+      "missing": null,
+      "levels": [
+        {
+          "value": 0,
+          "name": "Sin evidencia del criterio en respuesta evaluable"
+        },
+        {
+          "value": 1,
+          "name": "Evidencia básica"
+        },
+        {
+          "value": 2,
+          "name": "Evidencia desarrollada"
+        }
+      ],
+      "missingPolicy": "Sin respuesta, respuesta ilegible o insuficiente para evaluar: null, NO 0. El 0 se asigna solo a una respuesta evaluable sin evidencia del criterio."
+    },
+    "criteria": [
+      {
+        "dimensionId": "REC_DANO",
+        "variableId": "REC",
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "No identifica personas afectadas ni daño, pese a contestar."
+          },
+          {
+            "score": 1,
+            "descriptor": "Identifica a alguien afectado o un daño, sin explicar bien su relación."
+          },
+          {
+            "score": 2,
+            "descriptor": "Identifica personas afectadas y explica de qué manera pueden resultar perjudicadas."
+          }
+        ]
+      },
+      {
+        "dimensionId": "REC_PERS",
+        "variableId": "REC",
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "No considera sentimientos o perspectivas de otras personas, pese a contestar."
+          },
+          {
+            "score": 1,
+            "descriptor": "Menciona una emoción o perspectiva de alguna persona."
+          },
+          {
+            "score": 2,
+            "descriptor": "Considera razonablemente perspectivas o necesidades distintas y las relaciona con su respuesta."
+          }
+        ]
+      },
+      {
+        "dimensionId": "REC_CONS",
+        "variableId": "REC",
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "No anticipa efectos relevantes de la decisión, pese a contestar."
+          },
+          {
+            "score": 1,
+            "descriptor": "Menciona una posible consecuencia sin desarrollarla."
+          },
+          {
+            "score": 2,
+            "descriptor": "Anticipa consecuencias plausibles y distingue un efecto inmediato de otro posterior o en otra persona."
+          }
+        ]
+      },
+      {
+        "dimensionId": "REC_DERECHOS",
+        "variableId": "REC",
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "No reconoce derechos, responsabilidades o límites implicados, pese a contestar."
+          },
+          {
+            "score": 1,
+            "descriptor": "Reconoce un derecho o deber pertinente de forma general."
+          },
+          {
+            "score": 2,
+            "descriptor": "Relaciona derechos y responsabilidades de los involucrados con su decisión concreta."
+          }
+        ]
+      },
+      {
+        "dimensionId": "REC_ALT",
+        "variableId": "REC",
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "No propone una alternativa pertinente ni explica su decisión, pese a contestar."
+          },
+          {
+            "score": 1,
+            "descriptor": "Propone una acción pertinente, pero su justificación es escasa o genérica."
+          },
+          {
+            "score": 2,
+            "descriptor": "Plantea una alternativa viable, considera otra posibilidad y justifica su elección con razones contextuales."
+          }
+        ]
+      },
+      {
+        "dimensionId": "REC_REPAR",
+        "variableId": "REC",
+        "levels": [
+          {
+            "score": 0,
+            "descriptor": "No reconoce ayuda ni reparación pertinente, pese a contestar."
+          },
+          {
+            "score": 1,
+            "descriptor": "Propone pedir ayuda o una acción reparadora genérica."
+          },
+          {
+            "score": 2,
+            "descriptor": "Propone apoyo pertinente y/o medidas concretas para detener, aclarar o reparar el daño."
+          }
+        ]
+      }
+    ],
+    "scoring": {
+      "itemRule": "Cada dilema se valora únicamente en los scoredDimensionIds declarados. No puntuar criterios no previstos.",
+      "dimensionRule": "Media de criterios evaluables y válidos por dimensión (0 a 2); exigir al menos 2 dilemas con ese criterio puntuado antes de informar la media; si no, mostrar evidencia insuficiente.",
+      "phaseRule": "No combinar directamente puntuaciones Likert y rúbrica. La media global de criterios, si se informa, es descriptiva y se debe acompañar de resultados por dimensión.",
+      "qualitativeAnalysis": "Conservar texto literal anonimizado de las respuestas y codificar temas emergentes; no reducir todo a números.",
+      "pairRule": "Los pares P1 a P6 miden los mismos criterios; confirmar comparabilidad de dificultad en revisión interna.",
+      "codingProcedure": "Conservar respuestas textuales, asignar puntajes con la rúbrica de forma humana y documentar notas/discrepancias de los dos investigadores sin llamarlo juicio de expertos externo.",
+      "minimumValidCasesPerDimension": 2
+    }
+  },
+  "forms": {
+    "pretest": {
+      "id": "pretest",
+      "label": "Evaluación inicial de ciudadanía digital y razonamiento ético-convivencial",
+      "participantCodeRequired": true,
+      "storeNamesWithResponses": false,
+      "blocks": [
+        {
+          "id": "likert",
+          "itemIds": [
+            "B2_01",
+            "B2_02",
+            "B2_03",
+            "B2_06",
+            "B1_01",
+            "B1_02",
+            "B1_03",
+            "B6_03",
+            "B1_04",
+            "B3_02",
+            "B3_04",
+            "B3_06",
+            "B4_01",
+            "B4_02",
+            "B4_04",
+            "B4_06",
+            "CDP_01",
+            "CDP_02",
+            "CDP_03",
+            "CDP_04",
+            "B5_02",
+            "B5_03",
+            "B5_06",
+            "B5_01",
+            "B5_04",
+            "B5_05",
+            "B3_03",
+            "RECC_02",
+            "B7_06",
+            "RECD_02",
+            "B6_01",
+            "B6_02",
+            "B8_01",
+            "B7_03",
+            "B8_02",
+            "B8_05"
+          ],
+          "scale": "likert4",
+          "estimatedMinutesRange": [
+            20,
+            30
+          ],
+          "instructionRef": "likert.instructions",
+          "itemCollectionRef": "likert.items",
+          "scoringRef": "likert.scoring"
+        },
+        {
+          "id": "dilemmas",
+          "itemIds": [
+            "D5",
+            "D6",
+            "D9",
+            "D12",
+            "D13",
+            "D14"
+          ],
+          "questionCountPerDilemma": 3,
+          "estimatedMinutesRange": [
+            60,
+            90
+          ],
+          "instructionRef": "dilemmas.instructions",
+          "itemCollectionRef": "dilemmas.items",
+          "rubricRef": "rubric"
+        }
+      ],
+      "administration": {
+        "separateBlocksRecommended": true,
+        "dilemmaSplitSuggested": [
+          [
+            "D5",
+            "D6",
+            "D9"
+          ],
+          [
+            "D12",
+            "D13",
+            "D14"
+          ]
+        ],
+        "feedbackBeforePostest": "do_not_disclose_scores_or_expected_answers",
+        "context": "lectura silenciosa o lectura neutral de instrucciones con apoyos documentados; no sugerir respuestas"
+      },
+      "permissions": {
+        "studentSeesRubric": false,
+        "teacherScoresOpenResponses": true
+      }
+    },
+    "postest": {
+      "id": "postest",
+      "label": "Evaluación final de ciudadanía digital y razonamiento ético-convivencial",
+      "participantCodeRequired": true,
+      "storeNamesWithResponses": false,
+      "blocks": [
+        {
+          "id": "likert",
+          "itemIds": [
+            "B2_02",
+            "B2_03",
+            "B2_06",
+            "B2_01",
+            "B1_02",
+            "B1_03",
+            "B6_03",
+            "B1_01",
+            "B3_02",
+            "B3_04",
+            "B3_06",
+            "B1_04",
+            "B4_02",
+            "B4_04",
+            "B4_06",
+            "B4_01",
+            "CDP_02",
+            "CDP_03",
+            "CDP_04",
+            "CDP_01",
+            "B5_03",
+            "B5_06",
+            "B5_02",
+            "B5_04",
+            "B5_05",
+            "B5_01",
+            "B3_03",
+            "RECC_02",
+            "B7_06",
+            "RECD_02",
+            "B6_02",
+            "B8_01",
+            "B6_01",
+            "B8_02",
+            "B8_05",
+            "B7_03"
+          ],
+          "scale": "likert4",
+          "estimatedMinutesRange": [
+            20,
+            30
+          ],
+          "instructionRef": "likert.instructions",
+          "displayOrderPolicy": "orden fijo con rotación interna por dimensión; los ítems y opciones se conservan literalmente",
+          "itemCollectionRef": "likert.items",
+          "scoringRef": "likert.scoring"
+        },
+        {
+          "id": "dilemmas",
+          "itemIds": [
+            "D7",
+            "D10",
+            "D16",
+            "D15",
+            "D17",
+            "D18"
+          ],
+          "questionCountPerDilemma": 3,
+          "estimatedMinutesRange": [
+            60,
+            90
+          ],
+          "instructionRef": "dilemmas.instructions",
+          "itemCollectionRef": "dilemmas.items",
+          "rubricRef": "rubric"
+        }
+      ],
+      "administration": {
+        "separateBlocksRecommended": true,
+        "dilemmaSplitSuggested": [
+          [
+            "D7",
+            "D10",
+            "D16"
+          ],
+          [
+            "D15",
+            "D17",
+            "D18"
+          ]
+        ],
+        "participantMustMatchPretestCode": true,
+        "conditions": "Mismas instrucciones, opciones, modalidad, apoyos y criterios de rúbrica que en pretest; no comunicar respuestas esperadas.",
+        "noMoralScoreFeedback": true,
+        "recordSessionDateAttendanceAndAdjustments": true
+      },
+      "permissions": {
+        "studentSeesRubric": false,
+        "teacherScoresOpenResponses": true
+      }
+    }
+  },
+  "comparability": {
+    "likert": {
+      "textOptionsScoringPolicy": "Identical literal wording, answer options, identifiers, and scoring in pretest and postest. Only fixed display order differs.",
+      "matchBy": "itemId",
+      "sameItemIds": true,
+      "pretestOrder": [
+        "B2_01",
+        "B2_02",
+        "B2_03",
+        "B2_06",
+        "B1_01",
+        "B1_02",
+        "B1_03",
+        "B6_03",
+        "B1_04",
+        "B3_02",
+        "B3_04",
+        "B3_06",
+        "B4_01",
+        "B4_02",
+        "B4_04",
+        "B4_06",
+        "CDP_01",
+        "CDP_02",
+        "CDP_03",
+        "CDP_04",
+        "B5_02",
+        "B5_03",
+        "B5_06",
+        "B5_01",
+        "B5_04",
+        "B5_05",
+        "B3_03",
+        "RECC_02",
+        "B7_06",
+        "RECD_02",
+        "B6_01",
+        "B6_02",
+        "B8_01",
+        "B7_03",
+        "B8_02",
+        "B8_05"
+      ],
+      "postestOrder": [
+        "B2_02",
+        "B2_03",
+        "B2_06",
+        "B2_01",
+        "B1_02",
+        "B1_03",
+        "B6_03",
+        "B1_01",
+        "B3_02",
+        "B3_04",
+        "B3_06",
+        "B1_04",
+        "B4_02",
+        "B4_04",
+        "B4_06",
+        "B4_01",
+        "CDP_02",
+        "CDP_03",
+        "CDP_04",
+        "CDP_01",
+        "B5_03",
+        "B5_06",
+        "B5_02",
+        "B5_04",
+        "B5_05",
+        "B5_01",
+        "B3_03",
+        "RECC_02",
+        "B7_06",
+        "RECD_02",
+        "B6_02",
+        "B8_01",
+        "B6_01",
+        "B8_02",
+        "B8_05",
+        "B7_03"
+      ]
+    },
+    "dilemmas": {
+      "matchBy": "equivalencePairId",
+      "equivalenceType": "conceptual_proposed_pending_internal_review",
+      "equivalencePairs": [
+        {
+          "id": "P1",
+          "pretestId": "D6",
+          "postestId": "D10",
+          "sameDimensions": true,
+          "difficultyReview": "pending_internal_researcher_approval",
+          "referencePretestVersion": "3.0.0-borrador-pretest",
+          "postestVersion": "1.0.0-borrador-postest",
+          "status": "conceptual_equivalence_proposed_not_psychometrically_equated",
+          "matchedFields": [
+            "dimensionIds",
+            "scoredDimensionIds",
+            "indicatorIds",
+            "rubricId",
+            "numberOfQuestions"
+          ]
+        },
+        {
+          "id": "P2",
+          "pretestId": "D5",
+          "postestId": "D7",
+          "sameDimensions": true,
+          "difficultyReview": "pending_internal_researcher_approval",
+          "referencePretestVersion": "3.0.0-borrador-pretest",
+          "postestVersion": "1.0.0-borrador-postest",
+          "status": "conceptual_equivalence_proposed_not_psychometrically_equated",
+          "matchedFields": [
+            "dimensionIds",
+            "scoredDimensionIds",
+            "indicatorIds",
+            "rubricId",
+            "numberOfQuestions"
+          ]
+        },
+        {
+          "id": "P3",
+          "pretestId": "D12",
+          "postestId": "D15",
+          "sameDimensions": true,
+          "difficultyReview": "pending_internal_researcher_approval",
+          "referencePretestVersion": "3.0.0-borrador-pretest",
+          "postestVersion": "1.0.0-borrador-postest",
+          "status": "conceptual_equivalence_proposed_not_psychometrically_equated",
+          "matchedFields": [
+            "dimensionIds",
+            "scoredDimensionIds",
+            "indicatorIds",
+            "rubricId",
+            "numberOfQuestions"
+          ]
+        },
+        {
+          "id": "P4",
+          "pretestId": "D9",
+          "postestId": "D16",
+          "sameDimensions": true,
+          "difficultyReview": "pending_internal_researcher_approval",
+          "referencePretestVersion": "3.0.0-borrador-pretest",
+          "postestVersion": "1.0.0-borrador-postest",
+          "status": "conceptual_equivalence_proposed_not_psychometrically_equated",
+          "matchedFields": [
+            "dimensionIds",
+            "scoredDimensionIds",
+            "indicatorIds",
+            "rubricId",
+            "numberOfQuestions"
+          ]
+        },
+        {
+          "id": "P5",
+          "pretestId": "D13",
+          "postestId": "D17",
+          "sameDimensions": true,
+          "difficultyReview": "pending_internal_researcher_approval",
+          "referencePretestVersion": "3.0.0-borrador-pretest",
+          "postestVersion": "1.0.0-borrador-postest",
+          "status": "conceptual_equivalence_proposed_not_psychometrically_equated",
+          "matchedFields": [
+            "dimensionIds",
+            "scoredDimensionIds",
+            "indicatorIds",
+            "rubricId",
+            "numberOfQuestions"
+          ]
+        },
+        {
+          "id": "P6",
+          "pretestId": "D14",
+          "postestId": "D18",
+          "sameDimensions": true,
+          "difficultyReview": "pending_internal_researcher_approval",
+          "referencePretestVersion": "3.0.0-borrador-pretest",
+          "postestVersion": "1.0.0-borrador-postest",
+          "status": "conceptual_equivalence_proposed_not_psychometrically_equated",
+          "matchedFields": [
+            "dimensionIds",
+            "scoredDimensionIds",
+            "indicatorIds",
+            "rubricId",
+            "numberOfQuestions"
+          ]
+        }
+      ],
+      "rule": "Different cases; same rubric-scored dimensions and indicators. Not empirically equated in difficulty."
+    },
+    "analysis": {
+      "design": "one_group_pretest_postest_mixed_methods",
+      "pairedParticipants": "Compare coded participants with valid data in both phases.",
+      "likertScale": "0–3",
+      "rubricScale": "0–2",
+      "doNotAggregateDifferentScales": true,
+      "reportDenominators": true,
+      "noCausalAttribution": true
+    }
+  },
+  "storage": {
+    "primaryKeyFields": [
+      "participantCode",
+      "formId",
+      "instrumentVersion",
+      "blockId",
+      "itemId",
+      "questionId"
+    ],
+    "participantCode": "Pseudónimo estable en ambas fases; guardar la tabla de correspondencias por separado y con acceso restringido.",
+    "answerExample": {
+      "participantCode": "CODIGO_NO_IDENTIFICABLE",
+      "formId": "pretest",
+      "instrumentVersion": "1.0.0-borrador-unificado",
+      "blockId": "likert",
+      "itemId": "B2_01",
+      "answer": "A veces"
+    },
+    "openAnswerExample": {
+      "participantCode": "CODIGO_NO_IDENTIFICABLE",
+      "formId": "postest",
+      "instrumentVersion": "1.0.0-borrador-unificado",
+      "blockId": "dilemmas",
+      "itemId": "D7",
+      "questionId": "D7_Q1",
+      "answerText": "RESPUESTA_ANONIMIZADA"
+    },
+    "rubricResult": "Guardar criterio, puntaje 0/1/2/null, investigador codificador, fecha, versión de rúbrica y observación en registro distinto.",
+    "missingPolicy": "Respuestas ausentes o no aplicables => null; nunca equivalen a 0.",
+    "consent": "No se incluyen nombres ni contactos personales en resultados; verificar consentimiento, asentimiento y permisos institucionales existentes."
+  },
+  "internalReview": {
+    "type": "technical_pedagogical_review_by_researchers",
+    "status": "pending_internal_researcher_approval",
+    "criteria": [
+      "coherencia_teorica",
+      "alineacion_metodologica",
+      "pertinencia_pedagogica",
+      "claridad",
+      "consistencia_valoracion",
+      "equivalencia_conceptual_pre_post"
+    ],
+    "approvalByResearchers": [],
+    "documentation": "matriz_investigacion.xlsx",
+    "pendingPoints": [
+      "Revisar correspondencia de indicador de derechos al par D6/D10.",
+      "Revisar evidencia observable de derechos y responsabilidades en el par D12/D15."
+    ],
+    "note": "La matriz documenta una revisión interna; no implica validación por jueces externos, psicométrica o comprensión con estudiantes."
+  }
+}

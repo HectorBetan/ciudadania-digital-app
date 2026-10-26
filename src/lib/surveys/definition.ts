@@ -11,5 +11,5 @@ export type SurveyAnswer = { status: "omitted" } | { status: "answered" | "decli
 export type SurveyAnswers = Record<string, SurveyAnswer>;
 export type SurveyPublicSession = { instId: string; sid: string; label: string; isOpen: boolean; versionId: string; contentHash: string };
 export type SurveyAccess = { session: SurveyPublicSession; definition: SurveyDefinition; token: string };
-export type SurveyResponse = { responseId: string; instId: string; sid: string; versionId: string; contentHash: string; receivedAt: string; responseDate: string | null; answers: SurveyAnswers };
+export type SurveyResponse = { responseId: string; instId: string; sid: string; versionId: string; contentHash: string; receivedAt: string; responseDate: string | null; answers: SurveyAnswers; status?: "complete" | null; answerCount?: number | null; omittedCount?: number | null };
 export type SurveySession = SurveyPublicSession & { code: string; createdAt: string; responseCount: number };

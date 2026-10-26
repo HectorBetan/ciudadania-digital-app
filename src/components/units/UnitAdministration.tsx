@@ -8,7 +8,7 @@ import { api } from "@/lib/apiClient";
 import { Badge, Button, Card, H1, H2, Input, Label, StatCard } from "@/components/ui";
 import { SessionAccessShare } from "@/components/SessionAccessShare";
 import { downloadText } from "@/lib/csv";
-import { unitCatalog, type UnitSession } from "@/lib/units/catalog";
+import { unitCatalog, plannedUnitSlots, type UnitSession } from "@/lib/units/catalog";
 import { unitCsv, type UnitResults } from "@/lib/units/results";
 import { getUnitRunResults } from "./renderers";
 
@@ -54,7 +54,7 @@ function Inner() {
   const unit = unitCatalog.find(entry => entry.definition.id === unitId)!.definition;
   return <main className="space-y-5">
     <Card className="platform-hero space-y-3"><Link href="/admin" className="platform-link text-blue-800">← Volver al panel</Link><H1>Banco de unidades didácticas</H1><p>Prepara una intervención, comparte el acceso con el grupo y consulta sus recorridos.</p></Card>
-    <section aria-label="Unidades disponibles" className="grid gap-4 md:grid-cols-2">{unitCatalog.map(({ definition }) => <Card key={definition.id} className="space-y-3"><H2>{definition.title}</H2><Badge>Grado {definition.grade} · {definition.area}</Badge><p>{definition.description}</p><p>{definition.duration}</p><Link href={`/admin/units/${definition.slug}`} className="platform-link bg-blue-50 text-blue-800">Explorar la unidad y sus recursos</Link></Card>)}</section>
+    <section aria-label="Unidades disponibles" className="grid gap-4 md:grid-cols-2">{unitCatalog.map(({ definition }) => <Card key={definition.id} className="space-y-3"><H2>{definition.title}</H2><Badge>Grado {definition.grade} · {definition.area}</Badge><p>{definition.description}</p><p>{definition.duration}</p><Link href={`/admin/units/${definition.slug}`} className="platform-link bg-blue-50 text-blue-800">Explorar la unidad y sus recursos</Link></Card>)}{plannedUnitSlots.map(slot => <Card key={slot.position} className="space-y-2 border-dashed"><H2>Unidad {slot.position}</H2><Badge>Próximamente</Badge><p className="text-sm text-slate-600">Contenido pedagógico pendiente de entrega. Todavía no se puede crear una sesión de esta unidad.</p></Card>)}</section>
     <Card className="space-y-4"><H2>Crear sesión de unidad</H2><form className="max-w-xl space-y-3" onSubmit={e => { e.preventDefault(); void run(async () => { await adminApi("create", { instId, unitId, label }); setLabel(""); await load(); setNote("Sesión de unidad creada. Comparte su código, enlace o QR."); }); }}>
       <div className="space-y-1"><Label htmlFor="unit-inst">Institución</Label><select id="unit-inst" disabled={busy} className="w-full rounded-xl border bg-white p-2" value={instId} onChange={e => setInst(e.target.value)}>{!institutions.length ? <option value="">Sin instituciones disponibles</option> : institutions.map(i => <option key={i.id} value={i.id}>{i.name}</option>)}</select></div>
       <div className="space-y-1"><Label htmlFor="unit-id">Unidad didáctica</Label><select id="unit-id" disabled={busy} className="w-full rounded-xl border bg-white p-2" value={unitId} onChange={e => setUnit(e.target.value)}>{unitCatalog.map(({ definition }) => <option key={definition.id} value={definition.id}>{definition.title}</option>)}</select></div>

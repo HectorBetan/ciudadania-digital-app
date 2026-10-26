@@ -61,7 +61,8 @@ describe("Real survey persistence through Admin SDK",()=>{
     expect(access.session).not.toHaveProperty("code");expect(access.definition.questions).toHaveLength(25);
     const body=surveyBody(); const receipts=await Promise.all([receiveSurvey(access.token,body),receiveSurvey(access.token,body),receiveSurvey(access.token,body)]);expect(receipts.filter(r=>!r.duplicate)).toHaveLength(1);
     const ref=adminDb().doc(`institutions/A/survey_sessions/${s.sid}`);const stored=(await ref.collection("responses").get());expect(stored.size).toBe(1);expect((await ref.get()).data()?.responseCount).toBe(1);
-    expect(Object.keys(stored.docs[0].data()).sort()).toEqual(["responseId","versionId","responseDate","answers","instId","sid","contentHash","requestHash","receivedAt"].sort());expect(stored.docs[0].data().answers.q01).toEqual({status:"omitted"});
+    expect(stored.docs[0].data()).toMatchObject({status:"complete",answerCount:1,omittedCount:studentSurvey.questions.length-1});
+    expect(Object.keys(stored.docs[0].data()).sort()).toEqual(["responseId","versionId","responseDate","answers","instId","sid","contentHash","requestHash","receivedAt","status","answerCount","omittedCount"].sort());expect(stored.docs[0].data().answers.q01).toEqual({status:"omitted"});
     await expect(receiveSurvey(access.token,{...body,answers:{}})).rejects.toMatchObject({code:"conflict"});await expect(surveyResults(outsider,{instId:"A",sid:s.sid})).rejects.toMatchObject({code:"authorization"});await expect(createSurveySession(expert,{instId:"A",label:"bad"})).rejects.toMatchObject({code:"authorization"});
     expect((await surveyResults(teacher,{instId:"A",sid:s.sid})).responses).toHaveLength(1);
     await manageSurveySessions(teacher,{action:"state",instId:"A",sid:s.sid,isOpen:false});expect((await receiveSurvey(access.token,body)).duplicate).toBe(true);await expect(receiveSurvey(access.token,surveyBody("b".repeat(32)))).rejects.toMatchObject({code:"closed"});
@@ -97,7 +98,7 @@ describe("Independent family survey persistence", () => {
     expect((await ref.get()).data()?.responseCount).toBe(1);
     const responses = await ref.collection("responses").get();
     expect(responses.size).toBe(1);
-    expect(Object.keys(responses.docs[0].data()).sort()).toEqual(["responseId", "versionId", "responseDate", "answers", "instId", "sid", "contentHash", "requestHash", "receivedAt"].sort());
+    expect(Object.keys(responses.docs[0].data()).sort()).toEqual(["responseId", "versionId", "responseDate", "answers", "instId", "sid", "contentHash", "requestHash", "receivedAt", "status", "answerCount", "omittedCount"].sort());
     expect(responses.docs[0].data().answers.q15).toEqual({ status: "answered", optionIds: ["q15_o06"] });
     expect((await surveyResults(teacher, { instId: "A", sid: s.sid, surveyId })).responses).toHaveLength(1);
     await expect(surveyResults(teacher, { instId: "A", sid: s.sid })).rejects.toMatchObject({ code: "session" });

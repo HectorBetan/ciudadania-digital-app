@@ -12,7 +12,8 @@ export function summarizeSurvey(definition: SurveyDefinition, responses: SurveyR
 
 export function surveyCsv(definition: SurveyDefinition, responses: SurveyResponse[]) {
   const rows = responses.map(r => {
-    const row: Record<string, unknown> = { response_id: r.responseId, institution_id: r.instId, session_id: r.sid, survey_version: r.versionId, definition_hash: r.contentHash, received_at: r.receivedAt, response_date: r.responseDate };
+    const row: Record<string, unknown> = { response_id: r.responseId, institution_id: r.instId, session_id: r.sid, survey_version: r.versionId, definition_hash: r.contentHash, received_at: r.receivedAt, response_date: r.responseDate,
+      recorded_status: r.status ?? "", recorded_answer_count: r.answerCount ?? "", recorded_omitted_count: r.omittedCount ?? "" };
     for (const q of definition.questions) {
       const a = r.answers[q.id] ?? { status: "omitted" };
       row[`${q.id}_status`] = a.status;

@@ -8,16 +8,23 @@ import { getUnit } from "@/lib/units/catalog";
 import { unitCsv } from "@/lib/units/results";
 
 describe("unit migration and progress boundaries", () => {
-  it("preserves every binary asset from the audited Vite source", () => {
+  it("preserves the audited media and pedagogical text of the integrated first unit", () => {
     const { assets } = getUnit("decisions").definition;
     expect(assets).toHaveLength(12);
     expect(Buffer.byteLength(JSON.stringify(getUnit("decisions").definition), "utf8")).toBeLessThan(750000);
     for (const asset of assets) {
       const bytes = readFileSync(`public${asset.path}`);
       expect(createHash("sha256").update(bytes).digest("hex")).toBe(asset.sha256);
-      expect(bytes.equals(readFileSync(asset.path.replace("/units/decisions/v1", "convivencia-digital/public")))).toBe(true);
     }
-    for (const file of ["story.ts", "audioScript.ts", "sessionThree.ts"]) expect(readFileSync(`src/modules/units/decisions/v1/data/${file}`, "utf8")).toBe(readFileSync(`convivencia-digital/src/data/${file}`, "utf8"));
+    const sourceTextHashes = {
+      "story.ts": "de415a3ebc0f41995f6c9fae3f2bbb72a4808767a527f382161967dadaef406f",
+      "audioScript.ts": "71279f62cc0cabfc298ef7979cbfc866aea698e04c7735102b368d1317589dce",
+      "sessionThree.ts": "b52bfc33bb1701e68ad706d6b6dc64440c952037660aff2284313fd4f9ca59f9"
+    };
+    for (const [file, expected] of Object.entries(sourceTextHashes)) {
+      const bytes = readFileSync(`src/modules/units/decisions/v1/data/${file}`);
+      expect(createHash("sha256").update(bytes).digest("hex")).toBe(expected);
+    }
   });
   it("scopes every migrated CSS rule to the educational experience", () => {
     const css = postcss.parse(readFileSync("src/modules/units/decisions/v1/experience.css", "utf8"));

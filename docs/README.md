@@ -1,0 +1,29 @@
+# Documentación del proyecto
+
+## Consultar primero
+
+| Necesidad | Fuente vigente |
+| --- | --- |
+| Estado y fases de la plataforma | [Roadmap maestro](master-platform-roadmap.md) |
+| Aplicación del pretest y postest consolidados | [Guía operativa](research-prepost-operations.md) |
+| Contenido y protocolo académico del instrumento | [Guía general](instrucciones/GUIA_GENERAL.md) y [JSON original](instrucciones/instrumentos.json) |
+| Requisitos recibidos para la continuación | [Instrucciones](instrucciones/Instrucciones.md) |
+| Datos, permisos, privacidad y credenciales pendientes | [Modelo y privacidad](data-model-and-privacy.md) |
+
+El instrumento aplicado por el flujo nuevo se toma del JSON de `instrucciones`. Los bancos, formularios y análisis de las fases anteriores no sustituyen ese contenido. La aprobación académica interna y la publicación del flujo nuevo siguen pendientes; la verificación documentada es local.
+
+## Informes de implementación y auditoría
+
+Estos archivos conservan decisiones y resultados de sus fechas. Algunas descripciones de pantallas pre/post y revisión experta son históricas; para operar el instrumento nuevo usar la guía vigente anterior.
+
+- [Roadmap extenso original](historico/fases/master-platform-roadmap-original.md), conservado antes de compactar la hoja de ruta vigente.
+- [Plan inicial de auditoría y migración](historico/fases/platform-audit-and-migration-plan.md).
+- [Fundamentos y encuesta de estudiantes de Fase 2A](historico/fases/phase-2a-foundations-and-student-survey.md) e [informe de implementación](historico/fases/phase-2a-implementation-report.md).
+- [Informe de Fase 2B](historico/fases/phase-2b-implementation-report.md).
+- [Sesiones y QR de Fase 4](historico/fases/phase-4-and-session-qr-report.md).
+- [Primera unidad integrada, Fase 5](historico/fases/phase-5-implementation-report.md).
+- [Auditoría UX de Fase 7](historico/fases/ux-audit-final.md).
+
+Los documentos originales de las encuestas están en [`encuestas/`](encuestas/). Se conservan junto a las respuestas oficiales sin reescribirlas.
+
+El [guion final de audio](historico/primera-unidad/guion-audio-original.md) y la [planificación de datos de la actividad](historico/primera-unidad/datos-actividad4-original.md) se conservaron como fuentes pedagógicas de la primera unidad. La experiencia vigente vive en `src/modules/units/decisions/v1/` y sus recursos en `public/units/decisions/v1/`; la antigua aplicación Vite ya no forma parte del proyecto activo.

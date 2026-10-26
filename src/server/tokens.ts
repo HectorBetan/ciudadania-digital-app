@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { AppError, canonical } from "@/lib/contracts";
 export const digest = (data: unknown) => createHash("sha256").update(canonical(data)).digest("hex");
-export type Admission = { scope: "survey" | "legacy" | "unit"; instId: string; sid: string; version: string; participantId?: string; expires: number };
+export type Admission = { scope: "survey" | "legacy" | "unit" | "research"; instId: string; sid: string; version: string; participantId?: string; expires: number };
 function secret() {
   const value = process.env.PARTICIPATION_SECRET;
   if (!value || value.length < 32) throw new AppError("configuration", "Falta configurar la admisión segura del servidor.", 503);

@@ -52,6 +52,119 @@ test.beforeAll(async()=>{
   await mkdir("test-results/screenshots",{recursive:true});
 });
 async function teacherLogin(context:BrowserContext){await context.addInitScript(record=>localStorage.setItem("firebase:authUser:fake-api-key:[DEFAULT]",JSON.stringify(record)),authRecord);}
+
+test("research pretest creates a frozen session, receives all 54 answers and appears in teacher results", async ({ page, context }) => {
+  await teacherLogin(context);
+  const generated = await page.request.post("/api/research", { headers: { authorization: `Bearer ${token}` }, data: { action: "codes", data: { instId: "E2E", quantity: 1 } } });
+  expect(generated.ok()).toBe(true);
+  const participantCode = (await generated.json()).codes[0] as string;
+  await page.goto("/admin/research");
+  await expect(page.getByRole("heading", { name: "Pretest y postest de investigación" })).toBeVisible();
+  await page.getByRole("button", { name: "Consultar códigos ya emitidos" }).click();
+  await expect(page.getByRole("button", { name: "Descargar todos los códigos emitidos" })).toBeVisible();
+  await page.getByLabel("Grupo o nombre de sesión").fill("Pretest de navegador");
+  await page.getByRole("button", { name: "Crear sesión versionada" }).click();
+  await expect(page.getByText("Pretest creado. Código:", { exact: false })).toBeVisible();
+  const listed = await page.request.post("/api/research", { headers: { authorization: `Bearer ${token}` }, data: { action: "list", data: { instId: "E2E" } } });
+  const session = (await listed.json()).sessions.find((row: {label: string}) => row.label === "Pretest de navegador");
+  expect(session.instrumentHash).toMatch(/^[a-f0-9]{64}$/);
+  const teacherPage = await context.newPage();
+  await teacherPage.goto("/admin/research");
+  await expect(teacherPage.getByText("0 recibidos")).toBeVisible();
+  await page.goto(`/investigacion/${session.code}`);
+  await page.getByLabel("Código de investigación").fill(participantCode === "AAAAAAAA" ? "BBBBBBBB" : "AAAAAAAA");
+  await page.getByRole("button", { name: "Comenzar o continuar" }).click();
+  await expect(page.getByText("Ese código no fue emitido", { exact: false })).toBeVisible();
+  await page.getByLabel("Código de investigación").fill(participantCode);
+  await page.getByRole("button", { name: "Comenzar o continuar" }).click();
+  await expect(page.getByText("No he vivido una situación así").first()).toBeVisible();
+  await expect(page.getByText("Rúbrica")).toHaveCount(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (let section = 0; section < 3; section++) {
+    const fields = page.locator("fieldset");
+    await expect(fields).toHaveCount(12);
+    for (let index = 0; index < 12; index++) await fields.nth(index).locator('input[type="radio"]').first().check();
+    if (section === 0) await page.getByLabel("No he vivido una situación así", { exact: true }).first().check();
+    await page.getByRole("button", { name: "Siguiente", exact: true }).click();
+    if (section === 0) {
+      await page.getByRole("button", { name: "Anterior" }).click();
+      await expect(page.getByLabel("No he vivido una situación así", { exact: true }).first()).toBeChecked();
+      await page.getByRole("button", { name: "Siguiente", exact: true }).click();
+    }
+  }
+  for (let section = 0; section < 2; section++) {
+    const areas = page.locator("textarea");
+    await expect(areas).toHaveCount(9);
+    for (let index = 0; index < 9; index++) await areas.nth(index).fill("Explicaría mi decisión y pediría ayuda sin escribir nombres reales.");
+    await page.getByRole("button", { name: "Siguiente", exact: true }).click();
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  let lostAcknowledgement = false;
+  await page.route("**/api/participation/research", async route => {
+    if (route.request().postDataJSON()?.action === "submit" && !lostAcknowledgement) { lostAcknowledgement = true; await route.fetch(); await route.abort("failed"); }
+    else await route.continue();
+  });
+  await page.getByRole("button", { name: "Enviar respuestas" }).click();
+  await expect(page.getByRole("heading", { name: "Envío pendiente de confirmación" })).toBeVisible();
+  await expect(teacherPage.getByText("1 recibidos")).toBeVisible();
+  const closed = await page.request.post("/api/research", { headers: { authorization: `Bearer ${token}` }, data: { action: "state", data: { instId: "E2E", sid: session.sid, isOpen: false, reason: "Fin de la aplicación local" } } });
+  expect(closed.ok()).toBe(true);
+  await page.reload();
+  await page.getByLabel("Código de investigación").fill(participantCode);
+  await page.getByRole("button", { name: "Comenzar o continuar" }).click();
+  await page.getByRole("button", { name: "Confirmar el mismo envío" }).click();
+  await expect(page.getByRole("heading", { name: "Respuesta recibida" })).toBeVisible();
+  const results = await page.request.post("/api/research", { headers: { authorization: `Bearer ${token}` }, data: { action: "results", data: { instId: "E2E", sid: session.sid } } });
+  expect(results.ok()).toBe(true);
+  const rows = (await results.json()).responses;
+  expect(rows).toHaveLength(1);
+  expect(Object.keys(rows[0].likert)).toHaveLength(36);
+  expect(Object.values(rows[0].likert).filter(value => value === null)).toHaveLength(1);
+  expect(Object.keys(rows[0].dilemmas)).toHaveLength(6);
+  expect(rows[0].serverSubmittedAt).toBeTruthy();
+  expect(rows[0].participantCode).toBe(participantCode);
+  await page.goto("/admin/research");
+  await page.getByRole("button", { name: "Ver envíos" }).first().click();
+  await expect(page.getByText("1 envíos confirmados en Firestore.")).toBeVisible();
+  const likertDownload = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Exportar CSV Likert" }).click();
+  const likertCsv = await readFile(await (await likertDownload).path(), "utf8");
+  expect(likertCsv).toContain(participantCode);
+  expect(likertCsv).toContain(session.instrumentHash);
+  expect(likertCsv).toContain(rows[0].attemptId);
+  await expect(page.getByRole("heading", { name: "Casos por revisar y codificar" })).toBeVisible();
+  await page.getByLabel("Código de investigación", { exact: true }).fill(participantCode);
+  await page.getByLabel("Estado", { exact: true }).selectOption("pending");
+  await expect(page.getByText("6 casos encontrados · 6 pendientes · 0 codificados.")).toBeVisible();
+  const dilemmaDownload = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Exportar dilemas y estado de codificación" }).click();
+  const dilemmaCsv = await readFile(await (await dilemmaDownload).path(), "utf8");
+  expect(dilemmaCsv).toContain("coding_status");
+  expect(dilemmaCsv).toContain("pending");
+  expect(dilemmaCsv).toContain("Explicaría mi decisión y pediría ayuda sin escribir nombres reales.");
+  await page.getByLabel("Código / envío").selectOption(rows[0].attemptId);
+  await page.getByLabel("Dilema", { exact: true }).selectOption(Object.keys(rows[0].dilemmas)[0]);
+  const scores = page.locator('select[id^="score-"]');
+  await expect(scores).toHaveCount(4);
+  for (let index = 0; index < 4; index++) await scores.nth(index).selectOption("1");
+  await page.getByLabel("Observaciones cualitativas").fill("Valoración local de prueba.");
+  await page.getByRole("button", { name: "Guardar codificación" }).click();
+  await expect(page.getByText("Codificación guardada con codificador", { exact: false })).toBeVisible();
+  await expect(page.getByText("5 casos encontrados · 5 pendientes · 0 codificados.")).toBeVisible();
+  await page.getByRole("button", { name: "Cargar análisis verificado" }).click();
+  await expect(page.getByText("Pretest: 1")).toBeVisible();
+  await expect(page.getByText("Postest: 0")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Comparación visual por dimensión" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Exportar matriz de integración CSV" })).toBeVisible();
+  await page.getByLabel("Envío", { exact: true }).selectOption(rows[0].attemptId);
+  await page.getByLabel("Motivo documentado").fill("Solicitud de exclusión de prueba");
+  await page.getByRole("button", { name: "Excluir envío" }).click();
+  await expect(page.getByText("Envío excluido del análisis", { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "Cargar análisis verificado" }).click();
+  await expect(page.getByText("Pretest: 0")).toBeVisible();
+  expect((await (await page.request.post("/api/research", { headers: { authorization: `Bearer ${token}` }, data: { action: "results", data: { instId: "E2E", sid: session.sid } } })).json()).responses).toHaveLength(1);
+  await teacherPage.close();
+});
 async function createSession(page:Page,label:string){const r=await page.request.post("/api/surveys",{headers:{authorization:`Bearer ${token}`},data:{action:"create",data:{instId:"E2E",label}}});expect(r.ok()).toBeTruthy();return r.json();}
 async function goReview(page:Page){for(let n=0;n<3;n++)await page.getByRole("button",{name:"Continuar",exact:true}).click();await page.getByRole("button",{name:"Revisar mis respuestas",exact:true}).click();}
 async function decodeQrImage(page: Page, source: string) {
@@ -190,15 +303,20 @@ test("teacher navigation remains usable at mobile, tablet and desktop widths", a
     await expect(nav.getByRole("link", { name: "Mi panel", exact: true })).toHaveAttribute("aria-current", "page");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     await page.screenshot({ path: `test-results/screenshots/workspace-${width}.png`, fullPage: true });
-    await nav.getByRole("link", { name: "Sesiones pre/post", exact: true }).click();
-    await expect(page.getByRole("heading", { name: "Sesiones pre/post", exact: true })).toBeVisible();
-    await page.getByLabel("Institución", { exact: true }).selectOption("E2E");
-    await expect(page.getByText("Código: LEGACY", { exact: true })).toBeVisible();
-    await expect(page.getByLabel("Identificador interno")).toBeHidden();
+    await nav.getByRole("link", { name: "Pretest y postest", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Pretest y postest de investigación", exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     await nav.getByRole("link", { name: "Herramientas", exact: true }).click();
-    await expect(page.getByRole("link", { name: "Invitar expertos", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Sesiones históricas/ })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  }
+});
+
+test("historical review and PCDE routes stay outside the current teacher flow", async ({ page, context }) => {
+  await teacherLogin(context);
+  for (const path of ["/expert", "/admin/instruments", "/admin/cvi", "/admin/expert-progress", "/admin/analysis/pcde-cdec"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(path === "/expert" ? /\/participar$/ : /\/admin\/research$/);
   }
 });
 
@@ -210,8 +328,8 @@ test("expert and administrator see their own workspace and unauthorized routes s
     await page.goto(role === "expert" ? "/expert" : "/admin");
     const nav = page.getByRole("navigation", { name: "Espacio de trabajo" });
     if (role === "expert") {
-      await expect(nav.getByRole("link", { name: "Mi revisión", exact: true })).toHaveAttribute("aria-current", "page");
-      await expect(nav.getByRole("link", { name: "Encuesta estudiantil", exact: true })).toHaveCount(0);
+      await expect(page).toHaveURL(/\/participar$/);
+      await expect(page.getByRole("heading", { name: "Entrar a mi actividad" })).toBeVisible();
       await page.goto("/admin/surveys");
       await expect(page.getByRole("heading", { name: "Sin permisos" })).toBeVisible();
       await expect(page.getByRole("button", { name: "Crear sesión de encuesta" })).toHaveCount(0);
@@ -589,14 +707,14 @@ test("unauthorized accounts can leave the restricted space and role homes stay u
     if (role !== "superadmin") {
       await expect(page.getByRole("heading", { name:"Sin permisos",exact:true })).toBeVisible();
       const exit = page.getByRole("link", { name:"Participar con un código",exact:true }); await expect(exit).toBeVisible();
-      if (role === "expert") { await page.getByRole("link", { name:"Volver a mi revisión",exact:true }).click(); await expect(page.getByRole("heading", { name:"Portal de expertos",exact:true })).toBeVisible(); }
+      if (role === "expert") { await expect(page.getByRole("link", { name:"Volver a mi revisión",exact:true })).toHaveCount(0); await exit.click(); await expect(page.getByRole("heading", { name:"Entrar a mi actividad",exact:true })).toBeVisible(); }
     } else { await page.goto("/admin"); await expect(page.getByRole("heading", { name:"Panel de administración",exact:true })).toBeVisible(); }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path:`test-results/screenshots/ux-${role}-320.png`,fullPage:true }); await context.close();
   }
 });
 
-test("institution permissions use clear labels, keyboard forms and scoped expert invitations", async ({ page, context, browser }) => {
+test("institution permissions use clear labels and hide historical expert invitations", async ({ page, context, browser }) => {
   await context.addInitScript(record => localStorage.setItem("firebase:authUser:fake-api-key:[DEFAULT]", JSON.stringify(record)), roleAccounts.superadmin);
   await page.setViewportSize({ width:320,height:900 }); await page.goto("/admin/institutions");
   const notice = page.locator("main > .platform-card").first().getByRole("status");
@@ -614,40 +732,27 @@ test("institution permissions use clear labels, keyboard forms and scoped expert
   await page.getByLabel("Correo de la cuenta Google", { exact:true }).fill("correo-incompleto");
   await page.getByLabel("Correo de la cuenta Google", { exact:true }).press("Enter");
   await expect(notice).toHaveText("Escribe un correo válido para la cuenta autorizada.");
-  await page.getByLabel("Correo de la cuenta Google", { exact:true }).fill("ux-expert@example.test");
+  await page.getByLabel("Correo de la cuenta Google", { exact:true }).fill("ux-teacher@example.test");
   await page.getByRole("checkbox", { name:"Docente",exact:true }).uncheck();
   await page.getByRole("button", { name:"Guardar permisos",exact:true }).click();
   await expect(notice).toHaveText("Selecciona al menos un perfil de acceso.");
-  await page.getByRole("checkbox", { name:"Experto",exact:true }).check();
+  await expect(page.getByRole("checkbox", { name:"Experto",exact:true })).toHaveCount(0);
+  await page.getByRole("checkbox", { name:"Docente",exact:true }).check();
   await page.getByRole("button", { name:"Guardar permisos",exact:true }).click();
   await expect(notice).toHaveText("Asigna al menos una institución con un código válido.");
   await page.getByLabel("Códigos de institución (separados por coma)", { exact:true }).fill("UX_PHASE7");
   await page.getByLabel("Códigos de institución (separados por coma)", { exact:true }).press("Enter");
   await expect(notice).toHaveText("Permisos actualizados.");
-  expect((await db.doc("role_grants/ux-expert@example.test").get()).data()).toEqual({ roles:["expert"],institutionIds:["UX_PHASE7"] });
+  expect((await db.doc("role_grants/ux-teacher@example.test").get()).data()).toEqual({ roles:["teacher"],institutionIds:["UX_PHASE7"] });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path:"test-results/screenshots/ux-institutions-320.png",fullPage:true });
 
   const teacherContext = await browser.newContext({ viewport:{ width:390,height:900 } }); await teacherLogin(teacherContext);
   const teacher = await teacherContext.newPage(); await teacher.goto("/admin/institutions");
-  const teacherNotice = teacher.locator("main > .platform-card").first().getByRole("status");
-  await expect(teacher.getByRole("heading", { name:"Invitar expertos",exact:true })).toBeVisible();
+  await expect(teacher.getByRole("heading", { name:"Funcionalidad histórica no disponible",exact:true })).toBeVisible();
   await expect(teacher.getByLabel("Código de institución", { exact:true })).toHaveCount(0);
   await expect(teacher.getByRole("checkbox")).toHaveCount(0);
-  await expect(teacher.getByText("Perfil de acceso: experto.", { exact:true })).toBeVisible();
-  await teacher.getByLabel("Correo de la cuenta Google", { exact:true }).fill("ux-invited@example.test");
-  await teacher.getByLabel("Códigos de institución (separados por coma)", { exact:true }).fill("UX_PHASE7");
-  await teacher.getByRole("button", { name:"Registrar experto",exact:true }).click();
-  await expect(teacherNotice).toHaveText("Solo puedes asignar expertos a tus instituciones asociadas.");
-  expect((await db.doc("role_grants/ux-invited@example.test").get()).exists).toBe(false);
-  await teacher.getByLabel("Códigos de institución (separados por coma)", { exact:true }).fill("E2E");
-  await teacher.getByLabel("Códigos de institución (separados por coma)", { exact:true }).press("Enter");
-  await expect(teacherNotice).toHaveText("Experto registrado. Para modificar un acceso existente, contacta al superadmin.");
-  const saved = (await db.doc("role_grants/ux-invited@example.test").get()).data();
-  expect(saved).toEqual({ roles:["expert"],institutionIds:["E2E"] });
-  await teacher.getByRole("button", { name:"Registrar experto",exact:true }).click();
-  await expect(teacherNotice).toHaveText(/No se pudo guardar/);
-  expect((await db.doc("role_grants/ux-invited@example.test").get()).data()).toEqual(saved);
+  await expect(teacher.getByRole("button", { name:"Registrar experto",exact:true })).toHaveCount(0);
   expect(await teacher.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await teacher.screenshot({ path:"test-results/screenshots/ux-invite-expert-390.png",fullPage:true }); await teacherContext.close();
+  await teacherContext.close();
 });

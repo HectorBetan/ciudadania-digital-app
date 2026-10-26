@@ -89,7 +89,10 @@ export async function receiveSurvey(token: unknown, input: unknown) {
       return { received: true, responseId: normalized.responseId, duplicate: true };
     }
     if (!session.isOpen) throw new AppError("closed", "La encuesta está cerrada. Tu respuesta no fue recibida.", 409);
-    tx.create(responseRef, { ...normalized, instId: admission.instId, sid: admission.sid, contentHash: session.contentHash, requestHash, receivedAt: FieldValue.serverTimestamp() });
+    const answers = Object.values(normalized.answers);
+    tx.create(responseRef, { ...normalized, instId: admission.instId, sid: admission.sid, contentHash: session.contentHash, requestHash,
+      status: "complete", answerCount: answers.filter(answer => answer.status !== "omitted").length,
+      omittedCount: answers.filter(answer => answer.status === "omitted").length, receivedAt: FieldValue.serverTimestamp() });
     tx.update(ref, { responseCount: FieldValue.increment(1) });
     return { received: true, responseId: normalized.responseId, duplicate: false };
   });
@@ -107,6 +110,7 @@ export async function surveyResults(actor: Actor, input: unknown) {
   if (b.cursor) q = q.startAfter(documentId(b.cursor));
   const page = await q.get();
   return { session: { ...session, createdAt: iso(session.createdAt) }, definition: version.definition,
-    responses: page.docs.map(d => { const r = d.data(); return { responseId: d.id, instId, sid: session.sid, versionId: r.versionId, contentHash: r.contentHash, receivedAt: iso(r.receivedAt), responseDate: r.responseDate, answers: r.answers }; }),
+    responses: page.docs.map(d => { const r = d.data(); return { responseId: d.id, instId, sid: session.sid, versionId: r.versionId, contentHash: r.contentHash, receivedAt: iso(r.receivedAt), responseDate: r.responseDate, answers: r.answers,
+      status: r.status ?? null, answerCount: Number.isInteger(r.answerCount) ? r.answerCount as number : null, omittedCount: Number.isInteger(r.omittedCount) ? r.omittedCount as number : null }; }),
     nextCursor: page.size === 250 ? page.docs[page.size - 1].id : null };
 }
