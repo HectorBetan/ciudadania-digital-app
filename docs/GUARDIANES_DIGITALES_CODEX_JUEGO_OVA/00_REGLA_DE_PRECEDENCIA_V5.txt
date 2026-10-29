@@ -1,0 +1,5 @@
+V5 PREVALECE sobre textos heredados V4 cuando haya conflicto.
+JSON: OVA_MAESTRO_6_SESIONES_DUA_ADDIE_V5.json
+Prompt: 01_PROMPT_MAESTRO_CODEX_V5.md
+DUA: 11_DUA_PRESENTACION_GRADUAL_V5.md
+En pantallas: audio pausado o texto, no ambos a la vez por defecto. En papel: texto completo; consecuencias separadas.

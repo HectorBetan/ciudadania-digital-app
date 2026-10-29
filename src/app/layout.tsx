@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Ciudadanía digital y convivencia escolar",
-  description: "Aplicación anónima para instrumentos escolares de ciudadanía digital y convivencia",
+  description: "Instrumentos escolares y OVA de ciudadanía digital y convivencia",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

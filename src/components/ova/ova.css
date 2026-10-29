@@ -1,0 +1,69 @@
+.ova-shell { max-width: 68rem; margin-inline: auto; color: #173047; }
+.ova-shell :focus-visible { outline: 3px solid #ec9b18; outline-offset: 3px; }
+.ova-shell button { min-height: 44px; }
+.ova-shell p, .ova-shell li { line-height: 1.55; }
+.ova-eyebrow { color: #175f6c; font-size: .83rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.ova-world { display: grid; gap: 1rem; }
+.ova-map-message { padding: .8rem 1rem; border: 2px solid #178274; border-radius: .8rem; background: #e9f8ef; font-weight: 700; }
+.ova-code { border: 2px solid #d8aa43 !important; background: #fff9e9 !important; }.ova-code-digits { display: flex; flex-wrap: wrap; gap: .5rem; letter-spacing: .08em; font-weight: 900; }.ova-code-digits span { padding: .35rem .5rem; border: 1px solid #b68a2f; border-radius: .4rem; background: #fff; }
+.ova-world-hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 13rem; padding: 1.5rem 2rem; border: 2px solid #83d1cc; border-radius: 1.4rem; background: linear-gradient(130deg, #e4faf6, #e9f2ff); overflow: hidden; }
+.ova-world-hero h1 { margin: .3rem 0; color: #143b56; font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 900; line-height: 1.08; }
+.ova-world-hero p { max-width: 38rem; }
+.ova-world-count { display: inline-flex; margin-top: 1rem; padding: .35rem .9rem; border-radius: 999px; color: #fff; background: #155d69; font-weight: 800; }
+.ova-mascot { width: clamp(7rem, 18vw, 11rem); flex: none; filter: drop-shadow(0 8px 2px #238f9a30); }
+.ova-city-map { display: block; width: 100%; max-height: 23rem; object-fit: cover; border: 2px solid #b5d8d9; border-radius: 1.3rem; background: #dff4f3; }
+.ova-mission-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; padding: 0; list-style: none; counter-reset: none; }
+.ova-mission-card { --mission-color: #e7f7f0; position: relative; display: flex; flex-direction: column; min-height: 17rem; padding: 1.2rem; border: 2px solid #a9c5cf; border-radius: 1.3rem; background: linear-gradient(160deg,var(--mission-color),#fff 70%); box-shadow: 0 5px 0 #c8d9dd; }
+.ova-mission-2 { --mission-color: #fff2d6; }.ova-mission-3 { --mission-color: #e4edff; }.ova-mission-4 { --mission-color: #fce8e6; }.ova-mission-5 { --mission-color: #f0e8fa; }.ova-mission-6 { --mission-color: #e1f5f8; }
+.ova-mission-card.ova-locked { background: #f4f7f8; color: #526171; }
+.ova-mission-top { display: flex; align-items: center; gap: .55rem; }
+.ova-mission-symbol { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 2px solid #175f6c; border-radius: .75rem; color: #175f6c; background: white; font-size: 1.4rem; font-weight: 800; }
+.ova-level { font-weight: 800; }.ova-status { margin-left: auto; padding: .22rem .65rem; border-radius: 999px; background: white; border: 1px solid #90afb8; font-size: .8rem; font-weight: 800; }
+.ova-territory { margin-top: .9rem; color: #155d69; font-size: .86rem; font-weight: 800; }.ova-mission-card h2 { margin: .18rem 0 .5rem; font-size: 1.35rem; font-weight: 900; line-height: 1.2; }
+.ova-mission-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: .9rem; }
+.ova-mission-actions { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-top: auto; padding-top: 1rem; }
+.ova-text-link { color: #0c596b; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }.ova-reset { justify-self: start; padding: .5rem; color: #334e62; text-decoration: underline; }
+.ova-stage { overflow: hidden; padding: 0 !important; border: 2px solid #a6c9d3 !important; border-radius: 1.35rem !important; background: #fff; }
+.ova-stage > :not(.ova-stage-header) { margin-inline: 1.5rem; }.ova-stage > :last-child { margin-bottom: 1.5rem; }
+.ova-stage-header { padding: 1.3rem 1.5rem 1rem; background: linear-gradient(120deg,#dff7f2,#eaf1ff); }
+.ova-stage-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; font-size: .88rem; font-weight: 700; }
+.ova-stage-badge { padding: .25rem .6rem; border-radius: .45rem; background: #145f6b; color: white; }
+.ova-stage-header h1 { margin: .7rem 0 .2rem; color: #183850; font-size: clamp(1.7rem,3.5vw,2.3rem); font-weight: 900; line-height: 1.15; }
+.ova-stage-subtitle { color: #35546a; font-size: .9rem; }
+.ova-briefing { display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 2px solid #a8d1cc; border-radius: 1rem; background: #f1faf8; }.ova-briefing img { width: 5rem; flex: none; }.ova-briefing p + p { margin-top: .5rem; }
+.ova-progress-track { display: grid; grid-template-columns: repeat(7,1fr); gap: .4rem; margin-top: 1rem; padding: 0; list-style: none; }
+.ova-progress-track li { display: grid; place-items: center; height: .55rem; border-radius: 999px; background: #aacbd0; font-size: 0; }
+.ova-progress-track li.done { background: #158278; }.ova-progress-track li.current { background: #e79525; }
+.ova-hero { background: linear-gradient(125deg, #e6f5ff, #ecf8ef); }
+.ova-welcome-hero { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 2rem !important; border: 2px solid #85d1cf !important; border-radius: 1.4rem !important; background: linear-gradient(125deg,#e1f9f3,#e9f1ff); }
+.ova-welcome-hero h1 { margin: .3rem 0; color: #163c55; font-size: clamp(2rem,4vw,3rem); font-weight: 900; line-height: 1.1; }.ova-welcome-hero p { max-width: 37rem; }.ova-welcome-group { margin-bottom: .7rem; font-weight: 800; }.ova-welcome-hero img { width: clamp(6rem,18vw,10rem); flex: none; }
+.ova-stage { border: 2px solid #b7d7e9; }
+.ova-scene { display: block; width: calc(100% - 3rem); max-height: 18rem; object-fit: cover; background: #eff7fb; border-radius: 1rem; }
+.ova-choice { display: flex; gap: .75rem; align-items: center; min-height: 3rem; padding: .65rem .85rem; border: 1px solid #9cacc5; border-radius: .75rem; cursor: pointer; }
+.ova-choice:has(input:checked) { background: #e1f3ff; border-color: #16508e; }
+.ova-choice input { width: 1.2rem; height: 1.2rem; }
+.ova-consequence { padding: 1rem; border-left: 5px solid #187c70; background: #eaf7f2; border-radius: .5rem; }
+.ova-textarea { display: block; width: 100%; min-height: 8rem; padding: .75rem; border: 1px solid #7b8ba7; border-radius: .75rem; background: white; }
+.ova-step { padding: .8rem; border: 1px solid #bdcbdc; border-radius: .75rem; }
+.ova-lab { display: grid; gap: 1rem; }
+.ova-lab-intro { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; border-radius: 1rem; background: #ecf7f7; }
+.ova-lab-intro h2 { font-size: 1.5rem; font-weight: 900; }.ova-lab-icon { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: .9rem; color: white; background: #12616d; font-size: 2rem; }
+.ova-lab-count { color: #34526a; font-size: .85rem; font-weight: 800; }
+.ova-lab-card { display: grid; gap: .75rem; min-height: 16rem; padding: 1.25rem; border: 2px solid #94bfca; border-radius: 1.1rem; background: #fffdf8; }
+.ova-lab-card-label { color: #0c6170; font-size: .82rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }.ova-lab-card h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.35; }
+.ova-options { display: grid; gap: .55rem; }.ova-options legend { margin-bottom: .5rem; font-weight: 700; }
+.ova-feedback { display: grid; gap: .1rem; padding: .8rem 1rem; border-left: 5px solid #137970; border-radius: .5rem; background: #e7f6f0; }
+.ova-lab-nav { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }.ova-lab-nav span { color: #476174; font-size: .85rem; }
+.ova-settings { position: absolute; z-index: 2; display: grid; gap: .5rem; padding: 1rem; background: white; border: 1px solid #6b7b91; border-radius: .75rem; box-shadow: 0 4px 12px #0002; }
+.ova-large { font-size: 1.2rem; }
+.ova-contrast { color: #000; background: #fff; }
+.ova-contrast .ova-stage, .ova-contrast .ova-choice, .ova-contrast .ova-step { border-color: #000; }
+.ova-contrast .ova-consequence { color: #000; background: #fff; border-color: #000; }
+.ova-contrast .ova-world-hero, .ova-contrast .ova-mission-card, .ova-contrast .ova-stage-header, .ova-contrast .ova-lab-card, .ova-contrast .ova-lab-intro, .ova-contrast .ova-feedback { color: #000; background: #fff; border: 2px solid #000; }
+.ova-contrast .ova-briefing { color: #000; background: #fff; border-color: #000; }
+.ova-contrast .ova-eyebrow, .ova-contrast .ova-territory, .ova-contrast .ova-stage-header h1, .ova-contrast .ova-text-link { color: #000; }
+@media (max-width: 640px) { .ova-mission-grid { grid-template-columns: 1fr; }.ova-world-hero { padding: 1rem; min-height: 10rem; }.ova-mascot { width: 5.5rem; }.ova-world-hero h1 { font-size: 2rem; }.ova-stage > :not(.ova-stage-header) { margin-inline: 1rem; }.ova-stage-header { padding: 1rem; }.ova-scene { width: calc(100% - 2rem); } }
+@media (max-width: 640px) { .ova-welcome-hero { padding: 1rem !important; }.ova-welcome-hero img { width: 5rem; } }
+@media (max-width: 640px) { .ova-lab-nav { display: grid; grid-template-columns: 1fr 1fr; }.ova-lab-nav button:last-child { justify-self: end; }.ova-lab-nav span { grid-column: 1 / -1; grid-row: 2; } }
+@media (prefers-reduced-motion: reduce) { .ova-shell *, .ova-shell *::before, .ova-shell *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media print { .ova-toolbar, .ova-code, .ova-support { display: none !important; } }

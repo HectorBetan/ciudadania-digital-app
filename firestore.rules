@@ -106,6 +106,17 @@ service cloud.firestore {
           allow write: if false;
         }
       }
+      match /ova_sessions/{sid} {
+        allow read: if teacher(inst);
+        allow write: if false; // Server fixes the identification mode at creation.
+        match /runs/{participantId} {
+          allow read: if teacher(inst);
+          allow write: if false;
+        }
+        match /recovery_keys/{hash} {
+          allow read, write: if false;
+        }
+      }
     }
     match /survey_definitions/{id}/versions/{version} {
       allow read: if role('superadmin') || role('teacher') || role('expert');

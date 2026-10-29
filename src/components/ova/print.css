@@ -1,0 +1,28 @@
+.print-library { max-width: 60rem; margin: auto; }
+.print-library h1 { font-size: 1.7rem; font-weight: 700; }
+.ova-print { max-width: 8.5in; margin: auto; padding: .6in; color: #111; background: white; font: 11pt/1.45 Arial, sans-serif; }
+.ova-print h1 { font-size: 19pt; font-weight: bold; line-height: 1.15; }
+.ova-print h2 { font-size: 14pt; font-weight: bold; }
+.ova-print h3 { font-size: 12pt; font-weight: bold; margin: 0 0 .15in; }
+.ova-print header { border-bottom: 2px solid #111; padding-bottom: .15in; }
+.ova-print section { margin-top: .2in; }
+.ova-print p { margin: .08in 0; }
+.ova-print ul { list-style: disc; padding-left: .25in; }
+.ova-print table { border-collapse: collapse; width: 100%; }
+.ova-print th, .ova-print td { border: 1px solid #333; padding: .09in; text-align: left; }
+.ova-print .paper-lines div { height: .32in; border-bottom: 1px solid #888; }
+.ova-print .paper-card { border: 1px solid #111; padding: .12in; break-inside: avoid; }
+.ova-print footer { margin-top: .3in; border-top: 1px solid #888; padding-top: .1in; font-size: 8pt; }
+.print-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: -.4in -.4in .3in; padding: .5rem; background: #edf3f8; font: 10pt Arial, sans-serif; }
+.print-toolbar button { background: #153f70; color: white; padding: .6rem; border-radius: .5rem; }
+.ova-print-package > .ova-print { margin-top: 1rem; border: 1px solid #bbb; }
+@page { size: letter portrait; margin: .6in; }
+@media print {
+  .ova-print { width: auto; max-width: none; padding: 0; margin: 0; }
+  .print-toolbar, .platform-chrome, .ova-print footer { display: none !important; }
+  .ova-print section { break-inside: auto; }
+  .ova-print h2, .ova-print h3 { break-after: avoid; }
+  .ova-print .paper-card, .ova-print tr { break-inside: avoid; }
+  .ova-print-package > .ova-print { border: 0; margin-top: 0; break-before: page; }
+  .ova-print-package > .ova-print:nth-child(2) { break-before: auto; }
+}

@@ -1,0 +1,27 @@
+
+@page { size: letter portrait; margin: 0.6in; }
+:root { color-scheme: light; } *, *::before, *::after { box-sizing:border-box; }
+body { font-family: Arial, sans-serif; color:#131313; background:#f1f2f2; line-height:1.43; margin:0; }
+.toolbar { position:sticky; top:0; z-index:3; background:#1e3641; padding:14px 18px; display:flex; flex-wrap:wrap; align-items:center; gap:14px; color:#fff; }
+.toolbar button { background:#fff; color:#14222a; border:1px solid #fff; border-radius:8px; padding:9px 13px; cursor:pointer; font-weight:700; }
+.toolbar a { color:white; }
+.paper { background:#fff; max-width:8.5in; width:100%; margin:22px auto; padding:0.6in; border:1px solid #ddd; box-shadow:0 4px 20px #b7bdc0; }
+.paper-header { border-bottom:3px solid #222; margin-bottom:18px; padding-bottom:8px; }
+.eyebrow { font-size:10pt; text-transform:uppercase; letter-spacing:0.6px; margin:0 0 8px; }
+h1 { font-size:20pt; line-height:1.16; margin:6px 0; } h2 { font-size:13pt; margin:17px 0 8px; border-bottom:1px solid #777; padding-bottom:4px; } h3 { font-size:11pt; margin:11px 0 5px; }
+p, li, td, th { font-size:10.8pt; } p { margin:6px 0; } ul,ol{padding-left:23px;} li{margin:5px 0;}
+.meta { font-size:9.5pt; color:#333; } .note, .caso { border:1px solid #555; padding:10px; margin:9px 0; } .caso {border-left:4px solid #333; } .section { margin-top:13px; }
+.sep { border-top:1px solid #777; margin:10px 0; } .row { display:flex; gap:10px; } .row > * { flex:1; }
+.line { border-bottom:1px solid #888; height:22px; margin:3px 0; }
+.check { font-size:12pt; } .small { font-size:9.4pt; color:#333; } .subhead{font-weight:700; margin-top:7px;}
+.card { border:1.3px dashed #555; margin:12px 0; padding:12px; break-inside:avoid; }
+table { width:100%; border-collapse:collapse; font-size:10pt; } th, td { border:1px solid #777; padding:7px; vertical-align:top; } th { text-align:left; }
+.label { font-size:9.5pt; font-weight:bold; } .avoid {break-inside:avoid;} .page-break { break-before:page; }
+.teacher-only {border:2px solid #111;padding:8px;}
+@media print {
+ body { margin:0; background:#fff !important; color:#111; }
+ .toolbar {display:none !important;} .paper {width:auto;max-width:none; margin:0; padding:0; border:0; box-shadow:none;}
+ h1{font-size:19pt;} h2{font-size:12.5pt;} p,li,td,th{font-size:10.5pt;}
+ .section { break-inside:auto; } .card,.avoid, tr {break-inside:avoid;}
+ .page-break {break-before:page;} a{color:#000;text-decoration:none;}
+ }

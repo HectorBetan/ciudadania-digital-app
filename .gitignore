@@ -1,5 +1,12 @@
 node_modules
 .next
+/.next-emulator/
+/.next-emulator-final/
+/.next-ova-verification/
+/.next-ova-final/
+/.next-ova-ux/
+/.next-ova-mobile/
+/.next-ova-ux-final/
 .env*
 !.env.example
 *service-account*.json

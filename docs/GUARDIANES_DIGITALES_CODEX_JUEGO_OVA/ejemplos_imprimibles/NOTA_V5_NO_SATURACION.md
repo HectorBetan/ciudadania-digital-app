@@ -1,0 +1,2 @@
+# Nota sobre pantallas DUA e impresión
+La modalidad digital oculta transcripción de audio por defecto y permite abrirla con «Leer texto». **NO reproducir este ocultamiento en papel**: cada documento imprimible debe contener todo el texto necesario en páginas legibles, porque no hay botones interactivos. Los spoilers/consecuencias son una excepción pedagógica: las tarjetas de consecuencias se imprimen por separado para el docente y se revelan solo tras la primera decisión.

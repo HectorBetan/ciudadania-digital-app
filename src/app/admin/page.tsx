@@ -20,6 +20,7 @@ function WorkspaceHome() {
       </ol>
     </Card>
     <section aria-label="Actividades disponibles" className="grid gap-4 md:grid-cols-2">
+      <Link href="/admin/ova" className="platform-card rounded-2xl border border-teal-200 bg-white p-6 transition hover:border-teal-600"><H2>Guardianes Digitales · OVA</H2><p className="mt-3 leading-6 text-slate-600">Seis misiones, aplicación por aula, progreso recuperable y seguimiento pedagógico.</p><span className="mt-5 inline-block font-semibold text-teal-800">Gestionar OVA →</span></Link>
       <Link href="/admin/units" className="platform-card rounded-2xl border border-violet-200 bg-white p-6 transition hover:border-violet-600"><H2>Unidades didácticas</H2><p className="mt-3 leading-6 text-slate-600">Intervención educativa: prepara sesiones, comparte el código o QR y consulta el progreso del grupo.</p><span aria-hidden="true" className="mt-5 inline-block font-semibold text-violet-800">Abrir banco de unidades →</span></Link>
       <Link href="/admin/surveys" className="platform-card rounded-2xl border border-blue-200 bg-white p-6 transition hover:border-blue-600">
         <H2>Encuesta de estudiantes</H2><p className="mt-3 leading-6 text-slate-600">Caracterización: sesiones, respuestas y exportación.</p>

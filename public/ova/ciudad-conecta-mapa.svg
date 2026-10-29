@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Mapa ilustrado de Ciudad Conecta</title><desc id="desc">Seis barrios unidos por caminos: galería, plaza, biblioteca, estación, puente y festival.</desc>
+  <defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#9dc8d4"/></pattern></defs>
+  <rect width="960" height="360" rx="28" fill="#dff4f3"/><rect width="960" height="360" rx="28" fill="url(#dots)"/>
+  <path d="M-20 245C160 157 200 296 380 208S604 66 770 146s153 105 220 60" fill="none" stroke="#fff" stroke-width="68" stroke-linecap="round"/>
+  <path d="M-20 245C160 157 200 296 380 208S604 66 770 146s153 105 220 60" fill="none" stroke="#75a9b0" stroke-width="4" stroke-dasharray="10 13" stroke-linecap="round"/>
+  <g fill="#fff" stroke="#16465f" stroke-width="5"><circle cx="100" cy="215" r="45"/><circle cx="250" cy="247" r="45"/><circle cx="400" cy="203" r="45"/><circle cx="545" cy="123" r="45"/><circle cx="700" cy="113" r="45"/><circle cx="845" cy="195" r="45"/></g>
+  <g fill="none" stroke="#16465f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 232v-34h44v34M72 198l28-20 28 20M94 231v-18h12v18"/>
+    <path d="M233 270v-36h34v36M223 234l27-26 27 26M244 248h12"/>
+    <path d="M382 225v-35l18-10 18 10v35M392 198h16M392 209h16"/>
+    <rect x="529" y="98" width="32" height="49" rx="5"/><path d="M536 109h18M536 121h18M536 133h10"/>
+    <path d="M676 124q24-37 48 0M677 125h47M682 125v12M718 125v12"/>
+    <path d="M825 210v-30l20-12 20 12v30M835 190h20M845 180v20"/>
+  </g>
+  <g fill="#16465f" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle"><text x="100" y="288">1</text><text x="250" y="320">2</text><text x="400" y="278">3</text><text x="545" y="198">4</text><text x="700" y="188">5</text><text x="845" y="270">6</text></g>
+</svg>

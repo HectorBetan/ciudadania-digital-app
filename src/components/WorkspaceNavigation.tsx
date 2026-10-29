@@ -11,6 +11,7 @@ export function WorkspaceNavigation({ roles }: { roles: AppRole[] }) {
     { href: "/admin/surveys", label: "Encuesta estudiantil" },
     { href: "/admin/family-surveys", label: "Encuesta de familias" },
     { href: "/admin/units", label: "Unidades didácticas" },
+    { href: "/admin/ova", label: "Guardianes Digitales" },
     { href: "/admin/research", label: "Pretest y postest" },
     { href: "/admin/dashboard", label: "Resultados históricos" },
     { href: "/admin/tools", label: "Herramientas" },

@@ -9,6 +9,7 @@
 | Contenido y protocolo académico del instrumento | [Guía general](instrucciones/GUIA_GENERAL.md) y [JSON original](instrucciones/instrumentos.json) |
 | Requisitos recibidos para la continuación | [Instrucciones](instrucciones/Instrucciones.md) |
 | Datos, permisos, privacidad y credenciales pendientes | [Modelo y privacidad](data-model-and-privacy.md) |
+| Nuevo OVA de seis misiones | [Implementación y límites](ova-implementation-report.md) |
 
 El instrumento aplicado por el flujo nuevo se toma del JSON de `instrucciones`. Los bancos, formularios y análisis de las fases anteriores no sustituyen ese contenido. La matriz de revisión académica se lleva fuera de la app y no bloquea sesiones. El flujo completo se verificó con emuladores; las comprobaciones de producción y la publicación manual de reglas constan en la guía operativa.
 

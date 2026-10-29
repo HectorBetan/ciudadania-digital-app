@@ -85,8 +85,9 @@ export function HomeAccess() {
         <H2 className="text-xl">Tengo un código de actividad</H2>
         <p className="leading-7 text-slate-600">Usa el código que te entregó tu docente. Te llevaremos a la actividad correspondiente.</p>
         <Link href="/participar" className="platform-link platform-link-primary w-full text-base">Entrar a mi actividad</Link>
-        <p className="text-sm leading-6 text-slate-600">No escribas tu nombre ni datos personales. Si necesitas ayuda para entrar, avisa a tu docente.</p>
+        <p className="text-sm leading-6 text-slate-600">Sigue las instrucciones de tu actividad. Solo el OVA configurado «con nombre» solicita tu nombre al comenzar.</p>
       </Card>
+      <Card className="space-y-3 border-t-4 border-violet-600 p-6"><Badge>Exploración pública</Badge><H2>Probar Guardianes Digitales</H2><p>Recorre las seis misiones como visitante. Esta demo no guarda resultados en la investigación.</p><Link href="/ova" className="platform-link platform-link-primary">Abrir demo del OVA</Link></Card>
       <GoogleSignInCard />
     </section>
   </main>;
