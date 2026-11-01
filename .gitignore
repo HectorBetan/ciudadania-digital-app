@@ -18,3 +18,5 @@ dist
 tsconfig.tsbuildinfo
 playwright-report
 test-results
+/.guardianes-staging/
+/.next-guardianes*/

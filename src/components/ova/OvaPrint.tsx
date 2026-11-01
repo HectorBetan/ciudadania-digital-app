@@ -4,6 +4,9 @@ import master from "../../../docs/GUARDIANES_DIGITALES_CODEX_JUEGO_OVA/OVA_MAEST
 import { AuthGate } from "@/components/auth";
 import { ovaMission, ovaMissions, type OvaMission } from "@/lib/ova/catalog";
 import { ovaGames } from "@/lib/ova/games";
+import { workshops } from "@/lib/ova/workshops";
+import { readingSupports } from "@/lib/ova/reading";
+import { playableText } from "@/lib/ova/canon";
 import "./print.css";
 
 const types = [
@@ -17,7 +20,7 @@ const teacherOnly: PrintType[] = ["secuencia_docente", "tarjetas_consecuencias",
 type Bag = Record<string, unknown>;
 const obj = (v: unknown): Bag => v && typeof v === "object" && !Array.isArray(v) ? v as Bag : {};
 const list = (v: unknown): unknown[] => Array.isArray(v) ? v : [];
-const str = (v: unknown): string => typeof v === "string" ? v : "";
+const str = (v: unknown): string => typeof v === "string" ? playableText(v) : "";
 function PaperLines({ count = 3 }: { count?: number }) { return <div aria-label="Espacio para responder" className="paper-lines">{Array.from({ length: count }, (_, i) => <div key={i} />)}</div>; }
 
 export function OvaPrint({ id, type, moment }: { id?: string; type?: string; moment?: number }) {
@@ -45,6 +48,8 @@ function PrintDocument({ mission, type, moment }: { mission: OvaMission; type: P
     {type === "tarjetas_consecuencias" ? <><p>Uso docente: entregar la tarjeta de consecuencia correspondiente solo después de la primera decisión. Las consecuencias son posibles, no respuestas correctas.</p>{mission.choices.map(c => <section className="paper-card" key={c.id}><h3>{c.id} · {c.label}</h3><p><strong>Posible consecuencia:</strong> {c.consequence}</p><p><strong>Pregunta:</strong> {c.question}</p></section>)}</> : null}
     {type === "fichas_laboratorio" ? <><section><h3>Laboratorio {mission.route}</h3><p>{mission.laboratory}</p></section><section><h3>{ovaGames[mission.id].title}</h3><p>{ovaGames[mission.id].instructions}</p>{ovaGames[mission.id].cards.map(card => <div className="paper-card" key={card.id}><p>{card.text}</p><p>{ovaGames[mission.id].options.map(option => `□ ${option}`).join("     ")}</p></div>)}</section>{mission.steps.map((step, i) => <section key={i}><h3>{i + 1}. {step.label}</h3><p>{step.question}</p><PaperLines /></section>)}<section><h3>Producto</h3><p>{mission.creation}</p><PaperLines count={5} /></section></> : null}
     {type === "registro_docente" ? <><section><h3>Rúbrica formativa</h3><p>Registrar evidencias, no calificaciones morales. Escala original 0–3 cuando corresponda al criterio de la sesión.</p><table><thead><tr><th>Criterio</th><th>Evidencia observada</th><th>Valor 0–3</th></tr></thead><tbody>{mission.criteria.map(c => <tr key={c}><td>{c}</td><td>________________________</td><td>______</td></tr>)}</tbody></table></section><section><h3>Registro de implementación</h3>{["Fecha y duración real", "Asistencia", "Apoyos DUA", "Reintentos y ajustes", "Incidentes o ruta de protección", "Observaciones docentes"].map(label => <div key={label}><strong>{label}</strong><PaperLines count={2} /></div>)}</section></> : null}
+    {type === "fichas_laboratorio" ? <section><h3>{workshops[mission.id].title}</h3><p>{workshops[mission.id].instructions}</p><p>Recorta las tarjetas o escribe un número para ordenarlas. Explica tu organización.</p>{(workshops[mission.id].cards ?? mission.steps.map(step => ({ title: step.label, detail: step.question }))).map(card => <div className="paper-card" key={card.title}><h4>Orden: ____ · {card.title}</h4><p>{card.detail}</p></div>)}<p>{workshops[mission.id].question}</p><PaperLines count={5} /></section> : null}
+    {type === "relato" ? <section><h3>Lectura apoyada y palabras que ayudan</h3>{(readingSupports[mission.id].lines.length ? readingSupports[mission.id].lines : mission.dilemma.split(/(?<=\.)\s+/)).map((line, i) => <p key={i}>{line}</p>)}<ul>{readingSupports[mission.id].glossary.map(word => <li key={word}>{word}</li>)}</ul></section> : null}
     <footer>Guardianes Digitales · {mission.id} · Material pedagógico imprimible · Sin datos personales precargados</footer>
   </main>;
 }

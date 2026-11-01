@@ -1,0 +1,177 @@
+{
+  "phase": "audio",
+  "package": "GUARDIANES_DIGITALES_AUDIO_30_MP3_DEFINITIVOS_CODEX.zip",
+  "sha256": "f81f25716deab1502c033f6382931f0f7144c93189221f5d4b08d13daf42a2f8",
+  "crc": "verified",
+  "safePaths": true,
+  "files": [
+    {
+      "id": "s01_case_audio_femenina",
+      "url": "/ova/assets/s01/s01_case_audio_femenina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s01/s01_case_audio_femenina.mp3",
+      "sha256": "cc316661f1e576f43eb55c64e2697dffb61b6d64be1e9b83f6e5a34abf6d49e7",
+      "bytes": 321035
+    },
+    {
+      "id": "s01_case_audio_masculina",
+      "url": "/ova/assets/s01/s01_case_audio_masculina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s01/s01_case_audio_masculina.mp3",
+      "sha256": "088d05576220964e4405c7b735ef46711b1b899d097a14fd0e0a044ce584907b",
+      "bytes": 317692
+    },
+    {
+      "id": "s01_intro_audio_femenina",
+      "url": "/ova/assets/s01/s01_intro_audio_femenina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s01/s01_intro_audio_femenina.mp3",
+      "sha256": "ba731516d4e2a108068789a6a13033b5e89c1908249f082a81d2d0a4dfd36a9d",
+      "bytes": 242459
+    },
+    {
+      "id": "s01_intro_audio_masculina",
+      "url": "/ova/assets/s01/s01_intro_audio_masculina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s01/s01_intro_audio_masculina.mp3",
+      "sha256": "d3df3b2f39833ebb5cb74d81338caae5a57d2d9f5c704a8a8c64dcfe00f92fcd",
+      "bytes": 239951
+    },
+    {
+      "id": "s02_case_audio_femenina",
+      "url": "/ova/assets/s02/s02_case_audio_femenina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s02/s02_case_audio_femenina.mp3",
+      "sha256": "f57caf45303164e2b8614a1eca2c658846f4abd46c1a657f39e7dceadf5aadc0",
+      "bytes": 344441
+    },
+    {
+      "id": "s02_case_audio_masculina",
+      "url": "/ova/assets/s02/s02_case_audio_masculina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s02/s02_case_audio_masculina.mp3",
+      "sha256": "163a83bd296c5bdc5f82e4aedcc62188d0504550e420eb2d72bf47568f174bc7",
+      "bytes": 342351
+    },
+    {
+      "id": "s02_intro_audio_femenina",
+      "url": "/ova/assets/s02/s02_intro_audio_femenina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s02/s02_intro_audio_femenina.mp3",
+      "sha256": "c62f97fb843911f53b13208fa99320e8d9aae1450748865f241ea1e71d60b802",
+      "bytes": 201917
+    },
+    {
+      "id": "s02_intro_audio_masculina",
+      "url": "/ova/assets/s02/s02_intro_audio_masculina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s02/s02_intro_audio_masculina.mp3",
+      "sha256": "3b7deeef9afb4b681aa3a4feb4ad557497a2e72b90df57965d5287016c26c4cd",
+      "bytes": 194812
+    },
+    {
+      "id": "s03_case_audio_femenina",
+      "url": "/ova/assets/s03/s03_case_audio_femenina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s03/s03_case_audio_femenina.mp3",
+      "sha256": "3227b3c3a58bd1e447fe83afbbfbfd1047b4a43f320eec807b2c5245b85cedff",
+      "bytes": 573065
+    },
+    {
+      "id": "s03_case_audio_masculina",
+      "url": "/ova/assets/s03/s03_case_audio_masculina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s03/s03_case_audio_masculina.mp3",
+      "sha256": "32aa6b7bdbcedad68132d22df5965b17d0208f41eef7cfcc1e6425172ee67517",
+      "bytes": 565541
+    },
+    {
+      "id": "s03_intro_audio_femenina",
+      "url": "/ova/assets/s03/s03_intro_audio_femenina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s03/s03_intro_audio_femenina.mp3",
+      "sha256": "13efb4ffee9adc5decfa310e5dafcbff45457bc7f4804c72d1c9a9a94b0d7cdb",
+      "bytes": 221143
+    },
+    {
+      "id": "s03_intro_audio_masculina",
+      "url": "/ova/assets/s03/s03_intro_audio_masculina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s03/s03_intro_audio_masculina.mp3",
+      "sha256": "7823a1cc81c9f7cf2b5e6936fbc06328cc3dc94a7644ce023f1a48b597e84421",
+      "bytes": 221979
+    },
+    {
+      "id": "s04_case_audio_femenina",
+      "url": "/ova/assets/s04/s04_case_audio_femenina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s04/s04_case_audio_femenina.mp3",
+      "sha256": "745ae5c7359780c5d6545caf946ad4c48b910bcd8515eede861f1be0ecfbfc3f",
+      "bytes": 318945
+    },
+    {
+      "id": "s04_case_audio_masculina",
+      "url": "/ova/assets/s04/s04_case_audio_masculina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s04/s04_case_audio_masculina.mp3",
+      "sha256": "0b4d3c5c70b6d557add6d52200ec36325380eb84db93d951fad011990d097546",
+      "bytes": 315184
+    },
+    {
+      "id": "s04_intro_audio_femenina",
+      "url": "/ova/assets/s04/s04_intro_audio_femenina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s04/s04_intro_audio_femenina.mp3",
+      "sha256": "0b91fc1af154ee03d1e9b554e77e23e2fe15a09897398b937922421ddf15eb4a",
+      "bytes": 198991
+    },
+    {
+      "id": "s04_intro_audio_masculina",
+      "url": "/ova/assets/s04/s04_intro_audio_masculina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s04/s04_intro_audio_masculina.mp3",
+      "sha256": "6e3a60a2f620125856cd2fc78b8ad6e28801d811a57ef5f3f52afc5999ae2195",
+      "bytes": 192722
+    },
+    {
+      "id": "s05_case_audio_femenina",
+      "url": "/ova/assets/s05/s05_case_audio_femenina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s05/s05_case_audio_femenina.mp3",
+      "sha256": "c8f418c48277282185df7c0ebb37e3fbc551103c5a12284325037058a227ee1c",
+      "bytes": 229084
+    },
+    {
+      "id": "s05_case_audio_masculina",
+      "url": "/ova/assets/s05/s05_case_audio_masculina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s05/s05_case_audio_masculina.mp3",
+      "sha256": "10d63ef51c8be3c190021a680dde266b942f8c0c0d5e769dd336a5ae9794d6f3",
+      "bytes": 227830
+    },
+    {
+      "id": "s05_intro_audio_femenina",
+      "url": "/ova/assets/s05/s05_intro_audio_femenina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s05/s05_intro_audio_femenina.mp3",
+      "sha256": "7ef7e20fbeabfdff603235601afa722d34c9cd73bdc34dd7450fe50f053c8375",
+      "bytes": 210694
+    },
+    {
+      "id": "s05_intro_audio_masculina",
+      "url": "/ova/assets/s05/s05_intro_audio_masculina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s05/s05_intro_audio_masculina.mp3",
+      "sha256": "0398b2a1d286ea4d4f54c54c88dd9cdce76492f9923a899c46c3ca1a7d6ab706",
+      "bytes": 207768
+    },
+    {
+      "id": "s06_case_audio_femenina",
+      "url": "/ova/assets/s06/s06_case_audio_femenina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s06/s06_case_audio_femenina.mp3",
+      "sha256": "8d302b362b4ec56137b43e8fb6826b864f8bf5ca411552975a8ca2ea55e196fc",
+      "bytes": 258759
+    },
+    {
+      "id": "s06_case_audio_masculina",
+      "url": "/ova/assets/s06/s06_case_audio_masculina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s06/s06_case_audio_masculina.mp3",
+      "sha256": "677b9b4821e6d6af7514cba589f41c492537a539c7d4e11fb9d983c551fa5056",
+      "bytes": 248310
+    },
+    {
+      "id": "s06_intro_audio_femenina",
+      "url": "/ova/assets/s06/s06_intro_audio_femenina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s06/s06_intro_audio_femenina.mp3",
+      "sha256": "248b2d24c24637e3fe03d4564d2da0bb7538abcc262040af53b3c74dead9b593",
+      "bytes": 197737
+    },
+    {
+      "id": "s06_intro_audio_masculina",
+      "url": "/ova/assets/s06/s06_intro_audio_masculina.mp3",
+      "source": "GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/01_LISTO_PARA_CODEX/public/ova/assets/s06/s06_intro_audio_masculina.mp3",
+      "sha256": "c7d0da25d44102a653bed20eff659ef6c34912835393a8c036c9e086b83a85dc",
+      "bytes": 195230
+    }
+  ]
+}

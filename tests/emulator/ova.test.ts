@@ -7,6 +7,8 @@ import type { Actor } from "@/server/authorization";
 import { adminOva, createOvaSession, resolveOva, resumeOva, saveOva, startOva } from "@/server/ova";
 import { emptyMission } from "@/lib/ova/progress";
 import { ovaMission } from "@/lib/ova/catalog";
+import { digest } from "@/server/tokens";
+import legacy from "@/lib/ova/legacy-v5.json";
 
 const teacher: Actor = { email: "ova-teacher@example.test", grant: { roles: ["teacher"], institutionIds: ["OVA_A"] } };
 const outsider: Actor = { email: "ova-outsider@example.test", grant: { roles: ["teacher"], institutionIds: ["OVA_B"] } };
@@ -22,6 +24,39 @@ beforeAll(async () => {
 });
 afterAll(async () => { await env.cleanup(); });
 describe("OVA Firebase isolation and recovery", () => {
+  it("recovers sessions created with the exact legacy definition without rewriting them", async () => {
+    const session = await createOvaSession(teacher, { instId: "OVA_A", label: "Legacy", mode: "anonymous" });
+    const ref = adminDb().doc(`institutions/OVA_A/ova_sessions/${session.sid}`);
+    await ref.update({ version: digest(legacy) });
+    const admitted = await startOva(startInput(session.code));
+    const resumed = await resumeOva({ code: session.code, recoveryCode: admitted.recoveryCode });
+    await saveOva(resumed.token, { revision: 0, operationId: "e".repeat(32), progress: resumed.run.progress });
+    expect((await ref.get()).data()?.version).toBe(digest(legacy));
+  });
+  it.each(["named", "anonymous"])("persists and enforces voice locks for %s recovery, including deletion attempts", async mode => {
+    const session = await createOvaSession(teacher, { instId: "OVA_A", label: "Voice", mode, nominalAuthorization: true });
+    const a = await startOva(startInput(session.code, mode === "named" ? "Persona ficticia" : undefined));
+    const p = { missionId: "S01", voicePreference: "femenina", missions: { S01: { ...emptyMission(), voice: "femenina" } } };
+    await saveOva(a.token, { revision: 0, operationId: "a".repeat(32), progress: p });
+    const resumed = await resumeOva({ code: session.code, recoveryCode: a.recoveryCode });
+    expect(resumed.run.progress).toEqual(p);
+    for (const bad of [
+      { ...p, voicePreference: "none" },
+      { ...p, missions: {} },
+      { ...p, missions: { S01: { ...emptyMission() } } },
+      { ...p, missions: { S01: { ...emptyMission(), voice: "masculina" } } },
+    ]) await expect(saveOva(resumed.token, { revision: 1, operationId: "b".repeat(32), progress: bad })).rejects.toBeDefined();
+    const m = ovaMission("S01");
+    for (let moment = 2; moment <= 7; moment++) {
+      const entry = { ...p.missions.S01, moment, initialChoice: m.choices[0].id, initialReason: "Idea ficticia", routeAnswers: m.steps.map(() => "Reflexión"), miniGame: ["No hay permiso claro", "Necesito preguntar", "Hay permiso claro"], creation: "Propuesta", finalChoice: m.choices[1].id, finalReason: "Revisé la decisión", exit: "Aprendizaje", completed: moment === 7 };
+      const saved = await saveOva(resumed.token, { revision: moment - 1, operationId: moment.toString(16).repeat(32), progress: { ...p, missions: { S01: entry } } });
+      if (moment === 7) {
+        const unlocked = await saveOva(resumed.token, { revision: saved.revision, operationId: "f".repeat(32), progress: { ...saved.progress, voicePreference: "masculina" } });
+        expect(unlocked.progress.voicePreference).toBe("masculina");
+        expect(unlocked.progress.missions.S01.voice).toBe("femenina");
+      }
+    }
+  });
   it("fixes identification mode, keeps names only for named sessions, and recovers across devices", async () => {
     await expect(createOvaSession(teacher, { instId: "OVA_A", label: "Sin permiso", mode: "named" })).rejects.toMatchObject({ code: "validation" });
     const named = await createOvaSession(teacher, { instId: "OVA_A", label: "Quinto", mode: "named", nominalAuthorization: true });

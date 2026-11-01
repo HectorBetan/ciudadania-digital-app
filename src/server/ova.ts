@@ -8,11 +8,16 @@ import { AppError, documentId, keys, record, textValue } from "@/lib/contracts";
 import { ovaMissions, ovaVersion } from "@/lib/ova/catalog";
 import { initialOvaProgress, validateOvaProgress } from "@/lib/ova/progress";
 import { ovaGames } from "@/lib/ova/games";
+import legacyDefinition from "@/lib/ova/legacy-v5.json";
+import { ovaResourceVersion } from "@/lib/ova/assets";
 
 const codePattern = /^[A-F0-9]{14}$/;
 const recoveryPattern = /^[A-F0-9]{24}$/;
 const path = (inst: string, sid: string) => `institutions/${inst}/ova_sessions/${sid}`;
 const versionHash = digest({ version: ovaVersion, missions: ovaMissions, games: ovaGames });
+// Explicit compatibility with the exact definition applied before the media update.
+// Unknown versions still fail closed. Original session hashes are never rewritten.
+const supportedVersions = new Set([versionHash, digest(legacyDefinition)]);
 const stamp = (v: unknown) => v && typeof v === "object" && "toDate" in v && typeof v.toDate === "function" ? v.toDate().toISOString() : null;
 function sessionView(data: FirebaseFirestore.DocumentData) {
   return { instId: String(data.instId), sid: String(data.sid), code: String(data.code), label: String(data.label), mode: data.mode as "named" | "anonymous",
@@ -29,7 +34,7 @@ async function sessionFromCode(raw: unknown) {
   if (!target || target.type !== "ova") throw new AppError("session", "Aplicación OVA inexistente.", 404);
   const ref = db.doc(path(documentId(target.instId), documentId(target.sid)));
   const data = (await ref.get()).data();
-  if (!data || data.code !== code || data.version !== versionHash) throw new AppError("version", "La versión aplicada no está disponible.", 409);
+  if (!data || data.code !== code || !supportedVersions.has(data.version)) throw new AppError("version", "La versión aplicada no está disponible.", 409);
   return { ref, data, session: sessionView(data) };
 }
 export async function createOvaSession(actor: Actor, input: unknown) {
@@ -116,7 +121,7 @@ export async function startOva(input: unknown) {
     return { participantId, name: session.mode === "named" ? name : null, progress, revision: 0 };
   });
   return { session: { code: session.code, label: session.label, mode: session.mode, isOpen: session.isOpen }, run: result, recoveryCode,
-    token: signAdmission({ scope: "ova", instId: session.instId, sid: session.sid, participantId, version: versionHash }) };
+    token: signAdmission({ scope: "ova", instId: session.instId, sid: session.sid, participantId, version: session.version }) };
 }
 export async function resumeOva(input: unknown) {
   const body = record(input); keys(body, ["code", "recoveryCode"]);
@@ -128,7 +133,7 @@ export async function resumeOva(input: unknown) {
   const participantId = documentId(entry.participantId); const data = (await ref.collection("runs").doc(participantId).get()).data();
   if (!data || data.recoveryHash !== digest(recoveryCode)) throw new AppError("authorization", "No encontramos ese recorrido.", 401);
   return { session: { code: session.code, label: session.label, mode: session.mode, isOpen: session.isOpen }, run: runView(participantId, data),
-    token: signAdmission({ scope: "ova", instId: session.instId, sid: session.sid, participantId, version: versionHash }) };
+    token: signAdmission({ scope: "ova", instId: session.instId, sid: session.sid, participantId, version: session.version }) };
 }
 export async function saveOva(token: unknown, input: unknown) {
   const admission = verifyAdmission(token, "ova"); const body = record(input); keys(body, ["revision", "operationId", "progress"]);
@@ -148,8 +153,13 @@ export async function saveOva(token: unknown, input: unknown) {
     }
     if (run.revision !== body.revision) throw new AppError("conflict", "Este recorrido cambió en otro equipo. Recupéralo antes de continuar.", 409);
     const old = validateOvaProgress(run.progress);
+    const active = Object.values(old.missions).find(m => !m.completed && m.voice !== undefined);
+    if (active && old.voicePreference !== progress.voicePreference) throw new AppError("validation", "Puedes cambiar la voz después de completar la misión y volver al mapa.");
     for (const mission of ovaMissions) {
       const before = old.missions[mission.id]; const after = progress.missions[mission.id];
+      if (before && !after) throw new AppError("conflict", "No se puede eliminar el progreso de una misión.", 409);
+      if (before?.voice !== undefined && after?.voice !== before.voice) throw new AppError("validation", "La voz de una misión iniciada no puede cambiar.");
+      if (after?.voice !== undefined && before?.voice === undefined && after.voice !== progress.voicePreference) throw new AppError("validation", "La voz debe coincidir con tu preferencia al iniciar.");
       if (before?.completed && (!after?.completed || digest(before) !== digest(after))) throw new AppError("conflict", "Una misión finalizada no se puede sobrescribir.", 409);
       if (after && after.moment > (before?.moment ?? 1) + 1) throw new AppError("validation", "Avanza un momento por vez.");
       if (before && after && after.moment < before.moment) throw new AppError("validation", "El avance no puede retroceder.");
@@ -157,7 +167,7 @@ export async function saveOva(token: unknown, input: unknown) {
     const completedCount = Object.values(progress.missions).filter(m => m.completed).length;
     const added = completedCount - Number(run.completedCount || 0);
     if (added < 0 || added > 1) throw new AppError("validation", "Completa una misión por vez.");
-    tx.update(runRef, { progress, revision: Number(run.revision) + 1, completedCount, lastOperationId: operationId, lastRequestHash: requestHash, updatedAt: FieldValue.serverTimestamp() });
+    tx.update(runRef, { progress, resourceVersion: ovaResourceVersion, revision: Number(run.revision) + 1, completedCount, lastOperationId: operationId, lastRequestHash: requestHash, updatedAt: FieldValue.serverTimestamp() });
     if (added) tx.update(ref, { completedCount: FieldValue.increment(added) });
     return { revision: Number(run.revision) + 1, progress };
   });

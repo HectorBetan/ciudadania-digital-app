@@ -1,0 +1,65 @@
+{
+  "phase": "03",
+  "package": "Guardianes_Digitales_Fase03_CODEX_LIGERO.zip",
+  "sha256": "aef6952f846c0b107c0619e96780a7eff361ce51b70c12d6cee5ef40d1458f13",
+  "crc": "verified",
+  "safePaths": true,
+  "files": [
+    {
+      "id": "s03_scene_start",
+      "url": "/ova/assets/s03/s03_scene_start.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s03/s03_scene_start.webp",
+      "sha256": "9471d624bef8917dca69bb8e079a96b96de7e70becb8e7122fbb48b7e41bbbef",
+      "bytes": 263056
+    },
+    {
+      "id": "s03_cover",
+      "url": "/ova/assets/s03/s03_cover.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s03/s03_cover.webp",
+      "sha256": "59a2a74e0199ca8321d12878291dd0a7131f4fbc7306094c9d8b68c17ff16a7b",
+      "bytes": 247344
+    },
+    {
+      "id": "s03_portraits",
+      "url": "/ova/assets/s03/s03_portraits.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s03/s03_portraits.webp",
+      "sha256": "03208377a8da87e41191a789301497fbac9efc6ac953197b1e123daf5f2211b8",
+      "bytes": 138672
+    },
+    {
+      "id": "s03_scene_outcome",
+      "url": "/ova/assets/s03/s03_scene_outcome.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s03/s03_scene_outcome.webp",
+      "sha256": "59d5d5d9f8f1eb907dfd19edeaa2cdc94df5e723da8d836e0b18acea7fb31652",
+      "bytes": 147526
+    },
+    {
+      "id": "s03_portrait_laura",
+      "url": "/ova/assets/s03/s03_portrait_laura.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s03/s03_portrait_laura.webp",
+      "sha256": "d60317e68102037ecaf8146e4ef46527203b7988cb64fbf984997d2aed84f547",
+      "bytes": 49720
+    },
+    {
+      "id": "s03_portrait_andres",
+      "url": "/ova/assets/s03/s03_portrait_andres.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s03/s03_portrait_andres.webp",
+      "sha256": "0201eed9600b4cb6d872e200a90e61191307975b5e8b316eca228b9b83bb87ae",
+      "bytes": 53188
+    },
+    {
+      "id": "s03_scene_people",
+      "url": "/ova/assets/s03/s03_scene_people.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s03/s03_scene_people.webp",
+      "sha256": "c85b030e8bb37d8667298298747a59769f2476708defdd91030bd61ff95e6c09",
+      "bytes": 165024
+    },
+    {
+      "id": "s03_portrait_mateo",
+      "url": "/ova/assets/s03/s03_portrait_mateo.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s03/s03_portrait_mateo.webp",
+      "sha256": "400460f8972b050b0140e6a7b3f8c89fc30a1592f1e974d0da28be4cd1f8c9ba",
+      "bytes": 43230
+    }
+  ]
+}

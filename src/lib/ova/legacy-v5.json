@@ -1,0 +1,1052 @@
+{
+  "version": "5.0 | 2026-10-29 | DUA por revelación progresiva y pantallas no saturadas",
+  "missions": [
+    {
+      "id": "S01",
+      "title": "Antes de compartir pienso y pregunto",
+      "territory": "Galería del Respeto",
+      "route": "4P",
+      "purpose": "Analizar un dilema sobre difusión de una imagen sin consentimiento y justificar una actuación que proteja privacidad dignidad y bienestar incluya ayuda y contemple reparación.",
+      "dilemma": "En un ensayo escolar Valentina se equivoca en un movimiento y varias personas se ríen. Tomás toma una foto. En el chat le piden compartirla solo por diversión. Valentina dice que no quiere que publiquen la imagen. Una compañera afirma que no pasa nada porque el chat es privado. Tomás debe decidir qué hacer.",
+      "moments": [
+        {
+          "id": "S01_M01",
+          "title": "Misión y pulso",
+          "minutes": 5,
+          "activity": "clasificacion",
+          "evidence": "clasificación inicial",
+          "paper": "tarjetas tres estados y votación privada"
+        },
+        {
+          "id": "S01_M02",
+          "title": "Dilema ramificado",
+          "minutes": 8,
+          "activity": "eleccion_consecuencia",
+          "evidence": "elección y reacción",
+          "paper": "historia ficticia con tarjetas de decisiones y consecuencias posibles"
+        },
+        {
+          "id": "S01_M03",
+          "title": "Decisión individual",
+          "minutes": 5,
+          "activity": "respuesta_multimodal",
+          "evidence": "decisión inicial codificada",
+          "paper": "registro individual de opción y argumento en ficha"
+        },
+        {
+          "id": "S01_M04",
+          "title": "Laboratorio 4P",
+          "minutes": 12,
+          "activity": "ordenar_aplicar_reintentar",
+          "evidence": "ficha 4P",
+          "paper": "tablero y piezas de ruta imprimibles"
+        },
+        {
+          "id": "S01_M05",
+          "title": "Reto multimodal",
+          "minutes": 15,
+          "activity": "creacion",
+          "evidence": "producto multimodal",
+          "paper": "plantilla de producto y guía para explicar"
+        },
+        {
+          "id": "S01_M06",
+          "title": "Segunda decisión",
+          "minutes": 10,
+          "activity": "comparacion_antes_despues",
+          "evidence": "decisión final argumentada",
+          "paper": "comparación escrita o oral de la decisión previa y final"
+        },
+        {
+          "id": "S01_M07",
+          "title": "Salida",
+          "minutes": 5,
+          "activity": "frases_y_apoyo",
+          "evidence": "tiquete de salida",
+          "paper": "tiquete de salida y recordatorio de ayuda"
+        }
+      ],
+      "choices": [
+        {
+          "id": "S01_D01_O01",
+          "label": "Compartir",
+          "consequence": "La foto podría circular más allá del grupo y afectar la confianza de Valentina.",
+          "question": "¿Qué derecho y qué bienestar podrían verse afectados?",
+          "destination": "S01_B01"
+        },
+        {
+          "id": "S01_D01_O02",
+          "label": "No compartir",
+          "consequence": "Se evita iniciar la difusión y se respeta la negativa de Valentina.",
+          "question": "¿Habría que hacer algo más frente a la presión del grupo?",
+          "destination": "S01_B02"
+        },
+        {
+          "id": "S01_D01_O03",
+          "label": "Preguntar otra vez",
+          "consequence": "Valentina ya expresó su negativa; insistir podría presionarla.",
+          "question": "¿Por qué una respuesta negativa es suficiente?",
+          "destination": "S01_B03"
+        },
+        {
+          "id": "S01_D01_O04",
+          "label": "Pedir ayuda",
+          "consequence": "Con acompañamiento pueden detener la presión y proteger la privacidad.",
+          "question": "¿Cuándo y con quién es apropiado buscar apoyo?",
+          "destination": "S01_B04"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Pausa",
+          "question": "¿Necesito actuar ahora o puedo pensar primero?"
+        },
+        {
+          "label": "Pregunta",
+          "question": "¿Existe permiso claro para este uso y este público?"
+        },
+        {
+          "label": "Protege",
+          "question": "¿La decisión cuida dignidad privacidad y bienestar?"
+        },
+        {
+          "label": "Repara",
+          "question": "¿Cómo detenemos apoyamos y corregimos sin volver a exponer?"
+        }
+      ],
+      "laboratory": "Ordena y aplica los cuatro pasos 4P",
+      "creation": "Crea una respuesta respetuosa y segura",
+      "feedback": [
+        "Un chat privado también permite capturas o reenvíos. Revisa permiso dignidad y consecuencias.",
+        "Detener la difusión protege. Analiza si también conviene borrar apoyar o pedir ayuda.",
+        "Un no debe respetarse y la ausencia de respuesta no significa permiso.",
+        "Buscar apoyo es apropiado cuando hay presión burla o difusión.",
+        "Reparar incluye retirar detener nuevos envíos apoyar reconocer el daño y pedir ayuda sin volver a mostrar la imagen."
+      ],
+      "criteria": [
+        "daño y perspectiva",
+        "consecuencias",
+        "derechos y responsabilidad",
+        "alternativa y justificación",
+        "ayuda y reparación"
+      ],
+      "imageId": "s01_scene_start",
+      "imageUrl": "/ova/S01_escena_provisional.svg",
+      "audioId": "s01_case_audio",
+      "audioUrl": null
+    },
+    {
+      "id": "S02",
+      "title": "No soy solo espectador",
+      "territory": "Plaza de las Voces",
+      "route": "CUIDA",
+      "purpose": "Identificar roles en una burla digital y justificar una respuesta segura mediante CUIDA evitando ampliar el daño ofreciendo apoyo y buscando ayuda o reparación.",
+      "dilemma": "Samuel envía un audio sobre una tarea y se equivoca al pronunciar una palabra. Daniel recorta esa parte para burlarse. Algunas personas reaccionan con risas y otras lo reenvían. Samuel dice que se siente mal y deja de participar. Mariana observa pero teme que se burlen de ella si interviene. Debe decidir cómo actuar.",
+      "moments": [
+        {
+          "id": "S02_M01",
+          "title": "Misión y semáforo",
+          "minutes": 5,
+          "activity": "clasificacion",
+          "evidence": "clasificación inicial",
+          "paper": "tarjetas tres estados y votación privada"
+        },
+        {
+          "id": "S02_M02",
+          "title": "Dilema ramificado",
+          "minutes": 8,
+          "activity": "eleccion_consecuencia",
+          "evidence": "elección y reacción",
+          "paper": "historia ficticia con tarjetas de decisiones y consecuencias posibles"
+        },
+        {
+          "id": "S02_M03",
+          "title": "Decisión individual",
+          "minutes": 5,
+          "activity": "respuesta_multimodal",
+          "evidence": "decisión inicial codificada",
+          "paper": "registro individual de opción y argumento en ficha"
+        },
+        {
+          "id": "S02_M04",
+          "title": "Mapa de roles",
+          "minutes": 12,
+          "activity": "relacionar_roles_efectos",
+          "evidence": "mapa de roles",
+          "paper": "tablero y piezas de ruta imprimibles"
+        },
+        {
+          "id": "S02_M05",
+          "title": "Laboratorio CUIDA",
+          "minutes": 15,
+          "activity": "creacion_multimodal",
+          "evidence": "producto CUIDA",
+          "paper": "plantilla de producto y guía para explicar"
+        },
+        {
+          "id": "S02_M06",
+          "title": "Segunda decisión",
+          "minutes": 10,
+          "activity": "comparacion_antes_despues",
+          "evidence": "decisión final argumentada",
+          "paper": "comparación escrita o oral de la decisión previa y final"
+        },
+        {
+          "id": "S02_M07",
+          "title": "Salida",
+          "minutes": 5,
+          "activity": "frases_y_apoyo",
+          "evidence": "tiquete de salida",
+          "paper": "tiquete de salida y recordatorio de ayuda"
+        }
+      ],
+      "choices": [
+        {
+          "id": "S02_D01_O01",
+          "label": "Reír o reenviar",
+          "consequence": "Las reacciones podrían amplificar la burla aunque quien reenvía no la haya creado.",
+          "question": "¿Qué responsabilidad tiene quien observa y comparte?",
+          "destination": "S02_B01"
+        },
+        {
+          "id": "S02_D01_O02",
+          "label": "Ignorar",
+          "consequence": "No reenviar reduce la exposición propia, pero Samuel puede seguir necesitando apoyo.",
+          "question": "¿Qué ayuda segura sería posible sin confrontar?",
+          "destination": "S02_B02"
+        },
+        {
+          "id": "S02_D01_O03",
+          "label": "Apoyar",
+          "consequence": "Un mensaje de apoyo podría ayudar a Samuel sin reexponer el audio.",
+          "question": "¿Cómo apoyar sin publicar el audio humillante?",
+          "destination": "S02_B03"
+        },
+        {
+          "id": "S02_D01_O04",
+          "label": "Pedir ayuda",
+          "consequence": "Un adulto responsable puede orientar una respuesta proporcional.",
+          "question": "¿Cómo solicitar ayuda sin difundir contenido dañino?",
+          "destination": "S02_B04"
+        },
+        {
+          "id": "S02_D01_O05",
+          "label": "Otra opción razonada",
+          "consequence": "La propuesta necesita analizar seguridad, daño y consecuencias antes de aplicarse.",
+          "question": "¿A quién protege, a quién afecta y qué ayuda necesita?",
+          "destination": "S02_B05"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Corta la difusión",
+          "question": "¿Cómo evito reaccionar reenviar o mostrar nuevamente?"
+        },
+        {
+          "label": "Ubica el daño",
+          "question": "¿Quién está siendo afectado y qué puede necesitar?"
+        },
+        {
+          "label": "Interviene de manera segura",
+          "question": "¿Qué puedo hacer sin exponerme ni confrontar solo?"
+        },
+        {
+          "label": "Da aviso y busca ayuda",
+          "question": "¿A qué adulto o canal apropiado puedo acudir?"
+        },
+        {
+          "label": "Ayuda a reparar",
+          "question": "¿Cómo retirar apoyar y corregir sin volver a humillar?"
+        }
+      ],
+      "laboratory": "Conecta roles, efectos y apoyos usando CUIDA",
+      "creation": "Construye un plan de apoyo para Mariana",
+      "feedback": [
+        "Una reacción o reenvío puede ampliar el daño aunque no hayas iniciado la burla.",
+        "No participar evita ampliar pero puede existir una forma segura de apoyar o pedir ayuda.",
+        "Apoya sin exigir detalles ni prometer secretos que impliquen riesgo.",
+        "Explica lo ocurrido a un adulto sin reenviar el contenido a más personas.",
+        "Retirar detener reconocer y cambiar son posibles pasos. La persona afectada no está obligada a perdonar."
+      ],
+      "criteria": [
+        "daño y roles",
+        "perspectiva y dignidad",
+        "consecuencias",
+        "alternativa segura y razón",
+        "ayuda y reparación"
+      ],
+      "imageId": "s02_scene_start",
+      "imageUrl": "/ova/S02_escena_provisional.svg",
+      "audioId": "s02_case_audio",
+      "audioUrl": null
+    },
+    {
+      "id": "S03",
+      "title": "Detectives digitales",
+      "territory": "Observatorio de Pistas",
+      "route": "PAUSA",
+      "purpose": "Aplicar la ruta PAUSA para examinar pistas de confiabilidad y justificar si conviene compartir verificar detener o pedir ayuda frente a un mensaje digital dudoso.",
+      "dilemma": "En el chat de un grupo escolar aparece una imagen con el mensaje URGENTE mañana no hay clase compártelo con todos antes de que lo borren. La imagen tiene el escudo de la institución pero no indica fecha ni quién la publicó. Algunas palabras están mal escritas. Mateo dice que parece verdadera porque tiene el escudo. Laura piensa reenviarla para ayudar. Andrés propone revisar los canales oficiales o preguntarle a un adulto responsable. Alguien comenta que la imagen podría haber sido editada o creada con inteligencia artificial. El grupo debe decidir qué hacer.",
+      "moments": [
+        {
+          "id": "S03_M01",
+          "title": "Misión y radar",
+          "minutes": 5,
+          "activity": "clasificacion_tres_estados",
+          "evidence": "clasificación inicial",
+          "paper": "tarjetas tres estados y votación privada"
+        },
+        {
+          "id": "S03_M02",
+          "title": "Dilema ramificado",
+          "minutes": 8,
+          "activity": "eleccion_consecuencia",
+          "evidence": "elección inicial",
+          "paper": "historia ficticia con tarjetas de decisiones y consecuencias posibles"
+        },
+        {
+          "id": "S03_M03",
+          "title": "Decisión individual",
+          "minutes": 5,
+          "activity": "respuesta_multimodal",
+          "evidence": "decisión inicial codificada",
+          "paper": "registro individual de opción y argumento en ficha"
+        },
+        {
+          "id": "S03_M04",
+          "title": "Laboratorio PAUSA",
+          "minutes": 12,
+          "activity": "seleccion_pistas_con_reintento",
+          "evidence": "ficha PAUSA",
+          "paper": "tablero y piezas de ruta imprimibles"
+        },
+        {
+          "id": "S03_M05",
+          "title": "Reto de verificación",
+          "minutes": 15,
+          "activity": "creacion_multimodal",
+          "evidence": "producto multimodal",
+          "paper": "plantilla de producto y guía para explicar"
+        },
+        {
+          "id": "S03_M06",
+          "title": "Segunda decisión",
+          "minutes": 10,
+          "activity": "comparacion_antes_despues",
+          "evidence": "decisión final argumentada",
+          "paper": "comparación escrita o oral de la decisión previa y final"
+        },
+        {
+          "id": "S03_M07",
+          "title": "Salida interactiva",
+          "minutes": 5,
+          "activity": "completar_frases",
+          "evidence": "tiquete de salida",
+          "paper": "tiquete de salida y recordatorio de ayuda"
+        }
+      ],
+      "choices": [
+        {
+          "id": "S03_D01_O01",
+          "label": "Compartir",
+          "consequence": "El aviso podría difundirse antes de ser contrastado, generando confusión.",
+          "question": "¿Qué información hace falta antes de compartir?",
+          "destination": "S03_B01"
+        },
+        {
+          "id": "S03_D01_O02",
+          "label": "Ignorar",
+          "consequence": "No reenviar limita circulación, pero puede ser importante aclarar una confusión colectiva.",
+          "question": "¿Quién puede ayudar a confirmar el mensaje?",
+          "destination": "S03_B02"
+        },
+        {
+          "id": "S03_D01_O03",
+          "label": "Verificar",
+          "consequence": "El grupo puede comparar un canal ficticio oficial con el mensaje recibido.",
+          "question": "¿Qué pistas prueban o no prueban la afirmación?",
+          "destination": "S03_B03"
+        },
+        {
+          "id": "S03_D01_O04",
+          "label": "Pedir ayuda",
+          "consequence": "Un docente o adulto puede orientar la verificación mediante los canales adecuados.",
+          "question": "¿Qué pista pedirías revisar primero?",
+          "destination": "S03_B04"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Para antes de compartir",
+          "question": "¿Hay urgencia presión o miedo que me haga actuar sin pensar?"
+        },
+        {
+          "label": "Averigua quién lo dice",
+          "question": "¿Aparece una fuente identificable y apropiada?"
+        },
+        {
+          "label": "Ubica fecha contexto y evidencia",
+          "question": "¿Es actual está completo y presenta alguna prueba verificable?"
+        },
+        {
+          "label": "Solicita confirmación",
+          "question": "¿Puedo contrastar con un canal oficial otra fuente confiable o un adulto responsable?"
+        },
+        {
+          "label": "Actúa responsablemente",
+          "question": "¿Comparto no comparto aclaro reporto o pido ayuda y por qué?"
+        }
+      ],
+      "laboratory": "Lupa de fuente, fecha, evidencia y contraste PAUSA",
+      "creation": "Crea una tarjeta de verificación sustentada",
+      "feedback": [
+        "Compartir rápido puede ayudar a que un mensaje falso llegue a más personas. Busca fuente fecha y confirmación y revisa tu decisión.",
+        "No reenviar reduce la difusión pero quizá debas avisar o pedir ayuda si el mensaje puede afectar al grupo.",
+        "Identifica la fuente ubica fecha y evidencia y contrasta antes de decidir.",
+        "Buscar apoyo es apropiado cuando no puedes comprobar la información o existe riesgo.",
+        "Que un contenido sea creado o editado con IA no demuestra por sí solo que sea falso. Revisa fuente contexto evidencia y contraste."
+      ],
+      "criteria": [
+        "fuente y contexto",
+        "evidencia y contraste",
+        "consecuencias",
+        "decisión y justificación",
+        "IA y pensamiento crítico"
+      ],
+      "imageId": "s03_scene_start",
+      "imageUrl": "/ova/S03_escena_provisional.svg",
+      "audioId": "s03_case_audio",
+      "audioUrl": null
+    },
+    {
+      "id": "S04",
+      "title": "Activa tu ALERTA digital",
+      "territory": "Fortaleza de los Datos",
+      "route": "ALERTA",
+      "purpose": "Reconocer señales de alerta y justificar una respuesta protectora sin compartir datos sin continuar una conversación riesgosa y buscando apoyo adulto.",
+      "dilemma": "En un juego una cuenta llamada JugadorExperto ofrece a Sofía monedas gratis. Pregunta su edad y colegio luego pide una foto y secreto y propone continuar en otra aplicación. La foto del perfil parece de alguien de su edad pero Sofía no conoce a esa persona fuera del juego. Debe decidir qué hacer.",
+      "moments": [
+        {
+          "id": "S04_M01",
+          "title": "Misión y escudo",
+          "minutes": 5,
+          "activity": "clasificar_datos",
+          "evidence": "clasificación inicial",
+          "paper": "tarjetas tres estados y votación privada"
+        },
+        {
+          "id": "S04_M02",
+          "title": "Dilema ramificado",
+          "minutes": 8,
+          "activity": "eleccion_consecuencia",
+          "evidence": "elección y reacción",
+          "paper": "historia ficticia con tarjetas de decisiones y consecuencias posibles"
+        },
+        {
+          "id": "S04_M03",
+          "title": "Decisión individual",
+          "minutes": 5,
+          "activity": "respuesta_multimodal",
+          "evidence": "decisión inicial codificada",
+          "paper": "registro individual de opción y argumento en ficha"
+        },
+        {
+          "id": "S04_M04",
+          "title": "Radar de señales",
+          "minutes": 12,
+          "activity": "relacionar_solicitud_riesgo",
+          "evidence": "mapa de señales",
+          "paper": "tablero y piezas de ruta imprimibles"
+        },
+        {
+          "id": "S04_M05",
+          "title": "Laboratorio ALERTA",
+          "minutes": 15,
+          "activity": "creacion_multimodal",
+          "evidence": "producto ALERTA",
+          "paper": "plantilla de producto y guía para explicar"
+        },
+        {
+          "id": "S04_M06",
+          "title": "Segunda decisión",
+          "minutes": 10,
+          "activity": "comparacion_antes_despues",
+          "evidence": "decisión final argumentada",
+          "paper": "comparación escrita o oral de la decisión previa y final"
+        },
+        {
+          "id": "S04_M07",
+          "title": "Salida",
+          "minutes": 5,
+          "activity": "frases_y_apoyo",
+          "evidence": "tiquete de salida",
+          "paper": "tiquete de salida y recordatorio de ayuda"
+        }
+      ],
+      "choices": [
+        {
+          "id": "S04_D01_O01",
+          "label": "Responder para investigar",
+          "consequence": "Continuar la conversación podría facilitar solicitudes adicionales de información.",
+          "question": "¿Por qué no es necesario investigar personalmente la cuenta?",
+          "destination": "S04_B01"
+        },
+        {
+          "id": "S04_D01_O02",
+          "label": "Enviar un dato",
+          "consequence": "Varios detalles aparentemente pequeños podrían revelar información privada.",
+          "question": "¿Qué datos no conviene compartir?",
+          "destination": "S04_B02"
+        },
+        {
+          "id": "S04_D01_O03",
+          "label": "Detenerse",
+          "consequence": "Dejar de responder impide aportar más información a la cuenta.",
+          "question": "¿Qué otras medidas protectoras conviene considerar?",
+          "destination": "S04_B03"
+        },
+        {
+          "id": "S04_D01_O04",
+          "label": "Bloquear o reportar",
+          "consequence": "Con apoyo puede impedirse nuevo contacto o informarse al servicio, sin confrontar.",
+          "question": "¿Qué debe evitarse antes de bloquear o reportar?",
+          "destination": "S04_B04"
+        },
+        {
+          "id": "S04_D01_O05",
+          "label": "Pedir ayuda",
+          "consequence": "Una persona adulta puede orientar medidas adecuadas y acompañar.",
+          "question": "¿Cómo contar la situación sin divulgarla a todos?",
+          "destination": "S04_B05"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Alto y pauso",
+          "question": "¿Puedo detener la conversación antes de responder?"
+        },
+        {
+          "label": "Limito mis datos",
+          "question": "¿Qué información privada me solicitan?"
+        },
+        {
+          "label": "Examino las señales",
+          "question": "¿Hay presión secreto premio insistencia o cambio de aplicación?"
+        },
+        {
+          "label": "Recurro a un adulto",
+          "question": "¿A quién puedo mostrar la situación sin reenviarla?"
+        },
+        {
+          "label": "Tomo medidas seguras",
+          "question": "¿Conviene salir bloquear o reportar con apoyo?"
+        },
+        {
+          "label": "Actúo sin culpa ni secretos",
+          "question": "¿Comprendo que pedir ayuda es correcto y recibir el mensaje no es mi culpa?"
+        }
+      ],
+      "laboratory": "Radar de señales y práctica guiada ALERTA",
+      "creation": "Construye un plan de protección y ayuda",
+      "feedback": [
+        "No necesitas investigar por tu cuenta. Detente y busca apoyo.",
+        "Varios datos pequeños pueden revelar mucho. Un premio no obliga a compartir.",
+        "Pausar protege. Muestra la situación a un adulto de confianza.",
+        "Puede ser apropiado con acompañamiento. No reenvíes el contenido.",
+        "Recibir un mensaje no es tu culpa y no debe mantenerse en secreto."
+      ],
+      "criteria": [
+        "datos y privacidad",
+        "señales de alerta",
+        "consecuencias",
+        "decisión y justificación",
+        "ayuda sin culpa"
+      ],
+      "imageId": "s04_scene_start",
+      "imageUrl": "/ova/S04_escena_provisional.svg",
+      "audioId": "s04_case_audio",
+      "audioUrl": null
+    },
+    {
+      "id": "S05",
+      "title": "Repara y reconstruye el puente digital",
+      "territory": "Puente del Encuentro",
+      "route": "PUENTE",
+      "purpose": "Analizar un conflicto digital desde distintas perspectivas y justificar un acuerdo de reparación mediante PUENTE diferenciando reparar de castigar olvidar o exigir perdón.",
+      "dilemma": "Valeria comparte en un chat ficticio una captura de un error de Samuel convertida en meme. Otros reaccionan y reenvían. Samuel responde con una ofensa. La imagen sigue circulando y el conflicto afecta el trabajo escolar.",
+      "moments": [
+        {
+          "id": "S05_M01",
+          "title": "Misión y semáforo",
+          "minutes": 5,
+          "activity": "clasificar_mensajes",
+          "evidence": "clasificación inicial",
+          "paper": "tarjetas tres estados y votación privada"
+        },
+        {
+          "id": "S05_M02",
+          "title": "Dilema ramificado",
+          "minutes": 8,
+          "activity": "eleccion_consecuencia",
+          "evidence": "elección y reacción",
+          "paper": "historia ficticia con tarjetas de decisiones y consecuencias posibles"
+        },
+        {
+          "id": "S05_M03",
+          "title": "Decisión individual",
+          "minutes": 5,
+          "activity": "respuesta_multimodal",
+          "evidence": "decisión inicial codificada",
+          "paper": "registro individual de opción y argumento en ficha"
+        },
+        {
+          "id": "S05_M04",
+          "title": "Miradas del conflicto",
+          "minutes": 12,
+          "activity": "relacionar_hechos_perspectivas",
+          "evidence": "mapa de perspectivas",
+          "paper": "tablero y piezas de ruta imprimibles"
+        },
+        {
+          "id": "S05_M05",
+          "title": "Taller PUENTE",
+          "minutes": 15,
+          "activity": "construir_acuerdo_multimodal",
+          "evidence": "acuerdo PUENTE",
+          "paper": "plantilla de producto y guía para explicar"
+        },
+        {
+          "id": "S05_M06",
+          "title": "Segunda decisión",
+          "minutes": 10,
+          "activity": "comparacion_antes_despues",
+          "evidence": "decisión final argumentada",
+          "paper": "comparación escrita o oral de la decisión previa y final"
+        },
+        {
+          "id": "S05_M07",
+          "title": "Salida",
+          "minutes": 5,
+          "activity": "compromiso_y_apoyo",
+          "evidence": "tiquete de salida codificado",
+          "paper": "tiquete de salida y recordatorio de ayuda"
+        }
+      ],
+      "choices": [
+        {
+          "id": "S05_D01_O01",
+          "label": "Responder públicamente",
+          "consequence": "Una respuesta ofensiva podría profundizar el conflicto.",
+          "question": "¿Qué necesita detenerse primero?",
+          "destination": "S05_B01"
+        },
+        {
+          "id": "S05_D01_O02",
+          "label": "Ignorar todo",
+          "consequence": "Apartarse puede ayudar en el momento, pero no retira contenido ni resuelve la afectación.",
+          "question": "¿Qué otras acciones podrían proteger a Samuel?",
+          "destination": "S05_B02"
+        },
+        {
+          "id": "S05_D01_O03",
+          "label": "Detener difusión y retirar",
+          "consequence": "Retirar el contenido limita el daño, aunque también hacen falta reconocimiento y prevención.",
+          "question": "¿Qué haría que la reparación fuera concreta?",
+          "destination": "S05_B03"
+        },
+        {
+          "id": "S05_D01_O04",
+          "label": "Dialogar",
+          "consequence": "Un diálogo voluntario y seguro podría favorecer comprensión, pero no debe imponerse.",
+          "question": "¿Qué límites y apoyos deben respetarse?",
+          "destination": "S05_B04"
+        },
+        {
+          "id": "S05_D01_O05",
+          "label": "Pedir mediación",
+          "consequence": "La mediación adulta podría ayudar a establecer acuerdos proporcionados si es segura.",
+          "question": "¿Cuándo sería necesaria y cómo cuidar a las partes?",
+          "destination": "S05_B05"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Pauso la escalada",
+          "question": "¿Qué debe detenerse ahora?"
+        },
+        {
+          "label": "Ubico hechos y daño",
+          "question": "¿Qué ocurrió qué es interpretación y a quién afectó?"
+        },
+        {
+          "label": "Escucho perspectivas",
+          "question": "¿Qué puede sentir necesitar y pensar cada persona?"
+        },
+        {
+          "label": "Nombro derechos y responsabilidades",
+          "question": "¿Qué derecho se afectó y qué responsabilidad corresponde?"
+        },
+        {
+          "label": "Trazo una reparación",
+          "question": "¿Qué acción concreta puede retirar reconocer apoyar y prevenir?"
+        },
+        {
+          "label": "Evalúo el acuerdo y pido mediación",
+          "question": "¿Es seguro posible proporcional y requiere apoyo adulto?"
+        }
+      ],
+      "laboratory": "Perspectivas del conflicto y ruta PUENTE",
+      "creation": "Diseña un acuerdo reparador sin perdón obligatorio",
+      "feedback": [
+        "Responder con otra ofensa puede ampliar el conflicto. Pausar permite buscar una respuesta segura.",
+        "Alejarse puede proteger por un momento pero no detiene el contenido que sigue circulando.",
+        "Una disculpa forzada no garantiza reparación y la persona afectada no está obligada a perdonar.",
+        "Retirar y detener la difusión es un primer paso que debe acompañarse de reconocimiento apoyo y prevención.",
+        "La mediación puede ayudar si es segura y respeta la voz y los límites de quienes participan."
+      ],
+      "criteria": [
+        "hechos y daño",
+        "perspectivas",
+        "derechos y responsabilidades",
+        "alternativa y justificación",
+        "reparación y mediación"
+      ],
+      "imageId": "s05_scene_start",
+      "imageUrl": "/ova/S05_escena_provisional.svg",
+      "audioId": "s05_case_audio",
+      "audioUrl": null
+    },
+    {
+      "id": "S06",
+      "title": "Consejo digital en acción",
+      "territory": "Consejo de la Ciudad",
+      "route": "DECIDE",
+      "purpose": "Aplicar DECIDE a situaciones nuevas de ciudadanía digital y justificar acuerdos colectivos que protejan datos dignidad seguridad veracidad y convivencia.",
+      "dilemma": "En un festival ficticio se publica una foto sin permiso aparece una burla llega un enlace de una cuenta desconocida circula un rumor no verificado y surge un conflicto en el equipo. El consejo digital debe organizar una respuesta integral.",
+      "moments": [
+        {
+          "id": "S06_M01",
+          "title": "Misión del consejo",
+          "minutes": 5,
+          "activity": "ruleta_de_retos",
+          "evidence": "reconocimiento inicial",
+          "paper": "tarjetas tres estados y votación privada"
+        },
+        {
+          "id": "S06_M02",
+          "title": "Caso integrador ramificado",
+          "minutes": 8,
+          "activity": "eleccion_consecuencias_multiples",
+          "evidence": "elección y reacción",
+          "paper": "historia ficticia con tarjetas de decisiones y consecuencias posibles"
+        },
+        {
+          "id": "S06_M03",
+          "title": "Plan individual",
+          "minutes": 5,
+          "activity": "plan_multimodal",
+          "evidence": "plan inicial codificado",
+          "paper": "registro individual de opción y argumento en ficha"
+        },
+        {
+          "id": "S06_M04",
+          "title": "Tablero de retos",
+          "minutes": 12,
+          "activity": "aplicar_decide",
+          "evidence": "tablero DECIDE",
+          "paper": "tablero y piezas de ruta imprimibles"
+        },
+        {
+          "id": "S06_M05",
+          "title": "Asamblea de acuerdos",
+          "minutes": 15,
+          "activity": "crear_acuerdo_multimodal",
+          "evidence": "propuesta para carta digital",
+          "paper": "plantilla de producto y guía para explicar"
+        },
+        {
+          "id": "S06_M06",
+          "title": "Carta y decisión final",
+          "minutes": 10,
+          "activity": "comparacion_y_seleccion",
+          "evidence": "plan final argumentado",
+          "paper": "comparación escrita o oral de la decisión previa y final"
+        },
+        {
+          "id": "S06_M07",
+          "title": "Salida",
+          "minutes": 5,
+          "activity": "promesa_y_ruta_de_ayuda",
+          "evidence": "tiquete de salida codificado",
+          "paper": "tiquete de salida y recordatorio de ayuda"
+        }
+      ],
+      "choices": [
+        {
+          "id": "S06_D01_O01",
+          "label": "Actuar rápido sin revisar",
+          "consequence": "Algunas acciones precipitadas podrían proteger un aspecto y descuidar otros.",
+          "question": "¿Qué problemas requieren atención prioritaria?",
+          "destination": "S06_B01"
+        },
+        {
+          "id": "S06_D01_O02",
+          "label": "Investigar y priorizar",
+          "consequence": "Revisar información y urgencia permite trazar un plan por etapas.",
+          "question": "¿Qué harías primero para detener un riesgo?",
+          "destination": "S06_B02"
+        },
+        {
+          "id": "S06_D01_O03",
+          "label": "Pedir apoyo y organizar acuerdos",
+          "consequence": "El consejo podría atender riesgos, contrastar información y planear reparación con ayuda.",
+          "question": "¿Cómo comprobar que el acuerdo sea viable?",
+          "destination": "S06_B03"
+        },
+        {
+          "id": "S06_D01_O04",
+          "label": "Misma solución para todo",
+          "consequence": "Los retos difieren y podrían necesitar bloqueo, verificación, mediación o retiro de contenido.",
+          "question": "¿Qué diferencia cada caso?",
+          "destination": "S06_B04"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Detengo y observo",
+          "question": "¿Qué está ocurriendo y qué debo pausar?"
+        },
+        {
+          "label": "Examino información y perspectivas",
+          "question": "¿Qué sé qué debo verificar y cómo pueden verlo otras personas?"
+        },
+        {
+          "label": "Cuido datos dignidad y derechos",
+          "question": "¿Qué información derecho o bienestar necesita protección?"
+        },
+        {
+          "label": "Imagino alternativas y consecuencias",
+          "question": "¿Qué opciones existen y qué podría ocurrir con cada una?"
+        },
+        {
+          "label": "Decido actúo y pido apoyo",
+          "question": "¿Qué alternativa elijo cómo la realizo y a quién recurro?"
+        },
+        {
+          "label": "Evalúo explico y reparo",
+          "question": "¿Mi decisión protege puedo justificarla y debo corregir o reparar algo?"
+        }
+      ],
+      "laboratory": "Tablero de priorización usando DECIDE",
+      "creation": "Asamblea y carta de convivencia digital",
+      "feedback": [
+        "Una respuesta rápida puede proteger un aspecto y descuidar otro. Revisa información personas derechos y consecuencias.",
+        "Completar la tarea no justifica exponer datos difundir rumores o minimizar el daño.",
+        "Cada reto requiere una respuesta proporcional como verificar retirar bloquear dialogar pedir ayuda o reparar.",
+        "Priorizar permite detener el riesgo proteger verificar buscar apoyo y después reparar o prevenir.",
+        "Cambiar una decisión después de recibir evidencia no es fallar sino razonar."
+      ],
+      "criteria": [
+        "lectura integral del reto",
+        "perspectivas y derechos",
+        "consecuencias y alternativas",
+        "decisión y justificación",
+        "ayuda reparación y prevención"
+      ],
+      "imageId": "s06_scene_start",
+      "imageUrl": "/ova/S06_escena_provisional.svg",
+      "audioId": "s06_case_audio",
+      "audioUrl": null
+    }
+  ],
+  "games": {
+    "S01": {
+      "title": "Clasificador del consentimiento",
+      "instructions": "Observa cada tarjeta y decide si hay permiso claro para compartir una imagen.",
+      "options": [
+        "Hay permiso claro",
+        "No hay permiso claro",
+        "Necesito preguntar"
+      ],
+      "cards": [
+        {
+          "id": "s01a",
+          "text": "Valentina dijo que no quiere que publiquen la foto.",
+          "answer": "No hay permiso claro",
+          "feedback": "Un no debe respetarse, incluso en un chat privado."
+        },
+        {
+          "id": "s01b",
+          "text": "Nadie le preguntó a Valentina qué prefiere.",
+          "answer": "Necesito preguntar",
+          "feedback": "La ausencia de respuesta no significa permiso."
+        },
+        {
+          "id": "s01c",
+          "text": "Valentina autorizó compartir un dibujo suyo con el curso, solo hoy.",
+          "answer": "Hay permiso claro",
+          "feedback": "El permiso tiene un uso y un público concretos."
+        }
+      ]
+    },
+    "S02": {
+      "title": "Semáforo de apoyo",
+      "instructions": "Elige una acción de testigo para cada situación ficticia.",
+      "options": [
+        "Detener difusión",
+        "Apoyar en privado",
+        "Pedir ayuda adulta"
+      ],
+      "cards": [
+        {
+          "id": "s02a",
+          "text": "Un mensaje hiriente empieza a reenviarse.",
+          "answer": "Detener difusión",
+          "feedback": "No reenviar corta la cadena de daño."
+        },
+        {
+          "id": "s02b",
+          "text": "La persona afectada parece aislada y necesita compañía.",
+          "answer": "Apoyar en privado",
+          "feedback": "Escuchar sin exponerla puede ayudar."
+        },
+        {
+          "id": "s02c",
+          "text": "Las burlas continúan y el grupo no logra detenerlas.",
+          "answer": "Pedir ayuda adulta",
+          "feedback": "Buscar apoyo es una forma segura de intervenir."
+        }
+      ]
+    },
+    "S03": {
+      "title": "Radar de pistas",
+      "instructions": "Identifica qué pista falta antes de confiar en cada mensaje.",
+      "options": [
+        "Fuente",
+        "Fecha y contexto",
+        "Evidencia"
+      ],
+      "cards": [
+        {
+          "id": "s03a",
+          "text": "El mensaje dice «lo confirmó alguien», sin indicar quién.",
+          "answer": "Fuente",
+          "feedback": "Una fuente identificable permite contrastar."
+        },
+        {
+          "id": "s03b",
+          "text": "Una captura antigua se presenta como noticia de hoy.",
+          "answer": "Fecha y contexto",
+          "feedback": "La fecha cambia el sentido de una publicación."
+        },
+        {
+          "id": "s03c",
+          "text": "Una afirmación sorprendente no muestra pruebas.",
+          "answer": "Evidencia",
+          "feedback": "Antes de compartir, busca pruebas verificables."
+        }
+      ]
+    },
+    "S04": {
+      "title": "Radar de datos",
+      "instructions": "Clasifica qué información conviene proteger.",
+      "options": [
+        "Dato privado",
+        "Señal de presión",
+        "Pedir apoyo"
+      ],
+      "cards": [
+        {
+          "id": "s04a",
+          "text": "Una persona desconocida pide tu contraseña.",
+          "answer": "Dato privado",
+          "feedback": "La contraseña no se comparte."
+        },
+        {
+          "id": "s04b",
+          "text": "Te dicen «hazlo ya y no se lo cuentes a nadie».",
+          "answer": "Señal de presión",
+          "feedback": "La urgencia y el secreto son señales para pausar."
+        },
+        {
+          "id": "s04c",
+          "text": "No sabes cómo salir de una conversación incómoda.",
+          "answer": "Pedir apoyo",
+          "feedback": "Acudir a un adulto de confianza es una opción segura."
+        }
+      ]
+    },
+    "S05": {
+      "title": "Puente de perspectivas",
+      "instructions": "Distingue hechos, interpretaciones y reparación.",
+      "options": [
+        "Hecho",
+        "Perspectiva",
+        "Reparación"
+      ],
+      "cards": [
+        {
+          "id": "s05a",
+          "text": "El mural fue editado después de la reunión.",
+          "answer": "Hecho",
+          "feedback": "Un hecho puede verificarse sin adivinar intenciones."
+        },
+        {
+          "id": "s05b",
+          "text": "«Creo que lo hicieron para excluirme».",
+          "answer": "Perspectiva",
+          "feedback": "Es una vivencia importante que conviene escuchar."
+        },
+        {
+          "id": "s05c",
+          "text": "Proponer una conversación y acordar cómo corregir el mural.",
+          "answer": "Reparación",
+          "feedback": "La reparación busca reconstruir confianza."
+        }
+      ]
+    },
+    "S06": {
+      "title": "Consejo de la Ciudad",
+      "instructions": "Elige la primera acción para cada reto del festival digital.",
+      "options": [
+        "Pausar",
+        "Verificar",
+        "Proteger datos",
+        "Pedir apoyo",
+        "Acordar"
+      ],
+      "cards": [
+        {
+          "id": "s06a",
+          "text": "Quieren publicar una foto sin preguntar.",
+          "answer": "Pausar",
+          "feedback": "Detenerse deja espacio para preguntar por el permiso."
+        },
+        {
+          "id": "s06b",
+          "text": "Circula un rumor sin fuente.",
+          "answer": "Verificar",
+          "feedback": "Busca fuente, fecha y evidencia."
+        },
+        {
+          "id": "s06c",
+          "text": "Un formulario pide contraseñas para participar.",
+          "answer": "Proteger datos",
+          "feedback": "No entregues contraseñas."
+        },
+        {
+          "id": "s06d",
+          "text": "Las burlas continúan pese a pedir que se detengan.",
+          "answer": "Pedir apoyo",
+          "feedback": "Un adulto puede ayudar a proteger al grupo."
+        },
+        {
+          "id": "s06e",
+          "text": "Dos equipos necesitan decidir reglas para publicar.",
+          "answer": "Acordar",
+          "feedback": "Un acuerdo claro permite cuidar a todas las personas."
+        }
+      ]
+    }
+  }
+}

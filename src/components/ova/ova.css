@@ -67,3 +67,82 @@
 @media (max-width: 640px) { .ova-lab-nav { display: grid; grid-template-columns: 1fr 1fr; }.ova-lab-nav button:last-child { justify-self: end; }.ova-lab-nav span { grid-column: 1 / -1; grid-row: 2; } }
 @media (prefers-reduced-motion: reduce) { .ova-shell *, .ova-shell *::before, .ova-shell *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 @media print { .ova-toolbar, .ova-code, .ova-support { display: none !important; } }
+
+/* Ciudad Conecta: supplied artwork keeps its original proportions. */
+.ova-shell { --ova-navy: #193354; --ova-gold: #e4b655; padding-bottom: 2rem; }
+.ova-logo { width: min(17rem, 38vw); height: auto; object-fit: contain; border-radius: 1rem; background: #f8f4e9; }
+.ova-intro-brand { display: flex; align-items: center; gap: 1.5rem; padding-bottom: 1rem; }
+.ova-intro-brand h1 { color: #193354; font-size: clamp(1.7rem, 3.5vw, 2.8rem); font-weight: 900; line-height: 1.15; }
+.ova-onboarding { border: 2px solid #bbd6de !important; background: linear-gradient(145deg, #fffaf0, #f0faff) !important; border-radius: 1.5rem !important; }
+.ova-onboarding fieldset { display: flex; flex-wrap: wrap; gap: .6rem; }
+.ova-onboarding legend { margin-bottom: .6rem; font-size: 1.1rem; font-weight: 800; }
+.ova-onboarding .ova-choice { flex: 1 1 13rem; background: #fff; }
+.ova-onboarding fieldset:disabled { opacity: .78; }
+.ova-onboarding select { display: block; margin-block: .5rem; padding: .7rem; border: 1px solid #6a859b; border-radius: .5rem; background: #fff; max-width: 100%; }
+.ova-city-seal { display: grid; place-items: center; flex: none; width: 5rem; height: 5rem; color: #193354; border: 3px solid #e4b655; border-radius: 50%; background: #fff6d8; font-size: 3.2rem; }
+.ova-world-hero { min-height: auto; background: #193354; border-color: #193354; color: #fff; }
+.ova-world-hero h1, .ova-world-hero .ova-eyebrow { color: #fff; }
+.ova-world-count { background: #fff5d7; color: #193354; }
+.ova-map-canvas { position: relative; border: 3px solid #d8b56a; border-radius: 1.3rem; background: #dff4f3; }
+.ova-city-map { width: 100%; height: auto; max-height: none; aspect-ratio: 1672 / 941; object-fit: contain; border: 0; }
+.ova-hotspot { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; gap: .4rem; padding: .25rem .6rem; border: 2px solid #f1c66b; border-radius: 999px; background: #193354; color: #fff; box-shadow: 0 4px 10px #091f4470; font-size: .85rem; font-weight: 800; max-width: 29%; }
+.ova-hotspot > span:first-child { display: grid; place-items: center; width: 1.7rem; flex: none; font-size: 1.1rem; }
+.ova-hotspot:disabled { background: #f8f4e9; color: #193354; cursor: default; }
+.ova-hotspot:not(:disabled):hover { background: #245a7c; transform: translate(-50%, -54%); }
+.ova-cast, .ova-reset-confirm { padding: 1rem; border: 1px solid #abc8d4; border-radius: 1rem; background: #fffdf6; }
+.ova-shell summary { min-height: 44px; padding: .5rem 0; cursor: pointer; font-weight: 750; }
+.ova-cast img { display: block; width: min(100%, 48rem); height: auto; max-height: 35rem; object-fit: contain; margin: 1rem auto; border-radius: 1rem; }
+.ova-territory-cover { width: 100%; aspect-ratio: 16/9; object-fit: contain; border-radius: .7rem; margin-bottom: .8rem; background: #e8f3f7; }
+.ova-mission-card { overflow: hidden; transition: border-color .18s ease, box-shadow .18s ease; }
+.ova-mission-card:not(.ova-locked):hover { border-color: #257c91; box-shadow: 0 6px 0 #b3d4d7; }
+.ova-mission-summary { display: block; overflow: visible; }
+.ova-scene { max-height: 29rem; object-fit: contain; aspect-ratio: 16/9; background: #f5f4ef; }
+.ova-outcome-image { display: block; width: 100%; max-height: 20rem; object-fit: contain; border-radius: .8rem; margin-block: .75rem; }
+.ova-image-fallback { display: grid; align-items: center; padding: 1rem; border: 1px dashed #758fa5; background: #f6fafc; }
+.ova-story-text { font-size: 1.08em; line-height: 1.8 !important; }
+.ova-narration { display: grid; gap: .75rem; padding: 1.2rem; border: 1px solid #b7d1db; border-radius: 1rem; background: #f4fafc; }
+.ova-audio-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ova-volume { display: flex; align-items: center; gap: 1rem; }
+.ova-volume input { width: min(100%, 15rem); min-height: 44px; accent-color: #195971; }
+.ova-choice { transition: background .16s ease; background: #fff; }
+.ova-choice:has(input:checked) { background: #edf7ff; border: 2px solid #265d8c; padding: calc(.65rem - 1px) calc(.85rem - 1px); }
+.ova-choice input { flex: none; accent-color: #224f7a; }
+.ova-workshop { display: grid; gap: 1rem; }
+.ova-workshop h3, .ova-product h2 { font-size: 1.5rem; font-weight: 850; }
+.ova-sort-list { display: grid; gap: .6rem; list-style: none; padding: 0; }
+.ova-sort-list li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .4rem; padding: .5rem; background: #edf6f7; border: 1px solid #96b9c9; border-radius: .8rem; }
+.ova-sort-list li > p { grid-column: 1 / -1; padding: .65rem; border-top: 1px solid #b3cdd5; background: #fff; border-radius: .5rem; }
+.ova-sort-list li > div { display: flex; gap: .2rem; }
+.ova-piece { text-align: left; padding: .65rem; border-radius: .5rem; color: #193354; font-weight: 800; }
+.ova-piece[aria-expanded=true] { background: #fff3cf; }
+.ova-portrait { width: min(12rem, 100%); max-height: 14rem; object-fit: contain; border: 2px solid #bdd5de; border-radius: .8rem; justify-self: center; }
+.ova-earned { font-weight: 800; color: #195d64; padding: .5rem 0; }
+.ova-person-button { border: 1px solid #7394ac; border-radius: 999px; padding: .6rem 1rem; font-weight: 750; background: #f5f9fc; }
+.ova-person-button[aria-expanded=true] { background: #fff2cf; border-color: #8a670e; }
+.ova-person-detail { display: flex; align-items: center; gap: 1rem; padding: 1rem; margin-block: .6rem; border-radius: 1rem; background: #edf5f8; }
+.ova-person-detail .ova-portrait { width: min(28%, 8rem); }
+.ova-low-motion *, .ova-low-motion *::before, .ova-low-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+.ova-completed-product { margin-top: 1rem; padding: 1rem; background: #fff; border: 1px solid #bcd0d5; border-radius: .8rem; }
+.ova-product-dialog { width: min(90vw, 48rem); max-height: 90vh; overflow: auto; padding: 1.5rem; border: 2px solid #193354; border-radius: 1rem; color: #193354; background: white; }
+.ova-product-dialog::backdrop { background: #132b4ace; }
+.ova-product-dialog :focus-visible { outline: 3px solid #b46e05; outline-offset: 3px; }
+.ova-product-print h1 { font-size: 1.8rem; font-weight: 800; }
+.ova-product-print img { width: 100%; max-height: 12rem; object-fit: contain; margin-block: 1rem; }
+.ova-written-product { margin-block: 1rem; padding: 1rem; border: 1px solid #b1bdc8; border-radius: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
+.ova-large p, .ova-large label, .ova-large button, .ova-large textarea { font-size: 1.15em; line-height: 1.8; }
+.ova-settings { right: 0; max-width: min(90vw, 24rem); }
+.ova-toolbar details { position: relative; }
+.ova-contrast .ova-world-hero h1, .ova-contrast .ova-world-hero .ova-eyebrow { color: #000; }
+.ova-contrast .ova-onboarding, .ova-contrast .ova-sort-list li, .ova-contrast .ova-narration { color: #000; background: #fff !important; border: 2px solid #000 !important; }
+@media (max-width: 640px) {
+  .ova-intro-brand { gap: .8rem; align-items: center; }.ova-intro-brand .ova-logo { width: 33%; }.ova-intro-brand h1 { font-size: 1.5rem; }
+  .ova-hotspot { min-width: 44px; max-width: none; padding: .1rem; }.ova-hotspot-label { display: none; }
+  .ova-city-seal { width: 3rem; height: 3rem; font-size: 2rem; }.ova-world-hero h1 { font-size: 1.7rem; }
+  .ova-sort-list li { padding: .25rem; }.ova-piece { font-size: .95rem; }.ova-narration { padding: .8rem; }
+}
+@media print {
+  body:has(.ova-product-dialog) > :not(.ova-product-dialog) { display: none !important; }
+  .ova-product-dialog { display: block !important; position: static !important; width: auto; max-height: none; overflow: visible; margin: 0; padding: 0; border: 0; color: #000; }
+  .ova-product-dialog .ova-no-print { display: none !important; }
+  .ova-product-dialog::backdrop { display: none; }.ova-written-product { border-color: #000; }
+}

@@ -24,6 +24,7 @@ test("public demo completes six missions and resumes in the tab", async ({ page 
   test.setTimeout(300000);
   await page.goto("/ova");
   await expect(page.getByRole("heading", { name: "Mapa de Ciudad Conecta" })).toBeVisible();
+  await page.getByRole("radio", { name: "Lectura sin audio", exact: true }).check();
   for (const mission of ovaMissions) {
     await page.getByRole("button", { name: "Entrar" }).first().click();
     await expect(page.getByRole("heading", { name: mission.moments[0].title })).toBeVisible();
@@ -36,6 +37,8 @@ test("public demo completes six missions and resumes in the tab", async ({ page 
     await page.getByRole("button", { name: "Guardar y continuar" }).click();
     await page.getByLabel("¿Por qué la tomaste? ¿A quién puede afectar?").fill("Pienso en la dignidad y la privacidad de otras personas.");
     await page.getByRole("button", { name: "Guardar y continuar" }).click();
+    await page.locator("#workshop-reason").fill("Escucharía las perspectivas y organizaría apoyos seguros.");
+    await page.getByRole("button", { name: "Guardar organización", exact: true }).click();
     for (const card of ovaGames[mission.id].cards) {
       await page.getByRole("radio", { name: card.answer, exact: true }).check();
       await page.getByRole("button", { name: "Siguiente actividad" }).click();
@@ -54,9 +57,9 @@ test("public demo completes six missions and resumes in the tab", async ({ page 
     await page.getByRole("button", { name: "Terminar y guardar misión" }).click();
     await expect(page.getByRole("heading", { name: "Mapa de Ciudad Conecta" })).toBeVisible();
   }
-  await expect(page.getByRole("button", { name: "Completada" })).toHaveCount(6);
+  await expect(page.getByRole("button", { name: "Completada", exact: true })).toHaveCount(6);
   await page.reload();
-  await expect(page.getByRole("button", { name: "Completada" })).toHaveCount(6);
+  await expect(page.getByRole("button", { name: "Completada", exact: true })).toHaveCount(6);
 });
 
 test("teacher creates named and anonymous applications and a named learner resumes", async ({ page, context, browser }) => {
@@ -79,12 +82,15 @@ test("teacher creates named and anonymous applications and a named learner resum
   await student.getByRole("button", { name: "Comenzar", exact: true }).click();
   const recoveryCode = (await student.locator(".ova-code .font-mono").textContent())!.trim();
   expect(recoveryCode).toMatch(/^[A-F0-9]{24}$/);
+  await student.getByRole("radio", { name: "Voz femenina · Pilar Durán", exact: true }).check();
   await student.getByRole("button", { name: "Entrar" }).first().click();
   await student.getByRole("button", { name: "Guardar y continuar" }).click();
   const otherContext = await browser.newContext(); const other = await otherContext.newPage();
   await other.goto(`/ova/${named.code}`);
   await other.getByLabel("Código de recuperación").fill(recoveryCode);
   await other.getByRole("button", { name: "Recuperar progreso" }).click();
+  await expect(other.getByRole("radio", { name: "Voz femenina · Pilar Durán", exact: true })).toBeChecked();
+  await expect(other.getByRole("radio", { name: "Lectura sin audio", exact: true })).toBeDisabled();
   await other.getByRole("button", { name: "Entrar" }).first().click();
   await expect(other.getByRole("heading", { name: ovaMissions[0].moments[1].title })).toBeVisible();
   await page.reload();

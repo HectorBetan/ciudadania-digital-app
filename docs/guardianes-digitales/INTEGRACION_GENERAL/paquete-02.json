@@ -1,0 +1,100 @@
+{
+  "phase": "02",
+  "package": "Guardianes_Digitales_Fase02_CODEX_LIGERO.zip",
+  "sha256": "bab0bd0cbe9c445c5dd8b64cffb2929c4b1d45aa57a15920e8f1394b78e17fe6",
+  "crc": "verified",
+  "safePaths": true,
+  "files": [
+    {
+      "id": "s02_cover",
+      "url": "/ova/assets/s02/s02_cover.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_cover.webp",
+      "sha256": "fc5714b3ac388ff7c007b0ed770dbb85820b54373f5f49772f9e2be4fbf40cf5",
+      "bytes": 368904
+    },
+    {
+      "id": "s02_easyread",
+      "url": "/ova/assets/s02/s02_easyread.md",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_easyread.md",
+      "sha256": "c49d3310d8853906aefc582e1116d07e5204dbd7f1d7fa8278b8ca69c10fbfee",
+      "bytes": 1141
+    },
+    {
+      "id": "s02_portrait_daniel_primary",
+      "url": "/ova/assets/s02/s02_portrait_daniel_primary.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_portrait_daniel_primary.webp",
+      "sha256": "ff269b41cc1dccda5289480601d04c2e40c4d661902a363fb34c1c6ec4025c19",
+      "bytes": 70346
+    },
+    {
+      "id": "s02_portrait_daniel_reflective",
+      "url": "/ova/assets/s02/s02_portrait_daniel_reflective.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_portrait_daniel_reflective.webp",
+      "sha256": "2487c4426d25d53052fbae4a578d2a0e70eeebcebb410c3c22ffe50872721846",
+      "bytes": 41284
+    },
+    {
+      "id": "s02_portrait_mariana_concerned",
+      "url": "/ova/assets/s02/s02_portrait_mariana_concerned.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_portrait_mariana_concerned.webp",
+      "sha256": "ebdc33b4e16d0748f9c2556d0cc3872ca63a959339efbac8d1e0d0a3c081f91c",
+      "bytes": 79082
+    },
+    {
+      "id": "s02_portrait_mariana_primary",
+      "url": "/ova/assets/s02/s02_portrait_mariana_primary.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_portrait_mariana_primary.webp",
+      "sha256": "cacc06f7c6ed66305c68cab772cfd953858f65b70484dd87267e68e1840bea8f",
+      "bytes": 84846
+    },
+    {
+      "id": "s02_portrait_samuel_affected",
+      "url": "/ova/assets/s02/s02_portrait_samuel_affected.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_portrait_samuel_affected.webp",
+      "sha256": "3bd61a19e810a0ae54a5ec69cc2ebacd4b102885574c00b31dd2daa5fa348268",
+      "bytes": 60142
+    },
+    {
+      "id": "s02_portrait_samuel_primary",
+      "url": "/ova/assets/s02/s02_portrait_samuel_primary.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_portrait_samuel_primary.webp",
+      "sha256": "3d1a02fcdd32466376479f6780c616036eb9b802d70586dc9249b4b583029e2e",
+      "bytes": 77122
+    },
+    {
+      "id": "s02_portraits",
+      "url": "/ova/assets/s02/s02_portraits.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_portraits.webp",
+      "sha256": "b52bdf921f4ffc5b0b98375404b54622b235113c49e6ad1d32e62e56fc57602b",
+      "bytes": 228602
+    },
+    {
+      "id": "s02_scene_outcome",
+      "url": "/ova/assets/s02/s02_scene_outcome.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_scene_outcome.webp",
+      "sha256": "d01efcdf7f255ba104b741bb4831aca091e75f7d2328a04080bfb7370e514cb8",
+      "bytes": 336646
+    },
+    {
+      "id": "s02_scene_people",
+      "url": "/ova/assets/s02/s02_scene_people.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_scene_people.webp",
+      "sha256": "74231724d66800f389374471ea1e96006a75e30c8212e22b19ea2f63265b2263",
+      "bytes": 243032
+    },
+    {
+      "id": "s02_scene_start",
+      "url": "/ova/assets/s02/s02_scene_start.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_scene_start.webp",
+      "sha256": "5cd6f298c27394581c618e9d61da52d43c1f2e173483dc0cc8d43b37bcaa9d4b",
+      "bytes": 301792
+    },
+    {
+      "id": "s02_transcript",
+      "url": "/ova/assets/s02/s02_transcript.md",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s02/s02_transcript.md",
+      "sha256": "02c8b4eaec3a48981bdf1b419b771cd54a45a5844bac7b64d126d559b6d2826f",
+      "bytes": 2097
+    }
+  ]
+}

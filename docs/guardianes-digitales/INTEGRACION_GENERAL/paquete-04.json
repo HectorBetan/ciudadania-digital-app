@@ -1,0 +1,79 @@
+{
+  "phase": "04",
+  "package": "Guardianes_Digitales_Fase04_CODEX_LIGERO.zip",
+  "sha256": "17a535f0d0307a0877563430be8fbb246abeaff8c1b14dd20268d0764c2c5600",
+  "crc": "verified",
+  "safePaths": true,
+  "files": [
+    {
+      "id": "s04_cover",
+      "url": "/ova/assets/s04/s04_cover.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s04/s04_cover.webp",
+      "sha256": "313b5d6a2a20e289ef8c06bba5e6523e7cbfed9224b8fda648caa97d36cce8d2",
+      "bytes": 337650
+    },
+    {
+      "id": "s04_easyread",
+      "url": "/ova/assets/s04/s04_easyread.md",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s04/s04_easyread.md",
+      "sha256": "c82bb0b5fec9388ea606b423e5febefba685c7c76b4f436e405885deff5bd7bd",
+      "bytes": 792
+    },
+    {
+      "id": "s04_portrait_iris_duda",
+      "url": "/ova/assets/s04/s04_portrait_iris_duda.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s04/s04_portrait_iris_duda.webp",
+      "sha256": "02e6ee7e69454b5348e5546eb679a369d18e75b95b4da08079b550efe2951f6a",
+      "bytes": 81896
+    },
+    {
+      "id": "s04_portrait_iris_neutral",
+      "url": "/ova/assets/s04/s04_portrait_iris_neutral.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s04/s04_portrait_iris_neutral.webp",
+      "sha256": "a321f65a3578533bc07a6610f56428d0b02234dcf70ee5c387ca5ac9ba9c9764",
+      "bytes": 36162
+    },
+    {
+      "id": "s04_portrait_iris_reflexion",
+      "url": "/ova/assets/s04/s04_portrait_iris_reflexion.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s04/s04_portrait_iris_reflexion.webp",
+      "sha256": "d161614aca1ad67e688aa3ecaa0c4c0facaae9ebe74cb5e84358941aec135d10",
+      "bytes": 77656
+    },
+    {
+      "id": "s04_portraits",
+      "url": "/ova/assets/s04/s04_portraits.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s04/s04_portraits.webp",
+      "sha256": "b8bb5e0c979338002b096e56f3f7d63d56b823009076e9bb668cb1a265a9b619",
+      "bytes": 34652
+    },
+    {
+      "id": "s04_scene_outcome",
+      "url": "/ova/assets/s04/s04_scene_outcome.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s04/s04_scene_outcome.webp",
+      "sha256": "555bc4dc8440f87ae817d72789d60dbefbef59c1085b80474cb6904ce8a3481b",
+      "bytes": 326178
+    },
+    {
+      "id": "s04_scene_people",
+      "url": "/ova/assets/s04/s04_scene_people.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s04/s04_scene_people.webp",
+      "sha256": "775427ea5965b8da9f9d336d81aeb0c00a093ae05d633b61d2b7d0803bf5dac0",
+      "bytes": 178328
+    },
+    {
+      "id": "s04_scene_start",
+      "url": "/ova/assets/s04/s04_scene_start.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s04/s04_scene_start.webp",
+      "sha256": "74c533edbf2037dc0946dc911106c341801f69f01ee4f201aa8b43a8c30f055c",
+      "bytes": 204658
+    },
+    {
+      "id": "s04_transcript",
+      "url": "/ova/assets/s04/s04_transcript.md",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s04/s04_transcript.md",
+      "sha256": "a6886fdeed7b1ce32a4098e6cc8de740753b7e001c15f13d8a081723609d4ad6",
+      "bytes": 750
+    }
+  ]
+}

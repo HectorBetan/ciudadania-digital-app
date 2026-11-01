@@ -1,6 +1,7 @@
 import master from "../../../docs/GUARDIANES_DIGITALES_CODEX_JUEGO_OVA/OVA_MAESTRO_6_SESIONES_DUA_ADDIE_V5.json";
 import { AppError } from "@/lib/contracts";
 import { ovaAsset } from "./assets";
+import { playableText } from "./canon";
 
 export type OvaChoice = { id: string; label: string; consequence: string; question: string; destination: string };
 export type OvaMoment = { id: string; title: string; minutes: number; activity: string; evidence: string; paper: string };
@@ -14,7 +15,7 @@ export type OvaMission = {
 type Bag = Record<string, unknown>;
 const obj = (value: unknown): Bag => value && typeof value === "object" && !Array.isArray(value) ? value as Bag : {};
 const arr = (value: unknown): unknown[] => Array.isArray(value) ? value : [];
-const str = (value: unknown): string => typeof value === "string" ? value : "";
+const str = (value: unknown): string => typeof value === "string" ? playableText(value) : "";
 
 export const ovaMissions: OvaMission[] = (master.sesiones as unknown[]).map(raw => {
   const source = obj(raw); const id = str(source.id);

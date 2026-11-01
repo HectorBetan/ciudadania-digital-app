@@ -16,8 +16,8 @@ describe("Guardianes Digitales source and progression", () => {
       expect(m.imageId).toBe(`${m.id.toLowerCase()}_scene_start`);
     }
     expect(Object.keys(ovaAssets)).toHaveLength(132);
-    expect(ovaAssets.global_mapa.currentUrl).toBe("/ova/ciudad-conecta-mapa.svg");
-    expect(ovaAssets.global_mascota.currentUrl).toBe("/ova/guia-chispa.svg");
+    expect(ovaAssets.global_mapa.currentUrl).toBe("/ova/assets/global/global_mapa.webp");
+    expect(ovaAssets.global_mascota.currentUrl).toBe("/ova/assets/global/global_mascota.webp");
   });
   it("requires previous missions and complete evidence before completion", () => {
     expect(validateOvaProgress(initialOvaProgress())).toEqual(initialOvaProgress());

@@ -1,0 +1,58 @@
+{
+  "phase": "05",
+  "package": "Guardianes_Digitales_Fase05_CODEX_LIGERO.zip",
+  "sha256": "937a44da3a26fbe69f8f3cd0a2953ae0f3e51e2ca0c9eed8e64056cb6f4dac6c",
+  "crc": "verified",
+  "safePaths": true,
+  "files": [
+    {
+      "id": "s05_cover",
+      "url": "/ova/assets/s05/s05_cover.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s05/s05_cover.webp",
+      "sha256": "5893162c38a5a346ff21dac62ad984111d71a6af027782727b311ac4de7dbb0a",
+      "bytes": 474562
+    },
+    {
+      "id": "s05_portrait_samuel_afectado",
+      "url": "/ova/assets/s05/s05_portrait_samuel_afectado.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s05/s05_portrait_samuel_afectado.webp",
+      "sha256": "84b3bdd62617ade94521cca9912b0b3df4596f746a8dea58624ceea9927c9739",
+      "bytes": 71984
+    },
+    {
+      "id": "s05_portrait_zoe_reflexiva",
+      "url": "/ova/assets/s05/s05_portrait_zoe_reflexiva.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s05/s05_portrait_zoe_reflexiva.webp",
+      "sha256": "1eb56119022dca204ae3bccb024c505f4213241c03830c4e33e38f4f8b20c695",
+      "bytes": 72940
+    },
+    {
+      "id": "s05_portraits",
+      "url": "/ova/assets/s05/s05_portraits.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s05/s05_portraits.webp",
+      "sha256": "72e3755c069143d89ad4c1bbf5333fe9c96315248ecb88c4492c6a2bf722891c",
+      "bytes": 67812
+    },
+    {
+      "id": "s05_scene_outcome",
+      "url": "/ova/assets/s05/s05_scene_outcome.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s05/s05_scene_outcome.webp",
+      "sha256": "f2789882684c624311cc7d0c580a5cea88a5da69bc93ff33b9d8b070599ea09b",
+      "bytes": 319952
+    },
+    {
+      "id": "s05_scene_people",
+      "url": "/ova/assets/s05/s05_scene_people.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s05/s05_scene_people.webp",
+      "sha256": "079f21a9c0ad497c0bd4e4fa75c38c7430cb65d9228ab8b41e897d6d89285f44",
+      "bytes": 152626
+    },
+    {
+      "id": "s05_scene_start",
+      "url": "/ova/assets/s05/s05_scene_start.webp",
+      "source": "01_RECURSOS_PARA_CODEX/public/ova/assets/s05/s05_scene_start.webp",
+      "sha256": "3185dfd9442366d5e264e581874cc3c228dd3a7edc58f9605a63b2d233e72748",
+      "bytes": 123874
+    }
+  ]
+}

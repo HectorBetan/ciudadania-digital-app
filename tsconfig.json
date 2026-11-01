@@ -36,7 +36,8 @@
     "next-env.d.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    ".next-guardianes-e2e/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

@@ -1,0 +1,524 @@
+{
+  "global_logo": {
+    "url": "/ova/assets/global/global_logo.webp",
+    "sha256": "80bd0de924604829430e5366d0822bf2f514f234611f3751ca3a693d1ace002b",
+    "bytes": 259564,
+    "package": "paquete-00"
+  },
+  "global_mapa": {
+    "url": "/ova/assets/global/global_mapa.webp",
+    "sha256": "2fa7364b07b009fb5c690f8ce0cf57b05c6cfc98560cc10b13488a98399ce483",
+    "bytes": 624692,
+    "package": "paquete-00"
+  },
+  "global_mascota": {
+    "url": "/ova/assets/global/global_mascota.webp",
+    "sha256": "397d7c4272de32d63f507154775b7dca800359ec20626c9bb5908c25566a0c5d",
+    "bytes": 252406,
+    "package": "paquete-00"
+  },
+  "global_personajes": {
+    "url": "/ova/assets/global/global_personajes.webp",
+    "sha256": "939d552bd3090c73b518404d720904032918f3c42c8c87780a8a65500a564d53",
+    "bytes": 409766,
+    "package": "paquete-00"
+  },
+  "s01_cover": {
+    "url": "/ova/assets/s01/s01_cover.webp",
+    "sha256": "b2419bf07e7208e6b78b3860960f80e9975549344847a5f6fd248cd74e782104",
+    "bytes": 385288,
+    "package": "paquete-01"
+  },
+  "s01_portrait_bit": {
+    "url": "/ova/assets/s01/s01_portrait_bit.webp",
+    "sha256": "e233847ac14c60707e9442f2408ec91091d6cbaf9c5b62a20fd27b2889d63056",
+    "bytes": 24112,
+    "package": "paquete-01"
+  },
+  "s01_portrait_luna": {
+    "url": "/ova/assets/s01/s01_portrait_luna.webp",
+    "sha256": "cd60a65fd2aafa9af59a84ede674706dfebb7b7f866d9aa459f7d7453f6b8cbd",
+    "bytes": 52902,
+    "package": "paquete-01"
+  },
+  "s01_portrait_tomas": {
+    "url": "/ova/assets/s01/s01_portrait_tomas.webp",
+    "sha256": "2f4560f7e7d33c8de04939de2ae8c989c781d39c4fdddb3e810da83722083596",
+    "bytes": 50674,
+    "package": "paquete-01"
+  },
+  "s01_portraits": {
+    "url": "/ova/assets/s01/s01_portraits.webp",
+    "sha256": "360e333c23c123143f626e21d499cd1c10927fe3521aa4c999f0458ced8ff86e",
+    "bytes": 111274,
+    "package": "paquete-01"
+  },
+  "s01_scene_outcome": {
+    "url": "/ova/assets/s01/s01_scene_outcome.webp",
+    "sha256": "31f98a620a5f63825a8d56581dc812158aa552209eda31717179378e2943a045",
+    "bytes": 237876,
+    "package": "paquete-01"
+  },
+  "s01_scene_outcome_neutral": {
+    "url": "/ova/assets/s01/s01_scene_outcome_neutral.webp",
+    "sha256": "2c9f89903d77654b46beacd3503259034ad2ee7a535f104459e185ff33c346cf",
+    "bytes": 360378,
+    "package": "paquete-01"
+  },
+  "s01_scene_people": {
+    "url": "/ova/assets/s01/s01_scene_people.webp",
+    "sha256": "8d3a5a72429266a7237e26a5a76c27876fe0c2dbe75c39a9df85a233e34d2aaa",
+    "bytes": 241020,
+    "package": "paquete-01"
+  },
+  "s01_scene_start": {
+    "url": "/ova/assets/s01/s01_scene_start.webp",
+    "sha256": "70d04c0bf662732663d11b62f0cf52cd58c257c0c91c873d397882163b3ade60",
+    "bytes": 238206,
+    "package": "paquete-01"
+  },
+  "s02_cover": {
+    "url": "/ova/assets/s02/s02_cover.webp",
+    "sha256": "fc5714b3ac388ff7c007b0ed770dbb85820b54373f5f49772f9e2be4fbf40cf5",
+    "bytes": 368904,
+    "package": "paquete-02"
+  },
+  "s02_easyread": {
+    "url": "/ova/assets/s02/s02_easyread.md",
+    "sha256": "c49d3310d8853906aefc582e1116d07e5204dbd7f1d7fa8278b8ca69c10fbfee",
+    "bytes": 1141,
+    "package": "paquete-02"
+  },
+  "s02_portrait_daniel_primary": {
+    "url": "/ova/assets/s02/s02_portrait_daniel_primary.webp",
+    "sha256": "ff269b41cc1dccda5289480601d04c2e40c4d661902a363fb34c1c6ec4025c19",
+    "bytes": 70346,
+    "package": "paquete-02"
+  },
+  "s02_portrait_daniel_reflective": {
+    "url": "/ova/assets/s02/s02_portrait_daniel_reflective.webp",
+    "sha256": "2487c4426d25d53052fbae4a578d2a0e70eeebcebb410c3c22ffe50872721846",
+    "bytes": 41284,
+    "package": "paquete-02"
+  },
+  "s02_portrait_mariana_concerned": {
+    "url": "/ova/assets/s02/s02_portrait_mariana_concerned.webp",
+    "sha256": "ebdc33b4e16d0748f9c2556d0cc3872ca63a959339efbac8d1e0d0a3c081f91c",
+    "bytes": 79082,
+    "package": "paquete-02"
+  },
+  "s02_portrait_mariana_primary": {
+    "url": "/ova/assets/s02/s02_portrait_mariana_primary.webp",
+    "sha256": "cacc06f7c6ed66305c68cab772cfd953858f65b70484dd87267e68e1840bea8f",
+    "bytes": 84846,
+    "package": "paquete-02"
+  },
+  "s02_portrait_samuel_affected": {
+    "url": "/ova/assets/s02/s02_portrait_samuel_affected.webp",
+    "sha256": "3bd61a19e810a0ae54a5ec69cc2ebacd4b102885574c00b31dd2daa5fa348268",
+    "bytes": 60142,
+    "package": "paquete-02"
+  },
+  "s02_portrait_samuel_primary": {
+    "url": "/ova/assets/s02/s02_portrait_samuel_primary.webp",
+    "sha256": "3d1a02fcdd32466376479f6780c616036eb9b802d70586dc9249b4b583029e2e",
+    "bytes": 77122,
+    "package": "paquete-02"
+  },
+  "s02_portraits": {
+    "url": "/ova/assets/s02/s02_portraits.webp",
+    "sha256": "b52bdf921f4ffc5b0b98375404b54622b235113c49e6ad1d32e62e56fc57602b",
+    "bytes": 228602,
+    "package": "paquete-02"
+  },
+  "s02_scene_outcome": {
+    "url": "/ova/assets/s02/s02_scene_outcome.webp",
+    "sha256": "d01efcdf7f255ba104b741bb4831aca091e75f7d2328a04080bfb7370e514cb8",
+    "bytes": 336646,
+    "package": "paquete-02"
+  },
+  "s02_scene_people": {
+    "url": "/ova/assets/s02/s02_scene_people.webp",
+    "sha256": "74231724d66800f389374471ea1e96006a75e30c8212e22b19ea2f63265b2263",
+    "bytes": 243032,
+    "package": "paquete-02"
+  },
+  "s02_scene_start": {
+    "url": "/ova/assets/s02/s02_scene_start.webp",
+    "sha256": "5cd6f298c27394581c618e9d61da52d43c1f2e173483dc0cc8d43b37bcaa9d4b",
+    "bytes": 301792,
+    "package": "paquete-02"
+  },
+  "s02_transcript": {
+    "url": "/ova/assets/s02/s02_transcript.md",
+    "sha256": "02c8b4eaec3a48981bdf1b419b771cd54a45a5844bac7b64d126d559b6d2826f",
+    "bytes": 2097,
+    "package": "paquete-02"
+  },
+  "s03_scene_start": {
+    "url": "/ova/assets/s03/s03_scene_start.webp",
+    "sha256": "9471d624bef8917dca69bb8e079a96b96de7e70becb8e7122fbb48b7e41bbbef",
+    "bytes": 263056,
+    "package": "paquete-03"
+  },
+  "s03_cover": {
+    "url": "/ova/assets/s03/s03_cover.webp",
+    "sha256": "59a2a74e0199ca8321d12878291dd0a7131f4fbc7306094c9d8b68c17ff16a7b",
+    "bytes": 247344,
+    "package": "paquete-03"
+  },
+  "s03_portraits": {
+    "url": "/ova/assets/s03/s03_portraits.webp",
+    "sha256": "03208377a8da87e41191a789301497fbac9efc6ac953197b1e123daf5f2211b8",
+    "bytes": 138672,
+    "package": "paquete-03"
+  },
+  "s03_scene_outcome": {
+    "url": "/ova/assets/s03/s03_scene_outcome.webp",
+    "sha256": "59d5d5d9f8f1eb907dfd19edeaa2cdc94df5e723da8d836e0b18acea7fb31652",
+    "bytes": 147526,
+    "package": "paquete-03"
+  },
+  "s03_portrait_laura": {
+    "url": "/ova/assets/s03/s03_portrait_laura.webp",
+    "sha256": "d60317e68102037ecaf8146e4ef46527203b7988cb64fbf984997d2aed84f547",
+    "bytes": 49720,
+    "package": "paquete-03"
+  },
+  "s03_portrait_andres": {
+    "url": "/ova/assets/s03/s03_portrait_andres.webp",
+    "sha256": "0201eed9600b4cb6d872e200a90e61191307975b5e8b316eca228b9b83bb87ae",
+    "bytes": 53188,
+    "package": "paquete-03"
+  },
+  "s03_scene_people": {
+    "url": "/ova/assets/s03/s03_scene_people.webp",
+    "sha256": "c85b030e8bb37d8667298298747a59769f2476708defdd91030bd61ff95e6c09",
+    "bytes": 165024,
+    "package": "paquete-03"
+  },
+  "s03_portrait_mateo": {
+    "url": "/ova/assets/s03/s03_portrait_mateo.webp",
+    "sha256": "400460f8972b050b0140e6a7b3f8c89fc30a1592f1e974d0da28be4cd1f8c9ba",
+    "bytes": 43230,
+    "package": "paquete-03"
+  },
+  "s04_cover": {
+    "url": "/ova/assets/s04/s04_cover.webp",
+    "sha256": "313b5d6a2a20e289ef8c06bba5e6523e7cbfed9224b8fda648caa97d36cce8d2",
+    "bytes": 337650,
+    "package": "paquete-04"
+  },
+  "s04_easyread": {
+    "url": "/ova/assets/s04/s04_easyread.md",
+    "sha256": "c82bb0b5fec9388ea606b423e5febefba685c7c76b4f436e405885deff5bd7bd",
+    "bytes": 792,
+    "package": "paquete-04"
+  },
+  "s04_portrait_iris_duda": {
+    "url": "/ova/assets/s04/s04_portrait_iris_duda.webp",
+    "sha256": "02e6ee7e69454b5348e5546eb679a369d18e75b95b4da08079b550efe2951f6a",
+    "bytes": 81896,
+    "package": "paquete-04"
+  },
+  "s04_portrait_iris_neutral": {
+    "url": "/ova/assets/s04/s04_portrait_iris_neutral.webp",
+    "sha256": "a321f65a3578533bc07a6610f56428d0b02234dcf70ee5c387ca5ac9ba9c9764",
+    "bytes": 36162,
+    "package": "paquete-04"
+  },
+  "s04_portrait_iris_reflexion": {
+    "url": "/ova/assets/s04/s04_portrait_iris_reflexion.webp",
+    "sha256": "d161614aca1ad67e688aa3ecaa0c4c0facaae9ebe74cb5e84358941aec135d10",
+    "bytes": 77656,
+    "package": "paquete-04"
+  },
+  "s04_portraits": {
+    "url": "/ova/assets/s04/s04_portraits.webp",
+    "sha256": "b8bb5e0c979338002b096e56f3f7d63d56b823009076e9bb668cb1a265a9b619",
+    "bytes": 34652,
+    "package": "paquete-04"
+  },
+  "s04_scene_outcome": {
+    "url": "/ova/assets/s04/s04_scene_outcome.webp",
+    "sha256": "555bc4dc8440f87ae817d72789d60dbefbef59c1085b80474cb6904ce8a3481b",
+    "bytes": 326178,
+    "package": "paquete-04"
+  },
+  "s04_scene_people": {
+    "url": "/ova/assets/s04/s04_scene_people.webp",
+    "sha256": "775427ea5965b8da9f9d336d81aeb0c00a093ae05d633b61d2b7d0803bf5dac0",
+    "bytes": 178328,
+    "package": "paquete-04"
+  },
+  "s04_scene_start": {
+    "url": "/ova/assets/s04/s04_scene_start.webp",
+    "sha256": "74c533edbf2037dc0946dc911106c341801f69f01ee4f201aa8b43a8c30f055c",
+    "bytes": 204658,
+    "package": "paquete-04"
+  },
+  "s04_transcript": {
+    "url": "/ova/assets/s04/s04_transcript.md",
+    "sha256": "a6886fdeed7b1ce32a4098e6cc8de740753b7e001c15f13d8a081723609d4ad6",
+    "bytes": 750,
+    "package": "paquete-04"
+  },
+  "s05_cover": {
+    "url": "/ova/assets/s05/s05_cover.webp",
+    "sha256": "5893162c38a5a346ff21dac62ad984111d71a6af027782727b311ac4de7dbb0a",
+    "bytes": 474562,
+    "package": "paquete-05"
+  },
+  "s05_portrait_samuel_afectado": {
+    "url": "/ova/assets/s05/s05_portrait_samuel_afectado.webp",
+    "sha256": "84b3bdd62617ade94521cca9912b0b3df4596f746a8dea58624ceea9927c9739",
+    "bytes": 71984,
+    "package": "paquete-05"
+  },
+  "s05_portrait_zoe_reflexiva": {
+    "url": "/ova/assets/s05/s05_portrait_zoe_reflexiva.webp",
+    "sha256": "1eb56119022dca204ae3bccb024c505f4213241c03830c4e33e38f4f8b20c695",
+    "bytes": 72940,
+    "package": "paquete-05"
+  },
+  "s05_portraits": {
+    "url": "/ova/assets/s05/s05_portraits.webp",
+    "sha256": "72e3755c069143d89ad4c1bbf5333fe9c96315248ecb88c4492c6a2bf722891c",
+    "bytes": 67812,
+    "package": "paquete-05"
+  },
+  "s05_scene_outcome": {
+    "url": "/ova/assets/s05/s05_scene_outcome.webp",
+    "sha256": "f2789882684c624311cc7d0c580a5cea88a5da69bc93ff33b9d8b070599ea09b",
+    "bytes": 319952,
+    "package": "paquete-05"
+  },
+  "s05_scene_people": {
+    "url": "/ova/assets/s05/s05_scene_people.webp",
+    "sha256": "079f21a9c0ad497c0bd4e4fa75c38c7430cb65d9228ab8b41e897d6d89285f44",
+    "bytes": 152626,
+    "package": "paquete-05"
+  },
+  "s05_scene_start": {
+    "url": "/ova/assets/s05/s05_scene_start.webp",
+    "sha256": "3185dfd9442366d5e264e581874cc3c228dd3a7edc58f9605a63b2d233e72748",
+    "bytes": 123874,
+    "package": "paquete-05"
+  },
+  "s06_cover": {
+    "url": "/ova/assets/s06/s06_cover.webp",
+    "sha256": "3420e5d8232f835efa582b7778622c79277cb773354f420e09b5c55e7f2e31ec",
+    "bytes": 227792,
+    "package": "paquete-06"
+  },
+  "s06_portrait_bit": {
+    "url": "/ova/assets/s06/s06_portrait_bit.webp",
+    "sha256": "bac17e022434020210f207f1637657a4df524f7ba097af415627604c2662b294",
+    "bytes": 26792,
+    "package": "paquete-06"
+  },
+  "s06_portrait_iris": {
+    "url": "/ova/assets/s06/s06_portrait_iris.webp",
+    "sha256": "39f209e3b57ed6f2a1704b5c449168b71761d3e28cfc85509484254fbd1640d8",
+    "bytes": 31978,
+    "package": "paquete-06"
+  },
+  "s06_portrait_luna": {
+    "url": "/ova/assets/s06/s06_portrait_luna.webp",
+    "sha256": "819a9219acc1276092aca30a185d7f166bc52f0a5af3ead9235253aec7f2142a",
+    "bytes": 27092,
+    "package": "paquete-06"
+  },
+  "s06_portrait_mariana": {
+    "url": "/ova/assets/s06/s06_portrait_mariana.webp",
+    "sha256": "80738e42ce09253f5b0025d49227d8544ac197ad77fc0076260e8b75bec52319",
+    "bytes": 29194,
+    "package": "paquete-06"
+  },
+  "s06_portrait_samuel": {
+    "url": "/ova/assets/s06/s06_portrait_samuel.webp",
+    "sha256": "2921144f9b9ed514aa44dccc365be3acfe7b29153efb5758d21b58f1bcbc3b5b",
+    "bytes": 27572,
+    "package": "paquete-06"
+  },
+  "s06_portrait_tomas": {
+    "url": "/ova/assets/s06/s06_portrait_tomas.webp",
+    "sha256": "a5f977c0f642dfcd2aea46d117e48b83d39171ffc35bb495cb4afb38e4f55dcb",
+    "bytes": 33054,
+    "package": "paquete-06"
+  },
+  "s06_portrait_zoe": {
+    "url": "/ova/assets/s06/s06_portrait_zoe.webp",
+    "sha256": "56e96bfb17e3ee9742ccf73c8901dd7d0c616fc9c3900e9657cb064422684b09",
+    "bytes": 27482,
+    "package": "paquete-06"
+  },
+  "s06_portraits": {
+    "url": "/ova/assets/s06/s06_portraits.webp",
+    "sha256": "e3e644cfb2bb0b927d941fcfdd6fc7cd743f01ff3a20f0da88b55f1a3bd6bf2c",
+    "bytes": 214482,
+    "package": "paquete-06"
+  },
+  "s06_scene_outcome": {
+    "url": "/ova/assets/s06/s06_scene_outcome.webp",
+    "sha256": "5b04a1903cc7e788382d2dd74b96e686f54739f621c351b9f1dc71e74646157e",
+    "bytes": 73816,
+    "package": "paquete-06"
+  },
+  "s06_scene_people": {
+    "url": "/ova/assets/s06/s06_scene_people.webp",
+    "sha256": "537a56afc69db87817d820289993b30251a4c95c52e87cd834f5ea05f432cfa9",
+    "bytes": 205216,
+    "package": "paquete-06"
+  },
+  "s06_scene_start": {
+    "url": "/ova/assets/s06/s06_scene_start.webp",
+    "sha256": "f5b9a4ab89dd59020eaa05e125133c02d7da552a6ee024d7183a64adeb616ba8",
+    "bytes": 391838,
+    "package": "paquete-06"
+  },
+  "s01_case_audio_femenina": {
+    "url": "/ova/assets/s01/s01_case_audio_femenina.mp3",
+    "sha256": "cc316661f1e576f43eb55c64e2697dffb61b6d64be1e9b83f6e5a34abf6d49e7",
+    "bytes": 321035,
+    "package": "paquete-audio"
+  },
+  "s01_case_audio_masculina": {
+    "url": "/ova/assets/s01/s01_case_audio_masculina.mp3",
+    "sha256": "088d05576220964e4405c7b735ef46711b1b899d097a14fd0e0a044ce584907b",
+    "bytes": 317692,
+    "package": "paquete-audio"
+  },
+  "s01_intro_audio_femenina": {
+    "url": "/ova/assets/s01/s01_intro_audio_femenina.mp3",
+    "sha256": "ba731516d4e2a108068789a6a13033b5e89c1908249f082a81d2d0a4dfd36a9d",
+    "bytes": 242459,
+    "package": "paquete-audio"
+  },
+  "s01_intro_audio_masculina": {
+    "url": "/ova/assets/s01/s01_intro_audio_masculina.mp3",
+    "sha256": "d3df3b2f39833ebb5cb74d81338caae5a57d2d9f5c704a8a8c64dcfe00f92fcd",
+    "bytes": 239951,
+    "package": "paquete-audio"
+  },
+  "s02_case_audio_femenina": {
+    "url": "/ova/assets/s02/s02_case_audio_femenina.mp3",
+    "sha256": "f57caf45303164e2b8614a1eca2c658846f4abd46c1a657f39e7dceadf5aadc0",
+    "bytes": 344441,
+    "package": "paquete-audio"
+  },
+  "s02_case_audio_masculina": {
+    "url": "/ova/assets/s02/s02_case_audio_masculina.mp3",
+    "sha256": "163a83bd296c5bdc5f82e4aedcc62188d0504550e420eb2d72bf47568f174bc7",
+    "bytes": 342351,
+    "package": "paquete-audio"
+  },
+  "s02_intro_audio_femenina": {
+    "url": "/ova/assets/s02/s02_intro_audio_femenina.mp3",
+    "sha256": "c62f97fb843911f53b13208fa99320e8d9aae1450748865f241ea1e71d60b802",
+    "bytes": 201917,
+    "package": "paquete-audio"
+  },
+  "s02_intro_audio_masculina": {
+    "url": "/ova/assets/s02/s02_intro_audio_masculina.mp3",
+    "sha256": "3b7deeef9afb4b681aa3a4feb4ad557497a2e72b90df57965d5287016c26c4cd",
+    "bytes": 194812,
+    "package": "paquete-audio"
+  },
+  "s03_case_audio_femenina": {
+    "url": "/ova/assets/s03/s03_case_audio_femenina.mp3",
+    "sha256": "3227b3c3a58bd1e447fe83afbbfbfd1047b4a43f320eec807b2c5245b85cedff",
+    "bytes": 573065,
+    "package": "paquete-audio"
+  },
+  "s03_case_audio_masculina": {
+    "url": "/ova/assets/s03/s03_case_audio_masculina.mp3",
+    "sha256": "32aa6b7bdbcedad68132d22df5965b17d0208f41eef7cfcc1e6425172ee67517",
+    "bytes": 565541,
+    "package": "paquete-audio"
+  },
+  "s03_intro_audio_femenina": {
+    "url": "/ova/assets/s03/s03_intro_audio_femenina.mp3",
+    "sha256": "13efb4ffee9adc5decfa310e5dafcbff45457bc7f4804c72d1c9a9a94b0d7cdb",
+    "bytes": 221143,
+    "package": "paquete-audio"
+  },
+  "s03_intro_audio_masculina": {
+    "url": "/ova/assets/s03/s03_intro_audio_masculina.mp3",
+    "sha256": "7823a1cc81c9f7cf2b5e6936fbc06328cc3dc94a7644ce023f1a48b597e84421",
+    "bytes": 221979,
+    "package": "paquete-audio"
+  },
+  "s04_case_audio_femenina": {
+    "url": "/ova/assets/s04/s04_case_audio_femenina.mp3",
+    "sha256": "745ae5c7359780c5d6545caf946ad4c48b910bcd8515eede861f1be0ecfbfc3f",
+    "bytes": 318945,
+    "package": "paquete-audio"
+  },
+  "s04_case_audio_masculina": {
+    "url": "/ova/assets/s04/s04_case_audio_masculina.mp3",
+    "sha256": "0b4d3c5c70b6d557add6d52200ec36325380eb84db93d951fad011990d097546",
+    "bytes": 315184,
+    "package": "paquete-audio"
+  },
+  "s04_intro_audio_femenina": {
+    "url": "/ova/assets/s04/s04_intro_audio_femenina.mp3",
+    "sha256": "0b91fc1af154ee03d1e9b554e77e23e2fe15a09897398b937922421ddf15eb4a",
+    "bytes": 198991,
+    "package": "paquete-audio"
+  },
+  "s04_intro_audio_masculina": {
+    "url": "/ova/assets/s04/s04_intro_audio_masculina.mp3",
+    "sha256": "6e3a60a2f620125856cd2fc78b8ad6e28801d811a57ef5f3f52afc5999ae2195",
+    "bytes": 192722,
+    "package": "paquete-audio"
+  },
+  "s05_case_audio_femenina": {
+    "url": "/ova/assets/s05/s05_case_audio_femenina.mp3",
+    "sha256": "c8f418c48277282185df7c0ebb37e3fbc551103c5a12284325037058a227ee1c",
+    "bytes": 229084,
+    "package": "paquete-audio"
+  },
+  "s05_case_audio_masculina": {
+    "url": "/ova/assets/s05/s05_case_audio_masculina.mp3",
+    "sha256": "10d63ef51c8be3c190021a680dde266b942f8c0c0d5e769dd336a5ae9794d6f3",
+    "bytes": 227830,
+    "package": "paquete-audio"
+  },
+  "s05_intro_audio_femenina": {
+    "url": "/ova/assets/s05/s05_intro_audio_femenina.mp3",
+    "sha256": "7ef7e20fbeabfdff603235601afa722d34c9cd73bdc34dd7450fe50f053c8375",
+    "bytes": 210694,
+    "package": "paquete-audio"
+  },
+  "s05_intro_audio_masculina": {
+    "url": "/ova/assets/s05/s05_intro_audio_masculina.mp3",
+    "sha256": "0398b2a1d286ea4d4f54c54c88dd9cdce76492f9923a899c46c3ca1a7d6ab706",
+    "bytes": 207768,
+    "package": "paquete-audio"
+  },
+  "s06_case_audio_femenina": {
+    "url": "/ova/assets/s06/s06_case_audio_femenina.mp3",
+    "sha256": "8d302b362b4ec56137b43e8fb6826b864f8bf5ca411552975a8ca2ea55e196fc",
+    "bytes": 258759,
+    "package": "paquete-audio"
+  },
+  "s06_case_audio_masculina": {
+    "url": "/ova/assets/s06/s06_case_audio_masculina.mp3",
+    "sha256": "677b9b4821e6d6af7514cba589f41c492537a539c7d4e11fb9d983c551fa5056",
+    "bytes": 248310,
+    "package": "paquete-audio"
+  },
+  "s06_intro_audio_femenina": {
+    "url": "/ova/assets/s06/s06_intro_audio_femenina.mp3",
+    "sha256": "248b2d24c24637e3fe03d4564d2da0bb7538abcc262040af53b3c74dead9b593",
+    "bytes": 197737,
+    "package": "paquete-audio"
+  },
+  "s06_intro_audio_masculina": {
+    "url": "/ova/assets/s06/s06_intro_audio_masculina.mp3",
+    "sha256": "c7d0da25d44102a653bed20eff659ef6c34912835393a8c036c9e086b83a85dc",
+    "bytes": 195230,
+    "package": "paquete-audio"
+  }
+}
