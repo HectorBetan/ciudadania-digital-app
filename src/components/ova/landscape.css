@@ -56,3 +56,5 @@
   .ova-game-shell .game-mission { padding:1rem; }
   .ova-game-shell .game-scene-grid { gap:1rem; }
 }
+
+.ova-game-inner.orientation-blocked, .ova-game-inner.orientation-blocked dialog { visibility:hidden !important; pointer-events:none !important; }

@@ -2,14 +2,16 @@
 import React from "react";
 import Link from "next/link";
 
-// Pointer capability avoids blocking a narrow desktop window or browser zoom.
-const portraitTouch = "(pointer: coarse) and (max-width: 1024px) and (orientation: portrait)";
+// Stable touch capability survives a mouse/stylus changing the primary pointer.
+// A narrow non-touch desktop window or browser zoom remains usable.
+const portraitTouch = "(max-width: 1024px) and (orientation: portrait)";
 
 export function OvaOrientationGate({ content }: { content: React.RefObject<HTMLDivElement> }) {
   const dialog = React.useRef<HTMLDialogElement>(null);
   const title = React.useId();
   React.useEffect(() => {
     const query = window.matchMedia(portraitTouch);
+    const touchDevice = navigator.maxTouchPoints > 0 || window.matchMedia("(pointer: coarse)").matches;
     const panel = dialog.current!; const inner = content.current!;
     let blocked = false; let previous: HTMLElement | null = null;
     let overflow = "";
@@ -19,8 +21,10 @@ export function OvaOrientationGate({ content }: { content: React.RefObject<HTMLD
       panel.showModal(); panel.focus({ preventScroll: true });
     }
     function update() {
-      if (query.matches === blocked) return;
-      blocked = query.matches;
+      const shouldBlock = touchDevice && query.matches;
+      if (shouldBlock === blocked) return;
+      blocked = shouldBlock;
+      inner.classList.toggle("orientation-blocked", blocked);
       if (blocked) {
         previous = document.activeElement as HTMLElement | null;
         overflow = document.body.style.overflow; document.body.style.overflow = "hidden";
@@ -38,7 +42,7 @@ export function OvaOrientationGate({ content }: { content: React.RefObject<HTMLD
     });
     observer.observe(inner, { subtree: true, childList: true, attributes: true, attributeFilter: ["open"] });
     query.addEventListener("change", update); update();
-    return () => { query.removeEventListener("change", update); observer.disconnect(); inner.inert = false; panel.close(); if (blocked) document.body.style.overflow = overflow; };
+    return () => { query.removeEventListener("change", update); observer.disconnect(); inner.classList.remove("orientation-blocked"); inner.inert = false; panel.close(); if (blocked) document.body.style.overflow = overflow; };
   }, [content]);
   return <dialog ref={dialog} className="orientation-gate" role="alertdialog" aria-modal="true" aria-labelledby={title} aria-describedby={`${title}-description`} tabIndex={-1} onCancel={event => event.preventDefault()}>
     <div className="orientation-card"><p className="game-kicker">Ciudad Conecta te espera</p>

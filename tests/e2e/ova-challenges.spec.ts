@@ -1,3 +1,4 @@
+import { enterDemo } from "./ova-helpers";
 import { test, expect, type Page } from "@playwright/test";
 import { initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
@@ -38,27 +39,27 @@ test("twelve optional games are playable; demo rewards stay local and never dupl
   test.setTimeout(180000); const requests: string[] = [];
   await page.addInitScript(save => { if (!localStorage.getItem("ova-demo-v7")) localStorage.setItem("ova-demo-v7", JSON.stringify(save)); }, { ...newGameSave(), progress: completedProgress(6) });
   page.on("request", req => { if (/\/api\/ova\/|firestore|identitytoolkit/.test(req.url())) requests.push(req.url()); });
-  await page.goto("/ova"); await page.getByRole("button", { name: "Desafíos", exact: true }).click();
+  await page.goto("/ova"); await enterDemo(page); await page.getByRole("button", { name: "Desafíos", exact: true }).click();
   for (const c of challenges) {
     await page.locator(".challenge-library article").filter({ hasText: c.title }).getByRole("button").click();
     await playExtra(page, c.id); await page.getByRole("button", { name: "Volver al mapa", exact: true }).click(); await expect(page.getByRole("heading", { name:"Ciudad Conecta",exact:true })).toBeVisible(); await page.getByRole("button",{name:"Desafíos",exact:true}).click();
   }
-  await expect(page.getByText(/1200 Puntos Guardián de práctica/)).toBeVisible();
+  await expect(page.getByText(/1200 Puntos de desafío/)).toBeVisible();
   await page.locator(".challenge-library article").first().getByRole("button").click();
   await page.getByRole("button", { name: "Volver a explorar", exact: true }).click();
   await playExtra(page, "galeria");
-  await page.reload(); await expect(page.getByRole("heading", { name: "Ciudad Conecta", exact: true })).toBeVisible();
-  await expect(page.getByText(/1200 Puntos Guardián de práctica/)).toBeVisible();
+  await page.reload(); await enterDemo(page); await expect(page.getByRole("heading", { name: "Ciudad Conecta", exact: true })).toBeVisible();
+  await expect(page.getByText(/1200 Puntos de desafío/)).toBeVisible();
   expect(requests).toEqual([]);
   const progress = await page.evaluate(() => JSON.parse(localStorage.getItem("ova-demo-v7")!).progress); expect(progress).toEqual(completedProgress(6));
 });
 test("accessible exploration and unfinished extra resume without blocking the main story", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 }); await page.goto("/ova");
+  await page.setViewportSize({ width: 390, height: 844 }); await page.goto("/ova"); await enterDemo(page);
   await page.getByRole("button", { name: "Desafíos", exact: true }).click();
   await page.locator(".challenge-library article").first().getByRole("button").click();
   await page.locator(".challenge-grid").focus(); await page.keyboard.press("ArrowRight");
   await page.getByRole("button", { name: "Volver al mapa", exact: true }).click();
-  await page.reload(); await page.getByRole("button", { name: "Desafíos", exact: true }).click(); await page.locator(".challenge-library article").first().getByRole("button").click();
+  await page.reload(); await enterDemo(page); await page.getByRole("button", { name: "Desafíos", exact: true }).click(); await page.locator(".challenge-library article").first().getByRole("button").click();
   await expect(page.getByRole("button", { name: "Fila 1, columna 2: Bit", exact: true })).toBeVisible();
   await page.getByLabel("Ayuda de Bit / controles simplificados", { exact: true }).check();
   await page.getByRole("button", { name: /^Ir a llave/ }).click();
@@ -79,11 +80,11 @@ test("official points survive offline reload; named ranking and projection stay 
   await page.getByRole("button", { name: "Desafíos", exact: true }).click(); await page.locator(".challenge-library article").first().getByRole("button").click();
   await page.route("**/api/ova/play", route => route.request().postDataJSON()?.action === "challenge" ? route.abort() : route.continue());
   await playExtra(page, "galeria"); await expect(page.getByText(/Puntos pendientes de validar en la nube/)).toBeVisible();
-  await page.reload(); await page.getByRole("button", { name: "Continuar aventura", exact: true }).click(); await page.getByLabel("Usuario de juego privado").fill(secret); await page.getByRole("button", { name: "Recuperar mi aventura" }).click();
+  await page.reload(); await enterDemo(page); await page.getByRole("button", { name: "Continuar aventura", exact: true }).click(); await page.getByLabel("Usuario de juego privado").fill(secret); await page.getByRole("button", { name: "Recuperar mi aventura" }).click();
   await page.getByRole("button", { name: "Desafíos", exact: true }).click(); await page.unroute("**/api/ova/play"); await page.getByRole("button", { name: "Reintentar puntos", exact: true }).click();
-  await expect(page.getByText(/100 Puntos Guardián confirmados/)).toBeVisible();
+  await expect(page.getByText(/100 Puntos de desafío/)).toBeVisible();
   const other = await browser.newContext(); const recovered = await other.newPage();
-  await recovered.goto(`/ova/${session.code}`); await recovered.getByRole("button", { name: "Continuar aventura", exact: true }).click(); await recovered.getByLabel("Usuario de juego privado").fill(secret); await recovered.getByRole("button", { name: "Recuperar mi aventura" }).click(); await recovered.getByRole("button", { name: "Desafíos", exact: true }).click(); await expect(recovered.getByText(/100 Puntos Guardián confirmados/)).toBeVisible(); await other.close();
+  await recovered.goto(`/ova/${session.code}`); await recovered.getByRole("button", { name: "Continuar aventura", exact: true }).click(); await recovered.getByLabel("Usuario de juego privado").fill(secret); await recovered.getByRole("button", { name: "Recuperar mi aventura" }).click(); await recovered.getByRole("button", { name: "Desafíos", exact: true }).click(); await expect(recovered.getByText(/100 Puntos de desafío/)).toBeVisible(); await other.close();
   const denied = await page.request.post("/api/ova/admin", { data: { action: "leaderboard", data: { action: "view", instId: "OVA_V9_BROWSER", sid: session.sid } } }); expect(denied.status()).toBe(401);
   const teacherContext = await browser.newContext(); await teacherContext.addInitScript(record => localStorage.setItem("firebase:authUser:fake-api-key:[DEFAULT]", JSON.stringify(record)), teacherRecord); const teacher = await teacherContext.newPage();
   await teacher.goto("/admin/ova"); await teacher.getByRole("button", { name: "Ver seguimiento", exact: true }).click();
@@ -100,11 +101,11 @@ test("official points survive offline reload; named ranking and projection stay 
 
 
 test.describe("touch challenges", () => {
-  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  test.use({ hasTouch: true, viewport: { width: 844, height: 390 } });
   test("all twelve extras can be completed with touch and fit a narrow viewport", async ({ page }) => {
     test.setTimeout(180000);
     await page.addInitScript(save => { if (!localStorage.getItem("ova-demo-v7")) localStorage.setItem("ova-demo-v7", JSON.stringify(save)); }, { ...newGameSave(), progress: completedProgress(6) });
-    await page.goto("/ova");
+    await page.goto("/ova"); await enterDemo(page);
     for (const c of challenges) {
       await page.getByRole("button", { name: "Desafíos", exact: true }).tap();
       await page.locator(".challenge-library article").filter({ hasText: c.title }).getByRole("button").tap();
@@ -113,14 +114,14 @@ test.describe("touch challenges", () => {
       await playExtra(page, c.id, async () => { await page.screenshot({ path: `test-results/v12-touch-${c.id}.png`, fullPage: true }); }, true);
       await page.getByRole("button", { name: "Volver al mapa", exact: true }).tap();
     }
-    await expect(page.getByText(/1200 Puntos Guardián de práctica/)).toBeVisible();
+    await expect(page.getByText(/1200 Puntos de desafío/)).toBeVisible();
   });
 });
 
 
 test("compact playfield, contextual help and safe restart preserve the current attempt", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/ova"); await page.getByRole("button", { name: "Desafíos", exact: true }).click();
+  await page.goto("/ova"); await enterDemo(page); await page.getByRole("button", { name: "Desafíos", exact: true }).click();
   await page.locator(".challenge-library article").first().getByRole("button").click();
   expect((await page.locator(".challenge-grid").boundingBox())!.y).toBeLessThan(700);
   await page.locator(".challenge-grid").focus(); await page.keyboard.press("ArrowRight");
@@ -142,7 +143,7 @@ test("compact playfield, contextual help and safe restart preserve the current a
 test("SVG dials respond to keyboard and respect reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(save => localStorage.setItem("ova-demo-v7", JSON.stringify(save)), { ...newGameSave(), progress: completedProgress(6) });
-  await page.goto("/ova"); await page.getByRole("button", { name: "Desafíos", exact: true }).click();
+  await page.goto("/ova"); await enterDemo(page); await page.getByRole("button", { name: "Desafíos", exact: true }).click();
   await page.locator(".challenge-library article").filter({ hasText: "Canales del encuentro" }).getByRole("button").click();
   const dial = page.getByRole("button", { name: "Girar señal 1", exact: true });
   await dial.focus(); await page.keyboard.press("Enter");

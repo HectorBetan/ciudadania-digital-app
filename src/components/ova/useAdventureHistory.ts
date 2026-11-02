@@ -1,0 +1,33 @@
+"use client";
+import React from "react";
+import type { GameScreen } from "@/lib/ova/gameState";
+export type AdventureLocation = { screen: GameScreen; id?: string };
+const hashFor = (view: AdventureLocation) => `#${view.screen}${view.id ? `/${encodeURIComponent(view.id)}` : ""}`;
+const screens: GameScreen[] = ["hubMap", "missions", "mission", "challenges", "challenge", "journal", "celebration"];
+/** Only view IDs enter history. Names, answers, recovery codes and tokens never do. */
+export function useAdventureHistory(view: AdventureLocation, restore: (view: AdventureLocation) => AdventureLocation) {
+  const last = React.useRef("#hubMap");
+  const restoreRef = React.useRef(restore); restoreRef.current = restore;
+  React.useEffect(() => {
+    // A refresh deliberately returns to the hub, while saved mission progress survives.
+    history.replaceState(history.state, "", `${location.pathname}${location.search}#hubMap`);
+    last.current = "#hubMap";
+    const pop = () => {
+      const [screen, rawId] = location.hash.slice(1).split("/");
+      let id: string | undefined;
+      try { id = rawId ? decodeURIComponent(rawId) : undefined; } catch { /* Invalid view is sent to hub. */ }
+      const next = restoreRef.current({ screen: screens.includes(screen as GameScreen) ? screen as GameScreen : "hubMap", id });
+      last.current = hashFor(next);
+      if (location.hash !== last.current) history.replaceState(history.state, "", `${location.pathname}${location.search}${last.current}`);
+    };
+    window.addEventListener("popstate", pop);
+    return () => window.removeEventListener("popstate", pop);
+  }, []);
+  const nextHash = hashFor(view);
+  React.useEffect(() => {
+    const next = nextHash;
+    if (next === last.current) return;
+    last.current = next;
+    history.pushState(history.state, "", `${location.pathname}${location.search}${next}`);
+  }, [nextHash]);
+}

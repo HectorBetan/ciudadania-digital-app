@@ -1,3 +1,4 @@
+import { enterDemo } from "./ova-helpers";
 import { test, expect } from "@playwright/test";
 import { ovaMissions } from "../../src/lib/ova/catalog";
 import { finishMission, prepareDemo, enterNextMission } from "./ova-helpers";
@@ -36,7 +37,7 @@ test("demo traverses 42 moments, six mechanics, read-only review and no cloud re
   await page.locator(".hub-marker.completed").first().click(); await page.getByRole("button", { name: "Volver a explorar", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Mi recorrido por Ciudad Conecta" })).toBeVisible();
   expect(await page.locator("textarea").count()).toBe(0);
-  await page.reload();
+  await page.reload(); await enterDemo(page);
   await expect(page.getByRole("heading", { name: "Ciudad Conecta", exact: true })).toBeVisible();
   expect(requests).toEqual([]);
 });
@@ -54,7 +55,7 @@ test("home, fullscreen, exact local continuation, voice changes, Bit and reset",
   await page.getByLabel("¿Por qué la tomaste? ¿A quién puede afectar?").fill("Mi idea queda aquí.");
   await page.getByRole("button", { name: "Mapa", exact: true }).click();
   await page.getByRole("radio", { name: "Narración femenina", exact: true }).check();
-  await page.reload();
+  await page.reload(); await enterDemo(page);
   await expect(page.getByRole("heading", { name: "Ciudad Conecta", exact: true })).toBeVisible();
 
   await expect(page.getByRole("radio", { name: "Narración femenina", exact: true })).toBeChecked();
@@ -97,7 +98,7 @@ test("real checkpoints recover across devices; offline queue and shared-device c
   await page.getByRole("button", { name: /^Continuar/ }).click();
   await expect(page.getByRole("heading", { name: ovaMissions[3].moments[1].title })).toBeVisible();
   await expect.poll(() => page.evaluate(() => [...Object.keys(localStorage)].filter(k => k.startsWith("ova-private-v7:")).length)).toBe(1);
-  await page.reload(); await page.getByRole("button", { name: "Continuar aventura", exact: true }).click();
+  await page.reload(); await enterDemo(page); await page.getByRole("button", { name: "Continuar aventura", exact: true }).click();
   await page.getByLabel("Código privado de recuperación").fill(secret); await page.getByRole("button", { name: "Recuperar mi aventura" }).click();
   await enterNextMission(page);
   await expect(page.getByRole("heading", { name: ovaMissions[3].moments[1].title })).toBeVisible();
@@ -125,7 +126,7 @@ test("teacher named mode, filtering, real ZIP downloads and all 36 print pieces"
   const session = (await list.json()).sessions.find((s: { label: string }) => s.label === "Quinto con nombre V7");
   const childContext = await browser.newContext(); const child = await childContext.newPage();
   await child.goto(`/ova/${session.code}`); await child.getByRole("button", { name: "Comenzar aventura", exact: true }).click(); await child.getByLabel("Tu nombre", { exact: true }).fill("Lucía"); await child.getByRole("button", { name: "Crear mi aventura" }).click(); await expect(child.getByTestId("private-code")).toBeVisible(); await childContext.close();
-  await page.reload(); await page.locator("section[aria-label='Aplicaciones OVA'] .platform-card").filter({ hasText: "Quinto con nombre V7" }).getByRole("button", { name: "Ver seguimiento" }).click();
+  await page.reload(); await enterDemo(page); await page.locator("section[aria-label='Aplicaciones OVA'] .platform-card").filter({ hasText: "Quinto con nombre V7" }).getByRole("button", { name: "Ver seguimiento" }).click();
   await expect(page.getByRole("heading", { name: "Lucía", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Emitir nuevo código de recuperación" }).click(); await expect(page.getByText("El código anterior dejó de funcionar.", { exact: false })).toBeVisible();
   await page.getByLabel("Filtrar por misión completada").selectOption("S01"); await expect(page.getByRole("heading", { name: "Lucía", exact: true })).toHaveCount(0);

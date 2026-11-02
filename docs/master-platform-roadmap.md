@@ -28,3 +28,7 @@ Las pruebas usan emuladores de Firebase y el proyecto demo. Ninguna prueba local
 La clave de Firebase Admin y `PARTICIPATION_SECRET` expuestos históricamente siguen pendientes de revocación/sustitución donde se hayan usado. El usuario indicó el 26 de octubre que necesita aplicar hoy con las credenciales actuales y que las cambiará pronto. Este pendiente debe mantenerse visible; no modificar `.env.local`, reescribir el historial ni marcarlo como resuelto sin evidencia. El detalle está en [modelo y privacidad, sección 9](data-model-and-privacy.md#9-credenciales-acción-externa-inmediata-pendiente).
 
 La siguiente fase de QA y preparación de producción debe revisar la reproducibilidad del análisis histórico, retención/supresión, índices reales, límites distribuidos, accesibilidad y pruebas en la infraestructura final. Las unidades 2–6 y la metodología de su integración siguen pendientes de los materiales que aportarán los investigadores.
+
+## Continuidad Guardianes V14 · 2026-11-02
+
+Fase local de integración V14 implementada y verificada: [informe y archivos](guardianes-digitales/INTEGRACION_GENERAL/IMPLEMENTACION_GUARDIANES_V14.md). Añade Misiones, ajustes DUA, nombre demo local, historial y escenarios A01–A09; uso selectivo de dos candidatas A10 sin aprobación formal. Conserva horizontal obligatorio por petición final del usuario. Pruebas: 114 unitarias, 49 de emuladores y 30 casos de navegador. No desplegado. Siguiente trabajo: auditoría A10, móviles físicos, lector de pantalla y ensayo pedagógico; credenciales históricas siguen pendientes.

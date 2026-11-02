@@ -1,5 +1,23 @@
 [
   {
+    "manifest": ".guardianes-staging/v14/GUARDIANES_DIGITALES_ENTREGA_CODEX_A01_A10/08_MANIFIESTOS/MANIFIESTO_INTEGRIDAD_COMPLETA.json",
+    "checked": 0,
+    "absentInLightPackage": [
+      "project",
+      "version",
+      "created_date",
+      "file_count_excluding_self",
+      "files"
+    ],
+    "mismatches": []
+  },
+  {
+    "manifest": ".guardianes-staging/v14/GUARDIANES_DIGITALES_ENTREGA_CODEX_A01_A10/08_MANIFIESTOS/SHA256_TODOS_LOS_ARCHIVOS.txt",
+    "checked": 170,
+    "absentInLightPackage": [],
+    "mismatches": []
+  },
+  {
     "manifest": ".guardianes-staging/phaseaudio/GUARDIANES_DIGITALES_AUDIO_DEFINITIVO_CON_CODEX_V11/05_MANIFIESTOS_Y_QA/SHA256SUMS.txt",
     "checked": 60,
     "absentInLightPackage": [],

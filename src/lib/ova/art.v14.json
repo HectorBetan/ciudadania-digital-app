@@ -1,0 +1,350 @@
+{
+  "gd_s01_stage_laboratorio_4p": {
+    "id": "gd_s01_stage_laboratorio_4p",
+    "phase": "A01",
+    "status": "approved_art",
+    "source": "02_ARTE_NUEVO_APROBADO_A01_A09/A01_gd_s01_stage_laboratorio_4p/gd_s01_stage_laboratorio_4p.webp",
+    "sourceSha256": "67f6c6b64e62257702b543fd69130dcfb8e60d05844db992dfe8e5d6cb8b02c2",
+    "sourceBytes": 289154,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_s01_stage_laboratorio_4p-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 67918,
+        "sha256": "bdc40d59f556e7754a97ca1315b6a857051a39113cd7f747b7bea6fab7ee0fad"
+      },
+      {
+        "url": "/ova/assets/v14/gd_s01_stage_laboratorio_4p-1100.webp",
+        "width": 1100,
+        "height": 619,
+        "bytes": 156656,
+        "sha256": "9508165f15e0962078fe4282d8f76756740e88c6d731cb80041b1b0faa97366a"
+      }
+    ],
+    "fallback": "s01_cover",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_s02_stage_plaza_apoyo": {
+    "id": "gd_s02_stage_plaza_apoyo",
+    "phase": "A02",
+    "status": "approved_art",
+    "source": "02_ARTE_NUEVO_APROBADO_A01_A09/A02_gd_s02_stage_plaza_apoyo/gd_s02_stage_plaza_apoyo.webp",
+    "sourceSha256": "a5cb0b574026a41dcac2135137307cfa310981344fb91aacd4798df085b17c39",
+    "sourceBytes": 355232,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_s02_stage_plaza_apoyo-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 82228,
+        "sha256": "c1e306d348d4352a89e7fcb61815dabb22a8d472d95fd8dea32befb79ebed6d6"
+      },
+      {
+        "url": "/ova/assets/v14/gd_s02_stage_plaza_apoyo-1100.webp",
+        "width": 1100,
+        "height": 619,
+        "bytes": 189566,
+        "sha256": "95d80e2b78af8809ca119a243b5b6f1654cb13c5fa6e4cdd11cbebaee696cd15"
+      }
+    ],
+    "fallback": "s02_cover",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_s03_stage_mesa_pistas": {
+    "id": "gd_s03_stage_mesa_pistas",
+    "phase": "A03",
+    "status": "approved_art",
+    "source": "02_ARTE_NUEVO_APROBADO_A01_A09/A03_gd_s03_stage_mesa_pistas/gd_s03_stage_mesa_pistas.webp",
+    "sourceSha256": "aaf9022c16052a011be11161e304794327900b5fb7557eeb3bd86f33c2c35964",
+    "sourceBytes": 264204,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_s03_stage_mesa_pistas-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 68682,
+        "sha256": "d5905e92b73847f47a6197e1c8aa3dfd1f4350c2c94a7b1672deddd5ec2e37b5"
+      },
+      {
+        "url": "/ova/assets/v14/gd_s03_stage_mesa_pistas-1100.webp",
+        "width": 1100,
+        "height": 619,
+        "bytes": 152540,
+        "sha256": "b7f6a9b6bfa3a55f3b9290ee2d7ace1a34a991ec64d0ab98ba908c39af96be58"
+      }
+    ],
+    "fallback": "s03_cover",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_s04_stage_sala_seguridad": {
+    "id": "gd_s04_stage_sala_seguridad",
+    "phase": "A04",
+    "status": "approved_art",
+    "source": "02_ARTE_NUEVO_APROBADO_A01_A09/A04_gd_s04_stage_sala_seguridad/gd_s04_stage_sala_seguridad.webp",
+    "sourceSha256": "91fe67d610671fcd86cf7534dbb4b1a8287f56843888ceb1fabc98ec848b0b6a",
+    "sourceBytes": 254932,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_s04_stage_sala_seguridad-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 60964,
+        "sha256": "c2297f3108300f2c9fda17dc068dfc64bca78449061429433dc7e75e1899b09c"
+      },
+      {
+        "url": "/ova/assets/v14/gd_s04_stage_sala_seguridad-1100.webp",
+        "width": 1100,
+        "height": 619,
+        "bytes": 142900,
+        "sha256": "0fcd54bbc9fb15319948cedcc241cddf8ddd9b49d66c2832c7de271e6e89e985"
+      }
+    ],
+    "fallback": "s04_cover",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_s05_stage_taller_puente": {
+    "id": "gd_s05_stage_taller_puente",
+    "phase": "A05",
+    "status": "approved_art",
+    "source": "02_ARTE_NUEVO_APROBADO_A01_A09/A05_gd_s05_stage_taller_puente/gd_s05_stage_taller_puente.webp",
+    "sourceSha256": "28836c7171886f91dad8aea59e9d994dd5951ed44559b6071944dac9e7f69f22",
+    "sourceBytes": 457718,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_s05_stage_taller_puente-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 101878,
+        "sha256": "226cbe708115c68ebd697765ba089c7e0547cd24134461f4d4d02f81625e1f38"
+      },
+      {
+        "url": "/ova/assets/v14/gd_s05_stage_taller_puente-1100.webp",
+        "width": 1100,
+        "height": 619,
+        "bytes": 242358,
+        "sha256": "a9e443a85fc2d1bd9fb0b4f19f1d3355223decca1a466367caf7998f31739ff7"
+      }
+    ],
+    "fallback": "s05_cover",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_s06_stage_sala_consejo": {
+    "id": "gd_s06_stage_sala_consejo",
+    "phase": "A06",
+    "status": "approved_art",
+    "source": "02_ARTE_NUEVO_APROBADO_A01_A09/A06_gd_s06_stage_sala_consejo/gd_s06_stage_sala_consejo.webp",
+    "sourceSha256": "a384d24a72f3ec87771bdf2b71b2a912a093de17c0f5695b8560a47a947eb5bf",
+    "sourceBytes": 268784,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_s06_stage_sala_consejo-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 70748,
+        "sha256": "73a3116a1e9c574e217f1fb5a5e24c96a43b5c5cf058c94581681f531e47abb0"
+      },
+      {
+        "url": "/ova/assets/v14/gd_s06_stage_sala_consejo-1100.webp",
+        "width": 1100,
+        "height": 619,
+        "bytes": 160456,
+        "sha256": "d1f8e95f8ea3503c8ad64441308de165a31cd20514896312033dbc7810b00910"
+      }
+    ],
+    "fallback": "s06_cover",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_s06_escena_grupal_candidata": {
+    "id": "gd_s06_escena_grupal_candidata",
+    "phase": "A07",
+    "status": "approved_art",
+    "source": "02_ARTE_NUEVO_APROBADO_A01_A09/A07_gd_s06_escena_grupal_candidata/gd_s06_escena_grupal_candidata.webp",
+    "sourceSha256": "3e2d195af26b1490d151917adfb8cdc06829a3c766d621e9c757abc3af01c7ff",
+    "sourceBytes": 382570,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_s06_escena_grupal_candidata-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 88682,
+        "sha256": "96615eaa3fcc89b8a9c811073cd36b692bb61dab2cc7d85155ed4be94c233e65"
+      },
+      {
+        "url": "/ova/assets/v14/gd_s06_escena_grupal_candidata-1100.webp",
+        "width": 1100,
+        "height": 619,
+        "bytes": 206568,
+        "sha256": "b49f29cc08e438daee359a16dac3d10d231ce81f1f2887765dd423ff20af2bd6"
+      }
+    ],
+    "fallback": "s06_scene_people",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_s02_prop_dialogo_apoyo": {
+    "id": "gd_s02_prop_dialogo_apoyo",
+    "phase": "A08",
+    "status": "approved_art",
+    "source": "02_ARTE_NUEVO_APROBADO_A01_A09/A08_gd_props_s01_s03/gd_s02_prop_dialogo_apoyo.webp",
+    "sourceSha256": "7123e5d3c4738511aacdc4237573834d2a079862ec148bd8f9c2f06b46d362a4",
+    "sourceBytes": 506298,
+    "width": 1141,
+    "height": 814,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_s02_prop_dialogo_apoyo-192.webp",
+        "width": 192,
+        "height": 137,
+        "bytes": 7124,
+        "sha256": "433e70d771a5cc390e4dcd7d2057166e616af1517ca7e9653a8765a70e400048"
+      },
+      {
+        "url": "/ova/assets/v14/gd_s02_prop_dialogo_apoyo-384.webp",
+        "width": 384,
+        "height": 274,
+        "bytes": 16302,
+        "sha256": "f81633dcfe764bb80bef33203b03727b0e22f3ef0d1f965dd9cd8ae460894a25"
+      }
+    ],
+    "fallback": "s02_cover",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_s03_prop_carpeta_pistas": {
+    "id": "gd_s03_prop_carpeta_pistas",
+    "phase": "A08",
+    "status": "approved_art",
+    "source": "02_ARTE_NUEVO_APROBADO_A01_A09/A08_gd_props_s01_s03/gd_s03_prop_carpeta_pistas.webp",
+    "sourceSha256": "e9ee246d875e58aac0cdf2b3df9ce0049f5915ab025cd7bd7636cc57e6c168f7",
+    "sourceBytes": 794292,
+    "width": 1050,
+    "height": 1146,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_s03_prop_carpeta_pistas-192.webp",
+        "width": 192,
+        "height": 210,
+        "bytes": 9964,
+        "sha256": "f4fe4547fde77dffef82b6718352f1abef9e49d1515ae479516d60788fa7ca02"
+      },
+      {
+        "url": "/ova/assets/v14/gd_s03_prop_carpeta_pistas-384.webp",
+        "width": 384,
+        "height": 419,
+        "bytes": 24160,
+        "sha256": "cbb51588cc50388429d106411b1a86425f1e9664c18e7e19a8f1616bb4f706af"
+      }
+    ],
+    "fallback": "s03_cover",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_s05_prop_pieza_puente": {
+    "id": "gd_s05_prop_pieza_puente",
+    "phase": "A09",
+    "status": "approved_conditional_usage",
+    "source": "02_ARTE_NUEVO_APROBADO_A01_A09/A09_gd_s05_prop_pieza_puente/gd_s05_prop_pieza_puente.webp",
+    "sourceSha256": "1102d0041dfbed43326ce42bbab41f78791589127c386d542d0eeb8966588c03",
+    "sourceBytes": 147302,
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_s05_prop_pieza_puente-192.webp",
+        "width": 192,
+        "height": 128,
+        "bytes": 8470,
+        "sha256": "6e08f9dc97618598032c6a63b5c132ac751f776ca0781d83f43e675729cbac4b"
+      },
+      {
+        "url": "/ova/assets/v14/gd_s05_prop_pieza_puente-384.webp",
+        "width": 384,
+        "height": 256,
+        "bytes": 21524,
+        "sha256": "efb6d3a32792823c9d803ab40e2e56260a06f26227b9fe074c5e4fca4762956a"
+      }
+    ],
+    "fallback": "s05_cover",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_bit_bienvenida": {
+    "id": "gd_bit_bienvenida",
+    "phase": "A10",
+    "status": "candidate_pending_formal_audit",
+    "source": "03_A10_BIT_CANDIDATOS_SIN_AUDITORIA/WEBP/gd_bit_bienvenida.webp",
+    "sourceSha256": "b25a6d15c93de7ed19f34c7ae6db26426f6714cc46891f504a2688c7823da403",
+    "sourceBytes": 216028,
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_bit_bienvenida-128.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 7816,
+        "sha256": "2996591929acbeed6e7511fedba3d0ee5a33da4e22e0a5a639c6413d8bf75974"
+      },
+      {
+        "url": "/ova/assets/v14/gd_bit_bienvenida-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 21496,
+        "sha256": "717aaa0ca72fafb7fbb8ebfb7c8ab1011bcc32f95980b57898495cf2643dc190"
+      }
+    ],
+    "fallback": "s01_portrait_bit",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_bit_reflexiona": {
+    "id": "gd_bit_reflexiona",
+    "phase": "A10",
+    "status": "candidate_pending_formal_audit",
+    "source": "03_A10_BIT_CANDIDATOS_SIN_AUDITORIA/WEBP/gd_bit_reflexiona.webp",
+    "sourceSha256": "ffbefb63d37626936df7d944faab90e95932d134377dd185ec4a7b863ef9dbce",
+    "sourceBytes": 190538,
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_bit_reflexiona-128.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 6518,
+        "sha256": "7bbd186d26b7197cbfc9d2cd0ef73aa8fbbabfe31cdd89d028f1b8dc7f50d092"
+      },
+      {
+        "url": "/ova/assets/v14/gd_bit_reflexiona-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 17822,
+        "sha256": "6a6dc8eba72f3fb52c2d283167d8e4bb0d6e5d851fbf3be4e972e17406f5fd41"
+      }
+    ],
+    "fallback": "s01_portrait_bit",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  }
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "numero": 1,
+    "archivo": "capturas/01_ova_revision.png",
+    "archivo_original": "image(20261102-130121).png",
+    "titulo": "Mapa central",
+    "observacion": "Mapa de Ciudad Conecta, menú actual, logo, barra de estado y territorios.",
+    "ancho": 1917,
+    "alto": 1020,
+    "sha256": "75c024be5dd52b0fdc75884da632bf8ea42b79a6fd09e7e8ed32611a196f733c",
+    "bytes": 2487378
+  },
+  {
+    "numero": 2,
+    "archivo": "capturas/02_ova_revision.png",
+    "archivo_original": "image(20261102-130320).png",
+    "titulo": "Sala de desafíos",
+    "observacion": "Referencia de diseño de tarjetas para la nueva pestaña Misiones.",
+    "ancho": 490,
+    "alto": 861,
+    "sha256": "26511481a67e501071dd7b061ac90f790361e55dfbf2e384b6f8fa521c4250f8",
+    "bytes": 283516
+  },
+  {
+    "numero": 3,
+    "archivo": "capturas/03_ova_revision.png",
+    "archivo_original": "image(20261102-131037).png",
+    "titulo": "Parte inferior del mapa",
+    "observacion": "Narración, avisos, ayuda de Bit y enlaces del pie que deben reorganizarse.",
+    "ancho": 1537,
+    "alto": 886,
+    "sha256": "b3a7d0a620e5dfda2014348eb5765a02ab10eac49e930be5ba6bffedb7e2a479",
+    "bytes": 1871178
+  },
+  {
+    "numero": 4,
+    "archivo": "capturas/04_ova_revision.png",
+    "archivo_original": "image(20261102-131246).png",
+    "titulo": "Ayuda replegada",
+    "observacion": "¿Cómo se juega aquí? aparece como enlace de texto; convertir en botón reconocible.",
+    "ancho": 1857,
+    "alto": 280,
+    "sha256": "5f0e2be4d46c2894fb055dfdc2a5a980b884039ad057635d5dd34e0290560ef3",
+    "bytes": 34234
+  },
+  {
+    "numero": 5,
+    "archivo": "capturas/05_ova_revision.png",
+    "archivo_original": "image(20261102-131422).png",
+    "titulo": "Referencias de pantalla completa",
+    "observacion": "Referencias de iconos fullscreen; NO reutilizar imagen de terceros como recurso final.",
+    "ancho": 844,
+    "alto": 280,
+    "sha256": "a7878b802e227c13faed67aa8ae721ebb69a1169f24193ec5d7646ebbbcb903a",
+    "bytes": 58489
+  },
+  {
+    "numero": 6,
+    "archivo": "capturas/06_ova_revision.png",
+    "archivo_original": "image(20261102-132029).png",
+    "titulo": "Aviso de misión bloqueada",
+    "observacion": "El mensaje queda por debajo del mapa; llevarlo encima y hacerlo autocerrable.",
+    "ancho": 1851,
+    "alto": 497,
+    "sha256": "64af9dadc8438095f3f7535818b82095701a9dd2bef2a6cf103f2aef3cc50435",
+    "bytes": 1694275
+  },
+  {
+    "numero": 7,
+    "archivo": "capturas/07_ova_revision.png",
+    "archivo_original": "image(20261102-132855).png",
+    "titulo": "Misión 1: introducción",
+    "observacion": "Composición de imagen y texto, espacio y CTA; presentar como stage.",
+    "ancho": 1453,
+    "alto": 901,
+    "sha256": "962023de7b63cb997560d03ada34899c6a1ab4adeb42bef743e05b05ff257ef9",
+    "bytes": 541211
+  },
+  {
+    "numero": 8,
+    "archivo": "capturas/08_ova_revision.png",
+    "archivo_original": "image(20261102-133141).png",
+    "titulo": "Misión 1: ayuda Bit",
+    "observacion": "Ayuda desplegada y diferencias entre instrucciones y pistas.",
+    "ancho": 1503,
+    "alto": 865,
+    "sha256": "80c19d2d26477d4716f27c1712c3df944eb9116496ec740a381fad606732a34f",
+    "bytes": 547090
+  },
+  {
+    "numero": 9,
+    "archivo": "capturas/09_ova_revision.png",
+    "archivo_original": "image(20261102-133355).png",
+    "titulo": "Misión 1: dilema ramificado",
+    "observacion": "Desbalance vertical al desplegar consecuencias y contenido adicional.",
+    "ancho": 982,
+    "alto": 907,
+    "sha256": "831911a46ee24b185a64b635b2cd46fad7f7bd94afc11eabb1bd2387498f1499",
+    "bytes": 370656
+  },
+  {
+    "numero": 10,
+    "archivo": "capturas/10_ova_revision.png",
+    "archivo_original": "image(20261102-133456).png",
+    "titulo": "Misión 1: decisión individual",
+    "observacion": "Pantalla relativamente equilibrada; sirve como referencia útil.",
+    "ancho": 966,
+    "alto": 576,
+    "sha256": "5fbbb5eb396ab68af71b9e0141aff8b02b7693b4a8f9984bc22d68a019168f7d",
+    "bytes": 250714
+  },
+  {
+    "numero": 11,
+    "archivo": "capturas/11_ova_revision.png",
+    "archivo_original": "image(20261102-133527).png",
+    "titulo": "Misión 1: laboratorio 4P",
+    "observacion": "Piezas reordenables horizontalmente con flechas; rediseñar en vertical.",
+    "ancho": 971,
+    "alto": 647,
+    "sha256": "9ac9f0150aa5887fa0ae314898ebcc7b6a943ca114425fc89a8599a2f076ff7a",
+    "bytes": 47257
+  },
+  {
+    "numero": 12,
+    "archivo": "capturas/12_ova_revision.png",
+    "archivo_original": "image(20261102-133804).png",
+    "titulo": "Misión 1: Mi recorrido",
+    "observacion": "Bitácora de decisiones actualmente plana; conservar contenido y mejorar visualización.",
+    "ancho": 1027,
+    "alto": 872,
+    "sha256": "6eb2d26e945fd11ed5aca5d197cc811b0425459e92a725be082877634bc27c89",
+    "bytes": 157480
+  },
+  {
+    "numero": 13,
+    "archivo": "capturas/13_ova_revision.png",
+    "archivo_original": "image(20261102-141355).png",
+    "titulo": "Misión 2: introducción",
+    "observacion": "Intro recurrente con imagen y texto; diferenciación de stage.",
+    "ancho": 1033,
+    "alto": 670,
+    "sha256": "6aa4ab7e43ef6fa4bce78699e2f6203662d45803464e0ffa57dd93626a3a2a7f",
+    "bytes": 283085
+  },
+  {
+    "numero": 14,
+    "archivo": "capturas/14_ova_revision.png",
+    "archivo_original": "image(20261102-141440).png",
+    "titulo": "Misión 2: dilema",
+    "observacion": "Expansión larga causa huecos grandes bajo la imagen.",
+    "ancho": 1072,
+    "alto": 887,
+    "sha256": "5400ffb4a7b08f74b5a7fa14deccdd000ea3706583573d8908afd165ebdb76a7",
+    "bytes": 383480
+  },
+  {
+    "numero": 15,
+    "archivo": "capturas/15_ova_revision.png",
+    "archivo_original": "image(20261102-141628).png",
+    "titulo": "Misión 2: decisión individual",
+    "observacion": "Distribución razonablemente equilibrada que puede enriquecerse.",
+    "ancho": 1046,
+    "alto": 611,
+    "sha256": "875e2fe9abf052240dac9862cf7bde4342c51282065717b82ea1e90a39cb2188",
+    "bytes": 258169
+  },
+  {
+    "numero": 16,
+    "archivo": "capturas/16_ova_revision.png",
+    "archivo_original": "image(20261102-141650).png",
+    "titulo": "Misión 2: mapa de roles",
+    "observacion": "Laboratorio exige tutorial, interacción más evidente y mejor guía.",
+    "ancho": 905,
+    "alto": 898,
+    "sha256": "f133bfe22b2a35aba8202af5dd11af14a69b7d7022353078bb75d0ae40c91f54",
+    "bytes": 89759
+  },
+  {
+    "numero": 17,
+    "archivo": "capturas/17_ova_revision.png",
+    "archivo_original": "image(20261102-142016).png",
+    "titulo": "Misión 2: taller de tarjetas",
+    "observacion": "Tarjeta 5/8; CTA siguiente, progreso y ayuda contextual.",
+    "ancho": 1032,
+    "alto": 742,
+    "sha256": "b450c2a765116f706b43ed9cb4a91fce15a95ea3bb85084c4cef30f889da5d9e",
+    "bytes": 55731
+  },
+  {
+    "numero": 18,
+    "archivo": "capturas/18_ova_revision.png",
+    "archivo_original": "image(20261102-142101).png",
+    "titulo": "Misión 2: cierre",
+    "observacion": "Misión completada; base adecuada para pulido visual e insignias.",
+    "ancho": 1038,
+    "alto": 507,
+    "sha256": "bfacd9f8a2e9fe2711d2fbc1e35ef8d4e78bb0a16c373e3d45d069c24e4f3d3c",
+    "bytes": 33116
+  },
+  {
+    "numero": 19,
+    "archivo": "capturas/19_ova_revision.png",
+    "archivo_original": "19(2).png",
+    "titulo": "Misión 3: comparación",
+    "observacion": "Antes/después de desplegar consecuencias; mismo patrón de desbalance.",
+    "ancho": 1984,
+    "alto": 876,
+    "sha256": "479b8fba1465f7bfdb54861121af6a86afa9ae2aa64bff140563224009a47249",
+    "bytes": 518680
+  },
+  {
+    "numero": 20,
+    "archivo": "capturas/20_referencia_iconos.png",
+    "archivo_original": "iconos.png",
+    "titulo": "Referencias de iconografía",
+    "observacion": "Iconos ilustrativos del menú, con posibles marcas: no integrarlos directamente.",
+    "ancho": 859,
+    "alto": 2048,
+    "sha256": "67340836a7a3e7603c725bef85117d72ff4aa51f125a7c83c924ee5d2662b39e",
+    "bytes": 238493
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "luna",
+    "name": "Luna",
+    "short_description": "Cabello castaño largo recogido en coleta; ropa blanca y coral; pantalón oscuro.",
+    "official_portrait_filename": "s06_portrait_luna.webp",
+    "suggested_hotspot_percent": {
+      "x": 17,
+      "y": 40
+    },
+    "hotspot_state": "visual_reference_not_qa_verified",
+    "action": "open_accessible_character_detail"
+  },
+  {
+    "id": "tomas",
+    "name": "Tomás",
+    "short_description": "Cabello castaño rizado; chaqueta verde; pantalón beige.",
+    "official_portrait_filename": "s06_portrait_tomas.webp",
+    "suggested_hotspot_percent": {
+      "x": 29,
+      "y": 46
+    },
+    "hotspot_state": "visual_reference_not_qa_verified",
+    "action": "open_accessible_character_detail"
+  },
+  {
+    "id": "samuel",
+    "name": "Samuel",
+    "short_description": "Cabello corto rizado; sudadera azul; pantalón oscuro.",
+    "official_portrait_filename": "s06_portrait_samuel.webp",
+    "suggested_hotspot_percent": {
+      "x": 38,
+      "y": 31
+    },
+    "hotspot_state": "visual_reference_not_qa_verified",
+    "action": "open_accessible_character_detail"
+  },
+  {
+    "id": "mariana",
+    "name": "Mariana",
+    "short_description": "Cabello castaño recogido; camiseta coral; pantalón azul.",
+    "official_portrait_filename": "s06_portrait_mariana.webp",
+    "suggested_hotspot_percent": {
+      "x": 61,
+      "y": 34
+    },
+    "hotspot_state": "visual_reference_not_qa_verified",
+    "action": "open_accessible_character_detail"
+  },
+  {
+    "id": "iris",
+    "name": "Iris",
+    "short_description": "Cabello oscuro con trenza; chaqueta amarilla; pantalón verde.",
+    "official_portrait_filename": "s06_portrait_iris.webp",
+    "suggested_hotspot_percent": {
+      "x": 77,
+      "y": 47
+    },
+    "hotspot_state": "visual_reference_not_qa_verified",
+    "action": "open_accessible_character_detail"
+  },
+  {
+    "id": "zoe",
+    "name": "Zoe",
+    "short_description": "Cabello corto azul violáceo; chaqueta azul y ropa oscura.",
+    "official_portrait_filename": "s06_portrait_zoe.webp",
+    "suggested_hotspot_percent": {
+      "x": 89,
+      "y": 45
+    },
+    "hotspot_state": "visual_reference_not_qa_verified",
+    "action": "open_accessible_character_detail"
+  },
+  {
+    "id": "bit",
+    "name": "Bit",
+    "short_description": "Robot flotante de cuerpo crema, azul y dorado, con rostro digital luminoso.",
+    "official_portrait_filename": "s06_portrait_bit.webp",
+    "suggested_hotspot_percent": {
+      "x": 50,
+      "y": 54
+    },
+    "hotspot_state": "visual_reference_not_qa_verified",
+    "action": "open_accessible_character_detail"
+  }
+]

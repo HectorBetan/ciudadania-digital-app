@@ -37,3 +37,7 @@ Resultado final: 111 unitarias, 49 pruebas Firebase/reglas, 20 E2E, tipado/lint/
 Se conserva V12 sin reconstruir: consola de juego compacta, ayuda contextual, confirmación de reinicio, progreso visible, brújulas y símbolos SVG, conexiones de ruta, foco de victoria y cartas pulidas. Farol generado refinado y tres tamaños; 19 derivados de mapa/logo/Bit/portadas conservando fuentes. Recuperación de imágenes fallidas incluso antes de hidratar; mapa alternativo navegable sin imagen. Memoización de imágenes y reproducción visual del estado.
 
 111 unitarias y build/tipado/lint aprobados; 23 escenarios E2E únicos comprobados entre ejecución general y revalidación de 9 casos tras corregir el fallo de imágenes. Procedencia, medidas, capturas, comandos y límites en [Pulido visual y rendimiento](V12_PULIDO_VISUAL_Y_RENDIMIENTO.md). No se repitió la suite aislada de 49 pruebas de servidor: backend y reglas permanecieron sin cambios en este bloque. No hubo despliegue ni rotación de credenciales.
+
+## 2026-11-02 · V14 local
+
+Integración y validación registradas en [IMPLEMENTACION_GUARDIANES_V14.md](IMPLEMENTACION_GUARDIANES_V14.md). Hub, perfil demo, DUA, historial, A01–A09 y dos candidatas A10. 114 unitarias, 49 emuladores, 30 E2E únicos. Pendientes: revisión formal A10, equipos físicos, accesibilidad humana y publicación manual. Mantener el pendiente de credenciales.

@@ -1,3 +1,4 @@
+import { enterDemo } from "./ova-helpers";
 import { test, expect } from "@playwright/test";
 import { prepareDemo, enterNextMission } from "./ova-helpers";
 import { installedMedia } from "../../src/lib/ova/assets";
@@ -5,7 +6,7 @@ import { ovaMissions } from "../../src/lib/ova/catalog";
 
 test("all supplied images and 24 clips load and decode in the browser", async ({ page }) => {
   test.setTimeout(120000);
-  await page.goto("/ova");
+  await page.goto("/ova"); await enterDemo(page);
   const urls = Object.values(installedMedia).map(m => m.url).filter(url => /\.(webp|mp3)$/.test(url));
   const results = await page.evaluate(async urls => {
     const audio = new AudioContext();
@@ -54,7 +55,7 @@ for (const [label, file] of [["Narración masculina", "masculina"], ["Narración
     await page.getByRole("button", { name: "Mapa", exact: true }).click();
     await page.getByRole("radio", { name: "Solo texto / sin audio", exact: true }).check();
     await page.getByRole("radio", { name: label, exact: true }).check();
-    await page.reload();
+    await page.reload(); await enterDemo(page);
 
     await expect(page.getByRole("radio", { name: label, exact: true })).toBeChecked();
     await enterNextMission(page);
@@ -66,7 +67,7 @@ for (const [label, file] of [["Narración masculina", "masculina"], ["Narración
 }
 
 test("all S01 branches select the matching art, with media failure fallback", async ({ page }) => {
-  await page.goto("/ova");
+  await page.goto("/ova"); await enterDemo(page);
   await page.screenshot({ path: "test-results/guardianes-welcome-desktop.png", fullPage: true });
 
 
@@ -99,14 +100,14 @@ test("audio errors fall back to the exact case and do not block decisions", asyn
 
 test("responsive art uses small files and falls back without blocking the map", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/ova");
+  await page.goto("/ova"); await enterDemo(page);
   await expect.poll(() => page.locator(".hub-logo").evaluate((img: HTMLImageElement) => img.complete && img.currentSrc.includes("global_logo-192.webp"))).toBe(true);
   await expect.poll(() => page.locator(".hub-map-image").evaluate((img: HTMLImageElement) => img.complete && img.currentSrc.includes("global_mapa-640.webp"))).toBe(true);
   await page.route("**/assets/responsive/global_mapa-*.webp", route => route.abort());
-  await page.reload();
+  await page.reload(); await enterDemo(page);
   await expect.poll(() => page.locator("img.hub-map-image").evaluate((img: HTMLImageElement) => img.complete && img.currentSrc.endsWith("/global/global_mapa.webp"))).toBe(true);
   await page.route("**/assets/global/global_mapa.webp", route => route.abort());
-  await page.reload();
+  await page.reload(); await enterDemo(page);
   await expect(page.locator(".hub-map-frame .ova-image-fallback")).toBeVisible();
   const markers = await page.locator(".hub-marker").all();
   for (let i=0; i<markers.length; i++) for (let j=i+1; j<markers.length; j++) {

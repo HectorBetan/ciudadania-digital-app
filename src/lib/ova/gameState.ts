@@ -4,7 +4,7 @@ import { ovaGames } from "./games";
 import { canonical } from "../contracts";
 import { parseChallenges, type ChallengeBook } from "./challenges";
 
-export type GameScreen = "hubMap" | "mission" | "celebration" | "journal" | "challenges" | "challenge";
+export type GameScreen = "hubMap" | "missions" | "mission" | "celebration" | "journal" | "challenges" | "challenge";
 export function missionStatus(p: OvaProgress, id: string): "locked" | "available" | "inProgress" | "completed" {
   const index = ovaMissions.findIndex(m => m.id === id);
   if (index < 0 || (index > 0 && !p.missions[ovaMissions[index - 1].id]?.completed)) return "locked";

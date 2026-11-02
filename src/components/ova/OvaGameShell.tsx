@@ -3,8 +3,8 @@ import React from "react";
 import { OvaOrientationGate } from "./OvaOrientationGate";
 import "./landscape.css";
 
-export type GameSettings = { largeText: boolean; contrast: boolean; lowMotion: boolean; effects: boolean };
-export const defaultSettings: GameSettings = { largeText: false, contrast: false, lowMotion: false, effects: false };
+import { defaultSettings, type GameSettings } from "@/lib/ova/preferences";
+export { defaultSettings, type GameSettings };
 export function useGameFullscreen(ref: React.RefObject<HTMLElement>, home: () => void) {
   const [fullscreen, setFullscreen] = React.useState(false);
   const [notice, setNotice] = React.useState("");
@@ -26,5 +26,5 @@ export function useGameFullscreen(ref: React.RefObject<HTMLElement>, home: () =>
 export function OvaGameShell({ children, settings, root }: { children: React.ReactNode; settings: GameSettings; root: React.RefObject<HTMLDivElement> }) {
   const content = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => { document.body.classList.add("ova-game-active"); return () => document.body.classList.remove("ova-game-active"); }, []);
-  return <div ref={root} className={`ova-shell ova-game-shell ${settings.largeText ? "ova-large" : ""} ${settings.contrast ? "ova-contrast" : ""} ${settings.lowMotion ? "ova-low-motion" : ""}`}><div ref={content} className="ova-game-inner">{children}</div><OvaOrientationGate content={content} /></div>;
+  return <div ref={root} className={`ova-shell ova-game-shell ${settings.largeText ? "ova-large" : ""} ${settings.contrast ? "ova-contrast" : ""} ${settings.lowMotion || settings.visualMode === "calm" ? "ova-low-motion" : ""} ${settings.visualMode === "calm" ? "ova-calm" : ""}`}><div ref={content} className="ova-game-inner">{children}</div><OvaOrientationGate content={content} /></div>;
 }

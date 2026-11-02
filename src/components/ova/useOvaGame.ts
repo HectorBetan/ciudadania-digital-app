@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { DEMO_PROFILE_KEY, demoName } from "@/lib/ova/preferences";
 import { api } from "@/lib/apiClient";
 import { AppError } from "@/lib/contracts";
 import { clearDemo, privateStore, readDemo, writeDemo, type PrivateStore } from "@/lib/ova/localStore";
@@ -17,7 +18,8 @@ export function useOvaGame(code?: string) {
   const [save, setSave] = React.useState<GameSave>(newGameSave);
   const current = React.useRef(save);
   const [session, setSession] = React.useState<PublicOvaSession | null>(null);
-  const [admitted, setAdmitted] = React.useState(demo);
+  const [admitted, setAdmitted] = React.useState(false);
+  const [playerName, setPlayerName] = React.useState("");
   const [ready, setReady] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [message, setMessage] = React.useState("");
@@ -53,7 +55,7 @@ export function useOvaGame(code?: string) {
   }, [demo]);
   React.useEffect(() => {
     if (demo) {
-      try { const value = readDemo(); current.current = value; setSave(value); }
+      try { setPlayerName(demoName(localStorage.getItem(DEMO_PROFILE_KEY))); const value = readDemo(); current.current = value; setSave(value); }
       catch { setMessage("No pudimos leer la demo anterior. Se conservó su copia; puedes iniciar una nueva demo desde el menú."); }
       setReady(true); return;
     }
@@ -112,6 +114,7 @@ export function useOvaGame(code?: string) {
   React.useEffect(() => { if (admitted && (save.pending.length || save.challenges?.pending.length) && !conflict) void sync(); }, [admitted, save.pending.length, save.challenges?.pending.length, conflict, sync]);
 
   async function enter(action: "start" | "resume", name: string, rawSecret: string): Promise<boolean> {
+    if (demo) return false;
     setBusy(true); setMessage("");
     try {
       if (action === "start" && !startRequest.current) startRequest.current = { requestId: randomHex(16), recoveryCode: randomHex(12).toUpperCase() };
@@ -179,6 +182,23 @@ export function useOvaGame(code?: string) {
     if (code && current.current.participantId) sessionStorage.removeItem(`ova-draft:${code}:${current.current.participantId}`);
     token.current = null; recovery.current = ""; store.current = null; startRequest.current = null; setIssuedCode(null); setConflict(null); setAdmitted(false); current.current = newGameSave(); setSave(current.current); setSyncStatus(""); setPointsStatus(""); setMessage(""); return true;
   }
-  function resetDemo() { clearDemo(); const value = newGameSave(); current.current = value; setSave(value); setMessage(""); setSyncStatus(""); }
-  return { demo, save, session, admitted, ready, busy, message, setMessage, storageStatus, syncStatus, pointsStatus, issuedCode, hideCode: () => setIssuedCode(null), conflict, enter, update, updateChallenge, complete, sync, retryStorage, useRemote, leave, resetDemo };
+  function enterDemo(rawName: string): boolean {
+    if (!demo || !ready) return false;
+    const name = demoName(rawName);
+    if (Array.from(name).length < 2) { setMessage("Escribe un nombre de juego de 2 a 32 caracteres."); return false; }
+    setPlayerName(name); setMessage("");
+    try { localStorage.setItem(DEMO_PROFILE_KEY, name); }
+    catch { setMessage("Puedes jugar, pero el navegador no pudo guardar tu nombre en este equipo."); }
+    setAdmitted(true); return true;
+  }
+  async function resetDemo() {
+    if (!demo) return;
+    // Drain prior writes so a queued checkpoint cannot resurrect the cleared demo.
+    setBusy(true);
+    await writeTail.current.catch(() => {});
+    try { clearDemo(); localStorage.removeItem(DEMO_PROFILE_KEY); const value = newGameSave(); current.current = value; setSave(value); setPlayerName(""); setAdmitted(false); setMessage(""); setSyncStatus(""); setStorageStatus("guardado en este dispositivo"); storageFailed.current = false; }
+    catch { setMessage("No pudimos reiniciar la demo. Tu aventura sigue disponible."); }
+    finally { setBusy(false); }
+  }
+  return { demo, playerName, enterDemo, save, session, admitted, ready, busy, message, setMessage, storageStatus, syncStatus, pointsStatus, issuedCode, hideCode: () => setIssuedCode(null), conflict, enter, update, updateChallenge, complete, sync, retryStorage, useRemote, leave, resetDemo };
 }

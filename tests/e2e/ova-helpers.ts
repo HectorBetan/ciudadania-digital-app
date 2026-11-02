@@ -1,8 +1,18 @@
 import { expect, type Page } from "@playwright/test";
 import { ovaMissions } from "../../src/lib/ova/catalog";
 import { ovaGames } from "../../src/lib/ova/games";
+export async function enterDemo(page: Page, name = "Explorador QA") {
+  if (!/^\/(ova|inicio)\/?$/.test(new URL(page.url()).pathname)) return;
+  await expect(page.locator(".hub-marker").first()).toBeAttached();
+  const entry = page.getByLabel("Nombre de juego", { exact: true });
+  // Admission is mandatory on each demo entry, including resumed older saves.
+  await expect(entry).toBeVisible();
+  await entry.fill(name);
+  await page.getByRole("button", { name: "Entrar a Ciudad Conecta", exact: true }).click();
+  await expect(page.locator(".hub-marker").first()).toHaveAttribute("aria-disabled", "false");
+}
 export async function prepareDemo(page: Page, voice = "Solo texto / sin audio") {
-  await page.goto("/ova");
+  await page.goto("/ova"); await enterDemo(page);
   await page.getByRole("radio", { name: voice, exact: true }).check();
 }
 export async function enterNextMission(page: Page) {

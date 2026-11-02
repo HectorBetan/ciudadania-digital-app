@@ -1,3 +1,4 @@
+import { enterDemo } from "./ova-helpers";
 import { test, expect } from "@playwright/test";
 import { newGameSave } from "../../src/lib/ova/gameState";
 import { completedProgress } from "../fixtures/ova-v7";
@@ -6,7 +7,7 @@ import { ovaGames } from "../../src/lib/ova/games";
 import { enterNextMission } from "./ova-helpers";
 
 test("hub is the landing page; territory and settings dialogs dismiss safely and restore focus", async ({page})=>{
-  await page.goto("/inicio"); await expect(page).toHaveURL(/\/ova$/);
+  await page.goto("/inicio"); await enterDemo(page); await expect(page).toHaveURL(/\/ova(?:#hubMap)?$/);
   await expect(page.getByRole("heading",{name:"Ciudad Conecta",exact:true})).toBeVisible();
   await expect(page.locator('[aria-current="page"]')).toHaveCount(1);
   await expect(page.getByRole("button",{name:"Inicio",exact:true})).toHaveCount(0);
@@ -19,14 +20,14 @@ test("hub is the landing page; territory and settings dialogs dismiss safely and
   await first.click(); await page.mouse.click(2,2); await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.getByRole('button',{name:'Ajustes',exact:true}).click(); await page.mouse.click(2,2); await expect(page.getByRole('dialog')).toHaveCount(0); await expect(page.getByRole('button',{name:'Ajustes',exact:true})).toBeFocused();
   await enterNextMission(page); await page.getByRole('button',{name:'Mapa',exact:true}).click(); await expect(first).toHaveAttribute('data-status','inProgress');
-  await page.reload(); await first.click(); await expect(page.getByRole('button',{name:'Continuar misión',exact:true})).toBeVisible();
+  await page.reload(); await enterDemo(page); await first.click(); await expect(page.getByRole('button',{name:'Continuar misión',exact:true})).toBeVisible();
   await page.screenshot({path:'test-results/v12-mission-dialog.png',fullPage:true});
 });
 
 test("CUIDA uses eight clear cards, local guidance and a single forward action",async({page})=>{
   const progress=completedProgress(2); progress.missionId="S02"; Object.assign(progress.missions.S02,{completed:false,moment:4,activityIndex:0,miniGame:[],routeAnswers:[]});
   await page.addInitScript(save=>{if(!localStorage.getItem('ova-demo-v7'))localStorage.setItem('ova-demo-v7',JSON.stringify(save));},{...newGameSave(),progress});
-  await page.goto('/ova'); await enterNextMission(page);
+  await page.goto('/ova'); await enterDemo(page); await enterNextMission(page);
   await expect(page.getByText('Tarjeta 1 de 8 · Tarjeta de exploración',{exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:/^Continuar/})).toHaveCount(0);
   await page.getByRole('button',{name:'Siguiente tarjeta',exact:true}).click(); await expect(page.locator('.activity-error')).toHaveText('Antes de seguir, elige una acción para esta tarjeta.'); await expect(page.getByRole('radio').first()).toBeFocused();
@@ -40,7 +41,7 @@ test("CUIDA uses eight clear cards, local guidance and a single forward action",
 
 test("completed territories stay read-only and the hub fits mobile, tablet and zoomed layouts",async({page})=>{
   await page.addInitScript(save=>localStorage.setItem('ova-demo-v7',JSON.stringify(save)),{...newGameSave(),progress:completedProgress(6)});
-  await page.goto('/ova'); await expect(page.locator('.hub-marker.completed')).toHaveCount(6);
+  await page.goto('/ova'); await enterDemo(page); await expect(page.locator('.hub-marker.completed')).toHaveCount(6);
   for(const [width,height] of [[320,760],[390,844],[768,1024],[1024,768],[1440,900]]){
     await page.setViewportSize({width,height}); expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await page.screenshot({path:`test-results/v12-hub-${width}.png`,fullPage:true});
