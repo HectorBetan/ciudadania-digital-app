@@ -1,6 +1,9 @@
 export type Workshop = { title: string; instructions: string; question: string; cards?: { title: string; detail: string; portrait?: string }[] };
+export const mechanics: Record<string, string> = { S01: "sequence", S02: "connections", S03: "investigation", S04: "shield", S05: "bridge", S06: "council" };
+export const careActions = ["Escuchar sin exponer", "Detener la difusión", "Reconocer y reparar", "Buscar apoyo seguro", "Acompañar en privado"];
+export const shieldZones = ["Información que proteger", "Señales que revisar", "Apoyos para actuar"];
 export const workshops: Record<string, Workshop> = {
-  S06: { title: "Tablero de prioridades del Consejo", instructions: "Abre los cinco desafíos del festival. Decide qué atender primero y reordena el tablero. Puedes cambiarlo al escuchar otras perspectivas; no hay un orden único predeterminado.", question: "¿Por qué atenderías primero esa situación? ¿Qué apoyo y acuerdos necesita cada desafío?", cards: [
+  S06: { title: "Tablero de prioridades del Consejo", instructions: "Explora los cinco desafíos del festival. Decide cómo repartir la atención del Consejo. Puedes cambiar tus prioridades al escuchar otras perspectivas.", question: "¿Por qué atenderías primero esa situación? ¿Qué apoyo y acuerdos necesita cada desafío?", cards: [
     { title: "Foto sin permiso", detail: "Se publica una foto sin consentimiento. ¿Qué necesita la persona fotografiada y qué debería detenerse?", portrait: "s06_portrait_luna" },
     { title: "Burla digital", detail: "Aparece una burla. ¿Cómo evitar ampliar el daño y acompañar de forma segura?", portrait: "s06_portrait_mariana" },
     { title: "Enlace desconocido", detail: "Llega un enlace de una cuenta desconocida. No es un enlace real ni tienes que abrirlo. ¿Qué conviene proteger y con quién consultar?", portrait: "s06_portrait_iris" },

@@ -189,3 +189,18 @@ Las pruebas de separación incluyen un navegador que ya tiene identificadores hi
 Al cerrar Fase 6, el siguiente bloque previsto era **Fase 7 — Auditoría UX integral**, con entregable `ux-audit-final.md` y revisión de recuperación/limpieza en equipo compartido, visibilidad de resultados independientes/históricos y mensajes de confirmación. Antes de producción siguen pendientes la revocación externa, la decisión metodológica longitudinal y reproducibilidad histórica, retención, protección distribuida, prueba de consultas con índices reales y publicación coordinada de aplicación/reglas/índices. La Fase 8 deberá tomar estos hallazgos como requisitos, no como problemas ya resueltos.
 
 La verificación anterior corresponde al cierre de Fase 6. La Fase 7 ya se completó localmente y registra sus cambios y comprobaciones en [su informe histórico](historico/fases/ux-audit-final.md). El siguiente bloque vigente es Fase 8, según el master roadmap.
+
+
+## 11. Guardianes Digitales V7: dominio OVA separado
+
+Actualización del 1 de noviembre de 2026. El OVA no cruza identidades ni respuestas con investigación. Conserva `institutions/{instId}/ova_sessions/{sid}`, `runs/{participantId}` y `recovery_keys/{hash}`; añade `runs/{participantId}/mission_checkpoints/{missionId}` para cierres consolidados y `ova_recovery_limits/{hmac}` para límites compartidos sin IP ni códigos en claro. Las reglas existentes deniegan por defecto las rutas nuevas al cliente; la API con Firebase Admin valida token y alcance. La lectura docente permanece limitada al rol e institución autorizados, y la escritura directa está denegada.
+
+La demo guarda solo en este navegador. La partida real conserva localmente el avance cifrado con AES-GCM, segregado por aula/credencial; el secreto de recuperación no queda junto al cifrado y los tokens permanecen en memoria. Firestore recibe el cierre completo de cada misión, no cada respuesta intermedia. Los códigos se guardan mediante hash; una renovación nominal incrementa la versión de credencial y revoca tokens previos. Se verifica orden, revisión y operación idempotente antes de modificar contadores.
+
+La modalidad anónima no guarda nombre; la nominal exige autorización institucional previa y solo solicita nombre. No hay alias habilitado. Las nuevas aplicaciones tienen conservación configurable de 30–730 días (180 por defecto): el vencimiento bloquea acceso y la purga es una acción docente explícita. Cambiar de jugador borra lo local; borrar un recorrido elimina lo remoto y sus checkpoints con confirmación. No se ejecutó borrado real, rotación ni publicación en esta tarea. El TTL de limpieza física de los contadores distribuidos queda pendiente de configurar en producción.
+
+Los detalles vigentes están en [sesiones y recuperación](guardianes-digitales/INTEGRACION_GENERAL/SESIONES_Y_RECUPERACION.md) y la [matriz QA](guardianes-digitales/INTEGRACION_GENERAL/PRUEBAS_Y_RESULTADOS.md). La sección 9 sigue vigente: la exposición histórica de credenciales no está resuelta.
+
+### Extensión V9: puntos recreativos separados
+
+Los resultados de extras se almacenan bajo cada run OVA en `challenge_results`, con ciclo y versión, y un agregado privado transaccional en run. No incluyen trazas, dilemas, identidad de investigación ni nombres duplicados. La proyección autorizada responde solo alias aleatorio/puntos/logros y totales colectivos; está desactivada por defecto y nunca autoriza lectura SDK del alumnado. Named conserva el nombre solo en panel privado; anonymous lo rechaza. La eliminación recursiva del run o aplicación abarca resultados. Véase [contrato y límites V9](guardianes-digitales/INTEGRACION_GENERAL/RETOS_PUNTOS_Y_CLASIFICACION.md). Los pendientes de credenciales de la sección 9 siguen abiertos.

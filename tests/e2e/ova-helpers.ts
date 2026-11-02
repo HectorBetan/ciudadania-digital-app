@@ -1,0 +1,48 @@
+import { expect, type Page } from "@playwright/test";
+import { ovaMissions } from "../../src/lib/ova/catalog";
+import { ovaGames } from "../../src/lib/ova/games";
+export async function prepareDemo(page: Page, voice = "Solo texto / sin audio") {
+  await page.goto("/ova");
+  await page.getByRole("button", { name: "Iniciar demo", exact: false }).click();
+  await page.getByRole("radio", { name: voice, exact: true }).check();
+  await page.getByRole("button", { name: "Entrar a la ciudad", exact: false }).click();
+}
+export async function finishMission(page: Page, index: number, beforeComplete?: () => Promise<void>) {
+  const m = ovaMissions[index];
+  await expect(page.getByRole("heading", { name: m.moments[0].title })).toBeVisible();
+  await page.getByRole("button", { name: "Continuar", exact: false }).last().click();
+  await expect(page.getByText(m.choices[0].consequence, { exact: true })).toHaveCount(0);
+  await page.getByRole("radio", { name: m.choices[0].label, exact: true }).check();
+  await expect(page.getByText(m.choices[0].consequence, { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /^Continuar/ }).click();
+  await page.getByLabel("¿Por qué la tomaste? ¿A quién puede afectar?").fill("Pienso en la dignidad y privacidad de las personas.");
+  await page.getByRole("button", { name: /^Continuar/ }).click();
+  const workshop = page.locator("[data-mechanic]");
+  if (index === 0) { await page.getByRole("button", { name: /^Subir/ }).last().click(); }
+  if (index === 1) { for (const role of await workshop.locator(".workshop-roles button").all()) { await role.click(); await workshop.locator(".workshop-actions button").first().click(); } }
+  if (index === 2) { for (const clue of await workshop.locator(".workshop-clue-grid button").all()) await clue.click(); }
+  if (index === 3) { for (const signal of await workshop.locator(".workshop-signal-deck button").all()) { await signal.click(); await workshop.locator(".workshop-shield button").first().click(); } }
+  if (index === 4) { while (await page.getByRole("button", { name: /^Añadir:/ }).count()) await page.getByRole("button", { name: /^Añadir:/ }).first().click(); }
+  if (index === 5) { for (let i = 0; i < 3; i++) await page.getByRole("button", { name: /^Dar ficha a/ }).nth(i).click(); }
+  await page.screenshot({ path: `test-results/v7-workshop-${m.id}.png`, fullPage: true });
+  await page.locator("#workshop-reason").fill("Elegí estos apoyos después de escuchar distintas perspectivas.");
+  await page.getByRole("button", { name: "Confirmar mi exploración" }).click();
+  for (const card of ovaGames[m.id].cards) {
+    await page.getByRole("radio", { name: card.answer, exact: true }).check();
+    await page.getByRole("button", { name: "Siguiente actividad" }).click();
+  }
+  for (let i = 0; i < m.steps.length; i++) {
+    await page.getByLabel("Mi respuesta").fill(`Aplicaría ${m.steps[i].label} con cuidado.`);
+    if (i < m.steps.length - 1) await page.getByRole("button", { name: "Siguiente actividad" }).click();
+  }
+  await page.getByRole("button", { name: /^Continuar/ }).click();
+  await page.getByLabel("Mi propuesta").fill("Propondría conversar y proteger a las personas.");
+  await page.getByRole("button", { name: /^Continuar/ }).click();
+  await page.getByRole("radio", { name: m.choices[1].label, exact: true }).check();
+  await page.getByLabel("¿Qué aprendiste y por qué mantienes o cambias tu decisión?").fill("Consideré consecuencias y revisé mi decisión.");
+  await page.getByRole("button", { name: /^Continuar/ }).click();
+  await page.getByLabel("¿Qué idea te llevarás a otra situación digital?").fill("Pausar, pensar y pedir apoyo.");
+  await beforeComplete?.();
+  await page.getByRole("button", { name: /^Completar misión/ }).click();
+  await expect(page.getByRole("heading", { name: `¡${m.territory} completada!` })).toBeVisible();
+}

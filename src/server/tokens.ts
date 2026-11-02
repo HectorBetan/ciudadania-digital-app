@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { AppError, canonical } from "@/lib/contracts";
 export const digest = (data: unknown) => createHash("sha256").update(canonical(data)).digest("hex");
-export type Admission = { scope: "survey" | "legacy" | "unit" | "research" | "ova"; instId: string; sid: string; version: string; participantId?: string; expires: number };
+export type Admission = { scope: "survey" | "legacy" | "unit" | "research" | "ova"; instId: string; sid: string; version: string; participantId?: string; credentialVersion?: number; expires: number };
 function secret() {
   const value = process.env.PARTICIPATION_SECRET;
   if (!value || value.length < 32) throw new AppError("configuration", "Falta configurar la admisión segura del servidor.", 503);
@@ -23,6 +23,7 @@ export function verifyAdmission(token: unknown, scope: Admission["scope"]): Admi
   try { data = JSON.parse(Buffer.from(encoded, "base64url").toString()); } catch { throw new AppError("authorization", "Acceso inválido.", 401); }
   if (!data || typeof data !== "object") throw new AppError("authorization", "Acceso inválido.", 401);
   const admission = data as Partial<Admission>;
+  if (admission.credentialVersion !== undefined && (scope !== "ova" || !Number.isSafeInteger(admission.credentialVersion) || admission.credentialVersion < 0)) throw new AppError("authorization", "Acceso inválido.", 401);
   const id = (value: unknown) => typeof value === "string" && /^[A-Za-z0-9_-]{1,120}$/.test(value);
   if (admission.scope !== scope || !id(admission.instId) || !id(admission.sid)
     || typeof admission.version !== "string" || admission.version.length < 1 || admission.version.length > 128

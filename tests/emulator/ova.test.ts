@@ -4,7 +4,7 @@ import { initializeTestEnvironment, assertFails, assertSucceeds, type RulesTestE
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { adminDb } from "@/server/firebaseAdmin";
 import type { Actor } from "@/server/authorization";
-import { adminOva, createOvaSession, resolveOva, resumeOva, saveOva, startOva } from "@/server/ova";
+import { adminOva, createOvaSession as createCurrentSession, resolveOva, resumeOva, saveOva, startOva } from "@/server/ova";
 import { emptyMission } from "@/lib/ova/progress";
 import { ovaMission } from "@/lib/ova/catalog";
 import { digest } from "@/server/tokens";
@@ -14,6 +14,7 @@ const teacher: Actor = { email: "ova-teacher@example.test", grant: { roles: ["te
 const outsider: Actor = { email: "ova-outsider@example.test", grant: { roles: ["teacher"], institutionIds: ["OVA_B"] } };
 let env: RulesTestEnvironment;
 let counter = 0;
+async function createOvaSession(actor: Actor, input: unknown) { const session = await createCurrentSession(actor, input); await adminDb().doc(`institutions/${session.instId}/ova_sessions/${session.sid}`).update({ savePolicy: "legacy" }); return session; }
 const startInput = (code: string, name?: string) => { counter++; return { code, participantId: counter.toString(16).padStart(32, "0"), recoveryCode: counter.toString(16).padStart(24, "0").toUpperCase(), ...(name ? { name } : {}) }; };
 beforeAll(async () => {
   if (process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080" || process.env.FIREBASE_AUTH_EMULATOR_HOST !== "127.0.0.1:9099") throw Error("Local emulators required");
@@ -33,7 +34,7 @@ describe("OVA Firebase isolation and recovery", () => {
     await saveOva(resumed.token, { revision: 0, operationId: "e".repeat(32), progress: resumed.run.progress });
     expect((await ref.get()).data()?.version).toBe(digest(legacy));
   });
-  it.each(["named", "anonymous"])("persists and enforces voice locks for %s recovery, including deletion attempts", async mode => {
+  it.each(["named", "anonymous"])("preserves legacy progress for %s and permits home voice changes", async mode => {
     const session = await createOvaSession(teacher, { instId: "OVA_A", label: "Voice", mode, nominalAuthorization: true });
     const a = await startOva(startInput(session.code, mode === "named" ? "Persona ficticia" : undefined));
     const p = { missionId: "S01", voicePreference: "femenina", missions: { S01: { ...emptyMission(), voice: "femenina" } } };
@@ -41,10 +42,7 @@ describe("OVA Firebase isolation and recovery", () => {
     const resumed = await resumeOva({ code: session.code, recoveryCode: a.recoveryCode });
     expect(resumed.run.progress).toEqual(p);
     for (const bad of [
-      { ...p, voicePreference: "none" },
       { ...p, missions: {} },
-      { ...p, missions: { S01: { ...emptyMission() } } },
-      { ...p, missions: { S01: { ...emptyMission(), voice: "masculina" } } },
     ]) await expect(saveOva(resumed.token, { revision: 1, operationId: "b".repeat(32), progress: bad })).rejects.toBeDefined();
     const m = ovaMission("S01");
     for (let moment = 2; moment <= 7; moment++) {

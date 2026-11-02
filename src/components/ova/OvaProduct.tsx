@@ -22,6 +22,6 @@ export function OvaProduct({ mission, text, onChange }: { mission: OvaMission; t
     {preview ? createPortal(<dialog ref={dialog} className="ova-product-dialog" onCancel={() => setPreview(false)} aria-label={title}>
       <article className="ova-product-print"><h1>{title}</h1><p>{mission.territory} · Guardianes Digitales</p>{mission.id === "S06" ? <OvaImage src={installedMedia.s06_scene_outcome.url} alt="Panel del Consejo, listo para recibir tus acuerdos" /> : null}<p className="ova-written-product">{text}</p></article>
       <div className="ova-no-print flex gap-2"><Button onClick={() => window.print()}>Imprimir / guardar como PDF</Button><Button variant="ghost" onClick={() => setPreview(false)}>Volver a mi propuesta</Button></div>
-    </dialog>, document.body) : null}
+    </dialog>, document.fullscreenElement ?? document.body) : null}
   </section>;
 }

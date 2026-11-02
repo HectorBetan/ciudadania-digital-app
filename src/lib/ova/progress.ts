@@ -1,15 +1,15 @@
 import { AppError, keys, record, textValue } from "@/lib/contracts";
 import { ovaMission, ovaMissions } from "./catalog";
 import { ovaGames } from "./games";
-import { workshops } from "./workshops";
+import { workshops, mechanics } from "./workshops";
 
-export type WorkshopProgress = { order: string[]; inspected: string[]; reason: string; confirmed: boolean };
+export type WorkshopProgress = { order: string[]; inspected: string[]; reason: string; confirmed: boolean; mechanic?: string; links?: Record<string, string>; allocations?: Record<string, number> };
 export type OvaVoice = "masculina" | "femenina" | "none";
 export const emptyWorkshop = (): WorkshopProgress => ({ order: [], inspected: [], reason: "", confirmed: false });
 export type MissionProgress = {
   moment: number; initialChoice: string; initialReason: string; routeAnswers: string[]; miniGame: string[];
   creation: string; finalChoice: string; finalReason: string; exit: string; completed: boolean;
-  voice?: OvaVoice; workshop?: WorkshopProgress; hints?: number[]; viewedConsequences?: string[];
+  voice?: OvaVoice; workshop?: WorkshopProgress; hints?: number[]; viewedConsequences?: string[]; activityIndex?: number;
 };
 export type OvaProgress = { missionId: string; missions: Record<string, MissionProgress>; voicePreference?: OvaVoice; playMode?: "individual" | "group" };
 export const emptyMission = (): MissionProgress => ({ moment: 1, initialChoice: "", initialReason: "", routeAnswers: [], miniGame: [], creation: "", finalChoice: "", finalReason: "", exit: "", completed: false });
@@ -26,7 +26,7 @@ export function validateOvaProgress(raw: unknown): OvaProgress {
   const missions: Record<string, MissionProgress> = {};
   for (const [id, value] of Object.entries(submitted)) {
     const definition = ovaMission(id); const m = record(value);
-    keys(m, ["moment", "initialChoice", "initialReason", "routeAnswers", "miniGame", "creation", "finalChoice", "finalReason", "exit", "completed", "voice", "workshop", "hints", "viewedConsequences"]);
+    keys(m, ["moment", "initialChoice", "initialReason", "routeAnswers", "miniGame", "creation", "finalChoice", "finalReason", "exit", "completed", "voice", "workshop", "hints", "viewedConsequences", "activityIndex"]);
     if (!Number.isInteger(m.moment) || Number(m.moment) < 1 || Number(m.moment) > 7 || typeof m.completed !== "boolean") throw new AppError("validation", "Momento inválido.");
     const initialChoice = textValue(m.initialChoice, 100); const finalChoice = textValue(m.finalChoice, 100);
     if ((initialChoice && !definition.choices.some(c => c.id === initialChoice)) || (finalChoice && !definition.choices.some(c => c.id === finalChoice))) throw new AppError("validation", "Decisión inválida.");
@@ -40,13 +40,29 @@ export function validateOvaProgress(raw: unknown): OvaProgress {
       entry.voice = m.voice as OvaVoice;
     }
     if (m.workshop !== undefined) {
-      const w = record(m.workshop); keys(w, ["order", "inspected", "reason", "confirmed"]);
+      const w = record(m.workshop); keys(w, ["order", "inspected", "reason", "confirmed", "mechanic", "links", "allocations"]);
       const maxItems = workshops[id]?.cards?.length ?? definition.steps.length;
       for (const list of [w.order, w.inspected]) if (!Array.isArray(list) || list.length > maxItems || new Set(list).size !== list.length || list.some(x => typeof x !== "string" || !/^\d$/.test(x) || Number(x) >= maxItems)) throw new AppError("validation", "Piezas inválidas.");
       if (typeof w.confirmed !== "boolean") throw new AppError("validation", "Taller inválido.");
       entry.workshop = { order: w.order as string[], inspected: w.inspected as string[], reason: textValue(w.reason, 700), confirmed: w.confirmed };
+      if (w.mechanic !== undefined) { if (w.mechanic !== mechanics[id]) throw new AppError("validation", "Actividad de otra misión."); entry.workshop.mechanic = String(w.mechanic); }
+      if (w.links !== undefined) {
+        const links = record(w.links);
+        if (!['S02', 'S04'].includes(id) || Object.entries(links).some(([key, value]) => !/^\d$/.test(key) || Number(key) >= maxItems || typeof value !== "string" || !/^\d$/.test(value) || Number(value) >= (id === "S02" ? 5 : 3))) throw new AppError("validation", "Conexiones inválidas.");
+        entry.workshop.links = links as Record<string, string>;
+      }
+      if (w.allocations !== undefined) {
+        const allocations = record(w.allocations);
+        if (id !== "S06" || Object.entries(allocations).some(([key, value]) => !/^\d$/.test(key) || Number(key) >= maxItems || !Number.isInteger(value) || Number(value) < 0 || Number(value) > 3) || Object.values(allocations).reduce<number>((sum, n) => sum + Number(n), 0) > 3) throw new AppError("validation", "Apoyos inválidos.");
+        entry.workshop.allocations = allocations as Record<string, number>;
+      }
+      if (w.confirmed && w.mechanic && ((['S02', 'S04'].includes(id) && Object.keys(entry.workshop.links ?? {}).length !== maxItems) || (id === 'S03' && entry.workshop.inspected.length !== maxItems) || (id === 'S06' && Object.values(entry.workshop.allocations ?? {}).reduce((sum, n) => sum + n, 0) !== 3))) throw new AppError("validation", "Termina la exploración antes de confirmar.");
       if (w.confirmed && (entry.workshop.order.length !== maxItems || !entry.workshop.reason.trim())) throw new AppError("validation", "Completa tu organización.");
       if (m.completed && !w.confirmed) throw new AppError("validation", "Completa el taller.");
+    }
+    if (m.activityIndex !== undefined) {
+      if (!Number.isInteger(m.activityIndex) || Number(m.activityIndex) < 0 || Number(m.activityIndex) >= game.cards.length + definition.steps.length) throw new AppError("validation", "Actividad inválida.");
+      entry.activityIndex = Number(m.activityIndex);
     }
     if (m.hints !== undefined) {
       if (!Array.isArray(m.hints) || m.hints.length > 7 || new Set(m.hints).size !== m.hints.length || m.hints.some(x => !Number.isInteger(x) || x < 1 || x > 7)) throw new AppError("validation", "Ayudas inválidas.");

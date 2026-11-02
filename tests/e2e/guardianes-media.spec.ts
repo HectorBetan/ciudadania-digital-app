@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { prepareDemo } from "./ova-helpers";
 import { installedMedia } from "../../src/lib/ova/assets";
 import { ovaMissions } from "../../src/lib/ova/catalog";
 
@@ -30,10 +31,9 @@ test("all supplied images and 24 clips load and decode in the browser", async ({
 });
 
 // Exercise both supplied voices without changing a running mission.
-for (const [label, file] of [["Voz masculina · Jhonatan", "masculina"], ["Voz femenina · Pilar Durán", "femenina"]]) {
-  test(`${file} playback, reading alternative and persistent mission lock`, async ({ page }) => {
-    await page.goto("/ova");
-    await page.getByRole("radio", { name: label, exact: true }).check();
+for (const [label, file] of [["Narración masculina", "masculina"], ["Narración femenina", "femenina"]]) {
+  test(`${file} playback, reading alternative and voice change from home`, async ({ page }) => {
+    await prepareDemo(page, label);
     await page.getByRole("button", { name: "Entrar", exact: true }).first().click();
     const audio = page.locator("audio");
     await expect(audio).toHaveAttribute("src", `/ova/assets/s01/s01_intro_audio_${file}.mp3`);
@@ -46,16 +46,18 @@ for (const [label, file] of [["Voz masculina · Jhonatan", "masculina"], ["Voz f
     await expect(audio).toHaveJSProperty("currentTime", 0);
     await page.getByRole("button", { name: "Leer texto", exact: true }).click();
     await expect(audio).toHaveCount(0);
-    await page.getByRole("button", { name: "Guardar y continuar", exact: true }).click();
+    await page.getByRole("button", { name: /^Continuar/ }).click();
     await expect(audio).toHaveAttribute("src", `/ova/assets/s01/s01_case_audio_${file}.mp3`);
     await expect(audio).toHaveJSProperty("paused", true);
     await page.getByRole("button", { name: "Mapa", exact: true }).click();
     await expect(audio).toHaveCount(0);
-    await expect(page.getByRole("radio", { name: "Lectura sin audio", exact: true })).toBeDisabled();
+    await page.getByRole("button", { name: "Inicio", exact: true }).click();
+    await page.getByRole("radio", { name: "Solo texto / sin audio", exact: true }).check();
+    await page.getByRole("radio", { name: label, exact: true }).check();
     await page.reload();
+    await page.getByRole("button", { name: /Continuar demo local/ }).click();
     await expect(page.getByRole("radio", { name: label, exact: true })).toBeChecked();
-    await expect(page.getByRole("radio", { name: "Lectura sin audio", exact: true })).toBeDisabled();
-    await page.getByRole("button", { name: "Entrar", exact: true }).first().click();
+    await page.getByRole("button", { name: /^Retomar/ }).click();
     await expect(audio).toHaveAttribute("src", `/ova/assets/s01/s01_case_audio_${file}.mp3`);
     await page.getByRole("button", { name: "Lectura apoyada y vocabulario", exact: true }).click();
     await expect(audio).toHaveCount(0);
@@ -66,10 +68,11 @@ for (const [label, file] of [["Voz masculina · Jhonatan", "masculina"], ["Voz f
 test("all S01 branches select the matching art, with media failure fallback", async ({ page }) => {
   await page.goto("/ova");
   await page.screenshot({ path: "test-results/guardianes-welcome-desktop.png", fullPage: true });
-  await page.getByRole("radio", { name: "Lectura sin audio", exact: true }).check();
+  await page.getByRole("button", { name: /^Iniciar demo/ }).click();
+  await page.getByRole("button", { name: /^Entrar a la ciudad/ }).click();
   await page.getByRole("button", { name: "Entrar", exact: true }).first().click();
   await expect(page.locator(".ova-scene")).toHaveAttribute("src", "/ova/assets/s01/s01_cover.webp");
-  await page.getByRole("button", { name: "Guardar y continuar", exact: true }).click();
+  await page.getByRole("button", { name: /^Continuar/ }).click();
   await expect(page.locator(".ova-outcome-image")).toHaveCount(0);
   for (const [index, choice] of ovaMissions[0].choices.entries()) {
     await page.getByRole("radio", { name: choice.label, exact: true }).check();
@@ -77,19 +80,18 @@ test("all S01 branches select the matching art, with media failure fallback", as
     await expect(page.locator(".ova-outcome-image")).toHaveAttribute("src", `/ova/assets/s01/s01_scene_outcome${index === 0 || index === 2 ? "_neutral" : ""}.webp`);
   }
   await page.screenshot({ path: "test-results/guardianes-decision-desktop.png", fullPage: true });
-  await page.getByRole("button", { name: "Guardar y continuar", exact: true }).click();
+  await page.getByRole("button", { name: /^Continuar/ }).click();
   await expect(page.locator(".ova-scene")).toHaveAttribute("src", "/ova/assets/s01/s01_scene_people.webp");
 });
 
 test("audio errors fall back to the exact case and do not block decisions", async ({ page }) => {
   await page.route("**/*.mp3", route => route.abort());
-  await page.goto("/ova");
-  await page.getByRole("radio", { name: "Voz femenina · Pilar Durán", exact: true }).check();
+  await prepareDemo(page, "Narración femenina");
   await page.getByRole("button", { name: "Entrar", exact: true }).first().click();
-  await page.getByRole("button", { name: "Guardar y continuar", exact: true }).click();
+  await page.getByRole("button", { name: /^Continuar/ }).click();
   await page.getByRole("button", { name: "Reproducir", exact: true }).click();
   await expect(page.getByText(ovaMissions[0].dilemma, { exact: true })).toBeVisible();
   await page.getByRole("radio", { name: ovaMissions[0].choices[0].label, exact: true }).check();
-  await page.getByRole("button", { name: "Guardar y continuar", exact: true }).click();
+  await page.getByRole("button", { name: /^Continuar/ }).click();
   await expect(page.getByLabel("¿Por qué la tomaste? ¿A quién puede afectar?")).toBeVisible();
 });

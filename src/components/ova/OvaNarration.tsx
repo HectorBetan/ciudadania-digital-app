@@ -13,6 +13,7 @@ export function OvaNarration({ missionId, moment, voice }: { missionId: string; 
   const [failed, setFailed] = React.useState(false);
   const [status, setStatus] = React.useState("En pausa");
   const [volume, setVolume] = React.useState(0.8);
+  const [speed, setSpeed] = React.useState(1);
   const [supported, setSupported] = React.useState(false);
   const support = readingSupports[missionId];
   React.useEffect(() => {
@@ -28,6 +29,7 @@ export function OvaNarration({ missionId, moment, voice }: { missionId: string; 
       <audio ref={player} src={clip.url} preload="none" onError={() => setFailed(true)} onPlay={() => setStatus("Reproduciendo")} onPause={() => setStatus("En pausa")} onEnded={() => setStatus("Narración terminada")} />
       <p>Escucha cuando quieras o elige leer el relato.</p><div className="ova-audio-controls"><Button onClick={() => void play()}>Reproducir</Button><Button variant="ghost" onClick={() => player.current?.pause()}>Pausar</Button><Button variant="ghost" onClick={() => { if (player.current) { player.current.pause(); player.current.currentTime = 0; } }}>Reiniciar audio</Button></div>
       <label className="ova-volume">Volumen<input aria-label="Volumen de narración" type="range" min="0" max="1" step="0.1" value={volume} onChange={e => { const level = Number(e.target.value); setVolume(level); if (player.current) player.current.volume = level; }} /></label>
+      <label>Velocidad de narración <select value={speed} onChange={e => { const value = Number(e.target.value); setSpeed(value); if (player.current) player.current.playbackRate = value; }}><option value={0.75}>Pausada · 0,75×</option><option value={1}>Normal · 1×</option><option value={1.25}>Ágil · 1,25×</option></select></label>
       <p role="status" aria-live="polite">{status}</p><Button variant="ghost" onClick={() => { player.current?.pause(); setReading(true); }}>Leer texto</Button>
     </>}
     {moment === 2 && support ? <Button variant="ghost" onClick={() => { player.current?.pause(); setReading(true); setSupported(true); }}>Lectura apoyada y vocabulario</Button> : null}

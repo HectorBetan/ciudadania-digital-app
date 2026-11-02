@@ -18,8 +18,8 @@ export function OvaLab({ mission, entry, update }: { mission: OvaMission; entry:
   // The cursor starts at the first unfinished task on mission entry.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mission.id]);
-  const [cursor, setCursor] = React.useState(firstPending);
-  React.useEffect(() => setCursor(firstPending), [firstPending]);
+  const [cursor, setCursor] = React.useState(entry.activityIndex ?? firstPending);
+
   const activityHeading = React.useRef<HTMLHeadingElement>(null);
   React.useEffect(() => activityHeading.current?.focus(), [cursor, entry.workshop?.confirmed]);
   const isCard = cursor < game.cards.length;
@@ -35,7 +35,7 @@ export function OvaLab({ mission, entry, update }: { mission: OvaMission; entry:
     <div className="ova-lab-card" key={`${mission.id}-${cursor}`}>
       {card ? <><p className="ova-lab-card-label">Tarjeta {cursor + 1}</p><h3 ref={activityHeading} tabIndex={-1}>{card.text}</h3><fieldset className="ova-options"><legend>¿Qué eliges?</legend>{game.options.map(option => <label key={option} className="ova-choice"><input type="radio" name={`ova-card-${card.id}`} checked={answer === option} onChange={() => { const answers = game.cards.map((_, i) => entry.miniGame[i] ?? ""); answers[cursor] = option; update({ miniGame: answers }); }} /><span>{option}</span></label>)}</fieldset>{answer ? <p className="ova-feedback" role="status"><strong>Compara tu clasificación</strong><span>{card.feedback}</span></p> : null}</> : step ? <><p className="ova-lab-card-label">Paso {stepIndex + 1} de la ruta {mission.route}</p><h3 ref={activityHeading} tabIndex={-1}>{step.label}</h3><p>{step.question}</p><Label htmlFor={`route-${stepIndex}`}>Mi respuesta</Label><Input id={`route-${stepIndex}`} maxLength={500} value={answer} onChange={e => { const answers = mission.steps.map((_, i) => entry.routeAnswers[i] ?? ""); answers[stepIndex] = e.target.value; update({ routeAnswers: answers }); }} /></> : null}
     </div>
-    <div className="ova-lab-nav"><Button variant="ghost" disabled={cursor === 0} onClick={() => setCursor(v => v - 1)}>Anterior</Button><span>{completed ? "Laboratorio listo para guardar" : "Puedes revisar tus respuestas"}</span><Button variant="ghost" disabled={cursor === total - 1 || !answer.trim()} onClick={() => setCursor(v => v + 1)}>Siguiente actividad</Button></div>
+    <div className="ova-lab-nav"><Button variant="ghost" disabled={cursor === 0} onClick={() => { setCursor(cursor - 1); update({ activityIndex: cursor - 1 }); }}>Anterior</Button><span>{completed ? "Exploración completada" : "Puedes revisar tus respuestas"}</span><Button variant="ghost" disabled={cursor === total - 1 || !answer.trim()} onClick={() => { setCursor(cursor + 1); update({ activityIndex: cursor + 1 }); }}>Siguiente actividad</Button></div>
     <Button variant="ghost" onClick={() => update({ workshop: { ...entry.workshop!, confirmed: false } })}>Revisar mi organización</Button>
   </section>;
 }

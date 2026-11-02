@@ -60,7 +60,7 @@ test("research pretest creates a frozen session, receives all 54 answers and app
   await expect(page.getByRole("heading", { name: "Pretest y postest de investigación" })).toBeVisible();
   await page.getByLabel("Grupo o nombre de sesión").fill("Pretest de navegador");
   await page.getByRole("button", { name: "Crear sesión versionada" }).click();
-  await expect(page.getByText("Pretest creado. Código:", { exact: false })).toBeVisible();
+  await expect(page.getByText("Pretest creado. Código de sesión:", { exact: false })).toBeVisible();
   const listed = await page.request.post("/api/research", { headers: { authorization: `Bearer ${token}` }, data: { action: "list", data: { instId: "E2E" } } });
   const session = (await listed.json()).sessions.find((row: {label: string}) => row.label === "Pretest de navegador");
   expect(session.instrumentHash).toMatch(/^[a-f0-9]{64}$/);
@@ -70,9 +70,9 @@ test("research pretest creates a frozen session, receives all 54 answers and app
   await page.goto(`/investigacion/${session.code}`);
   await expect(page.getByLabel("Código de investigación")).toHaveCount(0);
   await page.getByRole("button", { name: "Comenzar", exact: true }).click();
+  await expect(page.getByText("No he vivido una situación así").first()).toBeVisible();
   const participantCode = await page.evaluate(sessionCode => JSON.parse(localStorage.getItem(`research-draft:${sessionCode}`) ?? "{}").participantCode as string, session.code);
   expect(participantCode).toMatch(/^[A-HJ-NP-Z2-9]{8}$/);
-  await expect(page.getByText("No he vivido una situación así").first()).toBeVisible();
   await expect(page.getByText("Rúbrica")).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
   for (let section = 0; section < 3; section++) {
