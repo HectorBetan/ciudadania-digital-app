@@ -1,6 +1,8 @@
 import { challengeById, circuitTarget, memoryCards, replayChallenge, wordPaths } from "../../src/lib/ova/challenges";
 export function solveChallenge(id: string, collectBonus = true): number[] {
   const c = challengeById(id);
+  const bonus: Record<string, number[]> = { mosaico: [0,2,1,2,4,5], resonancia: [0,2,1,3,0,2,0,3,1], archivo:[0,2,4], cerraduras:[0,2,4], pasarelas:[4,6,0,7,5,7,1,8,2,8,3,8], trazado:[3,4,1,2,5] };
+  if (bonus[id]) return bonus[id];
   if (c.kind === "memory") return [0, 1, 2, 3, 4, 5].flatMap(value => memoryCards.flatMap((n, i) => n === value ? [i] : []));
   if (c.kind === "words") return wordPaths.flat();
   if (c.kind === "circuit") return [1, 2, 0, 3, 1, 2].flatMap((n, i) => Array((circuitTarget[i] - n + 4) % 4).fill(i));

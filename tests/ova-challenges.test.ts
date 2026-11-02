@@ -12,7 +12,8 @@ describe("Optional V9 challenges", () => {
   });
   it("retains exactly six missions and 42 original moments; extras do not unlock lessons", () => {
     expect(ovaMissions).toHaveLength(6); expect(ovaMissions.flatMap(m => m.moments)).toHaveLength(42);
-    expect(challenges.map(c => c.missionId)).toEqual(ovaMissions.map(m => m.id));
+    expect(challenges).toHaveLength(12);
+    for (const m of ovaMissions) expect(challenges.filter(c => c.missionId === m.id)).toHaveLength(2);
     expect(challengeUnlocked("S02", {})).toBe(false); expect(challengeUnlocked("S02", { S01: { completed: true } })).toBe(true);
   });
   it("rejects teleportation, incomplete and oversized evidence and unknown scoring versions", () => {

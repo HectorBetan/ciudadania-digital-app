@@ -1,0 +1,58 @@
+.orientation-gate { display:none; }
+.orientation-gate[open] { display:grid; }
+.orientation-gate { position:fixed; inset:0; margin:0; width:100vw; max-width:none; height:100dvh; max-height:none; border:0; padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left)); place-items:center; overflow:auto; color:#fff9e9; background:radial-gradient(ellipse at top,#285b6b,#102b40 75%); }
+.orientation-gate::backdrop { background:#102b40; }
+.orientation-card { max-width:460px; text-align:center; margin:auto; }
+.orientation-card .game-kicker { color:#f1cb79; }
+.orientation-device { width:min(220px,65vw); margin:1rem auto; }
+.orientation-card h1 { font-size:clamp(1.6rem,6vw,2.3rem); font-weight:900; line-height:1.15; margin-bottom:1rem; }
+.orientation-card p { line-height:1.6; }
+.orientation-card .orientation-tip { color:#c5dfe0; font-size:.88rem; margin:1rem 0; }
+.orientation-card a { display:inline-flex; align-items:center; min-height:48px; padding:.6rem 1rem; border:1px solid #e1bd6e; border-radius:1rem; color:#ffdf9a; text-decoration:underline; text-underline-offset:4px; }
+.orientation-phone { transform-origin:120px 108px; animation:turn-device .8s ease-out both; }
+@keyframes turn-device { from { transform:rotate(-25deg); opacity:.5; } to { transform:rotate(0); opacity:1; } }
+/* Also protects the initial SSR frame before event handlers are attached. */
+@media(pointer:coarse) and (max-width:1024px) and (orientation:portrait) {
+  .ova-game-shell .ova-game-inner, .ova-game-shell .ova-game-inner dialog { visibility:hidden !important; pointer-events:none !important; }
+  .ova-game-shell .orientation-gate { display:grid; }
+}
+@media(prefers-reduced-motion:reduce) { .orientation-phone { animation:none; } }
+.ova-low-motion .orientation-phone { animation:none; }
+.ova-contrast .orientation-gate { background:#000; color:#fff; }
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px) {
+  .ova-game-shell .game-hud { padding:.25rem .7rem; gap:.2rem .7rem; }
+  .ova-game-shell .game-hud nav { display:flex; flex-wrap:wrap; }
+  .ova-game-shell .game-location { font-size:.7rem; max-width:15rem; }
+  .ova-game-shell .game-save-line { padding:.2rem .7rem; font-size:.68rem; }
+  .ova-game-shell .challenge-playing { padding:.65rem max(.65rem,env(safe-area-inset-right)) .65rem max(.65rem,env(safe-area-inset-left)); }
+  .ova-game-shell .challenge-playing > header h1 { font-size:1.5rem; }
+  .ova-game-shell .challenge-console { position:sticky; top:0; z-index:8; padding:.4rem .7rem; display:flex; align-items:center; gap:.7rem; justify-content:space-between; }
+  .ova-game-shell .challenge-progress { flex:1; font-size:.76rem; }
+  .ova-game-shell .challenge-progress progress { max-width:85px; }
+  .ova-game-shell .challenge-controls { margin:0; font-size:.72rem; gap:.4rem; }
+  .ova-game-shell .challenge-controls label { max-width:150px; }
+  .ova-game-shell .challenge-controls button { padding:.35rem .5rem; font-size:.75rem; }
+  .ova-game-shell .challenge-controls button .game-icon { display:none; }
+  .ova-game-shell .challenge-playfield { padding:.6rem; scroll-margin-top:72px; }
+  .ova-game-shell .exploration-layout { display:grid; grid-template-columns:minmax(280px,360px) minmax(160px,1fr); gap:1rem; align-items:start; max-width:850px; margin:auto; }
+  .ova-game-shell .challenge-landscape { padding:.4rem; }
+  .ova-game-shell .exploration-tools { padding:.4rem; }
+  .ova-game-shell .challenge-memory { grid-template-columns:repeat(6,minmax(0,1fr)); gap:.5rem; }
+  .ova-game-shell .challenge-memory button { min-height:110px; padding:.5rem; font-size:.8rem; }
+  .ova-game-shell .challenge-circuit { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .ova-game-shell .challenge-circuit article { padding:.5rem; }
+  .ova-game-shell .challenge-circuit button { height:75px; width:75px; }
+  .ova-game-shell .bonus-lanterns { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .ova-game-shell .bonus-lanterns img, .ova-game-shell .bonus-lock-row img { height:80px; }
+  .ova-game-shell .bonus-lock-row { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .ova-game-shell .bonus-mosaic { max-width:500px; }
+  .ova-game-shell .bonus-planks { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .ova-game-shell .bonus-planks button { padding:.5rem; }
+  .ova-game-shell .bonus-planks span { font-size:.75rem; }
+  .ova-game-shell .plank-bars i { width:18px; }
+  .ova-game-shell .bonus-river { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; padding:.6rem; }
+  .ova-game-shell .bonus-river button { flex-direction:column; font-size:.8rem; padding:.5rem; }
+  .ova-game-shell .bridge-spaces i { width:25px; height:32px; }
+  .ova-game-shell .game-mission { padding:1rem; }
+  .ova-game-shell .game-scene-grid { gap:1rem; }
+}

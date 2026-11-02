@@ -1,0 +1,207 @@
+[
+  {
+    "id": "global_mapa",
+    "source": "/ova/assets/global/global_mapa.webp",
+    "sourceSha256": "2fa7364b07b009fb5c690f8ce0cf57b05c6cfc98560cc10b13488a98399ce483",
+    "sourceBytes": 624692,
+    "variants": [
+      {
+        "url": "/ova/assets/responsive/global_mapa-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 87788,
+        "sha256": "f40d446f9b11da6b8150c7c751aafe3f94aa9f8470b1b23350450f8f9c100d33"
+      },
+      {
+        "url": "/ova/assets/responsive/global_mapa-1100.webp",
+        "width": 1100,
+        "height": 619,
+        "bytes": 212894,
+        "sha256": "85eabfc511d4a2647d7b08dee9a581807952338af2e5a78cecc54dcf40da16e0"
+      },
+      {
+        "url": "/ova/assets/responsive/global_mapa-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 345872,
+        "sha256": "8463c32a538dd2f45eb4fcc85468d492ae68d1aebf4de3d9c7a92e0df77840db"
+      }
+    ]
+  },
+  {
+    "id": "global_logo",
+    "source": "/ova/assets/global/global_logo.webp",
+    "sourceSha256": "80bd0de924604829430e5366d0822bf2f514f234611f3751ca3a693d1ace002b",
+    "sourceBytes": 259564,
+    "variants": [
+      {
+        "url": "/ova/assets/responsive/global_logo-192.webp",
+        "width": 192,
+        "height": 144,
+        "bytes": 8886,
+        "sha256": "7861332f1aa7fab0be799cbaee27d003757d775454cc8b78df15459eb32605f8"
+      },
+      {
+        "url": "/ova/assets/responsive/global_logo-384.webp",
+        "width": 384,
+        "height": 288,
+        "bytes": 24870,
+        "sha256": "cd72f657e02c81c5ef1b0cf56b4284afd1200c486c9fadaee3635fa8d084c86f"
+      }
+    ]
+  },
+  {
+    "id": "s01_portrait_bit",
+    "source": "/ova/assets/s01/s01_portrait_bit.webp",
+    "sourceSha256": "e233847ac14c60707e9442f2408ec91091d6cbaf9c5b62a20fd27b2889d63056",
+    "sourceBytes": 24112,
+    "variants": [
+      {
+        "url": "/ova/assets/responsive/s01_portrait_bit-96.webp",
+        "width": 96,
+        "height": 125,
+        "bytes": 2792,
+        "sha256": "39f1ca247b39d3418f77f6cf1f3985418020baf66cae61a8c060e7678a0b738b"
+      },
+      {
+        "url": "/ova/assets/responsive/s01_portrait_bit-192.webp",
+        "width": 192,
+        "height": 250,
+        "bytes": 6420,
+        "sha256": "60871b5fc421fff0887563e24d36079aa5f6324c138fe04305d73b7a9eaf165c"
+      }
+    ]
+  },
+  {
+    "id": "s01_cover",
+    "source": "/ova/assets/s01/s01_cover.webp",
+    "sourceSha256": "b2419bf07e7208e6b78b3860960f80e9975549344847a5f6fd248cd74e782104",
+    "sourceBytes": 385288,
+    "variants": [
+      {
+        "url": "/ova/assets/responsive/s01_cover-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 50168,
+        "sha256": "f2a280a8d36b00f4e930fa05d8366f0c35acb206fda76e7d0ea01bd6a47d5163"
+      },
+      {
+        "url": "/ova/assets/responsive/s01_cover-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 148842,
+        "sha256": "cfed5a6569cc61cfca97cfbb1614421c38e52bd4a140ee596962b358dd07cd24"
+      }
+    ]
+  },
+  {
+    "id": "s02_cover",
+    "source": "/ova/assets/s02/s02_cover.webp",
+    "sourceSha256": "fc5714b3ac388ff7c007b0ed770dbb85820b54373f5f49772f9e2be4fbf40cf5",
+    "sourceBytes": 368904,
+    "variants": [
+      {
+        "url": "/ova/assets/responsive/s02_cover-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 57518,
+        "sha256": "fe508e469995e968e8de241e45ddb13eeee3da417d44590408c7d02d1da63941"
+      },
+      {
+        "url": "/ova/assets/responsive/s02_cover-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 156922,
+        "sha256": "c20572df1fabdba3a4721691d7f542103fccbe9ae0b04ea3efa542ade47c1ec3"
+      }
+    ]
+  },
+  {
+    "id": "s03_cover",
+    "source": "/ova/assets/s03/s03_cover.webp",
+    "sourceSha256": "59a2a74e0199ca8321d12878291dd0a7131f4fbc7306094c9d8b68c17ff16a7b",
+    "sourceBytes": 247344,
+    "variants": [
+      {
+        "url": "/ova/assets/responsive/s03_cover-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 43038,
+        "sha256": "0288940fd708fcdf3d30e33b86be325e7b16987ea5f321ad503190ff502844d7"
+      },
+      {
+        "url": "/ova/assets/responsive/s03_cover-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 106850,
+        "sha256": "00236dddd2b14066f8a185f771576474b5b1076567f2fa8109cebcadebeb7327"
+      }
+    ]
+  },
+  {
+    "id": "s04_cover",
+    "source": "/ova/assets/s04/s04_cover.webp",
+    "sourceSha256": "313b5d6a2a20e289ef8c06bba5e6523e7cbfed9224b8fda648caa97d36cce8d2",
+    "sourceBytes": 337650,
+    "variants": [
+      {
+        "url": "/ova/assets/responsive/s04_cover-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 55088,
+        "sha256": "951df2e34b3ae03092e2cd7e044aef108b838a02b875cd79f6748afa2089e369"
+      },
+      {
+        "url": "/ova/assets/responsive/s04_cover-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 154082,
+        "sha256": "c428821f7a0cc81edfcd86a62f2c3716ebbb61b68c31885d0b337fcb388bedf4"
+      }
+    ]
+  },
+  {
+    "id": "s05_cover",
+    "source": "/ova/assets/s05/s05_cover.webp",
+    "sourceSha256": "5893162c38a5a346ff21dac62ad984111d71a6af027782727b311ac4de7dbb0a",
+    "sourceBytes": 474562,
+    "variants": [
+      {
+        "url": "/ova/assets/responsive/s05_cover-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 58114,
+        "sha256": "6228d7cd6999d51354e2323486721d942e78de54bf527e647f85f34d1ae5053f"
+      },
+      {
+        "url": "/ova/assets/responsive/s05_cover-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 183036,
+        "sha256": "45fa9c5995b775ba8bb5eb6ad8efc1a8712ad583123be0df0d665739fefbac11"
+      }
+    ]
+  },
+  {
+    "id": "s06_cover",
+    "source": "/ova/assets/s06/s06_cover.webp",
+    "sourceSha256": "3420e5d8232f835efa582b7778622c79277cb773354f420e09b5c55e7f2e31ec",
+    "sourceBytes": 227792,
+    "variants": [
+      {
+        "url": "/ova/assets/responsive/s06_cover-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 39558,
+        "sha256": "605f7cd3ec2cd2813f99e68aa050b466fe5218e7f5fb8d28b1ec4ca76a7a23a6"
+      },
+      {
+        "url": "/ova/assets/responsive/s06_cover-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 98762,
+        "sha256": "61ec8356045e0a64c59bf3ae448fa58fc8577ded51192e0ed34345a19e8f4c36"
+      }
+    ]
+  }
+]

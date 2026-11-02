@@ -1,44 +1,34 @@
 "use client";
 import React from "react";
-import { Button } from "@/components/ui";
 import { ovaAsset } from "@/lib/ova/assets";
 import { ovaMissions, type OvaMission } from "@/lib/ova/catalog";
+import { missionStatus, continuingMission } from "@/lib/ova/gameState";
+import { challenges } from "@/lib/ova/challenges";
 import type { OvaProgress } from "@/lib/ova/progress";
+import { OvaGameIcon } from "./OvaGameArt";
 import { OvaImage } from "./OvaImage";
-
-const symbols = ["▣", "✦", "◈", "⌁", "◇", "★"];
-// Approximate interface anchors, checked against the supplied master map.
+import { OvaModal } from "./OvaModal";
 const anchors = [[18, 25], [33, 47], [50, 19], [82, 60], [53, 62], [85, 20]];
-export function OvaWorld({ progress, onEnter, onResetDemo, busy = false }: { progress: OvaProgress; onEnter: (id: string) => void; onResetDemo?: () => void; busy?: boolean }) {
-  const finished = ovaMissions.filter(m => progress.missions[m.id]?.completed).length;
-  const [resetConfirm, setResetConfirm] = React.useState(false);
-  return <section className="ova-world" aria-label="Mapa de misiones">
-    <header className="ova-world-hero">
-      <div><p className="ova-eyebrow">Tu aventura en seis territorios</p><h1>Mapa de Ciudad Conecta</h1><p>Cada misión te invita a pensar, decidir y cuidar a otras personas en el mundo digital.</p><div className="ova-world-count" role="status">{finished} de 6 misiones terminadas</div></div>
-      <span className="ova-city-seal" aria-hidden="true">✦</span>
-    </header>
-    <div className="ova-map-canvas"><OvaImage src={ovaAsset("global_mapa").currentUrl!} alt="Ciudad Conecta: una ciudad con seis territorios unidos por caminos y puentes. Elige un territorio en el mapa o en las tarjetas." className="ova-city-map" eager />
-      <nav aria-label="Territorios de Ciudad Conecta">{ovaMissions.map((mission, index) => {
-        const complete = Boolean(progress.missions[mission.id]?.completed);
-        const available = index === 0 || Boolean(progress.missions[ovaMissions[index - 1].id]?.completed);
-        return <button key={mission.id} className="ova-hotspot" style={{ left: `${anchors[index][0]}%`, top: `${anchors[index][1]}%` }} disabled={busy || !available} onClick={() => onEnter(mission.id)} aria-label={`${index + 1}. ${mission.territory}${complete ? ". Completada" : !available ? ". Por descubrir" : ""}`}><span>{complete ? "✓" : index + 1}</span><span className="ova-hotspot-label">{mission.territory}</span></button>;
-      })}</nav>
-    </div>
-    <details className="ova-cast"><summary>Conoce a Bit y al equipo de la ciudad</summary><p>Bit te ayuda a explorar; las decisiones son tuyas. Luna, Tomás, Samuel, Mariana, Iris y Zoe te acompañan en esta aventura. Las historias son ficticias.</p><OvaImage src={ovaAsset("global_personajes").currentUrl!} alt="Hoja de personajes: Luna, Tomás, Samuel, Bit, Mariana, Iris y Zoe, con distintas expresiones." /><details><summary>Conoce a Bit</summary><OvaImage src={ovaAsset("global_mascota").currentUrl!} alt="Bit, robot en tonos crema, azul y dorado, escucha, orienta y reflexiona." /></details></details>
-    <ol className="ova-mission-grid">{ovaMissions.map((mission, index) => {
-      const completed = Boolean(progress.missions[mission.id]?.completed);
-      const available = index === 0 || Boolean(progress.missions[ovaMissions[index - 1].id]?.completed);
-      const started = Boolean(progress.missions[mission.id]);
-      const status = completed ? "Completada" : available ? started ? "En camino" : "Disponible" : "Por descubrir";
-      return <li key={mission.id} className={`ova-mission-card ova-mission-${index + 1} ${!available ? "ova-locked" : ""}`}>
-        <OvaImage src={ovaAsset(`${mission.id.toLowerCase()}_cover`).currentUrl!} alt={`Entrada a ${mission.territory}`} className="ova-territory-cover" />
-        <div className="ova-mission-top"><span className="ova-mission-symbol" aria-hidden="true">{symbols[index]}</span><span className="ova-level">Nivel {index + 1}</span><span className="ova-status">{status}</span></div>
-        <h2>{mission.territory}</h2>
-
-        <div className="ova-mission-actions"><Button disabled={busy || !available} onClick={() => onEnter(mission.id)}>{completed ? "Repasar" : "Entrar"}</Button></div>
-      </li>;
-    })}</ol>
-    {onResetDemo ? <div>{resetConfirm ? <div className="ova-reset-confirm"><p>Se borrará solo el avance de esta demo en este navegador.</p><Button onClick={() => { onResetDemo(); setResetConfirm(false); }}>Confirmar reinicio</Button><Button variant="ghost" onClick={() => setResetConfirm(false)}>Conservar mi demo</Button></div> : <button className="ova-reset" onClick={() => setResetConfirm(true)}>Reiniciar demo</button>}</div> : null}
+const labels = { locked: "Bloqueada", available: "Disponible", inProgress: "En curso", completed: "Completada" };
+export function OvaWorld({ progress, onEnter, onChallenge, busy = false }: { progress: OvaProgress; onEnter: (id: string) => void; onChallenge: (id: string) => void; busy?: boolean }) {
+  const [hovered, setHovered] = React.useState<string | null>(null);
+  const [selected, setSelected] = React.useState<string | null>(null);
+  const [lockedNote, setLockedNote] = React.useState("");
+  const map = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => { const close = () => setHovered(null); window.addEventListener("scroll", close, true); return () => window.removeEventListener("scroll", close, true); }, []);
+  function select(id: string) { setHovered(null); if (busy) { setLockedNote("Abre o recupera tu aventura para entrar a un territorio."); return; } if (missionStatus(progress, id) === "locked") { setLockedNote(`Para explorar ${ovaMissions.find(m => m.id === id)!.territory}, completa la misión anterior. Los retos extra son opcionales.`); return; } setLockedNote(""); setSelected(id); }
+  const m = ovaMissions.find(m => m.id === selected);
+  const state = m ? missionStatus(progress, m.id) : "available";
+  return <section className="hub-world" aria-label="Mapa de misiones"><div className="hub-map-frame" ref={map} onKeyDown={e => { if (e.key === "Escape") { setHovered(null); setLockedNote(""); } }}>
+    <OvaImage src={ovaAsset("global_mapa").currentUrl!} alt="Ciudad Conecta: seis territorios unidos por jardines, canales y puentes." eager className="hub-map-image" />
+    <nav aria-label="Territorios de Ciudad Conecta">{ovaMissions.map((mission, index) => {
+      const status = missionStatus(progress, mission.id); const visible = hovered === mission.id; const [x,y] = anchors[index];
+      return <div key={mission.id} className="hub-anchor" style={{ left: `${x}%`, top: `${y}%` }}><button aria-disabled={busy} data-mission={mission.id} data-status={status} className={`hub-marker ${status} ${!busy && mission.id === continuingMission(progress) && status !== "completed" ? "suggested" : ""}`} aria-label={`${index + 1}. ${mission.territory}. ${labels[status]}`} aria-describedby={visible ? `map-tip-${mission.id}` : undefined} onMouseEnter={e => { const target = e.currentTarget; requestAnimationFrame(() => requestAnimationFrame(() => { if (target.matches(":hover")) setHovered(mission.id); })); }} onMouseLeave={() => setHovered(null)} onFocus={e => { const target = e.currentTarget; requestAnimationFrame(() => requestAnimationFrame(() => { if (document.activeElement === target) setHovered(mission.id); })); }} onBlur={() => setHovered(null)} onClick={() => select(mission.id)}><span aria-hidden="true">{status === "completed" ? <OvaGameIcon name="check" /> : status === "locked" ? <OvaGameIcon name="lock" /> : index + 1}</span><span className="hub-marker-label">{mission.territory}</span><span className="hub-marker-state">{status === "locked" ? "🔒 " : ""}{labels[status]}</span></button>
+      {visible ? <div className={`hub-tooltip ${x > 65 ? "tip-left" : ""} ${y < 35 ? "tip-bottom" : ""}`} role="tooltip" id={`map-tip-${mission.id}`}><strong>{mission.territory} · {mission.route}</strong><p>{mission.purpose}</p><span>{labels[status]}{status === "locked" ? " · Completa la misión anterior" : status === "inProgress" ? ` · Paso ${progress.missions[mission.id].moment} de 7` : status === "completed" ? " · Puedes volver a explorar" : " · Toca para conocer la misión"}</span></div> : null}</div>;
+    })}</nav></div>
+    {lockedNote ? <p className="hub-map-note" role="status">{lockedNote}<button aria-label="Cerrar indicación" onClick={() => setLockedNote("")}>✕</button></p> : null}
+    <p className="hub-map-legend">○ Disponible <span>◐ En curso</span> <span>✓ Completada</span> <span>🔒 Completa la misión anterior</span></p>
+    {m ? <OvaModal title={m.territory} onClose={() => setSelected(null)}><OvaImage className="hub-dialog-art" src={ovaAsset(`${m.id.toLowerCase()}_cover`).currentUrl!} alt="" /><p className="game-kicker">Misión {Number(m.id.slice(1))} · {m.route}</p><p>{m.purpose}</p><p>{state === "inProgress" ? `Retomarás el paso ${progress.missions[m.id].moment} de 7 disponible en este equipo.` : state === "completed" ? "Tu misión está completada. Puedes repasar tus respuestas y explorar los extras sin cambiar lo que guardaste." : "Siete momentos para explorar, escuchar y construir tu propia propuesta."}</p><button className="game-primary" onClick={() => { setSelected(null); onEnter(m.id); }}>{state === "completed" ? "Volver a explorar" : state === "inProgress" ? "Continuar misión" : "Comenzar misión"}</button><button className="game-help-link" onClick={() => setSelected(null)}>Cancelar</button><details><summary>Desafíos opcionales de esta misión</summary><div className="hub-extra-links">{challenges.filter(c => c.missionId === m.id).map(c => <button key={c.id} onClick={() => { setSelected(null); onChallenge(c.id); }}>{c.title}</button>)}</div></details></OvaModal> : null}
   </section>;
 }
 

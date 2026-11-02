@@ -1,0 +1,65 @@
+{
+  "/ova/assets/global/global_mapa.webp": {
+    "width": 1672,
+    "height": 941,
+    "srcSet": "/ova/assets/responsive/global_mapa-640.webp 640w, /ova/assets/responsive/global_mapa-1100.webp 1100w, /ova/assets/responsive/global_mapa-1600.webp 1600w, /ova/assets/global/global_mapa.webp 1672w",
+    "sizes": "(max-width:1500px) 96vw, 1440px",
+    "background": "/ova/assets/responsive/global_mapa-1600.webp"
+  },
+  "/ova/assets/global/global_logo.webp": {
+    "width": 1448,
+    "height": 1086,
+    "srcSet": "/ova/assets/responsive/global_logo-192.webp 192w, /ova/assets/responsive/global_logo-384.webp 384w, /ova/assets/global/global_logo.webp 1448w",
+    "sizes": "140px",
+    "background": "/ova/assets/responsive/global_logo-384.webp"
+  },
+  "/ova/assets/s01/s01_portrait_bit.webp": {
+    "width": 400,
+    "height": 520,
+    "srcSet": "/ova/assets/responsive/s01_portrait_bit-96.webp 96w, /ova/assets/responsive/s01_portrait_bit-192.webp 192w, /ova/assets/s01/s01_portrait_bit.webp 400w",
+    "sizes": "64px",
+    "background": "/ova/assets/responsive/s01_portrait_bit-192.webp"
+  },
+  "/ova/assets/s01/s01_cover.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcSet": "/ova/assets/responsive/s01_cover-480.webp 480w, /ova/assets/responsive/s01_cover-960.webp 960w, /ova/assets/s01/s01_cover.webp 1600w",
+    "sizes": "(max-width:700px) 94vw, 800px",
+    "background": "/ova/assets/responsive/s01_cover-960.webp"
+  },
+  "/ova/assets/s02/s02_cover.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcSet": "/ova/assets/responsive/s02_cover-480.webp 480w, /ova/assets/responsive/s02_cover-960.webp 960w, /ova/assets/s02/s02_cover.webp 1600w",
+    "sizes": "(max-width:700px) 94vw, 800px",
+    "background": "/ova/assets/responsive/s02_cover-960.webp"
+  },
+  "/ova/assets/s03/s03_cover.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcSet": "/ova/assets/responsive/s03_cover-480.webp 480w, /ova/assets/responsive/s03_cover-960.webp 960w, /ova/assets/s03/s03_cover.webp 1600w",
+    "sizes": "(max-width:700px) 94vw, 800px",
+    "background": "/ova/assets/responsive/s03_cover-960.webp"
+  },
+  "/ova/assets/s04/s04_cover.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcSet": "/ova/assets/responsive/s04_cover-480.webp 480w, /ova/assets/responsive/s04_cover-960.webp 960w, /ova/assets/s04/s04_cover.webp 1600w",
+    "sizes": "(max-width:700px) 94vw, 800px",
+    "background": "/ova/assets/responsive/s04_cover-960.webp"
+  },
+  "/ova/assets/s05/s05_cover.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcSet": "/ova/assets/responsive/s05_cover-480.webp 480w, /ova/assets/responsive/s05_cover-960.webp 960w, /ova/assets/s05/s05_cover.webp 1600w",
+    "sizes": "(max-width:700px) 94vw, 800px",
+    "background": "/ova/assets/responsive/s05_cover-960.webp"
+  },
+  "/ova/assets/s06/s06_cover.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcSet": "/ova/assets/responsive/s06_cover-480.webp 480w, /ova/assets/responsive/s06_cover-960.webp 960w, /ova/assets/s06/s06_cover.webp 1600w",
+    "sizes": "(max-width:700px) 94vw, 800px",
+    "background": "/ova/assets/responsive/s06_cover-960.webp"
+  }
+}

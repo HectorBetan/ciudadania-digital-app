@@ -1,5 +1,7 @@
 # Retos, puntos y clasificación · V9
 
+> Actualización V12: el catálogo vigente tiene **doce extras, dos por misión, máximo 1200 por ciclo**. Los seis/600 descritos en este informe corresponden a V9. Las reglas de puntos de los IDs anteriores no cambiaron y sus premios se conservan; ver [matriz V12 y compatibilidad](V12_12_DESAFIOS_ESTADO_Y_QA.md).
+
 Implementación local del 1 de noviembre de 2026, a partir de `prompt3.md`. Supersede las afirmaciones de V7 sobre ausencia de puntos y alias; conserva sus seis misiones, 42 momentos y talleres obligatorios. Respaldo previo: `.guardianes-staging/recovery-before-v9/`, 80 archivos con hashes, sin secretos. No hubo despliegue ni publicación de reglas.
 
 ## Auditoría y decisión por misión

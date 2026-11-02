@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { ovaMissions } from "../../src/lib/ova/catalog";
-import { finishMission, prepareDemo } from "./ova-helpers";
+import { finishMission, prepareDemo, enterNextMission } from "./ova-helpers";
 import { readFileSync } from "node:fs";
 import { initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
@@ -28,37 +28,37 @@ test("demo traverses 42 moments, six mechanics, read-only review and no cloud re
   page.on("request", req => { if (/\/api\/ova\/|firestore|identitytoolkit/.test(req.url())) requests.push(req.url()); });
   await prepareDemo(page);
   for (let i = 0; i < 6; i++) {
-    await page.getByRole("button", { name: "Entrar", exact: true }).first().click();
+    await enterNextMission(page);
     await finishMission(page, i);
     await page.getByRole("button", { name: "Mapa", exact: true }).click();
   }
-  await expect(page.getByRole("button", { name: "Repasar", exact: true })).toHaveCount(6);
-  await page.getByRole("button", { name: "Repasar", exact: true }).first().click();
+  await expect(page.locator(".hub-marker.completed")).toHaveCount(6);
+  await page.locator(".hub-marker.completed").first().click(); await page.getByRole("button", { name: "Volver a explorar", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Mi recorrido por Ciudad Conecta" })).toBeVisible();
   expect(await page.locator("textarea").count()).toBe(0);
   await page.reload();
-  await expect(page.getByRole("heading", { name: /Tu aventura en/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ciudad Conecta", exact: true })).toBeVisible();
   expect(requests).toEqual([]);
 });
 
 test("home, fullscreen, exact local continuation, voice changes, Bit and reset", async ({ page }) => {
   await prepareDemo(page);
-  await page.getByRole("button", { name: "Entrar", exact: true }).first().click();
+  await enterNextMission(page);
   await page.getByRole("button", { name: "Hablar con Bit" }).click();
   await expect(page.locator("#bit-dialog")).toBeVisible();
   await page.getByRole("button", { name: "Otra pista" }).click();
-  await page.getByRole("button", { name: "Cerrar a Bit" }).click();
+  await page.getByRole("button", { name: "Cerrar diálogo", exact: true }).click();
   await page.getByRole("button", { name: /^Continuar/ }).click();
   await page.getByRole("radio", { name: ovaMissions[0].choices[0].label, exact: true }).check();
   await page.getByRole("button", { name: /^Continuar/ }).click();
   await page.getByLabel("¿Por qué la tomaste? ¿A quién puede afectar?").fill("Mi idea queda aquí.");
-  await page.getByRole("button", { name: "Inicio", exact: true }).click();
+  await page.getByRole("button", { name: "Mapa", exact: true }).click();
   await page.getByRole("radio", { name: "Narración femenina", exact: true }).check();
   await page.reload();
-  await expect(page.getByRole("heading", { name: /Tu aventura en/ })).toBeVisible();
-  await page.getByRole("button", { name: /Continuar demo local/ }).click();
+  await expect(page.getByRole("heading", { name: "Ciudad Conecta", exact: true })).toBeVisible();
+
   await expect(page.getByRole("radio", { name: "Narración femenina", exact: true })).toBeChecked();
-  await page.getByRole("button", { name: /^Retomar/ }).click();
+  await enterNextMission(page);
   await expect(page.getByLabel("¿Por qué la tomaste? ¿A quién puede afectar?")).toHaveValue("Mi idea queda aquí.");
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
   await expect(page.getByLabel("¿Por qué la tomaste? ¿A quién puede afectar?")).toBeVisible();
@@ -67,11 +67,11 @@ test("home, fullscreen, exact local continuation, voice changes, Bit and reset",
     await expect(page.getByLabel("¿Por qué la tomaste? ¿A quién puede afectar?")).toBeVisible();
   }
   await page.getByRole("button", { name: "Pantalla completa", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Tu aventura en/ })).toBeVisible();
-  await page.getByText("Más opciones", { exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Ciudad Conecta", exact: true })).toBeVisible();
+
   await page.getByRole("button", { name: "Nueva demo / reiniciar" }).click();
   await page.getByRole("button", { name: "Confirmar nueva demo" }).click();
-  await expect(page.getByRole("button", { name: /^Iniciar demo/ })).toBeVisible();
+  await expect(page.locator(".hub-marker.available")).toHaveCount(1);
 });
 
 test("real checkpoints recover across devices; offline queue and shared-device cleanup", async ({ page, browser }) => {
@@ -84,30 +84,30 @@ test("real checkpoints recover across devices; offline queue and shared-device c
   await page.getByRole("button", { name: "Crear mi aventura", exact: true }).click();
   const secret = (await page.getByTestId("private-code").innerText()).replace(/\s/g, "");
   await page.getByRole("button", { name: "Ya lo anoté" }).click();
-  await page.getByRole("button", { name: /^Entrar a la ciudad/ }).click();
+
   let checkpoints = 0; page.on("request", req => { if (req.url().endsWith("/api/ova/play") && req.postDataJSON()?.action === "checkpoint") checkpoints++; });
-  await page.getByRole("button", { name: "Entrar", exact: true }).first().click();
+  await enterNextMission(page);
   await finishMission(page, 0, async () => { expect(checkpoints).toBe(0); await page.context().setOffline(true); });
   await expect(page.getByText("sin conexión / sincronización pendiente", { exact: true })).toBeVisible();
   await page.context().setOffline(false);
   await expect(page.getByText("misión guardada en la nube", { exact: true })).toBeVisible();
-  for (let i = 1; i < 3; i++) { await page.getByRole("button", { name: "Mapa", exact: true }).click(); await page.getByRole("button", { name: "Entrar", exact: true }).first().click(); await finishMission(page, i); await expect(page.getByText("misión guardada en la nube", { exact: true })).toBeVisible(); }
+  for (let i = 1; i < 3; i++) { await page.getByRole("button", { name: "Mapa", exact: true }).click(); await enterNextMission(page); await finishMission(page, i); await expect(page.getByText("misión guardada en la nube", { exact: true })).toBeVisible(); }
   await page.getByRole("button", { name: "Mapa", exact: true }).click();
-  await page.getByRole("button", { name: "Entrar", exact: true }).first().click();
+  await enterNextMission(page);
   await page.getByRole("button", { name: /^Continuar/ }).click();
   await expect(page.getByRole("heading", { name: ovaMissions[3].moments[1].title })).toBeVisible();
   await expect.poll(() => page.evaluate(() => [...Object.keys(localStorage)].filter(k => k.startsWith("ova-private-v7:")).length)).toBe(1);
   await page.reload(); await page.getByRole("button", { name: "Continuar aventura", exact: true }).click();
   await page.getByLabel("Código privado de recuperación").fill(secret); await page.getByRole("button", { name: "Recuperar mi aventura" }).click();
-  await page.getByRole("button", { name: /^Retomar/ }).click();
+  await enterNextMission(page);
   await expect(page.getByRole("heading", { name: ovaMissions[3].moments[1].title })).toBeVisible();
   const otherContext = await browser.newContext(); const other = await otherContext.newPage();
   await other.goto(`/ova/${session.code}`); await other.getByRole("button", { name: "Continuar aventura", exact: true }).click();
   await other.getByLabel("Código privado de recuperación").fill(secret); await other.getByRole("button", { name: "Recuperar mi aventura" }).click();
-  await other.getByRole("button", { name: /^Retomar/ }).click();
+  await enterNextMission(other);
   await expect(other.getByRole("heading", { name: ovaMissions[3].moments[0].title })).toBeVisible();
   await otherContext.close();
-  await page.getByRole("button", { name: "Inicio", exact: true }).click(); await page.getByText("Más opciones", { exact: true }).click();
+  await page.getByRole("button", { name: "Mapa", exact: true }).click();
   await page.getByRole("button", { name: "Cerrar y cambiar de jugador" }).click(); await page.getByRole("button", { name: "Limpiar este equipo" }).click();
   await expect(page.getByRole("button", { name: "Comenzar aventura", exact: true })).toBeVisible();
   expect(await page.evaluate(() => Object.keys(localStorage).some(k => k.startsWith("ova-private-v7:")))).toBe(false);
@@ -148,9 +148,9 @@ test("blocked local storage is reported and never presented as a cloud save", as
     Storage.prototype.setItem = function(key: string, value: string) { if (key === "ova-demo-v7") throw new DOMException("Sin espacio local", "QuotaExceededError"); return set.call(this, key, value); };
   });
   await prepareDemo(page);
+  await enterNextMission(page);
   await expect(page.getByText("no se pudo guardar en este dispositivo", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Reintentar guardado local", exact: true })).toBeVisible();
   await expect(page.getByText("misión guardada en la nube", { exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Entrar", exact: true }).first().click();
   await expect(page.getByRole("heading", { name: ovaMissions[0].moments[0].title })).toBeVisible();
 });

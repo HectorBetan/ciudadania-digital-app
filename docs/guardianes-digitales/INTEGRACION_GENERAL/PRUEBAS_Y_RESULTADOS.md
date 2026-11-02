@@ -1,5 +1,7 @@
 # QA del videojuego OVA · V7
 
+> Este documento conserva las pruebas de V7/V9. Los resultados vigentes de la última fase son [Pruebas V12](V12_PRUEBAS_Y_REGRESIONES.md): 111 unitarias, 49 de emuladores y 20 E2E, con sus límites. No sumar ejecuciones históricas como pruebas nuevas.
+
 Fecha: 1 de noviembre de 2026. Firebase Auth y Firestore emulados en `demo-ciudadania-phase2a`, Java 25 solo para el proceso y Chrome de Playwright. No se usaron datos reales ni se publicó infraestructura. Esta matriz reemplaza la del flujo V6: los resultados anteriores de voz bloqueada/guardado por etapa no certifican V7.
 
 ## Comandos y evidencia

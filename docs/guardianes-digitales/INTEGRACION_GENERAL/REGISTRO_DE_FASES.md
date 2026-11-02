@@ -25,3 +25,15 @@ La auditoría confirmó que la integración de recursos estaba completa. Se resp
 ## Evolución V9 · prompt3 · 1 de noviembre de 2026
 
 Se respaldaron 80 archivos antes de ampliar V7. Se implementaron seis extras voluntarios, reproducción de eventos en servidor, puntos por mejor resultado, alias, clasificación docente y proyección separada. No se reemplazaron talleres, misiones, contenidos ni activos. No hubo despliegue ni acceso a datos reales. Contratos y herramientas en RETOS_PUNTOS_Y_CLASIFICACION.md; evidencias finales en PRUEBAS_Y_RESULTADOS.md.
+
+## Evolución V12 · prompt4 · 2 de noviembre de 2026
+
+Sobre `fd0d7bc`, respaldo de 57 archivos. Mapa-hub único, estados/diálogos, retorno, tutoriales, CUIDA con un único avance y seis extras adicionales: doce jugables en total. Se conserva recuperación V11 y se aclara la etiqueta nominal. Farol original generado, WebP 256²/14946 bytes, sin reemplazar recursos aprobados. Ver cinco informes `V12_*` y manifiesto de assets.
+
+Resultado final: 111 unitarias, 49 pruebas Firebase/reglas, 20 E2E, tipado/lint/build y 25 rutas locales. Hay comparativas visuales reales. No hubo despliegue, reglas publicadas, rotación de claves ni modificación de instrumentos. Pendientes humanos/remotos explícitos en `V12_PRUEBAS_Y_REGRESIONES.md` y `PENDIENTES_Y_MEJORAS.md`.
+
+## Pulido V12.2 · interfaz, arte y rendimiento · 2 de noviembre de 2026
+
+Se conserva V12 sin reconstruir: consola de juego compacta, ayuda contextual, confirmación de reinicio, progreso visible, brújulas y símbolos SVG, conexiones de ruta, foco de victoria y cartas pulidas. Farol generado refinado y tres tamaños; 19 derivados de mapa/logo/Bit/portadas conservando fuentes. Recuperación de imágenes fallidas incluso antes de hidratar; mapa alternativo navegable sin imagen. Memoización de imágenes y reproducción visual del estado.
+
+111 unitarias y build/tipado/lint aprobados; 23 escenarios E2E únicos comprobados entre ejecución general y revalidación de 9 casos tras corregir el fallo de imágenes. Procedencia, medidas, capturas, comandos y límites en [Pulido visual y rendimiento](V12_PULIDO_VISUAL_Y_RENDIMIENTO.md). No se repitió la suite aislada de 49 pruebas de servidor: backend y reglas permanecieron sin cambios en este bloque. No hubo despliegue ni rotación de credenciales.

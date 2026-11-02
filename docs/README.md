@@ -9,7 +9,7 @@
 | Contenido y protocolo académico del instrumento | [Guía general](instrucciones/GUIA_GENERAL.md) y [JSON original](instrucciones/instrumentos.json) |
 | Requisitos recibidos para la continuación | [Instrucciones](instrucciones/Instrucciones.md) |
 | Datos, permisos, privacidad y credenciales pendientes | [Modelo y privacidad](data-model-and-privacy.md) |
-| Guardianes Digitales V7, juego web y seis misiones | [Estado de la integración local](guardianes-digitales/INTEGRACION_GENERAL/ESTADO_GENERAL.md), [guía docente](guardianes-digitales/INTEGRACION_GENERAL/GUIA_OPERACION_DOCENTE.md), [recuperación](guardianes-digitales/INTEGRACION_GENERAL/SESIONES_Y_RECUPERACION.md) e [implementación histórica](ova-implementation-report.md) |
+| Guardianes Digitales V12, mapa-hub, seis misiones y doce extras | [Estado de la integración local](guardianes-digitales/INTEGRACION_GENERAL/ESTADO_GENERAL.md), [guía docente](guardianes-digitales/INTEGRACION_GENERAL/GUIA_OPERACION_DOCENTE.md), [recuperación](guardianes-digitales/INTEGRACION_GENERAL/SESIONES_Y_RECUPERACION.md) e [implementación histórica](ova-implementation-report.md) |
 
 El instrumento aplicado por el flujo nuevo se toma del JSON de `instrucciones`. Los bancos, formularios y análisis de las fases anteriores no sustituyen ese contenido. La matriz de revisión académica se lleva fuera de la app y no bloquea sesiones. El flujo completo se verificó con emuladores; las comprobaciones de producción y la publicación manual de reglas constan en la guía operativa.
 
@@ -32,3 +32,7 @@ Los documentos originales de las encuestas están en [`encuestas/`](encuestas/).
 El [guion final de audio](historico/primera-unidad/guion-audio-original.md) y la [planificación de datos de la actividad](historico/primera-unidad/datos-actividad4-original.md) se conservaron como fuentes pedagógicas de la primera unidad. La experiencia vigente vive en `src/modules/units/decisions/v1/` y sus recursos en `public/units/decisions/v1/`; la antigua aplicación Vite ya no forma parte del proyecto activo.
 
 - [Retos opcionales, puntos, clasificación y auditoría de herramientas V9](guardianes-digitales/INTEGRACION_GENERAL/RETOS_PUNTOS_Y_CLASIFICACION.md).
+
+- [Pruebas, regresiones y límites V12](guardianes-digitales/INTEGRACION_GENERAL/V12_PRUEBAS_Y_REGRESIONES.md) y [control visual y recursos nuevos](guardianes-digitales/INTEGRACION_GENERAL/V12_CONTROL_VISUAL_Y_ASSETS.md).
+
+- [Último pulido OVA V12.2: UI, SVG, arte responsivo y rendimiento](guardianes-digitales/INTEGRACION_GENERAL/V12_PULIDO_VISUAL_Y_RENDIMIENTO.md).

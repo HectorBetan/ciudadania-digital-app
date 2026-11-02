@@ -5,7 +5,7 @@ import { adminDb } from "./firebaseAdmin";
 import { authorize, type Actor } from "./authorization";
 import { verifyAdmission } from "./tokens";
 import { AppError, documentId, keys, record } from "@/lib/contracts";
-import { challengeById, challengeUnlocked, DEFAULT_SEASON, replayChallenge, SCORING_VERSION, type ChallengeResult } from "@/lib/ova/challenges";
+import { challenges, challengeById, challengeUnlocked, DEFAULT_SEASON, replayChallenge, SCORING_VERSION, type ChallengeResult } from "@/lib/ova/challenges";
 
 export const defaultLeaderboardSettings = { competition: false, projection: "off" as "off" | "top5" | "top10" | "collective" };
 const sessionPath = (instId: string, sid: string) => `institutions/${instId}/ova_sessions/${sid}`;
@@ -68,7 +68,7 @@ export async function leaderboardAdmin(actor: Actor, input: unknown) {
   const rows = docs.docs.filter(d => !d.data().deleted).map(doc => {
     const run = doc.data(); const personal = personalChallenges(s, run); const scores = Object.values(personal.confirmed) as ChallengeResult[];
     const filtered = scores.filter(r => (!b.missionId || r.missionId === b.missionId) && (!b.challengeId || r.challengeId === b.challengeId));
-    return { participantId: doc.id, name: s.mode === "named" ? String(run.name) : null, publicAlias: run.publicAlias ?? null, total: filtered.reduce((sum, r) => sum + r.score, 0), completedChallenges: filtered.length, badges: filtered.map(r => r.badge), updatedAt: run.scoresUpdatedAt?.toDate?.().toISOString() ?? null, excluded: run.leaderboardExcluded === true, opportunities: Math.min(6, Number(run.completedCount ?? 0) + 1), incompatible: Boolean(run.scoringVersion && run.scoringVersion !== SCORING_VERSION), scores: filtered };
+    return { participantId: doc.id, name: s.mode === "named" ? String(run.name) : null, publicAlias: run.publicAlias ?? null, total: filtered.reduce((sum, r) => sum + r.score, 0), completedChallenges: filtered.length, badges: filtered.map(r => r.badge), updatedAt: run.scoresUpdatedAt?.toDate?.().toISOString() ?? null, excluded: run.leaderboardExcluded === true, opportunities: challenges.filter(c => challengeUnlocked(c.missionId, run.progress.missions)).length, incompatible: Boolean(run.scoringVersion && run.scoringVersion !== SCORING_VERSION), scores: filtered };
   });
   const sorted = rows.sort((a, b) => b.total - a.total || String(a.publicAlias ?? a.participantId).localeCompare(String(b.publicAlias ?? b.participantId)));
   let rank = 0; let prior = -1;

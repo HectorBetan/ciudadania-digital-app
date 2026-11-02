@@ -1,6 +1,6 @@
-# Arquitectura del juego OVA · V7/V9
+# Arquitectura del juego OVA · V12
 
-Actualización: 1 de noviembre de 2026. Implementación local de `prompt2.md` y `prompt3.md`; no equivale a un despliegue aprobado.
+Actualización: 2 de noviembre de 2026. Implementación local hasta `prompt4.md`; no equivale a un despliegue aprobado.
 
 ## Contenido y recursos conservados
 
@@ -8,9 +8,9 @@ Actualización: 1 de noviembre de 2026. Implementación local de `prompt2.md` y 
 
 ## Pantallas y transiciones
 
-`OvaGameShell.tsx` contiene el mismo juego en ventana y pantalla completa. `OvaPlayer.tsx` coordina estados tipados `home → map → mission → celebration`, `challenges` abre extras opcionales y `journal` permite consultar cierres sin editar. Toda carga comienza en `home`; el progreso se abre únicamente después de pulsar Continuar/Retomar. Volver al inicio no borra datos. Un cambio de visibilidad de pestaña no cambia de escena. Solicitar pantalla completa desde un clic vuelve al inicio antes de cualquier operación asíncrona; salir conserva la escena. Un rechazo permite seguir en ventana.
+`OvaGameShell.tsx` contiene el mismo juego en ventana y pantalla completa. `OvaPlayer.tsx` coordina estados tipados `hubMap → mission → celebration`, `challenges` abre el catálogo y `challenge` un extra opcional y `journal` permite consultar cierres sin editar. Toda carga comienza en `hubMap`; el progreso se abre únicamente después de confirmar Comenzar/Continuar misión. Volver al mapa no borra datos. Un cambio de visibilidad de pestaña no cambia de escena. Solicitar pantalla completa desde un clic vuelve al mapa antes de cualquier operación asíncrona; salir conserva la escena. Un rechazo permite seguir en ventana.
 
-`OvaHome.tsx` ofrece ingreso, recuperación, elección de voz, continuación y cambio de jugador. La preferencia se puede cambiar desde inicio incluso durante una misión, conforme a V7: queda supersedido el bloqueo de voz de V6. No hay reproducción automática. `OvaNarration.tsx` administra una sola reproducción, volumen, pausa, reinicio, velocidad y lectura equivalente. `OvaBit.tsx` ofrece dos niveles de ayuda opcional.
+`OvaHome.tsx` ofrece ingreso, recuperación, elección de voz, continuación y cambio de jugador. La preferencia se puede cambiar desde el mapa incluso durante una misión, conforme a V7: queda supersedido el bloqueo de voz de V6. No hay reproducción automática. `OvaNarration.tsx` administra una sola reproducción, volumen, pausa, reinicio, velocidad y lectura equivalente. `OvaBit.tsx` ofrece dos niveles de ayuda opcional.
 
 `OvaMoment.tsx` conserva relato, dilema, consecuencias, reflexión, producción y cierre. `OvaLab.tsx` guarda también el índice de actividad. `OvaWorkshop.tsx` presenta seis interacciones: ordenar ruta, conectar personas y apoyos, explorar pistas, clasificar en escudo, construir puente y distribuir fichas del consejo. Todas usan controles nativos de teclado; no exigen arrastre. Las fichas del consejo expresan prioridades, no notas morales. La insignia reconoce completar y reflexionar.
 
@@ -38,4 +38,8 @@ No hay service worker ni instalación offline completa: los recursos públicos y
 
 ## Extensión V9
 
-`challenges.ts` centraliza catálogo y reproducción determinista; `OvaChallenges` presenta seis extras, `ovaChallenges.ts` valida y agrega resultados. `OvaLeaderboard` consulta la tabla privada y `OvaProjection` recibe únicamente una respuesta permitida para proyección. Ver [contrato de puntos y herramientas](RETOS_PUNTOS_Y_CLASIFICACION.md). La sincronización dedicada ocurre al terminar un extra; no modifica los checkpoints pedagógicos.
+`challenges.ts` centraliza catálogo y reproducción determinista; `OvaChallenges` presenta doce extras desde V12, `ovaChallenges.ts` valida y agrega resultados. `OvaLeaderboard` consulta la tabla privada y `OvaProjection` recibe únicamente una respuesta permitida para proyección. Ver [contrato de puntos y herramientas](RETOS_PUNTOS_Y_CLASIFICACION.md). La sincronización dedicada ocurre al terminar un extra; no modifica los checkpoints pedagógicos.
+
+## Extensión V12
+
+`missionStatus` deriva los cuatro estados sin persistir navegación; `OvaWorld` muestra el mapa, tooltip y diálogo contextual. `OvaModal` unifica cierre/foco; `OvaCoach` conserva preferencia local de tutorial. `OvaLab` usa la validación compartida y es dueño del único CTA del momento 4. `bonusChallenges.ts` y `OvaBonusBoard.tsx` agregan seis mecánicas; no cambian la puntuación de los IDs V9. Catálogo `ciudad-conecta-12`, esquema local 7 y puntuación `guardian-stars-1`. Ver [flujos V12](V12_FLUJOS_Y_ESTADOS_UI.md) y [matriz 6×2](V12_12_DESAFIOS_ESTADO_Y_QA.md).

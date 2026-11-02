@@ -1,5 +1,7 @@
 # Sesiones, guardado y recuperación V7
 
+> V12 conserva estos contratos. La entrada es el mapa; en aulas nominales la llave se etiqueta **Usuario de juego privado**, y en anónimas **Código privado de recuperación**. No se autentica con nombre/alias ni se pide contraseña adicional. Ver [flujos V12](V12_FLUJOS_Y_ESTADOS_UI.md).
+
 ## Demo
 
 `/ova` no llama a la API OVA ni autentica participantes. Usa `ova-demo-v7` en localStorage y migra `ova-demo-v2`/`ova-demo-v1`. Continúa el paso y actividad exactos del mismo navegador/perfil después de pasar por el menú. Nueva demo requiere confirmación. No aparece en resultados docentes ni se recupera en otro dispositivo.

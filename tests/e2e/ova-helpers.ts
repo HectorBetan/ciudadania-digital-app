@@ -3,9 +3,13 @@ import { ovaMissions } from "../../src/lib/ova/catalog";
 import { ovaGames } from "../../src/lib/ova/games";
 export async function prepareDemo(page: Page, voice = "Solo texto / sin audio") {
   await page.goto("/ova");
-  await page.getByRole("button", { name: "Iniciar demo", exact: false }).click();
   await page.getByRole("radio", { name: voice, exact: true }).check();
-  await page.getByRole("button", { name: "Entrar a la ciudad", exact: false }).click();
+}
+export async function enterNextMission(page: Page) {
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.locator(".hub-marker").first()).toHaveAttribute("aria-disabled", "false");
+  await page.locator('.hub-marker.available, .hub-marker.inProgress').first().click();
+  await page.getByRole("button", { name: /^(Comenzar misión|Continuar misión)$/ }).click();
 }
 export async function finishMission(page: Page, index: number, beforeComplete?: () => Promise<void>) {
   const m = ovaMissions[index];
@@ -29,13 +33,13 @@ export async function finishMission(page: Page, index: number, beforeComplete?: 
   await page.getByRole("button", { name: "Confirmar mi exploración" }).click();
   for (const card of ovaGames[m.id].cards) {
     await page.getByRole("radio", { name: card.answer, exact: true }).check();
-    await page.getByRole("button", { name: "Siguiente actividad" }).click();
+    await page.getByRole("button", { name: "Siguiente tarjeta" }).click();
   }
   for (let i = 0; i < m.steps.length; i++) {
     await page.getByLabel("Mi respuesta").fill(`Aplicaría ${m.steps[i].label} con cuidado.`);
-    if (i < m.steps.length - 1) await page.getByRole("button", { name: "Siguiente actividad" }).click();
+    if (i < m.steps.length - 1) await page.getByRole("button", { name: "Siguiente tarjeta" }).click();
   }
-  await page.getByRole("button", { name: /^Continuar/ }).click();
+  await page.getByRole("button", { name: "Terminar actividad y continuar", exact: true }).click();
   await page.getByLabel("Mi propuesta").fill("Propondría conversar y proteger a las personas.");
   await page.getByRole("button", { name: /^Continuar/ }).click();
   await page.getByRole("radio", { name: m.choices[1].label, exact: true }).check();
@@ -45,4 +49,5 @@ export async function finishMission(page: Page, index: number, beforeComplete?: 
   await beforeComplete?.();
   await page.getByRole("button", { name: /^Completar misión/ }).click();
   await expect(page.getByRole("heading", { name: `¡${m.territory} completada!` })).toBeVisible();
+  await page.screenshot({ path: `test-results/v12-completed-${m.id}.png`, fullPage: true });
 }

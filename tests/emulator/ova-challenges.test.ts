@@ -5,7 +5,7 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 import { adminDb } from "@/server/firebaseAdmin";
 import { beginOva, checkpointOva, createOvaSession, resumeOva } from "@/server/ova";
 import { leaderboardAdmin, submitChallenge } from "@/server/ovaChallenges";
-import { DEFAULT_SEASON, SCORING_VERSION } from "@/lib/ova/challenges";
+import { challenges, DEFAULT_SEASON, SCORING_VERSION } from "@/lib/ova/challenges";
 import type { Actor } from "@/server/authorization";
 import { solveChallenge } from "../fixtures/ova-challenges";
 import { completedProgress } from "../fixtures/ova-v7";
@@ -27,6 +27,16 @@ beforeAll(async () => {
 });
 afterAll(async () => { await env.cleanup(); });
 describe("V9 authoritative scores and teacher-only ranking", () => {
+  it("adds six V12 challenges without changing earlier awards or pedagogical answers", async () => {
+    const { a, request, path } = await fixture();
+    await submitChallenge(a.token, evidence());
+    for(let i=1;i<=6;i++) await checkpointOva(a.token,{revision:i-1,operationId:String(i).repeat(32),missionId:`S0${i}`,progress:completedProgress(i)});
+    const before=(await adminDb().doc(`${path}/runs/${a.run.participantId}`).get()).data()!.progress;
+    for(const c of challenges) await submitChallenge(a.token,evidence(c.id));
+    const board:any=await leaderboardAdmin(teacher,{...request,action:"view"}); expect(board.rows[0].total).toBe(1200); expect(board.rows[0].opportunities).toBe(12);
+    expect((await adminDb().doc(`${path}/runs/${a.run.participantId}`).get()).data()!.progress).toEqual(before);
+    expect((await adminDb().collection(`${path}/runs/${a.run.participantId}/challenge_results`).get()).size).toBe(12);
+  });
   it("improves only the best mark and acknowledges retries after classroom closure", async () => {
     const { a, request, path } = await fixture();
     const basic = { ...evidence(), events: solveChallenge("galeria", false) };
