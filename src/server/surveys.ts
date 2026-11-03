@@ -10,6 +10,8 @@ import { digest, signAdmission, verifyAdmission } from "./tokens";
 
 const sessionPath = (inst: string, sid: string) => `institutions/${documentId(inst)}/survey_sessions/${documentId(sid)}`;
 const iso = (value: { toDate?: () => Date } | undefined) => value?.toDate?.().toISOString() ?? "";
+const shortAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const shortCode = () => Array.from(randomBytes(6), byte => shortAlphabet[byte % shortAlphabet.length]).join("");
 
 export async function createSurveySession(actor: Actor, input: unknown) {
   const body = record(input); keys(body, ["instId", "label", "surveyId"]);
@@ -22,7 +24,7 @@ export async function createSurveySession(actor: Actor, input: unknown) {
   const db = adminDb();
   for (let attempt = 0; attempt < 5; attempt++) {
     const sid = `SUR_${randomBytes(12).toString("hex")}`;
-    const code = randomBytes(7).toString("hex").toUpperCase();
+    const code = shortCode();
     const ref = db.doc(sessionPath(instId, sid)); const codeRef = db.doc(`access_codes/${code}`); const vref = db.doc(versionPath({ type, versionId: definition.versionId }));
     const session = { instId, sid, label, code, type, isOpen: true, versionId: definition.versionId, contentHash, responseCount: 0 };
     const saved = await db.runTransaction(async tx => {
@@ -74,11 +76,11 @@ export async function manageSurveySessions(actor: Actor, input: unknown) {
 
 export async function resolveSurvey(codeInput: unknown) {
   const code = textValue(codeInput, 32, 1).trim().toUpperCase();
-  if (!/^[A-F0-9]{14}$/.test(code)) throw new AppError("session", "No encontramos esa encuesta. Revisa el código.", 404);
+  if (!/^(?:[A-HJ-NP-Z2-9]{6}|[A-F0-9]{14})$/.test(code)) throw new AppError("session", "No encontramos esa encuesta. Revisa el código.", 404);
   const db = adminDb(); const target = (await db.doc(`access_codes/${code}`).get()).data();
   if (!target || !["student_characterization", "family_characterization"].includes(target.type)) throw new AppError("session", "No encontramos esa encuesta.", 404);
   const s = (await db.doc(sessionPath(target.instId, target.sid)).get()).data();
-  if (!s || s.deleted) throw new AppError("session", "Sesión inexistente.", 404);
+  if (!s || s.deleted || s.code !== code) throw new AppError("session", "Sesión inexistente.", 404);
   if (s.type !== target.type) throw new AppError("version", "El acceso no corresponde a esta encuesta.", 409);
   // A closed session can still confirm an already committed attempt. New writes are rejected transactionally.
   const version = (await db.doc(versionPath(s)).get()).data();

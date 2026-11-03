@@ -10,7 +10,7 @@ import { challengeById, emptyChallenges, replayChallenge, SCORING_VERSION, type 
 
 export type PublicOvaSession = { code: string; label: string; mode: "named" | "anonymous"; isOpen: boolean };
 type PersonalChallenges = { seasonId: string; confirmed: Record<string, ChallengeResult>; publicAlias?: string | null };
-type Admission = { session: PublicOvaSession; run: { participantId: string; name?: string | null; progress: OvaProgress; revision: number; challenges?: PersonalChallenges }; token: string; recoveryCode?: string };
+type Admission = { session: PublicOvaSession; run: { participantId: string; name?: string | null; progress: OvaProgress; revision: number; challenges?: PersonalChallenges }; token: string; recoveryCode?: string; localCode?: string };
 const post = <T,>(data: unknown) => api<T>("/api/ova/play", data);
 const randomHex = (length: number) => Array.from(crypto.getRandomValues(new Uint8Array(length)), b => b.toString(16).padStart(2, "0")).join("");
 export function useOvaGame(code?: string) {
@@ -84,7 +84,7 @@ export function useOvaGame(code?: string) {
     try {
       await writeTail.current;
       if (!token.current) {
-        const access = await post<Admission>({ action: "resume", code, recoveryCode: recovery.current });
+        const access = await post<Admission>(session?.mode === "named" ? { action: "resume", code, name: playerName } : { action: "resume", code, recoveryCode: recovery.current });
         token.current = access.token;
       }
       while (current.current.pending.length) {
@@ -109,7 +109,7 @@ export function useOvaGame(code?: string) {
       if (current.current.challenges?.pending.length) setPointsStatus("Puntos pendientes de sincronizar");
       setMessage(e instanceof AppError && e.code === "conflict" ? "Hay una versión diferente en otro equipo. Vuelve al inicio y recupera la partida para compararlas; tu copia local se conserva." : e instanceof Error ? e.message : "La misión sigue guardada en este dispositivo. Reintenta cuando vuelva la conexión.");
     } finally { syncing.current = false; }
-  }, [code, conflict, demo, persist]);
+  }, [code, conflict, demo, persist, playerName, session?.mode]);
   React.useEffect(() => {
     let alive = true;
     let retry: ReturnType<typeof setTimeout> | undefined;
@@ -130,17 +130,25 @@ export function useOvaGame(code?: string) {
     setBusy(true); setMessage("");
     try {
       if (action === "start" && !startRequest.current) startRequest.current = { requestId: randomHex(16), recoveryCode: randomHex(12).toUpperCase() };
-      const secret = action === "start" ? startRequest.current!.recoveryCode : rawSecret.replace(/[\s-]/g, "").toUpperCase();
-      if (admitted && recovery.current && secret !== recovery.current) throw new Error("Para abrir otra partida, primero elige Cambiar de jugador.");
-      const vault = await privateStore(code!, secret); const local = await vault.read();
+      const named = session?.mode === "named";
+      let secret = action === "start" ? startRequest.current!.recoveryCode : rawSecret.replace(/[\s-]/g, "").toUpperCase();
+      if (admitted && named && name.trim().replace(/\s+/g, " ") !== playerName) throw new Error("Para abrir otra partida, primero elige Cambiar de jugador.");
+      if (admitted && !named && recovery.current && secret !== recovery.current) throw new Error("Para abrir otra partida, primero elige Cambiar de jugador.");
+      let vault = named ? null : await privateStore(code!, secret); let local = vault ? await vault.read() : null;
       let access: Admission;
-      try { access = await post<Admission>(action === "start" ? { action: "begin", code, ...startRequest.current, ...(session?.mode === "named" ? { name } : {}) } : { action: "resume", code, recoveryCode: secret }); }
+      try { access = await post<Admission>(action === "start" ? { action: "begin", code, ...startRequest.current, ...(named ? { name } : {}) } : named ? { action: "resume", code, name } : { action: "resume", code, recoveryCode: secret }); }
       catch (e) {
-        if (action === "resume" && local && e instanceof AppError && e.code === "connectivity") {
+        if (action === "resume" && vault && local && e instanceof AppError && e.code === "connectivity") {
           store.current = vault; recovery.current = secret; token.current = null; current.current = local; setSave(local); setAdmitted(true); setMessage("Abrimos la copia protegida de este dispositivo. La nube se actualizará cuando vuelva la conexión."); return true;
         }
         throw e;
       }
+      if (named) {
+        secret = access.localCode ?? "";
+        vault = await privateStore(code!, secret); local = await vault.read();
+        if (admitted && recovery.current && secret !== recovery.current) throw new Error("Para abrir otra partida, primero elige Cambiar de jugador.");
+      }
+      if (!vault) throw new Error("No se pudo abrir la copia local.");
       store.current = vault; recovery.current = secret; token.current = access.token; setSession(access.session);
       setPlayerName(access.session.mode === "named" ? access.run.name ?? "" : "");
       let merged = local ? reconcileSave(local, access.run) : { save: { ...newGameSave(), participantId: access.run.participantId, progress: validateOvaProgress(access.run.progress), revision: access.run.revision }, conflict: false };
@@ -161,7 +169,7 @@ export function useOvaGame(code?: string) {
       if (merged.conflict && local) { current.current = local; setSave(local); setConflict(merged.save); setMessage("Este dispositivo y la nube tienen avances distintos. Revisa las dos versiones antes de continuar."); }
       else { setConflict(null); await persist(merged.save); }
       setAdmitted(true); startRequest.current = null;
-      if (action === "start") setIssuedCode(secret);
+      if (action === "start" && !named) setIssuedCode(secret);
       return true;
     } catch (e) { setMessage(e instanceof Error ? e.message : "No pudimos recuperar la aventura."); return false; }
     finally { setBusy(false); }

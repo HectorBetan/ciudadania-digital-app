@@ -56,6 +56,16 @@ describe("Firestore security boundary",()=>{
   });
 });
 describe("Real survey persistence through Admin SDK",()=>{
+  it("issues six-character survey codes and keeps older fourteen-character links valid", async () => {
+    const s = await createSurveySession(teacher, { instId: "A", label: "Acceso anterior" });
+    expect(s.code).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);
+    const oldCode = "ABCDEF01234567";
+    const db = adminDb();
+    await db.doc(`access_codes/${oldCode}`).set({ type: "student_characterization", instId: "A", sid: s.sid });
+    await db.doc(`access_codes/${s.code}`).delete();
+    await db.doc(`institutions/A/survey_sessions/${s.sid}`).update({ code: oldCode });
+    expect((await resolveSurvey(oldCode)).session.sid).toBe(s.sid);
+  });
   it.each(["student-characterization", "family-characterization"])("deletes only a closed confirmed %s session and nested responses", async surveyId => {
     const s = await createSurveySession(teacher, { instId: "A", label: "Eliminar prueba", surveyId });
     const ref = adminDb().doc(`institutions/A/survey_sessions/${s.sid}`);

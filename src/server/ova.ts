@@ -17,6 +17,8 @@ const shortAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const codePattern = /^(?:[A-HJ-NP-Z2-9]{6}|[A-F0-9]{14})$/;
 const shortCode = () => Array.from(randomBytes(6), byte => shortAlphabet[byte % shortAlphabet.length]).join("");
 const recoveryPattern = /^[A-F0-9]{24}$/;
+const namedStoreCode = (code: string, participantId: string, recoveryHash: string) =>
+  digest({ scope: "ova-named-local", code, participantId, recoveryHash }).slice(0, 24).toUpperCase();
 const path = (inst: string, sid: string) => `institutions/${inst}/ova_sessions/${sid}`;
 const versionHash = digest({ version: ovaVersion, missions: ovaMissions, games: ovaGames });
 // Explicit compatibility with the exact definition applied before the media update.
@@ -154,13 +156,18 @@ async function startAssignedOva(input: unknown, assigned: boolean) {
   const body = record(input); keys(body, ["code", "name", "participantId", "recoveryCode"]);
   const { ref, session } = await sessionFromCode(body.code);
   if (!assigned && session.savePolicy === "mission-checkpoint-v7") throw new AppError("version", "Recarga el juego para iniciar una aventura con la versión actual.", 409);
-  const participantId = textValue(body.participantId, 32, 32).toLowerCase();
+  const requestedId = textValue(body.participantId, 32, 32).toLowerCase();
   const recoveryCode = textValue(body.recoveryCode, 24, 24).toUpperCase();
-  if (!/^[a-f0-9]{32}$/.test(participantId) || !recoveryPattern.test(recoveryCode)) throw new AppError("validation", "Credenciales de inicio inválidas.");
+  if (!/^[a-f0-9]{32}$/.test(requestedId) || !recoveryPattern.test(recoveryCode)) throw new AppError("validation", "Credenciales de inicio inválidas.");
   const name = session.mode === "named" ? textValue(body.name, 80, 2).trim().replace(/\s+/g, " ") : "";
   if (session.mode === "named" && name.length < 2) throw new AppError("validation", "Escribe tu nombre.");
   if (session.mode === "anonymous" && body.name !== undefined) throw new AppError("validation", "Esta aplicación no recoge nombres.");
+  const participantId = assigned && session.mode === "named" ? digest({ scope: "ova-named-run", code: session.code, name: name.toLocaleLowerCase("es") }).slice(0, 32) : requestedId;
   const db = adminDb(); const hash = digest(recoveryCode); const runRef = ref.collection("runs").doc(participantId); const recoveryRef = ref.collection("recovery_keys").doc(hash);
+  if (session.mode === "named") {
+    const matches = await ref.collection("runs").where("name", "==", name).get();
+    if (matches.docs.some(doc => doc.id !== participantId && !doc.data().deleted)) throw new AppError("conflict", "Ese nombre de usuario ya tiene una aventura en esta sesión. Elige Continuar aventura.", 409);
+  }
   const progress = initialOvaProgress(); const publicAlias = `Guardián-${randomBytes(4).toString("hex").toUpperCase()}`;
   const result = await db.runTransaction(async tx => {
     const [current, existing] = await Promise.all([tx.get(ref), tx.get(runRef)]);
@@ -177,6 +184,7 @@ async function startAssignedOva(input: unknown, assigned: boolean) {
     return { participantId, name: session.mode === "named" ? name : null, progress, revision: 0, credentialVersion: 0, challenges: personalChallenges(current.data()!, { publicAlias }) };
   });
   return { session: { code: session.code, label: session.label, mode: session.mode, isOpen: session.isOpen }, run: result, recoveryCode,
+    ...(session.mode === "named" ? { localCode: namedStoreCode(session.code, participantId, hash) } : {}),
     token: signAdmission({ scope: "ova", instId: session.instId, sid: session.sid, participantId, version: session.version, credentialVersion: result.credentialVersion }) };
 }
 export async function beginOva(input: unknown) {
@@ -188,10 +196,22 @@ export async function beginOva(input: unknown) {
   return startAssignedOva({ code: body.code, participantId, recoveryCode: body.recoveryCode, ...(body.name === undefined ? {} : { name: body.name }) }, true);
 }
 export async function resumeOva(input: unknown) {
-  const body = record(input); keys(body, ["code", "recoveryCode"]);
+  const body = record(input); keys(body, ["code", "name", "recoveryCode"]);
+  const { ref, session } = await sessionFromCode(body.code);
+  if (body.name !== undefined) {
+    if (session.mode !== "named" || body.recoveryCode !== undefined) throw new AppError("validation", "Acceso inválido para esta aventura.");
+    const name = textValue(body.name, 80, 2).trim().replace(/\s+/g, " ");
+    if (name.length < 2) throw new AppError("validation", "Escribe tu nombre de usuario.");
+    const matches = await ref.collection("runs").where("name", "==", name).get();
+    const runs = matches.docs.filter(doc => !doc.data().deleted && doc.data().mode === "named");
+    if (runs.length !== 1) throw new AppError("authorization", runs.length > 1 ? "Hay varias aventuras con ese nombre. Pide ayuda a tu docente." : "No encontramos una aventura con ese nombre de usuario.", 401);
+    const run = runs[0]; const data = run.data();
+    return { session: { code: session.code, label: session.label, mode: session.mode, isOpen: session.isOpen }, run: runView(run.id, data, (await ref.get()).data()),
+      localCode: namedStoreCode(session.code, run.id, String(data.recoveryHash)),
+      token: signAdmission({ scope: "ova", instId: session.instId, sid: session.sid, participantId: run.id, version: session.version, credentialVersion: Number(data.credentialVersion || 0) }) };
+  }
   const recoveryCode = textValue(body.recoveryCode, 24, 24).toUpperCase();
   if (!recoveryPattern.test(recoveryCode)) throw new AppError("authorization", "Código de recuperación inválido.", 401);
-  const { ref, session } = await sessionFromCode(body.code);
   const entry = (await ref.collection("recovery_keys").doc(digest(recoveryCode)).get()).data();
   if (!entry) throw new AppError("authorization", "No encontramos ese recorrido.", 401);
   const participantId = documentId(entry.participantId); const data = (await ref.collection("runs").doc(participantId).get()).data();

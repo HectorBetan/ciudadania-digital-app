@@ -9,5 +9,5 @@ export function studentAccessProofKey(instId: string, sid: string) {
   return `cdec_access_proof:${instId}:${sid}`;
 }
 export function isSurveyAccessCode(value: string) {
-  return /^[A-F0-9]{14}$/i.test(value);
+  return /^(?:[A-HJ-NP-Z2-9]{6}|[A-F0-9]{14})$/i.test(value);
 }

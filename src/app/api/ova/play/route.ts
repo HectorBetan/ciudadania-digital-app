@@ -14,8 +14,8 @@ export async function POST(request: Request) {
     if (body.action === "start") return startOva({ code: body.code, participantId: body.participantId, recoveryCode: body.recoveryCode, ...(body.name === undefined ? {} : { name: body.name }) });
     if (body.action === "begin") return beginOva({ code: body.code, requestId: body.requestId, recoveryCode: body.recoveryCode, ...(body.name === undefined ? {} : { name: body.name }) });
     if (body.action === "resume") {
-      await limitOvaRecovery(String(body.code ?? "").slice(0, 14), request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown", String(body.recoveryCode ?? "").slice(0, 24));
-      return resumeOva({ code: body.code, recoveryCode: body.recoveryCode });
+      await limitOvaRecovery(String(body.code ?? "").slice(0, 14), request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown", String(body.name ?? body.recoveryCode ?? "").slice(0, 80));
+      return resumeOva({ code: body.code, ...(body.name === undefined ? { recoveryCode: body.recoveryCode } : { name: body.name }) });
     }
     if (body.action === "checkpoint") return checkpointOva(body.token, body.data);
     if (body.action === "challenge") return submitChallenge(body.token, body.data);
