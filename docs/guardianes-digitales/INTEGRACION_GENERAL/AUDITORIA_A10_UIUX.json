@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-02",
+  "reviewer": "Codex, por delegación expresa del usuario",
+  "scope": "Aprobación técnica y visual para los usos indicados; no aprobación editorial global del paquete",
+  "selected": {
+    "gd_bit_bienvenida": "Entrada demo",
+    "gd_bit_presenta_mision": "Presentación de cada misión",
+    "gd_bit_guia_flotante": "Tutorial de controles",
+    "gd_bit_escucha": "Perspectivas y bitácora",
+    "gd_bit_reflexiona": "Pistas reflexivas",
+    "gd_bit_apoyo": "Guía operativa opcional",
+    "gd_bit_celebra": "Cierre de misión, nunca calificación moral",
+    "gd_bit_descubre_pistas": "Carpeta del Observatorio"
+  },
+  "evidence": ".guardianes-staging/qa-uiux/a10-1.png … a10-5.png"
+}

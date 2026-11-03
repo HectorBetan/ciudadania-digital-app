@@ -70,7 +70,7 @@ test("home, fullscreen, exact local continuation, voice changes, Bit and reset",
   await page.getByRole("button", { name: "Pantalla completa", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Ciudad Conecta", exact: true })).toBeVisible();
 
-  await page.getByRole("button", { name: "Nueva demo / reiniciar" }).click();
+  await page.getByRole("button", { name: "Reiniciar partida" }).click();
   await page.getByRole("button", { name: "Confirmar nueva demo" }).click();
   await expect(page.locator(".hub-marker.available")).toHaveCount(1);
 });
@@ -90,8 +90,15 @@ test("real checkpoints recover across devices; offline queue and shared-device c
   await enterNextMission(page);
   await finishMission(page, 0, async () => { expect(checkpoints).toBe(0); await page.context().setOffline(true); });
   await expect(page.getByText("sin conexión / sincronización pendiente", { exact: true })).toBeVisible();
+  // Reconnection may still drop its first packet. The same checkpoint must recover.
+  let dropReconnect = true;
+  await page.route("**/api/ova/play", route => {
+    if (route.request().postDataJSON()?.action === "checkpoint" && dropReconnect) { dropReconnect = false; return route.abort("internetdisconnected"); }
+    return route.continue();
+  });
   await page.context().setOffline(false);
   await expect(page.getByText("misión guardada en la nube", { exact: true })).toBeVisible();
+  await page.unroute("**/api/ova/play");
   for (let i = 1; i < 3; i++) { await page.getByRole("button", { name: "Mapa", exact: true }).click(); await enterNextMission(page); await finishMission(page, i); await expect(page.getByText("misión guardada en la nube", { exact: true })).toBeVisible(); }
   await page.getByRole("button", { name: "Mapa", exact: true }).click();
   await enterNextMission(page);
@@ -109,7 +116,7 @@ test("real checkpoints recover across devices; offline queue and shared-device c
   await expect(other.getByRole("heading", { name: ovaMissions[3].moments[0].title })).toBeVisible();
   await otherContext.close();
   await page.getByRole("button", { name: "Mapa", exact: true }).click();
-  await page.getByRole("button", { name: "Cerrar y cambiar de jugador" }).click(); await page.getByRole("button", { name: "Limpiar este equipo" }).click();
+  await page.getByRole("button", { name: "Cambiar de jugador" }).click(); await page.getByRole("button", { name: "Limpiar este equipo" }).click();
   await expect(page.getByRole("button", { name: "Comenzar aventura", exact: true })).toBeVisible();
   expect(await page.evaluate(() => Object.keys(localStorage).some(k => k.startsWith("ova-private-v7:")))).toBe(false);
   const recovered = await page.request.post("/api/ova/play", { data: { action: "resume", code: session.code, recoveryCode: secret } });

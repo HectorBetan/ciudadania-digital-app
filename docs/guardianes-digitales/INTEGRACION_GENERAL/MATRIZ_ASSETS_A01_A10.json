@@ -292,7 +292,9 @@
   "gd_bit_bienvenida": {
     "id": "gd_bit_bienvenida",
     "phase": "A10",
-    "status": "candidate_pending_formal_audit",
+    "status": "reviewed_for_scoped_use_by_codex",
+    "approvedUse": "Entrada demo",
+    "audit": "AUDITORIA_A10_UIUX.json",
     "source": "03_A10_BIT_CANDIDATOS_SIN_AUDITORIA/WEBP/gd_bit_bienvenida.webp",
     "sourceSha256": "b25a6d15c93de7ed19f34c7ae6db26426f6714cc46891f504a2688c7823da403",
     "sourceBytes": 216028,
@@ -318,10 +320,105 @@
     "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
     "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
   },
+  "gd_bit_presenta_mision": {
+    "id": "gd_bit_presenta_mision",
+    "phase": "A10",
+    "status": "reviewed_for_scoped_use_by_codex",
+    "approvedUse": "Presentación de cada misión",
+    "audit": "AUDITORIA_A10_UIUX.json",
+    "source": "03_A10_BIT_CANDIDATOS_SIN_AUDITORIA/WEBP/gd_bit_presenta_mision.webp",
+    "sourceSha256": "5d6070654e5a8d0b539593648ceac93649914e1f32d8f118fd397bf4e02019eb",
+    "sourceBytes": 194366,
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_bit_presenta_mision-128.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 7202,
+        "sha256": "c6169232eb173d7185fb6b4a2b1de11fb2c970986c5b240b4812cd8165ffb787"
+      },
+      {
+        "url": "/ova/assets/v14/gd_bit_presenta_mision-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19162,
+        "sha256": "44480e229c2dd66b2c331e0222301516ad2635a4360a37975770ab14aab29a89"
+      }
+    ],
+    "fallback": "s01_portrait_bit",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_bit_guia_flotante": {
+    "id": "gd_bit_guia_flotante",
+    "phase": "A10",
+    "status": "reviewed_for_scoped_use_by_codex",
+    "approvedUse": "Tutorial de controles",
+    "audit": "AUDITORIA_A10_UIUX.json",
+    "source": "03_A10_BIT_CANDIDATOS_SIN_AUDITORIA/WEBP/gd_bit_guia_flotante.webp",
+    "sourceSha256": "df60c9e5b61d445066097635827528c1a92451dd9eca675b47328f446005ea3d",
+    "sourceBytes": 240354,
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_bit_guia_flotante-128.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 7994,
+        "sha256": "dd8a0977994a128a1bf664018e5c5642d537847cdf000035c7ab28ae72a6057c"
+      },
+      {
+        "url": "/ova/assets/v14/gd_bit_guia_flotante-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22006,
+        "sha256": "960c54ef18872f6a5df5e91ad81b241b8ee3ee9323d61af8d21ba7212c4981a3"
+      }
+    ],
+    "fallback": "s01_portrait_bit",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_bit_escucha": {
+    "id": "gd_bit_escucha",
+    "phase": "A10",
+    "status": "reviewed_for_scoped_use_by_codex",
+    "approvedUse": "Perspectivas y bitácora",
+    "audit": "AUDITORIA_A10_UIUX.json",
+    "source": "03_A10_BIT_CANDIDATOS_SIN_AUDITORIA/WEBP/gd_bit_escucha.webp",
+    "sourceSha256": "0672f5206f8c2dc2aec4c687b4e456a2899a09a830c461617bab1daa5cc4a832",
+    "sourceBytes": 230236,
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_bit_escucha-128.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 8012,
+        "sha256": "57370bf009bbe74cd7d36467a30a7bab7288d48916b2cf71383997d77127dbcf"
+      },
+      {
+        "url": "/ova/assets/v14/gd_bit_escucha-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 21970,
+        "sha256": "9b19fc01cd62a779336177aa09997b44c2c28242ff4a9755ba94b23b19a00cd4"
+      }
+    ],
+    "fallback": "s01_portrait_bit",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
   "gd_bit_reflexiona": {
     "id": "gd_bit_reflexiona",
     "phase": "A10",
-    "status": "candidate_pending_formal_audit",
+    "status": "reviewed_for_scoped_use_by_codex",
+    "approvedUse": "Pistas reflexivas",
+    "audit": "AUDITORIA_A10_UIUX.json",
     "source": "03_A10_BIT_CANDIDATOS_SIN_AUDITORIA/WEBP/gd_bit_reflexiona.webp",
     "sourceSha256": "ffbefb63d37626936df7d944faab90e95932d134377dd185ec4a7b863ef9dbce",
     "sourceBytes": 190538,
@@ -341,6 +438,99 @@
         "height": 256,
         "bytes": 17822,
         "sha256": "6a6dc8eba72f3fb52c2d283167d8e4bb0d6e5d851fbf3be4e972e17406f5fd41"
+      }
+    ],
+    "fallback": "s01_portrait_bit",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_bit_apoyo": {
+    "id": "gd_bit_apoyo",
+    "phase": "A10",
+    "status": "reviewed_for_scoped_use_by_codex",
+    "approvedUse": "Guía operativa opcional",
+    "audit": "AUDITORIA_A10_UIUX.json",
+    "source": "03_A10_BIT_CANDIDATOS_SIN_AUDITORIA/WEBP/gd_bit_apoyo.webp",
+    "sourceSha256": "a408c19de12cb5016df5431bc1aef34b13fc3a66764babd740ef6017d1232193",
+    "sourceBytes": 197824,
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_bit_apoyo-128.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 7310,
+        "sha256": "53137a327bb7dd363b6fc2cb6c280b52937359879b034aa9a6a8a5df70a9e95c"
+      },
+      {
+        "url": "/ova/assets/v14/gd_bit_apoyo-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19552,
+        "sha256": "e677367ed17ed26540281a81c9372ae84df1689c83a88a721752c7d7e39b341b"
+      }
+    ],
+    "fallback": "s01_portrait_bit",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_bit_celebra": {
+    "id": "gd_bit_celebra",
+    "phase": "A10",
+    "status": "reviewed_for_scoped_use_by_codex",
+    "approvedUse": "Cierre de misión, nunca calificación moral",
+    "audit": "AUDITORIA_A10_UIUX.json",
+    "source": "03_A10_BIT_CANDIDATOS_SIN_AUDITORIA/WEBP/gd_bit_celebra.webp",
+    "sourceSha256": "7f45c4a286fc7f77eeb4ee052791c6bfbe5c0f4affa86e6461e6dd8ef8411cb9",
+    "sourceBytes": 234130,
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_bit_celebra-128.webp",
+        "width": 128,
+        "height": 171,
+        "bytes": 11174,
+        "sha256": "a06692310ef5da075fab7015fb4324013a223622476a063e20f626b55e30f948"
+      },
+      {
+        "url": "/ova/assets/v14/gd_bit_celebra-256.webp",
+        "width": 256,
+        "height": 341,
+        "bytes": 29392,
+        "sha256": "a7231e19c0a3b12ee2570474278676b68d530cfed1f43147aebc55a607881f5d"
+      }
+    ],
+    "fallback": "s01_portrait_bit",
+    "safeArea": "Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.",
+    "qa": "Integration verification recorded in QA_RESPONSIVE_DUA.md"
+  },
+  "gd_bit_descubre_pistas": {
+    "id": "gd_bit_descubre_pistas",
+    "phase": "A10",
+    "status": "reviewed_for_scoped_use_by_codex",
+    "approvedUse": "Carpeta del Observatorio",
+    "audit": "AUDITORIA_A10_UIUX.json",
+    "source": "03_A10_BIT_CANDIDATOS_SIN_AUDITORIA/WEBP/gd_bit_descubre_pistas.webp",
+    "sourceSha256": "a8c08e30f4295ff04272708c49fe08543a033da30e8f9d3cf3ad8d652e2dde3c",
+    "sourceBytes": 202416,
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "url": "/ova/assets/v14/gd_bit_descubre_pistas-128.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 7872,
+        "sha256": "637e5e188369ed54ce49d462cf89d819605e01fc66b4c10b6052bf924771cdfc"
+      },
+      {
+        "url": "/ova/assets/v14/gd_bit_descubre_pistas-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 20600,
+        "sha256": "391f55fe9f97a70daf2516a1a23bc5e107afa2dfef90bf1cd057bd12ef41a8fc"
       }
     ],
     "fallback": "s01_portrait_bit",

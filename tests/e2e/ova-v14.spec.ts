@@ -30,7 +30,7 @@ test("demo requires a local name; navigation, history and reset preserve isolati
   expect(await page.evaluate(() => JSON.stringify(history.state))).not.toContain("Luna de prueba");
   expect(new URL(page.url()).hash).not.toContain("Luna");
   const save = await page.evaluate(() => localStorage.getItem("ova-demo-v7")); expect(save).not.toContain("Luna de prueba");
-  await page.getByRole("button", { name: "Mapa", exact: true }).click(); await page.getByRole("button", { name: "Nueva demo / reiniciar", exact: true }).click(); await page.getByRole("button", { name: "Confirmar nueva demo", exact: true }).click();
+  await page.getByRole("button", { name: "Mapa", exact: true }).click(); await page.getByRole("button", { name: "Reiniciar partida", exact: true }).click(); await page.getByRole("button", { name: "Confirmar nueva demo", exact: true }).click();
   await expect(page.getByLabel("Nombre de juego", { exact: true })).toHaveValue(""); expect(cloud).toEqual([]);
 });
 
@@ -40,7 +40,7 @@ test("V14 scenes decode; evidence inventory reveals only inspected cards and cha
   await page.goto("/ova"); await enterDemo(page);
   const decoded = await page.evaluate(async urls => {
     for (const src of urls) { const img = new Image(); img.src = src; await img.decode(); if (!img.naturalWidth) throw Error(src); } return urls.length;
-  }, Object.values(registry).flatMap(a => a.variants.map(v => v.url))); expect(decoded).toBe(24);
+  }, Object.values(registry).flatMap(a => a.variants.map(v => v.url))); expect(decoded).toBe(Object.values(registry).reduce((n, a) => n + a.variants.length, 0));
   await page.locator('[data-mission="S03"]').click(); await page.getByRole("button", { name: "Continuar misión", exact: true }).click();
   await page.getByRole("button", { name: /Mi carpeta de pistas/ }).click(); await expect(page.getByRole("dialog")).toContainText("Aún no has abierto pistas"); await page.keyboard.press("Escape");
   await page.locator(".workshop-clue-grid button").first().click();

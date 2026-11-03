@@ -53,7 +53,7 @@ export function OvaOrientationGate({ content }: { content: React.RefObject<HTMLD
       <h1 id={title}>Gira tu dispositivo para jugar</h1>
       <p id={`${title}-description`}>Colócalo en horizontal para ver el tablero y manejar los controles. Tu aventura sigue abierta en el mismo punto.</p>
       <p className="orientation-tip">Si la pantalla no gira, activa la rotación automática de tu dispositivo.</p>
-      <Link href="/participar">Volver al portal</Link>
+      <Link href="/">Volver al portal</Link>
     </div>
   </dialog>;
 }

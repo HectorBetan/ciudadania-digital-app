@@ -1,0 +1,7 @@
+CONTINÚA «Guardianes Digitales: cada decisión cuenta» en el repositorio que tengo abierto.
+
+Descomprime el ZIP adjunto `GUARDIANES_CODEX_UIUX_20_CAPTURAS_INSTRUCCION_COMPLETA.zip` en un directorio de trabajo temporal, sin reemplazar archivos del proyecto por las capturas. Lee primero `00_INICIO/LEER_PRIMERO.md` y después, **completo**, `01_INSTRUCCION/PROMPT_MAESTRO_CODEX_UIUX_REVISION_20_CAPTURAS.md`. Inspecciona VISUALMENTE las 20 imágenes numeradas de `02_CAPTURAS/` y utiliza la matriz de `03_REFERENCIA_Y_QA/`.
+
+Compara uno por uno los requisitos contra el código y la aplicación actuales. **LO QUE YA ESTÉ HECHO Y FUNCIONE BIEN, NO LO REHAGAS:** verifica y conserva. Corrige solo las partes que falten, funcionen mal o necesiten los ajustes señalados; prioriza menús, pestaña Misiones e imprimibles, navegación y Atrás del navegador, popovers en móvil, ayudas de Bit, interfaz de los siete momentos, laboratorios, mensajes y diseño responsive/DUA.
+
+No cambies contenido educativo, seis misiones, personajes, progresos, Firebase ni puntos/ranking. No inicies producción de arte nuevo. Programa las mejoras necesarias, ejecuta pruebas reales, revisa visualmente y reporta en español qué ya cumplía, qué cambiaste y qué queda pendiente. Empieza por auditoría breve y después modifica código real en esta misma ejecución.

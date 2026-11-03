@@ -8,7 +8,8 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const read = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8').replace(/^\uFEFF/, ''));
 const art = read('08_MANIFIESTOS/REGISTRO_ARTE_APROBADO_A01_A09.json').items;
 const integrity = new Map(read('08_MANIFIESTOS/MANIFIESTO_INTEGRIDAD_COMPLETA.json').files.map(f => [f.path, f.sha256]));
-const bit = read('03_A10_BIT_CANDIDATOS_SIN_AUDITORIA/MANIFIESTO_A10.json').items.filter(a => ['gd_bit_bienvenida', 'gd_bit_reflexiona'].includes(a.id));
+const audit = JSON.parse(fs.readFileSync('docs/guardianes-digitales/INTEGRACION_GENERAL/AUDITORIA_A10_UIUX.json', 'utf8'));
+const bit = read('03_A10_BIT_CANDIDATOS_SIN_AUDITORIA/MANIFIESTO_A10.json').items.filter(a => Object.hasOwn(audit.selected, a.id));
 function immutable(file, bytes) {
   if (fs.existsSync(file)) { if (sha(fs.readFileSync(file)) !== sha(bytes)) throw Error(`Refusing to overwrite ${file}`); }
   else { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, bytes); }
@@ -38,7 +39,7 @@ function immutable(file, bytes) {
         return { url, width: v.width, height: v.height, bytes: bytes.length, sha256: sha(bytes) };
       });
       // Large source copies are unnecessary: masters remain intact in the package.
-      registry[a.id] = { id: a.id, phase: sprite ? 'A10' : a.stage, status: sprite ? 'candidate_pending_formal_audit' : a.status, source: a.webp, sourceSha256: sha(original), sourceBytes: original.length, width: a.width, height: a.height, variants, fallback: sprite ? 's01_portrait_bit' : a.stage === 'A07' ? 's06_scene_people' : `s${a.mission || '06'}_cover`, safeArea: 'Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.', qa: 'Integration verification recorded in QA_RESPONSIVE_DUA.md' };
+      registry[a.id] = { id: a.id, phase: sprite ? 'A10' : a.stage, status: sprite ? 'reviewed_for_scoped_use_by_codex' : a.status, ...(sprite ? { approvedUse: audit.selected[a.id], audit: 'AUDITORIA_A10_UIUX.json' } : {}), source: a.webp, sourceSha256: sha(original), sourceBytes: original.length, width: a.width, height: a.height, variants, fallback: sprite ? 's01_portrait_bit' : a.stage === 'A07' ? 's06_scene_people' : `s${a.mission || '06'}_cover`, safeArea: 'Full image contained; controls in adjacent HTML. A07 labels below faces, list fallback.', qa: 'Integration verification recorded in QA_RESPONSIVE_DUA.md' };
       console.log(a.id, variants.map(v => `${v.width}px:${v.bytes}B`).join(' '));
     }
     fs.writeFileSync('src/lib/ova/art.v14.json', JSON.stringify(registry, null, 2) + '\n');

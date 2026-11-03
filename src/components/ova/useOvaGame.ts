@@ -110,7 +110,19 @@ export function useOvaGame(code?: string) {
       setMessage(e instanceof AppError && e.code === "conflict" ? "Hay una versión diferente en otro equipo. Vuelve al inicio y recupera la partida para compararlas; tu copia local se conserva." : e instanceof Error ? e.message : "La misión sigue guardada en este dispositivo. Reintenta cuando vuelva la conexión.");
     } finally { syncing.current = false; }
   }, [code, conflict, demo, persist]);
-  React.useEffect(() => { const online = () => void sync(); window.addEventListener("online", online); return () => window.removeEventListener("online", online); }, [sync]);
+  React.useEffect(() => {
+    let alive = true;
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    const online = async () => {
+      clearTimeout(retry);
+      await sync();
+      // The online event can precede the transport becoming usable. One bounded
+      // retry preserves the same idempotent checkpoint; never poll indefinitely.
+      if (alive && navigator.onLine) retry = setTimeout(() => { if (navigator.onLine) void sync(); }, 1000);
+    };
+    window.addEventListener("online", online);
+    return () => { alive = false; clearTimeout(retry); window.removeEventListener("online", online); };
+  }, [sync]);
   React.useEffect(() => { if (admitted && (save.pending.length || save.challenges?.pending.length) && !conflict) void sync(); }, [admitted, save.pending.length, save.challenges?.pending.length, conflict, sync]);
 
   async function enter(action: "start" | "resume", name: string, rawSecret: string): Promise<boolean> {
@@ -119,7 +131,7 @@ export function useOvaGame(code?: string) {
     try {
       if (action === "start" && !startRequest.current) startRequest.current = { requestId: randomHex(16), recoveryCode: randomHex(12).toUpperCase() };
       const secret = action === "start" ? startRequest.current!.recoveryCode : rawSecret.replace(/[\s-]/g, "").toUpperCase();
-      if (admitted && recovery.current && secret !== recovery.current) throw new Error("Para abrir otra partida, primero elige Cerrar y cambiar de jugador.");
+      if (admitted && recovery.current && secret !== recovery.current) throw new Error("Para abrir otra partida, primero elige Cambiar de jugador.");
       const vault = await privateStore(code!, secret); const local = await vault.read();
       let access: Admission;
       try { access = await post<Admission>(action === "start" ? { action: "begin", code, ...startRequest.current, ...(session?.mode === "named" ? { name } : {}) } : { action: "resume", code, recoveryCode: secret }); }

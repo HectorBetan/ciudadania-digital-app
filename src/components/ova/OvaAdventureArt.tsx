@@ -22,8 +22,9 @@ export function AdventureImage({ id, alt, className = "", sizes = "(max-width:70
   // eslint-disable-next-line @next/next/no-img-element
   return <img ref={image} data-art={id} className={className} src={variants[0].url} srcSet={variants.map(v => `${v.url} ${v.width}w`).join(", ")} sizes={sizes} width={asset.width} height={asset.height} alt={alt} loading="lazy" decoding="async" onError={() => { setFailed(true); notify.current?.(); }} />;
 }
-export function BitGuide({ children, reflective = false }: { children: React.ReactNode; reflective?: boolean }) {
-  return <aside className="adventure-bit" aria-label="Bit, tu acompañante"><AdventureImage id={reflective ? "gd_bit_reflexiona" : "gd_bit_bienvenida"} alt="" sizes="112px" /><div><strong>Bit · Tu compañero de aventura</strong>{children}</div></aside>;
+export type BitPose = "bienvenida" | "presenta_mision" | "guia_flotante" | "escucha" | "reflexiona" | "apoyo" | "celebra" | "descubre_pistas";
+export function BitGuide({ children, reflective = false, pose }: { children: React.ReactNode; reflective?: boolean; pose?: BitPose }) {
+  return <aside className="adventure-bit" aria-label="Bit, tu acompañante"><AdventureImage id={`gd_bit_${pose ?? (reflective ? "reflexiona" : "bienvenida")}`} alt="" sizes="112px" /><div><strong>Bit · Tu compañero de aventura</strong>{children}</div></aside>;
 }
 const stages: Record<string, { id: AdventureArtId; alt: string; action: string; instruction: string }> = {
   S01: { id: "gd_s01_stage_laboratorio_4p", alt: "Sala de la Galería con cuatro plataformas vacías y grandes arcos iluminados.", action: "Organizar mi ruta", instruction: "Las plataformas te dan espacio para pensar. Ordena las tarjetas de abajo con Subir y Bajar; el escenario no señala un orden correcto." },

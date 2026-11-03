@@ -1,0 +1,140 @@
+{
+  "revision": "Codex UI/UX 20 capturas",
+  "files": [
+    {
+      "path": "00_INICIO/LEER_PRIMERO.md",
+      "bytes": 2074,
+      "sha256": "68a44add603c6dd47e98caf44016a673ea57b4b779cc19502643f87392779d40"
+    },
+    {
+      "path": "00_INICIO/MINI_INSTRUCCION_PARA_PEGAR_EN_CODEX.txt",
+      "bytes": 1353,
+      "sha256": "80d311a4a4e3539322efb03e1f21b66b106c2be156717e409ce0c7bd7ce72768"
+    },
+    {
+      "path": "01_INSTRUCCION/PROMPT_MAESTRO_CODEX_UIUX_REVISION_20_CAPTURAS.md",
+      "bytes": 45200,
+      "sha256": "f2141dd940eab7cb916ce62f6d48332e7b9455a4f34fdfeb229fdab0267a46d8"
+    },
+    {
+      "path": "02_CAPTURAS/01.png",
+      "bytes": 2487378,
+      "sha256": "75c024be5dd52b0fdc75884da632bf8ea42b79a6fd09e7e8ed32611a196f733c"
+    },
+    {
+      "path": "02_CAPTURAS/02.png",
+      "bytes": 283516,
+      "sha256": "26511481a67e501071dd7b061ac90f790361e55dfbf2e384b6f8fa521c4250f8"
+    },
+    {
+      "path": "02_CAPTURAS/03.png",
+      "bytes": 1871178,
+      "sha256": "b3a7d0a620e5dfda2014348eb5765a02ab10eac49e930be5ba6bffedb7e2a479"
+    },
+    {
+      "path": "02_CAPTURAS/04.png",
+      "bytes": 34234,
+      "sha256": "5f0e2be4d46c2894fb055dfdc2a5a980b884039ad057635d5dd34e0290560ef3"
+    },
+    {
+      "path": "02_CAPTURAS/05.png",
+      "bytes": 58489,
+      "sha256": "a7878b802e227c13faed67aa8ae721ebb69a1169f24193ec5d7646ebbbcb903a"
+    },
+    {
+      "path": "02_CAPTURAS/06.png",
+      "bytes": 1694275,
+      "sha256": "64af9dadc8438095f3f7535818b82095701a9dd2bef2a6cf103f2aef3cc50435"
+    },
+    {
+      "path": "02_CAPTURAS/07.png",
+      "bytes": 541211,
+      "sha256": "962023de7b63cb997560d03ada34899c6a1ab4adeb42bef743e05b05ff257ef9"
+    },
+    {
+      "path": "02_CAPTURAS/08.png",
+      "bytes": 547090,
+      "sha256": "80c19d2d26477d4716f27c1712c3df944eb9116496ec740a381fad606732a34f"
+    },
+    {
+      "path": "02_CAPTURAS/09.png",
+      "bytes": 370656,
+      "sha256": "831911a46ee24b185a64b635b2cd46fad7f7bd94afc11eabb1bd2387498f1499"
+    },
+    {
+      "path": "02_CAPTURAS/10.png",
+      "bytes": 250714,
+      "sha256": "5fbbb5eb396ab68af71b9e0141aff8b02b7693b4a8f9984bc22d68a019168f7d"
+    },
+    {
+      "path": "02_CAPTURAS/11.png",
+      "bytes": 47257,
+      "sha256": "9ac9f0150aa5887fa0ae314898ebcc7b6a943ca114425fc89a8599a2f076ff7a"
+    },
+    {
+      "path": "02_CAPTURAS/12.png",
+      "bytes": 157480,
+      "sha256": "6eb2d26e945fd11ed5aca5d197cc811b0425459e92a725be082877634bc27c89"
+    },
+    {
+      "path": "02_CAPTURAS/13.png",
+      "bytes": 283085,
+      "sha256": "6aa4ab7e43ef6fa4bce78699e2f6203662d45803464e0ffa57dd93626a3a2a7f"
+    },
+    {
+      "path": "02_CAPTURAS/14.png",
+      "bytes": 383480,
+      "sha256": "5400ffb4a7b08f74b5a7fa14deccdd000ea3706583573d8908afd165ebdb76a7"
+    },
+    {
+      "path": "02_CAPTURAS/15.png",
+      "bytes": 258169,
+      "sha256": "875e2fe9abf052240dac9862cf7bde4342c51282065717b82ea1e90a39cb2188"
+    },
+    {
+      "path": "02_CAPTURAS/16.png",
+      "bytes": 89759,
+      "sha256": "f133bfe22b2a35aba8202af5dd11af14a69b7d7022353078bb75d0ae40c91f54"
+    },
+    {
+      "path": "02_CAPTURAS/17.png",
+      "bytes": 55731,
+      "sha256": "b450c2a765116f706b43ed9cb4a91fce15a95ea3bb85084c4cef30f889da5d9e"
+    },
+    {
+      "path": "02_CAPTURAS/18.png",
+      "bytes": 33116,
+      "sha256": "bfacd9f8a2e9fe2711d2fbc1e35ef8d4e78bb0a16c373e3d45d069c24e4f3d3c"
+    },
+    {
+      "path": "02_CAPTURAS/19.png",
+      "bytes": 518680,
+      "sha256": "479b8fba1465f7bfdb54861121af6a86afa9ae2aa64bff140563224009a47249"
+    },
+    {
+      "path": "02_CAPTURAS/20.png",
+      "bytes": 238493,
+      "sha256": "67340836a7a3e7603c725bef85117d72ff4aa51f125a7c83c924ee5d2662b39e"
+    },
+    {
+      "path": "03_REFERENCIA_Y_QA/FLUJOS_Y_PRIORIDADES.md",
+      "bytes": 2292,
+      "sha256": "2efb2c0df1e819f35e75f8adaa49144b7c798f5f5944d94b05f2c60c085a9505"
+    },
+    {
+      "path": "03_REFERENCIA_Y_QA/INDICE_ORIGINAL_20_CAPTURAS.md",
+      "bytes": 2838,
+      "sha256": "b00ca48c9e5d62221fb29c9129d527f3676589b64bd2fd9ad4f7c288755e55fa"
+    },
+    {
+      "path": "03_REFERENCIA_Y_QA/MATRIZ_20_CAPTURAS.csv",
+      "bytes": 2655,
+      "sha256": "4db6222942fddeb7a00531e8e25c4aad7489f55c6d096bece05c73e68d444961"
+    },
+    {
+      "path": "03_REFERENCIA_Y_QA/VISTA_GENERAL_20_CAPTURAS.jpg",
+      "bytes": 296879,
+      "sha256": "4acf9c023d0f3dc75a3136762eacb0cb0c9183fb2ed0f0bcb1d5578e17a66d1c"
+    }
+  ]
+}

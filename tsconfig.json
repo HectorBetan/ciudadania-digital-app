@@ -37,7 +37,9 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     ".next/types/**/*.ts",
-    ".next-guardianes-e2e/types/**/*.ts"
+    ".next-guardianes-e2e/types/**/*.ts",
+    ".next-guardianes-uiux-e2e/types/**/*.ts",
+    ".next-guardianes-uiux-build/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
