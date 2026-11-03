@@ -5,7 +5,7 @@ import "./landscape.css";
 
 import { defaultSettings, type GameSettings } from "@/lib/ova/preferences";
 export { defaultSettings, type GameSettings };
-export function useGameFullscreen(ref: React.RefObject<HTMLElement>, home: () => void) {
+export function useGameFullscreen(ref: React.RefObject<HTMLElement>) {
   const [fullscreen, setFullscreen] = React.useState(false);
   const [notice, setNotice] = React.useState("");
   React.useEffect(() => {
@@ -15,7 +15,7 @@ export function useGameFullscreen(ref: React.RefObject<HTMLElement>, home: () =>
     return () => { document.removeEventListener("fullscreenchange", change); document.removeEventListener("fullscreenerror", error); };
   }, [ref]);
   function enter() {
-    home(); setNotice("");
+    setNotice("");
     // Invoke directly inside the click handler, before an await loses user activation.
     try { const result = ref.current?.requestFullscreen?.(); if (result) void result.catch(() => setNotice("Puedes seguir jugando en esta ventana.")); else setNotice("La pantalla completa no está disponible aquí. Puedes seguir jugando."); }
     catch { setNotice("Puedes seguir jugando en esta ventana."); }

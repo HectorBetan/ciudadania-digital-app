@@ -10,7 +10,7 @@ Se mantiene la última instrucción del usuario: juego horizontal obligatorio en
 
 ## Diagnóstico comparativo
 
-Estado inicial de los 20 grupos: **4 YA CUMPLE, 13 CUMPLE PARCIALMENTE, 3 DEFECTO**. Se mantuvieron los cuatro correctos y se trabajaron los 16 con diferencias. Esto no equivale a una certificación de accesibilidad ni de todos los dispositivos.
+Estado inicial de los 20 grupos, tras comprobar la salida de pantalla completa y el estilo activo del menú: **2 YA CUMPLE, 14 CUMPLE PARCIALMENTE, 4 DEFECTO**. Se conservaron los dos correctos y se trabajaron los 18 con diferencias. Esto no equivale a una certificación de accesibilidad ni de todos los dispositivos.
 
 Los nombres abreviados de componentes corresponden a `src/components/ova/`. Evidencias visuales nuevas: `.guardianes-staging/qa-uiux/`; capturas de los recorridos existentes: `test-results/`, copiadas al cierre.
 
@@ -20,7 +20,7 @@ Los nombres abreviados de componentes corresponden a `src/components/ova/`. Evid
 | 02 | YA CUMPLE | Doce extras opcionales, agrupados y con estados. | Conservados. Recorridos reales con ratón y táctil, recompensas idempotentes. | ova-challenges.spec.ts |
 | 03 | CUMPLE PARCIALMENTE | Aviso sobre mapa ya movido; pie aún disperso. | Footer Forma de juego → Reiniciar/Cambiar jugador → Portal; portal a /. | hub-1440.png |
 | 04 | CUMPLE PARCIALMENTE | Ayuda reabrible ya existía; icono/estilo confundían funciones. | Gamepad cian para controles; bombilla dorada para reflexión. | help-S02.png |
-| 05 | YA CUMPLE | Pantalla completa con icono y fallback funcional. | Conservada, comprobada también con solicitud denegada. | ova-mobile.spec.ts |
+| 05 | DEFECTO | Pantalla completa tenía icono y fallback, pero entrar en ella llamaba al mapa y perdía la vista activa. | Retirada esa navegación; entrar y salir conserva la misión, el momento y el desafío. | ova-uiux-corrections.spec.ts |
 | 06 | CUMPLE PARCIALMENTE | Aviso en mapa pero persistente y posible tooltip simultáneo. | Aviso 9 s, pausa al leer con foco/hover, reabrible; selección invalida hover pendiente. | ova-uiux.spec.ts |
 | 07 | CUMPLE PARCIALMENTE | Contenido/escena original de S01 y progreso correctos. | Emblema/acentos propios y Bit presenta misión; escena intacta. | v12-completed-S01.png |
 | 08 | CUMPLE PARCIALMENTE | Tutorial persistente por contexto ya implementado. | Tarjeta cian y pose guía; activador gamepad, sin enlace subrayado. | hub-1440.png |
@@ -35,7 +35,7 @@ Los nombres abreviados de componentes corresponden a `src/components/ova/`. Evid
 | 17 | YA CUMPLE | Ocho tarjetas CUIDA y un avance principal ya correctos. | Conservados; añadida comprobación específica de recarga en tarjeta 7 y cierre en 8. | ova-uiux.spec.ts |
 | 18 | CUMPLE PARCIALMENTE | Cierre correcto pero genérico. | Escenario, emblema, frase de territorio, Bit celebra y acceso directo a bitácora. | v12-completed-S01…S06.png |
 | 19 | DEFECTO | Dilema S03 expandido dejaba espacio vacío. | Consecuencia compartida a ancho completo; ninguna opción aparece preseleccionada. | OvaMoment/InitialConsequence |
-| 20 | YA CUMPLE | Menú Mapa/Misiones/Desafíos/Ajustes e iconos Lucide ya presentes. | Conservado orden y un solo activo. Pulidos espaciado, hover y radios visuales. No se copian imágenes de referencia con marcas de agua. | hub-1440.png |
+| 20 | CUMPLE PARCIALMENTE | Menú Mapa/Misiones/Desafíos/Ajustes e iconos Lucide ya presentes. El activo heredaba un subrayado redundante. | Conservado el orden y un solo activo; retirado subrayado, pulidos espaciado, hover y radios visuales. No se copian imágenes de referencia con marcas de agua. | ova-uiux-corrections.spec.ts |
 
 ## Cambios y flujo
 
@@ -71,7 +71,42 @@ Herramientas disponibles auditadas: terminal, Playwright/Chrome, visualización 
 
 ## Verificación y límites
 
-Resultados finales y hallazgos de regresión se registran al cerrar la fase debajo. Las pruebas Firebase usan exclusivamente `demo-ciudadania-phase2a` y emuladores.
+Las pruebas Firebase usan exclusivamente `demo-ciudadania-phase2a` y emuladores.
+
+### Cierre correctivo V14 · 2026-11-03
+
+La tabla anterior conserva el diagnóstico de cada captura. Esta es la clasificación final de sus veinte observaciones, contrastada con el juego actual:
+
+| Captura | Estado final | Comprobación |
+| --- | --- | --- |
+| 01 | CORREGIDO | Consola de narración bajo título y ancho del mapa; HUD simple. |
+| 02 | YA CUMPLE | Doce extras voluntarios, con entrada y resultado. |
+| 03 | CORREGIDO | Aviso superior y tres controles inferiores en el orden requerido. |
+| 04 | CORREGIDO | Gamepad de ayuda operativa y bombilla para la pista; ambas reabribles. |
+| 05 | CORREGIDO | Pantalla completa conserva misión, momento y desafío al entrar y salir. |
+| 06 | CORREGIDO | Aviso de bloqueo visible, cerrable y reabrible diez veces con ratón, teclado y tacto. |
+| 07 | CORREGIDO | Introducción S01 con emblema, territorio y acompañamiento de Bit. |
+| 08 | CORREGIDO | Tutorial compacto y botón permanente para reabrirlo. |
+| 09 | CORREGIDO | Dilema S01: consecuencia ocupa una fila propia sin vacío bajo el arte. |
+| 10 | CORREGIDO | Perspectivas S01 conservadas; foco y error junto al campo. |
+| 11 | CORREGIDO | 4P vertical con numeración, botones Subir/Bajar y orden anunciado. |
+| 12 | CORREGIDO | Bitácora completa con respuestas literales, impresión y descarga privadas. |
+| 13 | CORREGIDO | Introducción S02 con identidad Plaza y Bit. |
+| 14 | CORREGIDO | Dilema S02 y lectura apoyada expandida usan el ancho disponible. |
+| 15 | CORREGIDO | Perspectivas S02 conservadas, ayuda diferenciada y error contextual. |
+| 16 | CORREGIDO | CUIDA explica cuatro acciones, conexiones, pendientes y ayuda por niveles. |
+| 17 | YA CUMPLE | Ocho tarjetas CUIDA y un solo avance principal, con recarga en tarjeta 7. |
+| 18 | CORREGIDO | Cierre de cada territorio con emblema, escena, Bit, bitácora y salida al mapa. |
+| 19 | CORREGIDO | Dilema S03: consecuencia a ancho completo y opciones sin selección automática. |
+| 20 | CORREGIDO | Orden Mapa → Misiones → Desafíos → Ajustes → pantalla completa; activo único y sin subrayado, comprobado en navegador. |
+
+El flujo de navegador también se corrigió: el primer Atrás involuntario desde el mapa permanece en el OVA; Atrás y Adelante dentro de la aventura conservan los borradores; el enlace Volver al portal lleva a `/`. No se intercepta indefinidamente Atrás. La salida de pantalla completa no modifica el historial.
+
+Los seis talleres muestran instrucciones, cantidad pendiente, localización del siguiente control y ayuda gradual. El botón secundario «¿Qué me falta?» empieza con una pista corta, resalta/enfoca la parte pendiente en el segundo uso y ofrece un diálogo de Bit con tres pasos en el tercero. Las respuestas y validadores originales siguen intactos; no se descuentan puntos por pedir ayuda. «Siguiente tarjeta» y «Continuar» no aparecen como acciones principales simultáneas dentro del laboratorio.
+
+Pruebas de cierre: 116 unitarias; tipado, lint (con avisos preexistentes en admin/expert), build de producción, auditoría de 420 hashes/87 archivos instalados/132 recursos, verificación de secretos actuales y `git diff --check`. Playwright verificó pantalla completa en misión y desafío; historial y portal; reapertura de misión bloqueada diez veces por cada modalidad; lectura expandida S02/S04; los seis talleres, la bitácora y sus tres modos visuales en los tamaños ensayados. La regresión núcleo de seis casos pasó con emuladores de Auth/Firestore `demo-ciudadania-phase2a`: 42 momentos en demo sin nube, pantalla completa y voz, recuperación entre dispositivos con cola sin conexión, sesión docente nominal, ZIP/36 impresiones, páginas imprimibles y fallo de almacenamiento local. Capturas reales en `.guardianes-staging/qa-uiux/`; la vista imprimible se revisó con fondo blanco. No se tocó el backend ni las reglas en esta corrección.
+
+**PENDIENTE:** prueba perceptiva con estudiantes y docente, lector de pantalla completo y dispositivos físicos Safari/iOS/Android. **NO VERIFICADO:** funcionamiento de la versión publicada tras estas modificaciones locales, porque no se ha desplegado. Estos límites no alteran la clasificación de las observaciones locales de las capturas.
 
 Pendiente manual: Safari/iOS y Android físicos, rotación con teclado virtual, lectura completa con NVDA/VoiceOver, calidad acústica percibida y ensayo con estudiantes/docente. No se certifica WCAG ni entorno publicado a partir de estas pruebas.
 

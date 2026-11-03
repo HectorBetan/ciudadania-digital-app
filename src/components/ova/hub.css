@@ -18,3 +18,10 @@
 .hub-map-frame:has(.ova-image-fallback) .hub-anchor { position:relative; left:auto !important; top:auto !important; transform:none; }
 .hub-map-frame:has(.ova-image-fallback) .hub-marker { width:100%; }
 .hub-map-frame:has(.ova-image-fallback) .hub-marker-label { display:block; white-space:normal; font-size:.75rem; }
+
+.hub-admission { justify-content:space-between; border:2px solid #cba85a; border-radius:1.2rem; background:linear-gradient(115deg,#fff9e7,#e5f2ee); box-shadow:0 10px 24px #17334c1a; }
+.hub-admission-copy { flex:1 1 260px; }.hub-admission-copy .game-kicker { color:#765116; font-weight:850; font-size:.75rem; text-transform:uppercase; letter-spacing:.07em; }
+.hub-admission-copy h2 { font-size:clamp(1.1rem,2vw,1.5rem); line-height:1.2; font-weight:900; }.hub-admission-copy p:last-child { font-size:.9rem; margin-top:.25rem; }
+.hub-admission-actions { display:flex; flex-wrap:wrap; gap:.55rem; }.hub-admission-actions button { display:inline-flex; align-items:center; gap:.5rem; min-height:48px; }
+.ova-contrast .hub-admission { background:#fff; color:#000; border-color:#000; box-shadow:none; }.ova-contrast .hub-admission-copy .game-kicker { color:#000; }
+@media(max-width:700px) { .hub-admission-actions { width:100%; }.hub-admission-actions button { flex:1 1 180px; justify-content:center; } }

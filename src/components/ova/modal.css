@@ -1,1 +1,16 @@
 .game-modal { width: min(92vw,34rem); max-height: 88dvh; overflow: auto; padding: 1.5rem; border: 2px solid #caa450; border-radius: 1.4rem; background: #fffdf5; color: #17334c; box-shadow: 0 20px 70px #07172566; }.game-modal::backdrop { background: #071725c9; backdrop-filter: blur(4px); }.game-modal-heading { display: flex; align-items: center; gap: 1rem; justify-content: space-between; margin-bottom: 1rem; }.game-modal-heading h2 { font-size: 1.5rem; font-weight: 850; line-height: 1.2; }.game-modal-heading button { flex: none; min-width: 44px; border-radius: 50%; background: #e8eff0; }.game-modal p { margin: .8rem 0; }.game-modal > button { margin: .4rem .4rem .4rem 0; }.game-access-form { display: grid; gap: .7rem; }
+.game-access-intro { display:flex; align-items:center; gap:.65rem; padding:.7rem .8rem; border:1px solid #9db6bd; border-radius:.85rem; background:#eaf3f0; font-weight:650; }
+.game-access-intro svg { flex:none; color:#125468; }.game-access-form label { font-weight:800; }.game-access-form input { min-height:48px; }
+.game-secret-field { position:relative; }.game-secret-field input { width:100%; padding-right:3.2rem; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.09em; }
+.game-secret-field button { position:absolute; right:.15rem; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:44px; height:44px; border-radius:.6rem; }
+.game-secret-field button:hover,.game-secret-field button:focus-visible { background:#dcece9; }.game-secret-field button:focus-visible { outline:3px solid #12647a; outline-offset:1px; }
+.ova-contrast .game-access-intro { background:#fff; color:#000; border:2px solid #000; }.ova-contrast .game-access-intro svg { color:#000; }
+@media (orientation:landscape) and (max-height:450px) {
+  .game-modal:has(.game-access-form) { padding:.65rem 1rem; max-height:calc(100dvh - 1rem); }
+  .game-modal:has(.game-access-form) .game-modal-heading { margin-bottom:.25rem; }
+  .game-modal:has(.game-access-form) .game-modal-heading h2 { font-size:1.2rem; }
+  .game-modal:has(.game-access-form) p { margin:.15rem 0; }
+  .game-modal:has(.game-access-form) .game-access-form { gap:.35rem; }
+  .game-modal:has(.game-access-form) .game-access-intro { padding:.35rem .55rem; font-size:.8rem; }
+  .game-modal:has(.game-access-form) .game-access-form input { min-height:44px; }
+}

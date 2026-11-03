@@ -41,3 +41,19 @@ Se conserva V12 sin reconstruir: consola de juego compacta, ayuda contextual, co
 ## 2026-11-02 · V14 local
 
 Integración y validación registradas en [IMPLEMENTACION_GUARDIANES_V14.md](IMPLEMENTACION_GUARDIANES_V14.md). Hub, perfil demo, DUA, historial, A01–A09 y dos candidatas A10. 114 unitarias, 49 emuladores, 30 E2E únicos. Pendientes: revisión formal A10, equipos físicos, accesibilidad humana y publicación manual. Mantener el pendiente de credenciales.
+
+## 2026-11-03 · Revisión UI/UX de 20 capturas y correctivo V14
+
+Auditoría inicial y estados finales de las veinte observaciones en [QA_UIUX_20_CAPTURAS.md](../QA_UIUX_20_CAPTURAS.md). Se añadieron seis poses A10 a las dos anteriores, con revisión visual y uso acotado, sin declarar aprobación editorial de todo el paquete. Correcciones de navegación, pantalla completa, popovers, guías de los seis talleres y lectura larga; pulido de mapa, menús, cierres y bitácora. Se conservan misiones, respuestas, progreso, demo local y reglas/Firebase. Pruebas locales y límites en el informe. Ningún despliegue ni modificación de credenciales.
+
+## 2026-11-03 · Pulido posterior de Sala de Desafíos
+
+[QA_CATALOGO_DESAFIOS_UIUX.md](../QA_CATALOGO_DESAFIOS_UIUX.md) registra la compactación de territorios bloqueados, la identificación visual de diez mecánicas, la adaptación del pie a demo/aula y las pruebas de apertura, teclado, tacto y contraste. Los doce juegos siguen jugables y sus recompensas/progreso no se alteraron. Sin despliegue ni operaciones productivas.
+
+## 2026-11-03 · Minijuegos de exploración en horizontal
+
+[QA_MINIJUEGOS_HORIZONTAL.md](../QA_MINIJUEGOS_HORIZONTAL.md) documenta la cabecera compacta y la cruceta visible junto al tablero durante el desplazamiento. Se comprobaron 844 × 390 y 667 × 375 con tacto simulado, movimiento real y alto contraste. No se modificaron mapas, pistas ni puntuación.
+
+## 2026-11-03 · Alistamiento de aulas y continuidad
+
+[ALISTAMIENTO_OVA_2026-11-03.md](../ALISTAMIENTO_OVA_2026-11-03.md) registra la verificación de sesiones anónimas y con nombre, código privado, checkpoints, recuperación, ranking, demo aislada y despliegue remoto consultado de solo lectura. Se aclaró la interfaz de acceso y se mostró el nombre autorizado en Bit; el diálogo de entrada cabe completo en móvil horizontal. Se conservaron los datos y APIs existentes. Pasaron 116 unitarias, 49 de emulador, 7 E2E de OVA, 6 E2E de desafíos, tipado, build, lint y escaneo de secretos. La versión local aún no está desplegada; reglas productivas y credenciales históricas siguen pendientes según AGENTS.md.

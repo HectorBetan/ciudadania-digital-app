@@ -23,6 +23,9 @@
 .mission-print-link { text-decoration:none; background:#eff5f2; }
 .mission-print-link:hover { background:#dcece8; }
 .game-hud nav { gap:.35rem; }.game-hud nav button { border-radius:.8rem; }
+.game-hud nav button[aria-current] { text-decoration:none; }
+.game-hud nav button[aria-expanded=true] { outline:none; }
+.game-hud nav button:focus-visible { outline:3px solid #fff4ae; outline-offset:3px; }
 .game-hud nav button:not([aria-current]):hover { background:#294b62; }
 [data-territory] { --territory:#6c4783; --territory-soft:#f3edf8; }
 [data-territory="S02"] { --territory:#176a6e; --territory-soft:#eaf5f1; }
@@ -42,6 +45,14 @@
 .game-scene-grid > .ova-consequence { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,.6fr); gap:.5rem 1.5rem; padding:1.5rem; margin-top:0; border-radius:1rem; border:1px solid #92b9b0; border-left:5px solid #317869; background:#e9f5f0; }
 .game-scene-grid > .ova-consequence > .ova-outcome-image { grid-column:2; grid-row:1/5; width:100%; max-height:220px; object-fit:contain; align-self:center; margin:0; }
 .game-scene-grid > .ova-consequence > :not(img) { grid-column:1; }
+@media(min-width:1000px) {
+  .game-mission:is([data-territory="S02"],[data-territory="S04"])[data-moment="2"] .game-scene-art { grid-column:2; grid-row:1; }
+  .game-mission:is([data-territory="S02"],[data-territory="S04"])[data-moment="2"] .game-dialogue { grid-column:1; grid-row:1; }
+  .game-mission[data-moment="2"] .game-scene-grid:has(.ova-narration > ol) { grid-template-columns:1fr; }
+  .game-mission[data-moment="2"] .game-scene-grid:has(.ova-narration > ol) .game-scene-art { grid-column:1; grid-row:1; width:min(100%,500px); margin-inline:auto; position:static; }
+  .game-mission[data-moment="2"] .game-scene-grid:has(.ova-narration > ol) .game-scene-art img { max-height:260px; }
+  .game-mission[data-moment="2"] .game-scene-grid:has(.ova-narration > ol) .game-dialogue { grid-column:1; grid-row:2; }
+}
 .game-celebration,.game-journal { max-width:1150px; padding-top:1.5rem; }
 .territory-hero { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; overflow:hidden; background:var(--territory-soft); border:1px solid var(--territory); border-radius:1.3rem; text-align:left; margin-bottom:1.5rem; }
 .territory-hero > img { width:100%; height:auto; object-fit:contain; }
@@ -66,6 +77,10 @@
 .care-steps { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0; }
 .care-steps li { border:1px solid #89abad; border-radius:.7rem; padding:.5rem .7rem; background:#edf6f3; font-size:.85rem; }
 .workshop-reflection .pending-control { width:fit-content; }
+.workshop-pending-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.workshop-short-hint { border-left:4px solid #245a64; background:#e5f3ee; padding:.6rem .8rem; font-weight:700; }
+.guided-steps { list-style:decimal; padding-left:1.25rem; }.guided-steps li { margin:.6rem 0; }
+.ova-contrast .workshop-short-hint { color:#000; background:#fff; border-color:#000; }
 .ova-contrast [data-territory] { --territory:#000; --territory-soft:#fff; }
 .ova-game-shell.ova-contrast :is(.hub-console,.hub-console-button,.hub-voices label,.operational-help,.pending-control,.care-steps li,.journal-section,.territory-hero,.game-scene-grid > .ova-consequence) { background:#fff; color:#000; border:2px solid #000; box-shadow:none; }
 .ova-game-shell.ova-contrast .hub-voices label:has(:checked) { background:#000; color:#fff; }
@@ -74,9 +89,10 @@
 @media(max-width:700px) { .hub-voices { grid-template-columns:1fr; gap:.5rem; }.hub-voices label { min-height:54px; padding:.5rem .7rem; }.hub-voices label small { display:none; }.hub-console { align-items:stretch; }.hub-console .hub-play-mode { flex-basis:100%; }.hub-console-button { flex:1; }.territory-hero { grid-template-columns:1fr; }.territory-hero > img { max-height:230px; }.territory-hero > div { padding:1rem; }.game-scene-grid > .ova-consequence { grid-template-columns:1fr; padding:1rem; }.game-scene-grid > .ova-consequence > .ova-outcome-image { grid-column:1; grid-row:auto; }.game-hud nav { gap:.1rem; }.game-hud nav button { border-radius:.6rem; } }
 @media(orientation:landscape) and (max-height:600px) { .hub-voices label { min-height:54px; padding:.45rem .7rem; }.hub-narration { padding:.7rem; }.hub-voices label small { display:none; }.territory-hero > div { padding:1rem; }.territory-hero h2 { font-size:1.5rem; } }
 @media print {
+  body:has(.journal-print),body:has(.journal-print) :is(.ova-shell,.ova-game-shell,.ova-game-inner) { background:#fff !important; color:#000 !important; }
   body:has(.journal-print) * { visibility:hidden; }
   body:has(.journal-print) .journal-print,body:has(.journal-print) .journal-print * { visibility:visible; }
   body:has(.journal-print) :is(.game-hud,.game-save-line,.game-journal > h1,.game-journal > p,.game-journal > nav,.game-journal > button,.game-review > :not(dialog),.game-modal-heading,.game-modal > button) { display:none !important; }
   body:has(.journal-print) :is(.game-journal,.game-review,.game-modal) { padding:0; margin:0; border:0; width:100%; max-width:none; max-height:none; overflow:visible; position:static; box-shadow:none; background:#fff; }
-  body:has(.journal-print) dialog::backdrop { display:none; }.journal-print { color:#000; }.journal-print section { break-inside:avoid; }
+  body:has(.journal-print) dialog::backdrop { background:transparent !important; backdrop-filter:none !important; }.journal-print { color:#000; background:#fff !important; }.journal-print section { break-inside:avoid; }
 }

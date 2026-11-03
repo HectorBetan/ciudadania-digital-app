@@ -12,6 +12,12 @@ export function useAdventureHistory(view: AdventureLocation, restore: (view: Adv
     // A refresh deliberately returns to the hub, while saved mission progress survives.
     history.replaceState(history.state, "", `${location.pathname}${location.search}#hubMap`);
     last.current = "#hubMap";
+    // One same-URL entry absorbs an accidental Back from the first map view.
+    // Mark it so reloads do not grow the stack; a second Back remains available.
+    if (!history.state?._ovaHubEntry) {
+      const state = history.state && typeof history.state === "object" ? history.state : {};
+      history.pushState({ ...state, _ovaHubEntry: true }, "", `${location.pathname}${location.search}#hubMap`);
+    }
     const pop = () => {
       const [screen, rawId] = location.hash.slice(1).split("/");
       let id: string | undefined;

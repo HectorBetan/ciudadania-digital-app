@@ -39,7 +39,7 @@ export function OvaPlayer({ code }: { code?: string }) {
   const [celebrated, setCelebrated] = React.useState("S01");
   const root = React.useRef<HTMLDivElement>(null);
   const home = React.useCallback(() => { setScreen("hubMap"); setSettingsOpen(false); setStepError(""); }, []);
-  const fullscreen = useGameFullscreen(root, home);
+  const fullscreen = useGameFullscreen(root);
   const progress = game.save.progress;
   const mission = ovaMission(progress.missionId);
   const entry = { ...emptyMission(), ...progress.missions[mission.id], voice: progress.voicePreference ?? "none" };

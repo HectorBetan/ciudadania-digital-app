@@ -34,6 +34,13 @@ test("all six workshops explain missing work and offer optional operational guid
     await page.getByRole('button',{name:'Activar guía paso a paso'}).click();
     await page.getByRole('button',{name:'Ir al siguiente control'}).click();
     expect(await page.evaluate(()=>['BUTTON','TEXTAREA'].includes(document.activeElement!.tagName))).toBe(true);
+    await page.getByRole('button',{name:'¿Qué me falta?',exact:true}).click();
+    await expect(page.locator('.workshop-short-hint')).toBeVisible();
+    await page.getByRole('button',{name:'¿Qué me falta?',exact:true}).click();
+    await expect(page.locator('.workshop-controls')).toHaveClass(/guided-controls/);
+    await page.getByRole('button',{name:'¿Qué me falta?',exact:true}).click();
+    await expect(page.getByRole('dialog')).toContainText('Puedes volver a probar sin perder tus respuestas.');
+    await page.keyboard.press('Escape');
     if(i===1) { await page.getByRole('button',{name:/^Subir/}).last().click(); await expect(page.getByRole('status').filter({hasText:'Nuevo orden:'})).toHaveCount(1); }
     if(i===2) { await page.locator('.workshop-roles button').first().click(); await page.locator('.workshop-actions button').first().click(); await expect(page.getByRole('status').filter({hasText:'Conexión creada:'})).toHaveCount(1); await expect(page.locator('#workshop-pending')).toHaveText('Faltan 4 personas por conectar con una acción.'); }
     await page.screenshot({path:`.guardianes-staging/qa-uiux/help-${id}.png`,fullPage:true});

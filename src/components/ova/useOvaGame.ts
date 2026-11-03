@@ -10,7 +10,7 @@ import { challengeById, emptyChallenges, replayChallenge, SCORING_VERSION, type 
 
 export type PublicOvaSession = { code: string; label: string; mode: "named" | "anonymous"; isOpen: boolean };
 type PersonalChallenges = { seasonId: string; confirmed: Record<string, ChallengeResult>; publicAlias?: string | null };
-type Admission = { session: PublicOvaSession; run: { participantId: string; progress: OvaProgress; revision: number; challenges?: PersonalChallenges }; token: string; recoveryCode?: string };
+type Admission = { session: PublicOvaSession; run: { participantId: string; name?: string | null; progress: OvaProgress; revision: number; challenges?: PersonalChallenges }; token: string; recoveryCode?: string };
 const post = <T,>(data: unknown) => api<T>("/api/ova/play", data);
 const randomHex = (length: number) => Array.from(crypto.getRandomValues(new Uint8Array(length)), b => b.toString(16).padStart(2, "0")).join("");
 export function useOvaGame(code?: string) {
@@ -142,6 +142,7 @@ export function useOvaGame(code?: string) {
         throw e;
       }
       store.current = vault; recovery.current = secret; token.current = access.token; setSession(access.session);
+      setPlayerName(access.session.mode === "named" ? access.run.name ?? "" : "");
       let merged = local ? reconcileSave(local, access.run) : { save: { ...newGameSave(), participantId: access.run.participantId, progress: validateOvaProgress(access.run.progress), revision: access.run.revision }, conflict: false };
       const book = local?.challenges ?? emptyChallenges(); const remoteBook = access.run.challenges;
       if (remoteBook) {
@@ -192,7 +193,7 @@ export function useOvaGame(code?: string) {
     if (syncing.current) { setMessage("Espera a que termine la sincronización antes de cambiar de jugador."); return false; }
     await writeTail.current.catch(() => {}); await store.current?.clear();
     if (code && current.current.participantId) sessionStorage.removeItem(`ova-draft:${code}:${current.current.participantId}`);
-    token.current = null; recovery.current = ""; store.current = null; startRequest.current = null; setIssuedCode(null); setConflict(null); setAdmitted(false); current.current = newGameSave(); setSave(current.current); setSyncStatus(""); setPointsStatus(""); setMessage(""); return true;
+    token.current = null; recovery.current = ""; store.current = null; startRequest.current = null; setIssuedCode(null); setConflict(null); setAdmitted(false); setPlayerName(""); current.current = newGameSave(); setSave(current.current); setSyncStatus(""); setPointsStatus(""); setMessage(""); return true;
   }
   function enterDemo(rawName: string): boolean {
     if (!demo || !ready) return false;
