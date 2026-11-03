@@ -198,7 +198,7 @@ export function useOvaGame(code?: string) {
   function enterDemo(rawName: string): boolean {
     if (!demo || !ready) return false;
     const name = demoName(rawName);
-    if (Array.from(name).length < 2) { setMessage("Escribe un nombre de juego de 2 a 32 caracteres."); return false; }
+    if (Array.from(name).length < 2) { setMessage("Escribe un nombre de usuario de 2 a 32 caracteres."); return false; }
     setPlayerName(name); setMessage("");
     try { localStorage.setItem(DEMO_PROFILE_KEY, name); }
     catch { setMessage("Puedes jugar, pero el navegador no pudo guardar tu nombre en este equipo."); }

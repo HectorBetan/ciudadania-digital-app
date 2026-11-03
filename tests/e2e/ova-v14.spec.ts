@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 test("demo requires a local name; navigation, history and reset preserve isolation", async ({ page }) => {
   const cloud: string[] = []; page.on("request", r => { if (/\/api\/ova\/|firestore|identitytoolkit/.test(r.url())) cloud.push(r.url()); });
   await page.goto("/ova");
-  await expect(page.getByLabel("Nombre de juego", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Nombre de usuario", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Misiones", exact: true })).toBeDisabled();
   await enterDemo(page, "Luna de prueba");
   await enterNextMission(page);
@@ -24,14 +24,14 @@ test("demo requires a local name; navigation, history and reset preserve isolati
   const pin = page.locator('[data-mission="S02"]'); await pin.click();
   await expect(page.locator(".hub-map-frame .hub-map-note")).toBeVisible();
   await page.getByRole("button", { name: "Cerrar indicación" }).click(); await pin.click(); await expect(page.locator(".hub-map-note")).toBeVisible();
-  await page.reload(); await expect(page.getByLabel("Nombre de juego", { exact: true })).toHaveValue("Luna de prueba");
+  await page.reload(); await expect(page.getByLabel("Nombre de usuario", { exact: true })).toHaveValue("Luna de prueba");
   await enterDemo(page, "Luna de prueba"); await enterNextMission(page); await expect(page.locator(".game-mission")).toHaveAttribute("data-moment", "2");
   await page.getByRole("button", { name: "Hablar con Bit", exact: true }).click(); await expect(page.getByRole("dialog")).toContainText("Luna de prueba"); await page.keyboard.press("Escape");
   expect(await page.evaluate(() => JSON.stringify(history.state))).not.toContain("Luna de prueba");
   expect(new URL(page.url()).hash).not.toContain("Luna");
   const save = await page.evaluate(() => localStorage.getItem("ova-demo-v7")); expect(save).not.toContain("Luna de prueba");
   await page.getByRole("button", { name: "Mapa", exact: true }).click(); await page.getByRole("button", { name: "Reiniciar partida", exact: true }).click(); await page.getByRole("button", { name: "Confirmar nueva demo", exact: true }).click();
-  await expect(page.getByLabel("Nombre de juego", { exact: true })).toHaveValue(""); expect(cloud).toEqual([]);
+  await expect(page.getByLabel("Nombre de usuario", { exact: true })).toHaveValue(""); expect(cloud).toEqual([]);
 });
 
 test("V14 scenes decode; evidence inventory reveals only inspected cards and characters remain accessible", async ({ page }) => {

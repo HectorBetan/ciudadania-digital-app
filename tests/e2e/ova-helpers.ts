@@ -4,7 +4,7 @@ import { ovaGames } from "../../src/lib/ova/games";
 export async function enterDemo(page: Page, name = "Explorador QA") {
   if (!/^\/(ova|inicio)\/?$/.test(new URL(page.url()).pathname)) return;
   await expect(page.locator(".hub-marker").first()).toBeAttached();
-  const entry = page.getByLabel("Nombre de juego", { exact: true });
+  const entry = page.getByLabel("Nombre de usuario", { exact: true });
   // Admission is mandatory on each demo entry, including resumed older saves.
   await expect(entry).toBeVisible();
   await entry.fill(name);

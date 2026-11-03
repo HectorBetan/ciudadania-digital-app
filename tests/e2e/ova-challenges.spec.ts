@@ -75,7 +75,7 @@ test("official points survive offline reload; named ranking and projection stay 
   test.setTimeout(180000);
   const created = await page.request.post("/api/ova/admin", { headers: { authorization: `Bearer ${teacherToken}` }, data: { action: "create", data: { instId: "OVA_V9_BROWSER", label: "Ciclo V9", mode: "named", nominalAuthorization: true } } });
   const session = await created.json(); expect(created.ok()).toBe(true);
-  await page.goto(`/ova/${session.code}`); await page.getByRole("button", { name: "Comenzar aventura", exact: true }).click(); await page.getByLabel("Nombre de juego", { exact: true }).fill("Nombre privado V9"); await page.getByRole("button", { name: "Crear mi aventura" }).click();
+  await page.goto(`/ova/${session.code}`); await page.getByRole("button", { name: "Comenzar aventura", exact: true }).click(); await page.getByLabel("Nombre de usuario", { exact: true }).fill("Nombre privado V9"); await page.getByRole("button", { name: "Crear mi aventura" }).click();
   const secret = (await page.getByTestId("private-code").innerText()).replace(/\s/g, ""); await page.getByRole("button", { name: "Ya lo anoté" }).click();
   await page.getByRole("button", { name: "Desafíos", exact: true }).click(); await page.locator(".challenge-library article").first().getByRole("button").click();
   await page.route("**/api/ova/play", route => route.request().postDataJSON()?.action === "challenge" ? route.abort() : route.continue());
