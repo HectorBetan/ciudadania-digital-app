@@ -56,6 +56,19 @@ describe("Firestore security boundary",()=>{
   });
 });
 describe("Real survey persistence through Admin SDK",()=>{
+  it.each(["student-characterization", "family-characterization"])("deletes only a closed confirmed %s session and nested responses", async surveyId => {
+    const s = await createSurveySession(teacher, { instId: "A", label: "Eliminar prueba", surveyId });
+    const ref = adminDb().doc(`institutions/A/survey_sessions/${s.sid}`);
+    await ref.collection("responses").doc("synthetic").set({ status: "complete" });
+    await expect(manageSurveySessions(outsider, { action: "delete_session", instId: "A", sid: s.sid, surveyId, confirmation: s.code })).rejects.toMatchObject({ status: 403 });
+    await expect(manageSurveySessions(teacher, { action: "delete_session", instId: "A", sid: s.sid, surveyId, confirmation: s.code })).rejects.toMatchObject({ code: "closed" });
+    await manageSurveySessions(teacher, { action: "state", instId: "A", sid: s.sid, surveyId, isOpen: false });
+    await expect(manageSurveySessions(teacher, { action: "delete_session", instId: "A", sid: s.sid, surveyId, confirmation: "WRONG" })).rejects.toMatchObject({ code: "validation" });
+    await manageSurveySessions(teacher, { action: "delete_session", instId: "A", sid: s.sid, surveyId, confirmation: s.code });
+    expect((await ref.get()).exists).toBe(false);
+    expect((await ref.collection("responses").doc("synthetic").get()).exists).toBe(false);
+    expect((await adminDb().doc(`access_codes/${s.code}`).get()).exists).toBe(false);
+  });
   it("creates an immutable version, accepts anonymous partial submissions once, returns scoped results",async()=>{
     const s=await createSurveySession(teacher,{instId:"A",label:"Prueba local"});const access=await resolveSurvey(s.code);
     expect(access.session).not.toHaveProperty("code");expect(access.definition.questions).toHaveLength(25);

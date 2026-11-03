@@ -87,7 +87,7 @@ export function researchIntegrationRows(summary: ReturnType<typeof buildResearch
       rubric_pre_mean_0_2: rubric?.preMean ?? null, rubric_pre_n: rubric?.preValidParticipants ?? null,
       rubric_post_mean_0_2: rubric?.postMean ?? null, rubric_post_n: rubric?.postValidParticipants ?? null,
       rubric_group_mean_difference: rubric?.groupMeanDifference ?? null,
-      anonymized_excerpt_reviewed: "", unit_evidence_reviewed: "", researcher_observation: "",
+      anonymized_excerpt_reviewed: "", ova_evidence_reviewed: "", researcher_observation: "",
       relationship_between_sources: "", contextual_interpretation: "", methodological_limitations: ""
     };
   });

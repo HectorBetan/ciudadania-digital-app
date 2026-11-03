@@ -1,2 +1,2 @@
-import { UnitAdministration } from "@/components/units/UnitAdministration";
-export default function UnitsPage() { return <UnitAdministration />; }
+import { redirect } from "next/navigation";
+export default function UnitsPage() { redirect("/admin/ova"); }

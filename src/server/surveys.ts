@@ -41,18 +41,31 @@ export async function createSurveySession(actor: Actor, input: unknown) {
 }
 
 export async function manageSurveySessions(actor: Actor, input: unknown) {
-  const b = record(input); keys(b, ["instId", "sid", "isOpen", "action", "surveyId"]);
+  const b = record(input); keys(b, ["instId", "sid", "isOpen", "action", "surveyId", "confirmation"]);
   const id = surveyId(b.surveyId);
   const instId = authorize(actor, b.instId); const db = adminDb();
   if (b.action === "list") {
     const list = await db.collection(`institutions/${instId}/survey_sessions`).where("type", "==", surveyCatalog[id].type).orderBy("createdAt", "desc").limit(100).get();
     return { sessions: list.docs.map(d => ({ ...d.data(), createdAt: iso(d.data().createdAt) })), limit: 100 };
   }
-  if (b.action !== "state" || typeof b.isOpen !== "boolean") throw new AppError("validation", "Operación inválida.");
   const ref = db.doc(sessionPath(instId, documentId(b.sid)));
+  if (b.action === "delete_session") {
+    await db.runTransaction(async tx => {
+      const session = (await tx.get(ref)).data();
+      if (!session || idForSession(session) !== id) throw new AppError("session", "Sesión inexistente.", 404);
+      if (session.isOpen) throw new AppError("closed", "Cierra la encuesta antes de eliminarla.", 409);
+      if (b.confirmation !== session.code) throw new AppError("validation", "Escribe el código de la sesión para confirmar.");
+      const codeRef = db.doc(`access_codes/${session.code}`);
+      const access = (await tx.get(codeRef)).data();
+      if (access?.instId === instId && access.sid === b.sid) tx.delete(codeRef);
+      tx.update(ref, { deleted: true, isOpen: false });
+    });
+    await db.recursiveDelete(ref); return { ok: true };
+  }
+  if (b.action !== "state" || typeof b.isOpen !== "boolean") throw new AppError("validation", "Operación inválida.");
   await db.runTransaction(async tx => {
     const session = (await tx.get(ref)).data();
-    if (!session) throw new AppError("session", "Sesión inexistente.", 404);
+    if (!session || session.deleted) throw new AppError("session", "Sesión inexistente.", 404);
     if (idForSession(session) !== id) throw new AppError("session", "La sesión pertenece a otra encuesta.", 409);
     tx.update(ref, { isOpen: b.isOpen, updatedAt: FieldValue.serverTimestamp() });
   });
@@ -65,7 +78,7 @@ export async function resolveSurvey(codeInput: unknown) {
   const db = adminDb(); const target = (await db.doc(`access_codes/${code}`).get()).data();
   if (!target || !["student_characterization", "family_characterization"].includes(target.type)) throw new AppError("session", "No encontramos esa encuesta.", 404);
   const s = (await db.doc(sessionPath(target.instId, target.sid)).get()).data();
-  if (!s) throw new AppError("session", "Sesión inexistente.", 404);
+  if (!s || s.deleted) throw new AppError("session", "Sesión inexistente.", 404);
   if (s.type !== target.type) throw new AppError("version", "El acceso no corresponde a esta encuesta.", 409);
   // A closed session can still confirm an already committed attempt. New writes are rejected transactionally.
   const version = (await db.doc(versionPath(s)).get()).data();
@@ -78,7 +91,7 @@ export async function receiveSurvey(token: unknown, input: unknown) {
   const admission = verifyAdmission(token, "survey"); const db = adminDb();
   const ref = db.doc(sessionPath(admission.instId, admission.sid));
   return db.runTransaction(async tx => {
-    const session = (await tx.get(ref)).data(); if (!session) throw new AppError("session", "Sesión inexistente.", 404);
+    const session = (await tx.get(ref)).data(); if (!session || session.deleted) throw new AppError("session", "Sesión inexistente.", 404);
     const v = (await tx.get(db.doc(versionPath(session)))).data();
     if (!v || !validPublishedVersion(session, v.definition) || v.contentHash !== admission.version || v.contentHash !== session.contentHash || digest(v.definition) !== session.contentHash) throw new AppError("version", "La versión no coincide.", 409);
     const normalized = validateSurveySubmission(input, v.definition);

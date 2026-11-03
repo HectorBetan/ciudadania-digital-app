@@ -65,8 +65,9 @@ export async function generateResearchCodes(actor: Actor, input: unknown) {
   const quantity = b.quantity;
   if (!Number.isInteger(quantity) || (quantity as number) < 1 || (quantity as number) > 100) throw new AppError("validation", "Genera entre 1 y 100 códigos por lote.");
   const db = adminDb();
-  const session = (await db.doc(sessionPath(instId, sid)).get()).data();
-  if (!session) throw new AppError("session", "La sesión no existe.", 404);
+  const sessionRef = db.doc(sessionPath(instId, sid));
+  const session = (await sessionRef.get()).data();
+  if (!session || session.deleted) throw new AppError("session", "La sesión no existe.", 404);
   const phase = phaseValue(session.phase);
   const codes: string[] = [];
   for (let i = 0; i < (quantity as number); i++) {
@@ -75,7 +76,9 @@ export async function generateResearchCodes(actor: Actor, input: unknown) {
       const code = randomCode(8);
       const ref = db.doc(`institutions/${instId}/research_codes/${code}`);
       made = await db.runTransaction(async tx => {
-        if ((await tx.get(ref)).exists) return false;
+        const [currentSession, existingCode] = await Promise.all([tx.get(sessionRef), tx.get(ref)]);
+        if (!currentSession.exists || currentSession.data()?.deleted) throw new AppError("session", "La sesión no existe.", 404);
+        if (existingCode.exists) return false;
         tx.create(ref, { code, sessionId: sid, phase, createdAt: FieldValue.serverTimestamp(), createdBy: actor.email, status: "issued" });
         return true;
       });
@@ -123,11 +126,35 @@ export async function setResearchSessionState(actor: Actor, input: unknown) {
   const ref = adminDb().doc(sessionPath(instId, sid));
   await adminDb().runTransaction(async tx => {
     const snap = await tx.get(ref);
-    if (!snap.exists) throw new AppError("session", "Sesión inexistente.", 404);
+    if (!snap.exists || snap.data()?.deleted) throw new AppError("session", "Sesión inexistente.", 404);
     if (snap.data()?.isOpen === b.isOpen) return;
     tx.update(ref, { isOpen: b.isOpen, updatedAt: FieldValue.serverTimestamp() });
     tx.create(ref.collection("audit_events").doc(), { action: b.isOpen ? "opened" : "closed", actor: actor.email, reason, at: FieldValue.serverTimestamp() });
   });
+  return { ok: true };
+}
+
+export async function deleteResearchSession(actor: Actor, input: unknown) {
+  const b = record(input); keys(b, ["instId", "sid", "confirmation"]);
+  const instId = authorize(actor, b.instId); const sid = documentId(b.sid);
+  const db = adminDb(); const ref = db.doc(sessionPath(instId, sid));
+  await db.runTransaction(async tx => {
+    const session = (await tx.get(ref)).data();
+    if (!session) throw new AppError("session", "Sesión inexistente.", 404);
+    if (session.isOpen) throw new AppError("closed", "Cierra la sesión antes de eliminarla.", 409);
+    if (b.confirmation !== session.code) throw new AppError("validation", "Escribe el código de la sesión para confirmar.");
+    const codeRef = db.doc(`access_codes/${session.code}`);
+    const access = (await tx.get(codeRef)).data();
+    if (access?.type === "research" && access.instId === instId && access.sid === sid) tx.delete(codeRef);
+    tx.update(ref, { deleted: true, isOpen: false });
+  });
+  const codes = db.collection(`institutions/${instId}/research_codes`);
+  while (true) {
+    const page = await codes.where("sessionId", "==", sid).limit(250).get();
+    if (page.empty) break;
+    const batch = db.batch(); page.docs.forEach(doc => batch.delete(doc.ref)); await batch.commit();
+  }
+  await db.recursiveDelete(ref);
   return { ok: true };
 }
 
@@ -137,7 +164,7 @@ export async function resolveResearch(codeInput: unknown) {
   const target = (await adminDb().doc(`access_codes/${code}`).get()).data();
   if (target?.type !== "research") throw new AppError("session", "No encontramos esa sesión.", 404);
   const session = (await adminDb().doc(sessionPath(target.instId, target.sid)).get()).data();
-  if (!session || session.code !== code) throw new AppError("session", "Sesión inexistente.", 404);
+  if (!session || session.deleted || session.code !== code) throw new AppError("session", "Sesión inexistente.", 404);
   const definition = await verifiedDefinition(session);
   return { session: { instId: session.instId, sid: session.sid, code, label: session.label, phase: session.phase, isOpen: session.isOpen, instrumentVersion: session.instrumentVersion, instrumentHash: session.instrumentHash },
     form: researchForm(definition, phaseValue(session.phase)), token: signAdmission({ scope: "research", instId: session.instId, sid: session.sid, version: session.instrumentHash }) };

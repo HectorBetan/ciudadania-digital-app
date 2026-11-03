@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { Timestamp } from "firebase-admin/firestore";
 import { adminDb } from "@/server/firebaseAdmin";
-import { adminOva, beginOva, checkpointOva, createOvaSession, resumeOva, saveOva, startOva } from "@/server/ova";
+import { adminOva, beginOva, checkpointOva, createOvaSession, resolveOva, resumeOva, saveOva, startOva } from "@/server/ova";
 import { limitOvaRecovery } from "@/server/ovaRateLimit";
 import type { Actor } from "@/server/authorization";
 import { completedProgress } from "../fixtures/ova-v7";
@@ -20,8 +20,18 @@ beforeAll(async () => {
   await adminDb().doc("institutions/OVA_V7").set({ name: "Emulador V7" });
 });
 describe("V7 mission checkpoint and secure recovery", () => {
+  it("keeps existing 14-character OVA links valid", async () => {
+    const s = await createOvaSession(teacher, { instId: "OVA_V7", label: "Acceso anterior", mode: "anonymous" });
+    const oldCode = "A1B2C3D4E5F607";
+    const db = adminDb();
+    await db.doc(`access_codes/${oldCode}`).set({ type: "ova", instId: "OVA_V7", sid: s.sid });
+    await db.doc(`access_codes/${s.code}`).delete();
+    await db.doc(`institutions/OVA_V7/ova_sessions/${s.sid}`).update({ code: oldCode });
+    expect((await resolveOva(oldCode)).session.code).toBe(oldCode);
+  });
   it("assigns participant on the server, deduplicates begin, separates names and secrets", async () => {
     const { s, a, input, ref } = await fixture();
+    expect(s.code).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);
     expect(a.run.participantId).not.toBe(input.requestId); expect((await beginOva(input)).run.participantId).toBe(a.run.participantId);
     expect((await ref.get()).data()?.startedCount).toBe(1); expect(a.run.name).toBeNull();
     await expect(beginOva({ ...input, participantId: "f".repeat(32) })).rejects.toMatchObject({ code: "validation" });
@@ -81,7 +91,10 @@ describe("V7 mission checkpoint and secure recovery", () => {
     await adminOva(teacher, { action: "delete_run", instId: "OVA_V7", sid: s.sid, participantId: a.run.participantId, confirmation: a.run.participantId });
     expect((await run.get()).exists).toBe(false); expect((await run.collection("mission_checkpoints").get()).size).toBe(0);
     expect((await ref.get()).data()?.completedCount).toBe(0);
-    await adminOva(teacher, { action: "purge_expired", instId: "OVA_V7", sid: s.sid, confirmation: s.sid });
+    await expect(adminOva(teacher, { action: "delete_session", instId: "OVA_V7", sid: s.sid, confirmation: s.code })).rejects.toMatchObject({ code: "closed" });
+    await adminOva(teacher, { action: "state", instId: "OVA_V7", sid: s.sid, isOpen: false });
+    await expect(adminOva(teacher, { action: "delete_session", instId: "OVA_V7", sid: s.sid, confirmation: "WRONG" })).rejects.toMatchObject({ code: "validation" });
+    await adminOva(teacher, { action: "delete_session", instId: "OVA_V7", sid: s.sid, confirmation: s.code });
     expect((await ref.get()).exists).toBe(false); expect((await adminDb().doc(`access_codes/${s.code}`).get()).exists).toBe(false);
   });
   it("shares recovery attempt limits and resets after the window without storing raw credentials", async () => {

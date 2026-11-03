@@ -517,7 +517,17 @@ async function playUnitToReflection(page: Page) {
   await page.locator('input[name="changedDecision"][value="Sí"]').check();
 }
 
-test("teacher creates a unit session with QR, examines resources and closes participation", async ({ page, context }) => {
+test("unit administration directs teachers to the OVA and rejects new unit sessions", async ({ page, context }) => {
+  await teacherLogin(context);
+  await page.goto("/admin");
+  await expect(page.getByRole("link", { name: "Unidades didácticas" })).toHaveCount(0);
+  await page.goto("/admin/units");
+  await expect(page).toHaveURL(/\/admin\/ova$/);
+  const response = await page.request.post("/api/units", { headers: { authorization: `Bearer ${token}` }, data: { action: "create", data: { instId: "E2E", label: "No crear", unitId: "decisions" } } });
+  expect(response.status()).toBe(409);
+});
+
+test.skip("teacher creates a unit session with QR, examines resources and closes participation", async ({ page, context }) => {
   await teacherLogin(context); await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/admin/units");
   await page.getByLabel("Nombre de la sesión (sin nombres de personas)", { exact: true }).fill("Unidad docente local");
@@ -547,7 +557,7 @@ test("teacher creates a unit session with QR, examines resources and closes part
   expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
 });
 
-for (const width of [390, 768, 1365]) test(`unit route, draft recovery, Firebase receipt and results at ${width}px`, async ({ page }) => {
+for (const width of [390, 768, 1365]) test.skip(`unit route, draft recovery, Firebase receipt and results at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 });
   const session = await createUnit(page, `Unidad ${width}`);
   const headers: string[] = [];
@@ -572,7 +582,7 @@ for (const width of [390, 768, 1365]) test(`unit route, draft recovery, Firebase
   expect(results.runs[0]).not.toHaveProperty("resumeSecret");
 });
 
-test("unit conflicting draft recovers the latest server revision without exposing its recovery secret", async ({ page }) => {
+test.skip("unit conflicting draft recovers the latest server revision without exposing its recovery secret", async ({ page }) => {
   const session = await createUnit(page, "Unidad conflicto");
   await page.goto(`/unidad/${session.code}`);
   await page.getByRole("button", { name: "Comenzar unidad", exact: true }).click();
@@ -599,7 +609,7 @@ test("unit conflicting draft recovers the latest server revision without exposin
   expect(results.runs).toHaveLength(1); expect(results.runs[0].revision).toBe(3);
 });
 
-test("unit lost completion acknowledgement retries once and teacher exports scoped evidence", async ({ page, context }) => {
+test.skip("unit lost completion acknowledgement retries once and teacher exports scoped evidence", async ({ page, context }) => {
   const session = await createUnit(page, "Unidad confirmación");
   await page.goto(`/unidad/${session.code}`); await playUnitToReflection(page);
   let lost = false;
@@ -619,7 +629,7 @@ test("unit lost completion acknowledgement retries once and teacher exports scop
   expect(csv).toContain("decisions-v1"); expect(csv).toContain("UNIDAD-01"); expect(csv).not.toContain("resumeSecret");
 });
 
-test("unit recovery hides another person's answers and clearing local access keeps the saved run", async ({ page }) => {
+test.skip("unit recovery hides another person's answers and clearing local access keeps the saved run", async ({ page }) => {
   const session = await createUnit(page, "UX equipo compartido");
   await page.goto(`/unidad/${session.code}`); await playUnitToReflection(page);
   await page.getByRole("button", { name:"Guardar avance ahora",exact:true }).click();
@@ -680,13 +690,13 @@ test("discarding an unconfirmed survey copy does not delete an already received 
   expect(result.responses).toHaveLength(1); expect(result.session.responseCount).toBe(1);
 });
 
-for (const path of ["/admin/surveys", "/admin/family-surveys", "/admin/units"]) test(`failed session list offers a retry instead of an empty result at ${path}`, async ({ page, context }) => {
+for (const path of ["/admin/surveys", "/admin/family-surveys"]) test(`failed session list offers a retry instead of an empty result at ${path}`, async ({ page, context }) => {
   await teacherLogin(context);
-  const endpoint = path === "/admin/units" ? "**/api/units" : "**/api/surveys"; let failed = false;
+  const endpoint = "**/api/surveys"; let failed = false;
   await page.route(endpoint, async route => { const body = route.request().postDataJSON(); if (body.action === "manage" && body.data.action === "list" && !failed) { failed = true; await route.fulfill({ status:503,contentType:"application/json",body:JSON.stringify({ code:"configuration",message:"Consulta temporalmente no disponible." }) }); } else await route.continue(); });
   await page.goto(path); await expect(page.getByRole("heading", { name:"No se pudieron consultar las sesiones",exact:true })).toBeVisible();
   await expect(page.getByText(/Aún no hay sesiones/)).toHaveCount(0);
-  const summary = page.getByRole("region", { name:path === "/admin/units" ? "Resumen de sesiones de unidades" : "Resumen de las sesiones mostradas" });
+  const summary = page.getByRole("region", { name: "Resumen de las sesiones mostradas" });
   await expect(summary.getByText("—", { exact:true })).toHaveCount(3);
   await page.getByRole("button", { name:"Reintentar carga",exact:true }).click();
   await expect(page.getByRole("heading", { name:"No se pudieron consultar las sesiones",exact:true })).toHaveCount(0);
@@ -697,7 +707,7 @@ test("unauthorized accounts can leave the restricted space and role homes stay u
   for (const role of ["unassigned", "malformed", "expert", "superadmin"]) {
     const context = await browser.newContext({ viewport:{ width:320,height:900 } });
     await context.addInitScript(record => localStorage.setItem("firebase:authUser:fake-api-key:[DEFAULT]", JSON.stringify(record)), roleAccounts[role]);
-    const page = await context.newPage(); await page.goto("/admin/units");
+    const page = await context.newPage(); await page.goto("/admin/ova");
     if (role !== "superadmin") {
       await expect(page.getByRole("heading", { name:"Sin permisos",exact:true })).toBeVisible();
       const exit = page.getByRole("link", { name:"Participar con un código",exact:true }); await expect(exit).toBeVisible();

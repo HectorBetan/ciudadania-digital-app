@@ -1,6 +1,6 @@
 import { endpoint, jsonBody } from "@/server/http";
 import { authenticate } from "@/server/authorization";
-import { createResearchSession, generateResearchCodes, listResearchCodes, listResearchSessions, researchResults, setResearchSessionState, researchDefinition, researchCodings, saveResearchCoding, researchAudit, researchExclusions, setResearchExclusion } from "@/server/research";
+import { createResearchSession, deleteResearchSession, generateResearchCodes, listResearchCodes, listResearchSessions, researchResults, setResearchSessionState, researchDefinition, researchCodings, saveResearchCoding, researchAudit, researchExclusions, setResearchExclusion } from "@/server/research";
 import { AppError, keys } from "@/lib/contracts";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
@@ -11,6 +11,7 @@ export async function POST(request: Request) {
     if (body.action === "listCodes") return listResearchCodes(actor, body.data);
     if (body.action === "list") return listResearchSessions(actor, body.data);
     if (body.action === "state") return setResearchSessionState(actor, body.data);
+    if (body.action === "delete") return deleteResearchSession(actor, body.data);
     if (body.action === "results") return researchResults(actor, body.data);
     if (body.action === "definition") return researchDefinition(actor, body.data);
     if (body.action === "codings") return researchCodings(actor, body.data);

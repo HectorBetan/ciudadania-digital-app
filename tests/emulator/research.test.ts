@@ -5,7 +5,7 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "@/server/firebaseAdmin";
 import type { Actor } from "@/server/authorization";
-import { beginResearch, checkResearchCode, createResearchSession, generateResearchCodes, listResearchCodes, receiveResearch, researchResults, resolveResearch, setResearchSessionState, saveResearchCoding, researchCodings, setResearchExclusion, researchExclusions } from "@/server/research";
+import { beginResearch, checkResearchCode, createResearchSession, deleteResearchSession, generateResearchCodes, listResearchCodes, receiveResearch, researchResults, resolveResearch, setResearchSessionState, saveResearchCoding, researchCodings, setResearchExclusion, researchExclusions } from "@/server/research";
 import { researchForm, researchInstrument } from "@/lib/researchInstrument";
 
 const teacher: Actor = { email: "research-teacher@example.test", grant: { roles: ["teacher"], institutionIds: ["RA"] } };
@@ -24,6 +24,22 @@ beforeAll(async () => {
 });
 afterAll(async () => { await env?.cleanup(); });
 describe("versioned research pre/post persistence", () => {
+  it("deletes only a closed confirmed session and its assigned participant codes", async () => {
+    const s = await createResearchSession(teacher, { instId: "RA", label: "Eliminar prueba", phase: "pretest" });
+    const access = await resolveResearch(s.code);
+    const issued = (await beginResearch(access.token)).participantCode;
+    const ref = adminDb().doc(`institutions/RA/research_sessions/${s.sid}`);
+    await ref.collection("responses").doc("synthetic").set({ status: "complete" });
+    await expect(deleteResearchSession(outsider, { instId: "RA", sid: s.sid, confirmation: s.code })).rejects.toMatchObject({ status: 403 });
+    await expect(deleteResearchSession(teacher, { instId: "RA", sid: s.sid, confirmation: s.code })).rejects.toMatchObject({ code: "closed" });
+    await setResearchSessionState(teacher, { instId: "RA", sid: s.sid, isOpen: false, reason: "Fin de prueba" });
+    await expect(deleteResearchSession(teacher, { instId: "RA", sid: s.sid, confirmation: "WRONG" })).rejects.toMatchObject({ code: "validation" });
+    await deleteResearchSession(teacher, { instId: "RA", sid: s.sid, confirmation: s.code });
+    expect((await ref.get()).exists).toBe(false);
+    expect((await ref.collection("responses").doc("synthetic").get()).exists).toBe(false);
+    expect((await adminDb().doc(`access_codes/${s.code}`).get()).exists).toBe(false);
+    expect((await adminDb().doc(`institutions/RA/research_codes/${issued}`).get()).exists).toBe(false);
+  });
   it("issues unique random codes when participants start, only while their session is open", async () => {
     const pre = await createResearchSession(teacher, { instId: "RA", label: "Acceso automático", phase: "pretest" });
     const access = await resolveResearch(pre.code);

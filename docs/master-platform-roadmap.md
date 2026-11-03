@@ -27,7 +27,7 @@ Las pruebas usan emuladores de Firebase y el proyecto demo. Ninguna prueba local
 
 La clave de Firebase Admin y `PARTICIPATION_SECRET` expuestos históricamente siguen pendientes de revocación/sustitución donde se hayan usado. El usuario indicó el 26 de octubre que necesita aplicar hoy con las credenciales actuales y que las cambiará pronto. Este pendiente debe mantenerse visible; no modificar `.env.local`, reescribir el historial ni marcarlo como resuelto sin evidencia. El detalle está en [modelo y privacidad, sección 9](data-model-and-privacy.md#9-credenciales-acción-externa-inmediata-pendiente).
 
-La siguiente fase de QA y preparación de producción debe revisar la reproducibilidad del análisis histórico, retención/supresión, índices reales, límites distribuidos, accesibilidad y pruebas en la infraestructura final. Las unidades 2–6 y la metodología de su integración siguen pendientes de los materiales que aportarán los investigadores.
+La siguiente fase de QA y preparación de producción debe revisar la reproducibilidad del análisis histórico, retención/supresión, índices reales, límites distribuidos, accesibilidad y pruebas en la infraestructura final. El OVA reemplaza el banco de unidades didácticas para las nuevas aplicaciones; las unidades anteriores y sus datos se conservan como legado.
 
 ## Continuidad Guardianes V14 · 2026-11-02
 
@@ -48,3 +48,7 @@ El [pulido de minijuegos en horizontal](guardianes-digitales/QA_MINIJUEGOS_HORIZ
 ### Alistamiento de aplicación OVA
 
 El [informe de alistamiento](guardianes-digitales/ALISTAMIENTO_OVA_2026-11-03.md) confirma localmente el acceso anónimo por código privado y el acceso con nombre de juego, sin apellidos ni contraseña creada por el estudiante. La recuperación segura conserva el código privado en ambas modalidades. Pasaron 116 unitarias, 49 pruebas con emuladores, 7 recorridos OVA y 6 de desafíos en navegador, build y escaneo de secretos. Vercel muestra un despliegue de producción anterior en estado Ready y las variables esperadas por nombre; la versión local y los valores reales de configuración no están certificados allí. El usuario publicará las reglas con la cuenta propietaria; continúan pendientes las credenciales históricas y la prueba final docente/estudiantil en el entorno autorizado.
+
+### Gestión de aplicaciones y sesiones · 2026-11-03
+
+Las nuevas aplicaciones OVA reciben un código de aula de seis caracteres; los códigos OVA anteriores de catorce caracteres siguen válidos. El código privado de recuperación del estudiante no cambia. El banco de unidades didácticas sale del panel docente y se impide crear nuevas sesiones de unidad; los enlaces y datos históricos permanecen. OVA, encuestas estudiantiles y familiares, y pretest/postest ofrecen eliminación definitiva solo tras cerrar la sesión y escribir su código. La eliminación retira el acceso y los datos asociados; en pretest/postest también retira los códigos de estudiante asignados a esa sesión. Esta modificación sigue local hasta un despliegue autorizado. La rotación de credenciales históricas continúa pendiente.

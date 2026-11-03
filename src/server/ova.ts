@@ -13,7 +13,9 @@ import { ovaResourceVersion } from "@/lib/ova/assets";
 import { completedMissions, continuingMission } from "@/lib/ova/gameState";
 import { personalChallenges } from "./ovaChallenges";
 
-const codePattern = /^[A-F0-9]{14}$/;
+const shortAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const codePattern = /^(?:[A-HJ-NP-Z2-9]{6}|[A-F0-9]{14})$/;
+const shortCode = () => Array.from(randomBytes(6), byte => shortAlphabet[byte % shortAlphabet.length]).join("");
 const recoveryPattern = /^[A-F0-9]{24}$/;
 const path = (inst: string, sid: string) => `institutions/${inst}/ova_sessions/${sid}`;
 const versionHash = digest({ version: ovaVersion, missions: ovaMissions, games: ovaGames });
@@ -33,13 +35,13 @@ function checkExpiry(data: FirebaseFirestore.DocumentData) {
   if (data.expiresAt?.toMillis?.() <= Date.now()) throw new AppError("closed", "El periodo de acceso de esta aplicación terminó. Consulta a tu docente.", 410);
 }
 async function sessionFromCode(raw: unknown) {
-  const code = textValue(raw, 14, 14).toUpperCase();
+  const code = textValue(raw, 14, 6).trim().toUpperCase();
   if (!codePattern.test(code)) throw new AppError("session", "Código de aula inválido.", 404);
   const db = adminDb(); const target = (await db.doc(`access_codes/${code}`).get()).data();
   if (!target || target.type !== "ova") throw new AppError("session", "Aplicación OVA inexistente.", 404);
   const ref = db.doc(path(documentId(target.instId), documentId(target.sid)));
   const data = (await ref.get()).data();
-  if (!data || data.code !== code || !supportedVersions.has(data.version)) throw new AppError("version", "La versión aplicada no está disponible.", 409);
+  if (!data || data.deleted || data.code !== code || !supportedVersions.has(data.version)) throw new AppError("version", "La versión aplicada no está disponible.", 409);
   checkExpiry(data);
   return { ref, data, session: sessionView(data) };
 }
@@ -53,7 +55,7 @@ export async function createOvaSession(actor: Actor, input: unknown) {
   if (!Number.isInteger(retentionDays) || Number(retentionDays) < 30 || Number(retentionDays) > 730) throw new AppError("validation", "El periodo debe estar entre 30 y 730 días.");
   const db = adminDb();
   for (let i = 0; i < 5; i++) {
-    const sid = `OVA_${randomBytes(12).toString("hex")}`; const code = randomBytes(7).toString("hex").toUpperCase();
+    const sid = `OVA_${randomBytes(12).toString("hex")}`; const code = shortCode();
     const ref = db.doc(path(instId, sid)); const codeRef = db.doc(`access_codes/${code}`);
     const success = await db.runTransaction(async tx => {
       const [inst, existing] = await Promise.all([tx.get(db.doc(`institutions/${instId}`)), tx.get(codeRef)]);
@@ -75,6 +77,20 @@ export async function adminOva(actor: Actor, input: unknown) {
   }
   const sid = documentId(body.sid); const ref = db.doc(path(instId, sid)); const data = (await ref.get()).data();
   if (!data) throw new AppError("session", "Aplicación inexistente.", 404);
+  if (body.action === "delete_session") {
+    if (body.confirmation !== data.code) throw new AppError("validation", "Escribe el código de la aplicación para confirmar.");
+    await db.runTransaction(async tx => {
+      const current = (await tx.get(ref)).data();
+      if (!current) throw new AppError("session", "Aplicación inexistente.", 404);
+      if (current.isOpen) throw new AppError("closed", "Cierra la aplicación antes de eliminarla.", 409);
+      const codeRef = db.doc(`access_codes/${current.code}`);
+      const access = (await tx.get(codeRef)).data();
+      if (access?.type === "ova" && access.instId === instId && access.sid === sid) tx.delete(codeRef);
+      tx.update(ref, { deleted: true, isOpen: false });
+    });
+    await db.recursiveDelete(ref); return { ok: true };
+  }
+  if (data.deleted) throw new AppError("session", "Aplicación inexistente.", 404);
   if (body.action === "retention") {
     const days = body.retentionDays;
     if (!Number.isInteger(days) || Number(days) < 30 || Number(days) > 730) throw new AppError("validation", "Elige entre 30 y 730 días.");
@@ -94,13 +110,17 @@ export async function adminOva(actor: Actor, input: unknown) {
     await db.recursiveDelete(runRef); return { ok: true };
   }
   if (body.action === "purge_expired") {
-    if (body.confirmation !== sid || !data.expiresAt || data.expiresAt.toMillis() > Date.now()) throw new AppError("validation", "Solo se puede purgar una aplicación vencida y confirmada.");
+    if (body.confirmation !== sid || data.isOpen || !data.expiresAt || data.expiresAt.toMillis() > Date.now()) throw new AppError("validation", "Solo se puede purgar una aplicación cerrada, vencida y confirmada.");
     await ref.update({ isOpen: false, deleted: true });
     await db.doc(`access_codes/${data.code}`).delete(); await db.recursiveDelete(ref); return { ok: true };
   }
   if (body.action === "state") {
     if (typeof body.isOpen !== "boolean") throw new AppError("validation", "Estado inválido.");
-    await ref.update({ isOpen: body.isOpen, updatedAt: FieldValue.serverTimestamp() }); return { ok: true };
+    await db.runTransaction(async tx => {
+      const current = (await tx.get(ref)).data();
+      if (!current || current.deleted) throw new AppError("session", "Aplicación inexistente.", 404);
+      tx.update(ref, { isOpen: body.isOpen, updatedAt: FieldValue.serverTimestamp() });
+    }); return { ok: true };
   }
   if (body.action === "results") {
     let query = ref.collection("runs").orderBy("__name__").limit(250);

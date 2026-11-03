@@ -49,7 +49,7 @@ describe("research analysis denominators", () => {
     expect(matrix).toHaveLength(11);
     expect(matrix.find(row => row.dimension_id === "REC_DANO")).toMatchObject({
       likert_pre_mean_0_3: 3, rubric_pre_mean_0_2: 0, rubric_post_mean_0_2: 2, rubric_group_mean_difference: 2,
-      anonymized_excerpt_reviewed: "", unit_evidence_reviewed: "", contextual_interpretation: ""
+      anonymized_excerpt_reviewed: "", ova_evidence_reviewed: "", contextual_interpretation: ""
     });
     expect(matrix[0]).not.toHaveProperty("likert_paired_change");
   });
