@@ -62,6 +62,8 @@ test("six mission journals have distinct identity and export actual private answ
 test("consequence spans the stage and blank reflection focuses an associated error",async({page})=>{
   await page.setViewportSize({width:1366,height:768}); await page.goto('/ova'); await enterDemo(page); await enterNextMission(page); await page.getByRole('button',{name:/^Continuar/}).click();
   await page.getByRole('radio').first().check(); const c=(await page.locator('.game-scene-grid > .ova-consequence').boundingBox())!, grid=(await page.locator('.game-scene-grid').boundingBox())!; expect(Math.abs(c.width-grid.width)).toBeLessThan(2);
+  const art=(await page.locator('.game-scene-art').boundingBox())!;
+  expect(art.y + art.height).toBeLessThanOrEqual(c.y + 1);
   await page.screenshot({path:'.guardianes-staging/qa-uiux/dilemma-1366.png',fullPage:true});
   await page.getByRole('button',{name:/^Continuar/}).click(); await page.getByRole('button',{name:/^Continuar/}).click();
   const reason=page.locator('#ova-initial-reason'); await expect(reason).toBeFocused(); await expect(reason).toHaveAttribute('aria-invalid','true'); await expect(reason).toHaveAttribute('aria-describedby','mission-step-error'); await reason.fill('Escucho primero.'); await expect(reason).toHaveAttribute('aria-invalid','false');

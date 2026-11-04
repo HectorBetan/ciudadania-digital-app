@@ -33,12 +33,32 @@ describe("V7 mission checkpoint and secure recovery", () => {
     const { s, a, input, ref } = await fixture();
     expect(s.code).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);
     expect(a.run.participantId).not.toBe(input.requestId); expect((await beginOva(input)).run.participantId).toBe(a.run.participantId);
+    expect(a.run.anonymousId).toBe("anon01");
     expect((await ref.get()).data()?.startedCount).toBe(1); expect(a.run.name).toBeNull();
     await expect(beginOva({ ...input, participantId: "f".repeat(32) })).rejects.toMatchObject({ code: "validation" });
     await expect(beginOva({ ...input, name: "No permitido" })).rejects.toMatchObject({ code: "validation" });
     await expect(startOva({ code: s.code, participantId: "f".repeat(32), recoveryCode: input.recoveryCode })).rejects.toMatchObject({ code: "version" });
     await expect(resumeOva({ code: s.code, recoveryCode: "F".repeat(24) })).rejects.toMatchObject({ status: 401 });
     await expect(resumeOva({ code: s.code, name: "Nombre ficticio" })).rejects.toBeDefined();
+  });
+  it("issues unique short anonymous IDs and resumes with the session and ID", async () => {
+    const { s, a, ref } = await fixture();
+    const next = () => { sequence++; return beginOva({ code: s.code, requestId: sequence.toString(16).padStart(32, "0"), recoveryCode: sequence.toString(16).padStart(24, "0").toUpperCase() }); };
+    const [b, c] = await Promise.all([next(), next()]);
+    expect([a.run.anonymousId, b.run.anonymousId, c.run.anonymousId].sort()).toEqual(["anon01", "anon02", "anon03"]);
+    const resumed = await resumeOva({ code: s.code, anonymousId: String(b.run.anonymousId).toUpperCase() });
+    expect(resumed.run.participantId).toBe(b.run.participantId);
+    expect(resumed.localCode).toBe(b.localCode);
+    expect((await ref.get()).data()?.startedCount).toBe(3);
+    await expect(resumeOva({ code: s.code, anonymousId: "anon99" })).rejects.toMatchObject({ status: 401 });
+    await expect(resumeOva({ code: s.code, anonymousId: "bad" })).rejects.toMatchObject({ code: "validation" });
+  });
+  it("resumes named adventures with the username and no student recovery code", async () => {
+    const { s, a } = await fixture("named");
+    const resumed = await resumeOva({ code: s.code, name: "Nombre ficticio" });
+    expect(resumed.run.participantId).toBe(a.run.participantId);
+    expect(resumed.localCode).toBe(a.localCode);
+    await expect(resumeOva({ code: s.code, name: "Otro nombre" })).rejects.toMatchObject({ status: 401 });
   });
   it("saves three missions once and recovers S04 with the same participant in a new session", async () => {
     const { s, a, ref, run } = await fixture();

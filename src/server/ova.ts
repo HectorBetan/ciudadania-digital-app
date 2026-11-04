@@ -17,8 +17,8 @@ const shortAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const codePattern = /^(?:[A-HJ-NP-Z2-9]{6}|[A-F0-9]{14})$/;
 const shortCode = () => Array.from(randomBytes(6), byte => shortAlphabet[byte % shortAlphabet.length]).join("");
 const recoveryPattern = /^[A-F0-9]{24}$/;
-const namedStoreCode = (code: string, participantId: string, recoveryHash: string) =>
-  digest({ scope: "ova-named-local", code, participantId, recoveryHash }).slice(0, 24).toUpperCase();
+const localStoreCode = (code: string, participantId: string, recoveryHash: string) =>
+  digest({ scope: "ova-local", code, participantId, recoveryHash }).slice(0, 24).toUpperCase();
 const path = (inst: string, sid: string) => `institutions/${inst}/ova_sessions/${sid}`;
 const versionHash = digest({ version: ovaVersion, missions: ovaMissions, games: ovaGames });
 // Explicit compatibility with the exact definition applied before the media update.
@@ -30,7 +30,7 @@ function sessionView(data: FirebaseFirestore.DocumentData) {
     isOpen: data.isOpen === true, startedCount: Number(data.startedCount || 0), completedCount: Number(data.completedCount || 0), version: String(data.version), createdAt: stamp(data.createdAt), retentionDays: Number(data.retentionDays || 180), expiresAt: stamp(data.expiresAt), savePolicy: data.savePolicy ?? "legacy" };
 }
 function runView(id: string, data: FirebaseFirestore.DocumentData, session: FirebaseFirestore.DocumentData = {}) {
-  return { participantId: id, name: data.mode === "named" ? String(data.name) : null, revision: Number(data.revision), progress: data.progress,
+  return { participantId: id, name: data.mode === "named" ? String(data.name) : null, anonymousId: data.mode === "anonymous" ? data.anonymousId ?? null : null, revision: Number(data.revision), progress: data.progress,
     completedCount: Number(data.completedCount || 0), startedAt: stamp(data.startedAt), updatedAt: stamp(data.updatedAt), credentialVersion: Number(data.credentialVersion || 0), challenges: personalChallenges(session, data) };
 }
 function checkExpiry(data: FirebaseFirestore.DocumentData) {
@@ -178,13 +178,16 @@ async function startAssignedOva(input: unknown, assigned: boolean) {
       return runView(participantId, run, current.data());
     }
     if (!current.data()?.isOpen) throw new AppError("closed", "La aplicación está cerrada.", 409);
-    tx.create(runRef, { publicAlias, mode: session.mode, ...(session.mode === "named" ? { name } : {}), progress, revision: 0, completedCount: 0, recoveryHash: hash, startedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
+    const nextAnonNumber = Number(current.data()?.nextAnonNumber || 1);
+    if (session.mode === "anonymous" && (!Number.isSafeInteger(nextAnonNumber) || nextAnonNumber > 999999)) throw new AppError("closed", "No hay más usuarios anónimos disponibles en esta sesión.", 409);
+    const anonymousId = session.mode === "anonymous" ? `anon${String(nextAnonNumber).padStart(2, "0")}` : null;
+    tx.create(runRef, { publicAlias, mode: session.mode, ...(session.mode === "named" ? { name } : { anonymousId }), progress, revision: 0, completedCount: 0, recoveryHash: hash, startedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
     tx.create(recoveryRef, { participantId });
-    tx.update(ref, { startedCount: FieldValue.increment(1) });
-    return { participantId, name: session.mode === "named" ? name : null, progress, revision: 0, credentialVersion: 0, challenges: personalChallenges(current.data()!, { publicAlias }) };
+    tx.update(ref, { startedCount: FieldValue.increment(1), ...(anonymousId ? { nextAnonNumber: nextAnonNumber + 1 } : {}) });
+    return { participantId, name: session.mode === "named" ? name : null, anonymousId, progress, revision: 0, credentialVersion: 0, challenges: personalChallenges(current.data()!, { publicAlias }) };
   });
   return { session: { code: session.code, label: session.label, mode: session.mode, isOpen: session.isOpen }, run: result, recoveryCode,
-    ...(session.mode === "named" ? { localCode: namedStoreCode(session.code, participantId, hash) } : {}),
+    localCode: localStoreCode(session.code, participantId, hash),
     token: signAdmission({ scope: "ova", instId: session.instId, sid: session.sid, participantId, version: session.version, credentialVersion: result.credentialVersion }) };
 }
 export async function beginOva(input: unknown) {
@@ -196,7 +199,7 @@ export async function beginOva(input: unknown) {
   return startAssignedOva({ code: body.code, participantId, recoveryCode: body.recoveryCode, ...(body.name === undefined ? {} : { name: body.name }) }, true);
 }
 export async function resumeOva(input: unknown) {
-  const body = record(input); keys(body, ["code", "name", "recoveryCode"]);
+  const body = record(input); keys(body, ["code", "name", "anonymousId", "recoveryCode"]);
   const { ref, session } = await sessionFromCode(body.code);
   if (body.name !== undefined) {
     if (session.mode !== "named" || body.recoveryCode !== undefined) throw new AppError("validation", "Acceso inválido para esta aventura.");
@@ -207,7 +210,19 @@ export async function resumeOva(input: unknown) {
     if (runs.length !== 1) throw new AppError("authorization", runs.length > 1 ? "Hay varias aventuras con ese nombre. Pide ayuda a tu docente." : "No encontramos una aventura con ese nombre de usuario.", 401);
     const run = runs[0]; const data = run.data();
     return { session: { code: session.code, label: session.label, mode: session.mode, isOpen: session.isOpen }, run: runView(run.id, data, (await ref.get()).data()),
-      localCode: namedStoreCode(session.code, run.id, String(data.recoveryHash)),
+      localCode: localStoreCode(session.code, run.id, String(data.recoveryHash)),
+      token: signAdmission({ scope: "ova", instId: session.instId, sid: session.sid, participantId: run.id, version: session.version, credentialVersion: Number(data.credentialVersion || 0) }) };
+  }
+  if (body.anonymousId !== undefined) {
+    if (session.mode !== "anonymous" || body.recoveryCode !== undefined) throw new AppError("validation", "Acceso inválido para esta aventura.");
+    const anonymousId = textValue(body.anonymousId, 10, 6).trim().toLowerCase();
+    if (!/^anon\d{2,6}$/.test(anonymousId)) throw new AppError("validation", "Escribe tu usuario anónimo, por ejemplo anon06.");
+    const matches = await ref.collection("runs").where("anonymousId", "==", anonymousId).get();
+    const runs = matches.docs.filter(doc => !doc.data().deleted && doc.data().mode === "anonymous");
+    if (runs.length !== 1) throw new AppError("authorization", "No encontramos una aventura con ese usuario anónimo.", 401);
+    const run = runs[0]; const data = run.data();
+    return { session: { code: session.code, label: session.label, mode: session.mode, isOpen: session.isOpen }, run: runView(run.id, data, (await ref.get()).data()),
+      localCode: localStoreCode(session.code, run.id, String(data.recoveryHash)),
       token: signAdmission({ scope: "ova", instId: session.instId, sid: session.sid, participantId: run.id, version: session.version, credentialVersion: Number(data.credentialVersion || 0) }) };
   }
   const recoveryCode = textValue(body.recoveryCode, 24, 24).toUpperCase();

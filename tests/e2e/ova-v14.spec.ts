@@ -46,7 +46,8 @@ test("V14 scenes decode; evidence inventory reveals only inspected cards and cha
   await page.locator(".workshop-clue-grid button").first().click();
   await page.getByRole("button", { name: /Mi carpeta de pistas/ }).click(); await expect(page.getByRole("dialog").locator("section")).toHaveCount(1); await page.keyboard.press("Escape");
   await page.screenshot({ path: "test-results/v14-investigation.png", fullPage: true });
-  await page.getByRole("button", { name: "Explorar este lugar", exact: true }).click(); await expect(page.getByRole("dialog")).toContainText("no demuestra"); await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Hablar con Bit", exact: true }).click(); await expect(page.getByRole("dialog")).toContainText("aviso"); await page.keyboard.press("Escape");
+  await page.locator(".adventure-stage-art summary").click(); await expect(page.locator(".adventure-stage-art")).toContainText("Usa los controles del taller");
 });
 
 test("seven viewport sizes and three visual modes keep hub and settings usable", async ({ page }) => {
@@ -88,7 +89,8 @@ test("public notebook ZIP downloads six files and failed new art keeps controls 
   await page.getByRole("button", { name: "Mapa", exact: true }).click(); await enterNextMission(page);
   await page.getByRole("button", { name: /^Continuar/ }).click(); await page.getByRole("radio").first().check(); await page.getByRole("button", { name: /^Continuar/ }).click();
   await page.getByLabel("¿Por qué la tomaste? ¿A quién puede afectar?").fill("Escucho a quienes aparecen en la historia."); await page.getByRole("button", { name: /^Continuar/ }).click();
-  await expect(page.locator('.adventure-stage > img')).toHaveAttribute("src", /s01_cover/);
+  await page.locator('.adventure-stage-art summary').click();
+  await expect(page.locator('.adventure-stage-art img')).toHaveAttribute("src", /s01_cover/);
   await page.getByRole("button", { name: "Organizar mi ruta", exact: true }).click(); await expect(page.locator(".workshop-controls")).toBeFocused();
   const rows = await page.locator(".workshop-path li").all();
   for (let i = 1; i < rows.length; i++) expect((await rows[i].boundingBox())!.y).toBeGreaterThan((await rows[i - 1].boundingBox())!.y);

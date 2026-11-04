@@ -84,8 +84,9 @@ test("real checkpoints recover across devices; offline queue and shared-device c
   await page.getByRole("button", { name: "Comenzar aventura", exact: true }).click();
   await expect(page.getByLabel("Nombre de usuario", { exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Crear mi aventura", exact: true }).click();
-  const secret = (await page.getByTestId("private-code").innerText()).replace(/\s/g, "");
-  await page.getByRole("button", { name: "Ya lo anoté" }).click();
+  const anonymousId = await page.getByTestId("anonymous-id").innerText();
+  expect(anonymousId).toMatch(/^anon\d{2,6}$/);
+  await page.getByRole("button", { name: "Ya guardé mi usuario" }).click();
 
   let checkpoints = 0; page.on("request", req => { if (req.url().endsWith("/api/ova/play") && req.postDataJSON()?.action === "checkpoint") checkpoints++; });
   await enterNextMission(page);
@@ -107,12 +108,12 @@ test("real checkpoints recover across devices; offline queue and shared-device c
   await expect(page.getByRole("heading", { name: ovaMissions[3].moments[1].title })).toBeVisible();
   await expect.poll(() => page.evaluate(() => [...Object.keys(localStorage)].filter(k => k.startsWith("ova-private-v7:")).length)).toBe(1);
   await page.reload(); await enterDemo(page); await page.getByRole("button", { name: "Continuar aventura", exact: true }).click();
-  await page.getByLabel("Código privado de recuperación").fill(secret); await page.getByRole("button", { name: "Recuperar mi aventura" }).click();
+  await page.getByLabel("Usuario anónimo").fill(anonymousId); await page.getByRole("button", { name: "Recuperar mi aventura" }).click();
   await enterNextMission(page);
   await expect(page.getByRole("heading", { name: ovaMissions[3].moments[1].title })).toBeVisible();
   const otherContext = await browser.newContext(); const other = await otherContext.newPage();
   await other.goto(`/ova/${session.code}`); await other.getByRole("button", { name: "Continuar aventura", exact: true }).click();
-  await other.getByLabel("Código privado de recuperación").fill(secret); await other.getByRole("button", { name: "Recuperar mi aventura" }).click();
+  await other.getByLabel("Usuario anónimo").fill(anonymousId); await other.getByRole("button", { name: "Recuperar mi aventura" }).click();
   await enterNextMission(other);
   await expect(other.getByRole("heading", { name: ovaMissions[3].moments[0].title })).toBeVisible();
   await otherContext.close();
@@ -120,11 +121,11 @@ test("real checkpoints recover across devices; offline queue and shared-device c
   await page.getByRole("button", { name: "Cambiar de jugador" }).click(); await page.getByRole("button", { name: "Limpiar este equipo" }).click();
   await expect(page.getByRole("button", { name: "Comenzar aventura", exact: true })).toBeVisible();
   expect(await page.evaluate(() => Object.keys(localStorage).some(k => k.startsWith("ova-private-v7:")))).toBe(false);
-  const recovered = await page.request.post("/api/ova/play", { data: { action: "resume", code: session.code, recoveryCode: secret } });
+  const recovered = await page.request.post("/api/ova/play", { data: { action: "resume", code: session.code, anonymousId } });
   expect((await recovered.json()).run.completedCount).toBe(3);
 });
 
-test("named admission uses one game name and a private recovery code without extra student fields", async ({ page, browser }) => {
+test("named admission and continuation use only the username", async ({ page, browser }) => {
   test.setTimeout(120000);
   const created = await page.request.post("/api/ova/admin", { headers: { authorization: `Bearer ${teacherToken}` }, data: { action: "create", data: { instId: "OVA_BROWSER", label: "Nombre mínimo", mode: "named", nominalAuthorization: true } } });
   expect(created.ok()).toBe(true); const session = await created.json();
@@ -140,19 +141,13 @@ test("named admission uses one game name and a private recovery code without ext
   await expect(page.getByLabel(/Apellido|Contraseña|Correo/i)).toHaveCount(0);
   await page.getByLabel("Nombre de usuario", { exact: true }).fill("Nora");
   await page.getByRole("button", { name: "Crear mi aventura" }).click();
-  const secret = (await page.getByTestId("private-code").innerText()).replace(/\s/g, "");
-  expect(secret).toMatch(/^[A-F0-9]{24}$/);
-  await page.getByRole("button", { name: "Ya lo anoté" }).click();
+  await expect(page.getByTestId("private-code")).toHaveCount(0);
   await expect(page.getByText("Nora, esta es Ciudad Conecta.", { exact: false })).toBeVisible();
 
   const otherContext = await browser.newContext(); const other = await otherContext.newPage();
   await other.goto(`/ova/${session.code}`);
   await other.getByRole("button", { name: "Continuar aventura", exact: true }).click();
-  const input = other.getByLabel("Código privado de recuperación");
-  await expect(input).toHaveAttribute("type", "password");
-  await other.getByRole("button", { name: "Mostrar código" }).click();
-  await expect(input).toHaveAttribute("type", "text");
-  await input.fill(secret.match(/.{1,4}/g)!.join(" "));
+  await other.getByLabel("Nombre de usuario", { exact: true }).fill("Nora");
   await other.getByRole("button", { name: "Recuperar mi aventura" }).click();
   await expect(other.getByText("Nora, esta es Ciudad Conecta.", { exact: false })).toBeVisible();
   await otherContext.close();
@@ -167,10 +162,10 @@ test("teacher named mode, filtering, real ZIP downloads and all 36 print pieces"
   const list = await page.request.post("/api/ova/admin", { headers: { authorization: `Bearer ${teacherToken}` }, data: { action: "manage", data: { action: "list", instId: "OVA_BROWSER" } } });
   const session = (await list.json()).sessions.find((s: { label: string }) => s.label === "Quinto con nombre V7");
   const childContext = await browser.newContext(); const child = await childContext.newPage();
-  await child.goto(`/ova/${session.code}`); await child.getByRole("button", { name: "Comenzar aventura", exact: true }).click(); await child.getByLabel("Nombre de usuario", { exact: true }).fill("Lucía"); await child.getByRole("button", { name: "Crear mi aventura" }).click(); await expect(child.getByTestId("private-code")).toBeVisible(); await childContext.close();
+  await child.goto(`/ova/${session.code}`); await child.getByRole("button", { name: "Comenzar aventura", exact: true }).click(); await child.getByLabel("Nombre de usuario", { exact: true }).fill("Lucía"); await child.getByRole("button", { name: "Crear mi aventura" }).click(); await expect(child.getByTestId("private-code")).toHaveCount(0); await childContext.close();
   await page.reload(); await enterDemo(page); await page.locator("section[aria-label='Aplicaciones OVA'] .platform-card").filter({ hasText: "Quinto con nombre V7" }).getByRole("button", { name: "Ver seguimiento" }).click();
   await expect(page.getByRole("heading", { name: "Lucía", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Emitir nuevo código de recuperación" }).click(); await expect(page.getByText("El código anterior dejó de funcionar.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Emitir nuevo código de recuperación" })).toHaveCount(0);
   await page.getByLabel("Filtrar por misión completada").selectOption("S01"); await expect(page.getByRole("heading", { name: "Lucía", exact: true })).toHaveCount(0);
   await page.goto("/ova/imprimir");
   const globalDownload = page.waitForEvent("download"); await page.getByRole("button", { name: "Descargar ZIP de las 36 piezas" }).click();

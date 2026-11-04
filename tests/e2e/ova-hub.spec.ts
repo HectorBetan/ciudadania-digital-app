@@ -31,7 +31,7 @@ test("CUIDA uses eight clear cards, local guidance and a single forward action",
   await expect(page.getByText('Tarjeta 1 de 8 · Tarjeta de exploración',{exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:/^Continuar/})).toHaveCount(0);
   await page.getByRole('button',{name:'Siguiente tarjeta',exact:true}).click(); await expect(page.locator('.activity-error')).toHaveText('Antes de seguir, elige una acción para esta tarjeta.'); await expect(page.getByRole('radio').first()).toBeFocused();
-  await page.getByRole('radio',{name:'Apoyar en privado',exact:true}).check(); await expect(page.getByText('Pista para pensar sobre esta situación',{exact:true})).toBeVisible();
+  await page.getByRole('radio',{name:'Apoyar en privado',exact:true}).check(); await expect(page.locator('.ova-feedback')).toContainText(ovaGames.S02.cards[0].feedback);
   await page.screenshot({path:'test-results/v12-cuida.png',fullPage:true});
   for(let i=0;i<ovaGames.S02.cards.length;i++){if(i) await page.getByRole('radio').first().check(); await page.getByRole('button',{name:'Siguiente tarjeta',exact:true}).click();}
   for(let i=0;i<ovaMissions[1].steps.length;i++){await page.getByLabel('Mi respuesta',{exact:true}).fill('Una propuesta de cuidado y acompañamiento.'); if(i<4)await page.getByRole('button',{name:'Siguiente tarjeta',exact:true}).click();}
@@ -42,6 +42,7 @@ test("CUIDA uses eight clear cards, local guidance and a single forward action",
 test("completed territories stay read-only and the hub fits mobile, tablet and zoomed layouts",async({page})=>{
   await page.addInitScript(save=>localStorage.setItem('ova-demo-v7',JSON.stringify(save)),{...newGameSave(),progress:completedProgress(6)});
   await page.goto('/ova'); await enterDemo(page); await expect(page.locator('.hub-marker.completed')).toHaveCount(6);
+  await expect(page.locator('.hub-quest-dock.all-complete')).toContainText('6 de 6 misiones');
   for(const [width,height] of [[320,760],[390,844],[768,1024],[1024,768],[1440,900]]){
     await page.setViewportSize({width,height}); expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await page.screenshot({path:`test-results/v12-hub-${width}.png`,fullPage:true});

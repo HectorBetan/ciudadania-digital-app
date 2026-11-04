@@ -1,0 +1,176 @@
+/* A single world language for the map, mission stages, activities and Bit. */
+.ova-game-shell { background:radial-gradient(circle at 12% 5%,#cfe6e5 0,transparent 25rem),radial-gradient(circle at 88% 28%,#dbe9f0 0,transparent 30rem),#eaf2f1; }
+.game-hud { background:linear-gradient(110deg,#0c273d,#173b50 62%,#214a56); box-shadow:0 6px 0 #0b283620; }
+.game-hud nav button { min-height:42px; transition:background .18s ease,transform .18s ease; }
+.game-hud nav button[aria-current="page"] { background:#f1c56b; color:#102a43; box-shadow:0 3px 0 #9b712d; }
+.game-hud nav button:hover:not(:disabled) { transform:translateY(-2px); }
+.game-save-line { border-bottom:1px solid #b5cbca; background:#f7faf5; }
+.game-map,.mission-library,.game-journal,.game-celebration { animation:world-enter .3s ease-out; }
+.hub-map-frame { border:4px solid #133b4d; border-radius:1.25rem; box-shadow:0 10px 0 #102a4326,0 24px 40px #102a4324; }
+.hub-quest-dock { position:relative; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.85rem 1rem; overflow:hidden; margin-bottom:1rem; padding:1rem 1.2rem 1.3rem; border:2px solid var(--territory); border-radius:1.1rem; color:#17334c; background:linear-gradient(110deg,#fffdf8 10%,var(--territory-soft) 70%,#e2efed); box-shadow:0 6px 0 #102a4320; animation:world-enter .3s ease-out; }
+.hub-quest-dock::after { content:""; position:absolute; right:15%; top:-4.5rem; width:12rem; height:12rem; border:1.5rem solid var(--territory); border-radius:50%; opacity:.08; pointer-events:none; }
+.hub-quest-dock > * { position:relative; z-index:1; }
+.hub-quest-emblem { display:grid; place-items:center; width:3.4rem; height:3.4rem; border-radius:1rem; color:#fff; background:var(--territory); box-shadow:0 4px 0 #102a4330; }
+.hub-quest-copy { display:grid; gap:.1rem; min-width:0; }
+.hub-quest-copy .game-kicker { color:var(--territory); }
+.hub-quest-copy strong { font-size:clamp(1.1rem,2vw,1.4rem); line-height:1.2; }
+.hub-quest-copy > span:last-child { font-size:.84rem; line-height:1.35; }
+.hub-quest-actions { display:flex; align-items:center; gap:.75rem; }
+.hub-quest-count { font-size:.8rem; font-weight:800; white-space:nowrap; }
+.hub-quest-actions button { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:44px; padding:.6rem .85rem; border:1px solid #9b712d; border-radius:.75rem; background:#f1c56b; color:#132d43; box-shadow:0 3px 0 #9b712d; font-size:.86rem; font-weight:900; }
+.hub-quest-actions button:hover { background:#ffda88; transform:translateY(-2px); }
+.hub-quest-actions button:focus-visible { outline:3px solid #173b50; outline-offset:3px; }
+.hub-quest-trail { position:absolute; right:1.2rem; bottom:.45rem; left:5.6rem; display:flex; gap:.35rem; }
+.hub-quest-trail span { flex:1; height:.23rem; border-radius:99px; background:#a9c0c0; }
+.hub-quest-trail span.done { background:#35806d; }
+.hub-quest-trail span.current { background:var(--territory); }
+.hub-marker:not([aria-disabled="true"]) { transition:transform .18s ease,filter .18s ease; }
+.hub-marker:not([aria-disabled="true"]):hover,.hub-marker:not([aria-disabled="true"]):focus-visible { transform:translateY(-4px) scale(1.04); filter:drop-shadow(0 9px 6px #102a4350); }
+.mission-card { border-bottom:5px solid #cfa95c; transition:transform .2s ease,box-shadow .2s ease; }
+.mission-card.state-inProgress { border-bottom-color:#db9e3f; }
+.mission-card.state-completed { border-bottom-color:#4c947d; }
+.mission-card:hover { transform:translateY(-4px); box-shadow:0 12px 0 #102a4320,0 18px 28px #102a4318; }
+.mission-card-open > img { transition:transform .35s ease; }
+.mission-card:hover .mission-card-open > img { transform:scale(1.035); }
+
+.game-mission { max-width:1500px; }
+.game-mission .ova-stage-header { position:relative; overflow:hidden; padding:1.2rem 1.4rem 1.3rem; border:1px solid #b7cdd0; border-bottom:5px solid var(--territory); border-radius:1.25rem; background:linear-gradient(125deg,#fffdf7 5%,var(--territory-soft) 72%,#dce9e8); box-shadow:0 7px 0 #102a4315; }
+.game-mission .ova-stage-header::after { content:""; position:absolute; right:-2rem; top:-4rem; width:12rem; height:12rem; border:1.5rem solid var(--territory); border-radius:50%; opacity:.08; pointer-events:none; }
+.game-mission .ova-stage-heading { position:relative; z-index:1; }
+.game-mission .ova-stage-header h1 { position:relative; z-index:1; margin:.65rem 0 .2rem; }
+.ova-progress-track { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:.5rem; max-width:none !important; margin-top:1rem; }
+.ova-progress-track li { position:relative; display:flex; align-items:center; justify-content:flex-start; gap:.45rem; min-height:3.3rem; height:auto; padding:.4rem .55rem; border:1px solid #b5c9c9; border-radius:.7rem; background:#f5f8f5; color:#526675; font-size:.75rem; }
+.ova-progress-track li.done { color:#164d50; background:#e3f0e9; border-color:#73aa99; }
+.ova-progress-track li.current { color:#fff; background:var(--territory); border-color:var(--territory); box-shadow:0 4px 0 #102a4330; animation:stage-arrive .35s ease-out; }
+.stage-step-icon { display:grid; place-items:center; flex:none; width:2rem; height:2rem; border-radius:.5rem; background:#dfe8e6; color:inherit; }
+.ova-progress-track li.current .stage-step-icon { background:#fff3d8; color:#17334c; }
+.ova-progress-track li.done .stage-step-icon { background:#cae7d7; }
+.stage-step-copy { display:grid; gap:.1rem; min-width:0; line-height:1.15; }
+.stage-step-copy strong { font-size:.77rem; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.stage-step-copy small { font-size:.65rem; font-weight:700; opacity:.8; }
+
+.game-stage-atmosphere { position:relative; isolation:isolate; display:flex; align-items:end; overflow:hidden; min-height:190px; margin:1rem 0; border:2px solid #173b50; border-radius:1.1rem; background:#173b50; color:#fff; box-shadow:0 6px 0 #102a4328; animation:world-enter .3s ease-out; }
+.game-stage-atmosphere > img { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 45%; }
+.game-stage-atmosphere::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,#102a43fa 0%,#102a43ed 35%,#102a4375 69%,#102a4320); }
+.game-stage-atmosphere > .game-stage-copy { display:flex; align-items:center; gap:1rem; max-width:45rem; padding:1.2rem 1.4rem; }
+.game-stage-mark { display:grid; place-items:center; flex:none; width:3.1rem; height:3.1rem; border:2px solid #ffe4a3; border-radius:.9rem; background:#fff5d9; color:#173b50; box-shadow:0 4px 0 #091b2d80; }
+.game-stage-atmosphere .game-kicker { color:#ffe4a3; }
+.game-stage-atmosphere p { margin:.25rem 0 0; font-size:clamp(1.15rem,2.1vw,1.5rem); font-weight:850; line-height:1.25; text-wrap:balance; }
+.game-scene-grid { margin-top:1.1rem; }
+.game-scene-art { border:3px solid #fff9e6; box-shadow:0 8px 0 #102a4320,0 16px 30px #102a4320; }
+.game-dialogue { position:relative; border:1px solid #b8cdcf; border-top:5px solid var(--territory); background:linear-gradient(170deg,#fffdf7,#f7faf7); box-shadow:0 7px 0 #102a4315; }
+.game-scene-wide { grid-template-columns:minmax(0,1fr) minmax(220px,265px); gap:1.1rem; }
+.game-scene-wide .game-dialogue { max-width:none; width:100%; margin:0; }
+.game-companion-panel { position:sticky; top:1rem; align-self:start; min-width:0; display:grid; gap:.65rem; padding:1rem; border:2px solid #678a93; border-radius:1.1rem; color:#17334c; background:linear-gradient(150deg,#e4f2f1,#fff8e4); box-shadow:0 6px 0 #102a4320; }
+.game-companion-panel .game-kicker { color:#1e6370; }
+.game-companion-panel h2 { font-size:1rem; font-weight:900; line-height:1.25; }
+.game-companion-panel > p:not(.game-kicker) { margin:0; font-size:.86rem; line-height:1.5; }
+.game-companion-panel .ova-bit-companion { justify-content:center; margin-top:.25rem; }
+.game-companion-panel .ova-bit-toggle img { width:4.5rem; height:4.5rem; }
+.game-companion-panel .ova-bit-toggle > span { font-size:.84rem; }
+.game-mission .ova-choice { counter-increment:game-option; display:grid; grid-template-columns:2rem 1.25rem minmax(0,1fr); gap:.7rem; align-items:center; min-height:3.5rem; padding:.65rem .8rem; border:2px solid #b9cbd0; border-radius:.9rem; background:#fffdf9; box-shadow:0 3px 0 #c5d5d5; font-weight:650; transition:transform .17s ease,background .17s ease,box-shadow .17s ease; }
+.game-mission fieldset:has(.ova-choice) { counter-reset:game-option; }
+.game-mission .ova-choice::before { content:counter(game-option,decimal-leading-zero); display:grid; place-items:center; width:2rem; height:2rem; border-radius:.55rem; background:var(--territory-soft); color:var(--territory); font-size:.8rem; font-weight:900; }
+.game-mission .ova-choice:hover { transform:translateY(-2px); box-shadow:0 5px 0 #b5cccc; }
+.game-mission .ova-choice:has(input:checked) { border-color:var(--territory); background:var(--territory-soft); padding:.65rem .8rem; box-shadow:0 4px 0 #102a4335; }
+.game-mission .ova-choice:has(input:checked)::before { background:var(--territory); color:#fff; }
+.game-mission .ova-choice:focus-within { outline:3px solid #b17619; outline-offset:3px; }
+.game-mission .ova-choice input { accent-color:var(--territory); }
+.game-mission .ova-textarea { min-height:8.5rem; border:2px solid #95aeb4; border-radius:.8rem; background:linear-gradient(#ffffffed,#ffffffed),repeating-linear-gradient(to bottom,transparent 0,transparent 2rem,#d2e4e3 2.05rem); box-shadow:0 4px 0 #cbdcdd; font-size:1rem; line-height:1.65; }
+.game-mission .ova-textarea:focus { border-color:var(--territory); outline:3px solid #d3b062; outline-offset:2px; }
+.ova-workshop > header { padding:1rem 1.2rem; max-width:none; border-left:5px solid var(--territory); border-radius:.8rem; background:var(--territory-soft); }
+.ova-workshop > header p:last-child { max-width:65ch; }
+.workshop-controls { padding:clamp(.7rem,2vw,1.25rem); border:1px solid #b8cdd0; background:linear-gradient(165deg,#f8fcf8,var(--territory-soft)); box-shadow:0 5px 0 #102a4316; }
+.ova-lab-card { background:linear-gradient(150deg,#fffdf7,#f4f9f6); }
+.ova-lab-card h3 { max-width:60ch; }
+.ova-lab-journey { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+.ova-lab-journey > div { display:flex; align-items:center; gap:.65rem; min-width:0; padding:.7rem .8rem; border:2px solid #a9bfc2; border-radius:.8rem; background:#f3f7f5; color:#385465; }
+.ova-lab-journey > div.active { border-color:var(--territory); background:var(--territory-soft); color:var(--territory); box-shadow:0 3px 0 #102a4320; }
+.ova-lab-journey > div.done { border-color:#5e9c82; background:#e9f4ec; color:#245d4b; }
+.ova-lab-journey svg { flex:none; }
+.ova-lab-journey span { display:grid; min-width:0; line-height:1.2; }
+.ova-lab-journey strong { font-size:.85rem; }
+.ova-lab-journey small { font-size:.72rem; margin-top:.2rem; }
+.ova-product-heading { display:flex; align-items:center; gap:.85rem; padding:.8rem 1rem; border:1px solid var(--territory); border-radius:.8rem; background:var(--territory-soft); }
+.ova-product-heading > span { display:grid; place-items:center; flex:none; width:3rem; height:3rem; border-radius:.7rem; background:var(--territory); color:#fff; }
+.ova-product-heading .game-kicker { color:var(--territory); }
+.ova-product-heading h2 { margin:.1rem 0 0; line-height:1.25; }
+.game-mission[data-moment="5"] .ova-product { padding:1rem; border:1px solid #aac3c5; border-radius:1rem; background:linear-gradient(160deg,#fffdf8,#f5faf7); }
+.ova-lab-nav { padding-top:.75rem; border-top:1px solid #c9d9da; }
+.game-primary { transition:transform .17s ease,box-shadow .17s ease,background .17s ease; }
+
+.bit-console { display:grid; gap:1rem; width:min(100%,620px); }
+.bit-console .adventure-bit { border:1px solid #aacacc; border-radius:1rem; background:linear-gradient(110deg,#e9f6f5,#fff8e7); }
+.bit-console .adventure-bit > img { width:76px; height:90px; }
+.bit-console .adventure-bit p { margin:.35rem 0 0; }
+.bit-help-modes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; }
+.bit-help-modes button { display:grid; justify-items:center; align-content:center; gap:.45rem; min-height:76px; padding:.6rem; border:2px solid #a8c3c5; border-radius:.8rem; background:#f8fbf9; color:#17334c; text-align:center; font-size:.83rem; font-weight:800; }
+.bit-help-modes button[aria-pressed="true"] { border-color:#1c6d75; background:#dff1ee; box-shadow:0 4px 0 #86b3ad; }
+.bit-help-modes button:hover { background:#e9f5f2; }
+.bit-help-answer { min-height:7rem; padding:1rem 1.1rem; border:2px solid #a17a29; border-radius:.9rem; background:#fff5d8; color:#24384b; animation:world-enter .2s ease-out; }
+.bit-help-answer > span { display:inline-flex; align-items:center; gap:.45rem; color:#745017; font-weight:900; }
+.bit-help-answer p { margin:.5rem 0 0; line-height:1.6; }
+.bit-help-actions { display:flex; justify-content:space-between; gap:.65rem; flex-wrap:wrap; }
+.bit-help-actions button { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:44px; padding:.6rem .9rem; border:1px solid #5b8391; border-radius:.75rem; background:#f4faf8; color:#17334c; font-weight:800; }
+.bit-help-actions .bit-go-task { background:#173b50; color:#fff; }
+.bit-help-actions button:hover { transform:translateY(-2px); }
+
+@keyframes stage-arrive { from { transform:translateY(8px); opacity:.6; } to { transform:translateY(0); opacity:1; } }
+@keyframes world-enter { from { transform:translateY(8px); opacity:.75; } to { transform:translateY(0); opacity:1; } }
+@media(max-width:1100px) { .stage-step-copy strong { font-size:.7rem; }.ova-progress-track li { padding:.35rem; gap:.25rem; }.stage-step-icon { width:1.8rem; height:1.8rem; } }
+@media(max-width:950px) {
+  .hub-quest-dock { grid-template-columns:auto minmax(0,1fr); }
+  .hub-quest-actions { grid-column:2; }
+  .game-scene-wide { grid-template-columns:1fr; }
+  .game-scene-wide .game-companion-panel { position:relative; top:auto; grid-row:1; display:flex; align-items:center; flex-wrap:wrap; gap:.4rem 1rem; }
+  .game-scene-wide .game-companion-panel h2 { flex-basis:100%; }
+  .game-scene-wide .game-companion-panel > p:not(.game-kicker) { flex:1 1 14rem; }
+  .game-scene-wide .game-companion-panel .ova-bit-companion { margin-left:auto; }
+  .game-scene-wide .game-dialogue { grid-row:2; }
+  .stage-step-copy small { display:none; }
+}
+@media(max-width:700px) {
+  .hub-narration { padding:.65rem; }
+  .hub-voices { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; }
+  .hub-voices label { flex-direction:column; align-items:center; justify-content:center; gap:.2rem; min-width:0; min-height:88px; padding:.4rem .2rem; text-align:center; }
+  .hub-voices label span { font-size:.72rem; line-height:1.15; overflow-wrap:anywhere; }
+  .hub-voices label svg { width:20px; height:20px; }
+  .hub-quest-dock { gap:.5rem .7rem; padding:.8rem .8rem 1rem; }
+  .hub-quest-emblem { width:2.7rem; height:2.7rem; }
+  .hub-quest-actions { justify-content:space-between; }
+  .hub-quest-trail { left:4.2rem; right:.8rem; bottom:.3rem; }
+  .game-mission .ova-stage-header { padding:.85rem; }
+  .ova-progress-track { display:flex; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:.35rem; }
+  .ova-progress-track li { min-width:6.7rem; scroll-snap-align:start; }
+  .stage-step-copy strong { font-size:.72rem; }
+  .game-stage-atmosphere { min-height:136px; }
+  .game-stage-atmosphere > .game-stage-copy { gap:.6rem; padding:.8rem 1rem; }
+  .game-stage-mark { width:2.5rem; height:2.5rem; }
+  .game-stage-atmosphere p { font-size:1rem; }
+  .ova-lab-journey { gap:.35rem; }
+  .ova-lab-journey > div { padding:.55rem; gap:.35rem; }
+  .ova-lab-journey strong { font-size:.75rem; }
+  .ova-lab-journey small { font-size:.66rem; }
+  .game-scene-wide .game-companion-panel { padding:.7rem; }
+  .game-scene-wide .game-companion-panel .ova-bit-toggle { flex-direction:row; gap:.35rem; }
+  .game-scene-wide .game-companion-panel .ova-bit-toggle img { width:3.1rem; height:3.1rem; }
+  .bit-help-modes { grid-template-columns:1fr; }
+  .bit-help-modes button { display:flex; justify-content:flex-start; min-height:44px; text-align:left; }
+  .bit-help-actions button { flex:1 1 9rem; }
+  .game-mission .ova-choice { grid-template-columns:1.8rem 1.2rem minmax(0,1fr); gap:.45rem; }
+}
+.ova-low-motion :is(.hub-marker,.hub-quest-dock,.hub-quest-actions button,.mission-card,.mission-card-open > img,.game-primary,.ova-choice,.bit-help-answer,.ova-progress-track li.current,.game-stage-atmosphere,.game-map,.mission-library,.game-journal,.game-celebration) { animation:none !important; transition:none !important; transform:none !important; }
+.ova-calm .game-stage-atmosphere > img { opacity:.38; filter:saturate(.3); }
+.ova-game-shell.ova-calm,.ova-calm .workshop-controls { background:#eef1ef; }
+.ova-contrast .hub-quest-dock,.ova-contrast .ova-lab-journey > div,.ova-contrast .ova-product-heading,.ova-contrast .game-mission[data-moment="5"] .ova-product,.ova-contrast .game-stage-atmosphere,.ova-contrast .game-companion-panel,.ova-contrast .bit-console :is(.adventure-bit,.bit-help-answer,.bit-help-modes button,.bit-help-actions button),.ova-contrast .game-mission .ova-stage-header,.ova-contrast .workshop-controls { background:#fff; color:#000; border:2px solid #000; box-shadow:none; }
+.ova-contrast .hub-quest-copy .game-kicker,.ova-contrast .ova-product-heading .game-kicker,.ova-contrast .ova-lab-journey > div.active { color:#000; }
+.ova-contrast .hub-quest-emblem,.ova-contrast .ova-product-heading > span { background:#000; color:#fff; }
+.ova-contrast .hub-quest-trail span { background:#000; }
+.ova-contrast .game-stage-atmosphere > img { display:none; }
+.ova-contrast .game-stage-atmosphere .game-kicker,.ova-contrast .game-companion-panel .game-kicker,.ova-contrast .bit-help-answer > span { color:#000; }
+.ova-contrast .ova-progress-track li { border:2px solid #000; color:#000; background:#fff; }
+.ova-contrast .ova-progress-track li.current,.ova-contrast .bit-help-modes button[aria-pressed="true"],.ova-contrast .bit-help-actions .bit-go-task { background:#000; color:#fff; }
+.ova-contrast .game-mission .ova-choice { border:2px solid #000; background:#fff; color:#000; box-shadow:none; }
+.ova-contrast .game-mission .ova-choice:has(input:checked) { outline:3px solid #000; outline-offset:2px; }
+@media(prefers-reduced-motion:reduce) { .ova-game-shell *, .ova-game-shell *::before,.ova-game-shell *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+@media(orientation:landscape) and (max-height:600px) { .game-stage-atmosphere { min-height:108px; }.game-stage-atmosphere > .game-stage-copy { padding:.6rem 1rem; } }

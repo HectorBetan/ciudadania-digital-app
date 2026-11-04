@@ -1,6 +1,6 @@
 # Hoja de ruta vigente de la plataforma
 
-Actualizado el 3 de noviembre de 2026. Este es el punto de entrada para continuar el repositorio. El [roadmap extenso original](historico/fases/master-platform-roadmap-original.md) y los [informes de fases](README.md#informes-de-implementación-y-auditoría) se conservan como historia, no como descripción de las pantallas actuales.
+Actualizado el 4 de noviembre de 2026. Este es el punto de entrada para continuar el repositorio. El [roadmap extenso original](historico/fases/master-platform-roadmap-original.md) y los [informes de fases](README.md#informes-de-implementación-y-auditoría) se conservan como historia, no como descripción de las pantallas actuales.
 
 ## Objetivo y fuentes
 
@@ -52,3 +52,15 @@ El [informe de alistamiento](guardianes-digitales/ALISTAMIENTO_OVA_2026-11-03.md
 ### Gestión de aplicaciones y sesiones · 2026-11-03
 
 Las nuevas aplicaciones OVA y sesiones de encuestas reciben un código de acceso de seis caracteres; los códigos anteriores de catorce caracteres siguen válidos. El código privado de recuperación del estudiante OVA no cambia. El banco de unidades didácticas sale del panel docente y se impide crear nuevas sesiones de unidad; los enlaces y datos históricos permanecen. OVA, encuestas estudiantiles y familiares, y pretest/postest ofrecen eliminación definitiva solo tras cerrar la sesión y escribir su código. La eliminación retira el acceso y los datos asociados; en pretest/postest también retira los códigos de estudiante asignados a esa sesión. El despliegue en Vercel de esta modificación no se ha verificado. La rotación de credenciales históricas continúa pendiente.
+
+### Acceso simple y claridad pedagógica del OVA · 2026-11-04
+
+En el espacio local, «Continuar aventura» recupera la sesión con el código de sesión ya abierto y el nombre de usuario; en modalidad anónima usa un identificador corto `anonNN`. El código privado largo deja de presentarse al estudiante. Este acceso corto es deliberadamente fácil de recordar: el código de sesión y un usuario conocido permiten reabrir ese avance, por lo que las aplicaciones deben usarse en grupos controlados. Los talleres de la actividad 4 de las seis misiones muestran tres acciones concretas antes de los controles y dejan la ilustración del lugar como apoyo opcional. La ruta 4P y las demás rutas tienen preguntas explicadas con el caso; Bit ofrece pistas por misión, momento y tarjeta. Se corrigió el solapamiento de escena y consecuencia retirando la posición fija y la imagen duplicada. El contenido maestro versionado conserva su hash para no invalidar avances. La compilación, el tipado, la prueba de disposición de los seis talleres en tres tamaños y modos, y los 31 casos pertinentes de navegador pasaron tras actualizar una comprobación que esperaba un botón retirado. Las pruebas unitarias de OVA pasaron salvo una comprobación de integridad preexistente: `s02_easyread.md` no coincide con el hash registrado; el archivo no se modificó en esta fase. Continúan la validación pedagógica con niños y la rotación histórica de credenciales. No se ha verificado un despliegue de estos cambios.
+
+### Bit contextual y continuidad visual del OVA · 2026-11-04
+
+El [informe de esta fase](guardianes-digitales/QA_BIT_Y_MUNDO_2026-11-04.md) describe la ayuda de Bit según misión, etapa, taller, tarjeta y respuesta actual. Tiene tres modos de orientación y lleva al estudiante al control correspondiente. Las siete etapas se identifican en el recorrido, las ilustraciones y colores del territorio acompañan la actividad, y mapa, decisiones y taller comparten una misma identidad visual adaptable. Pasaron 3 pruebas unitarias nuevas, 8 recorridos de navegador, 7 recorridos completos con emuladores, tipado y build. Quedan la observación con estudiantes, dispositivos físicos y lector de pantalla; estos cambios locales no se han verificado en producción. La rotación histórica de credenciales permanece pendiente.
+
+### Ruta visual y escenarios del OVA · 2026-11-04
+
+El [informe de la fase visual](guardianes-digitales/QA_RUTA_VISUAL_2026-11-04.md) registra el siguiente destino destacado en el mapa, la tarjeta de recorrido completo, opciones de narración compactas en teléfono, escenas distintas para las etapas 4 a 7, iconos de etapa y dos tramos claros dentro del laboratorio. La creación del estudiante se presenta como un objeto de misión. Pasaron 6 recorridos de navegador, la comprobación adicional del mapa, la regresión de seis talleres en tres tamaños y modos, tipado y compilación. Falta verificar percepción con niños, dispositivos físicos, lector de pantalla y el entorno publicado. No se alteraron las historias ni el modelo de datos; la rotación histórica de credenciales sigue pendiente.

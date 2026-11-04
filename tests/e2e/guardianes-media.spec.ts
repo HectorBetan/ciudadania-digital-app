@@ -78,7 +78,7 @@ test("all S01 branches select the matching art, with media failure fallback", as
   for (const [index, choice] of ovaMissions[0].choices.entries()) {
     await page.getByRole("radio", { name: choice.label, exact: true }).check();
     await expect(page.getByText(choice.consequence, { exact: true })).toBeVisible();
-    await expect(page.locator(".ova-outcome-image")).toHaveAttribute("src", `/ova/assets/s01/s01_scene_outcome${index === 0 || index === 2 ? "_neutral" : ""}.webp`);
+    await expect(page.locator(".ova-outcome-image")).toHaveCount(0);
   }
   await page.screenshot({ path: "test-results/guardianes-decision-desktop.png", fullPage: true });
   await page.getByRole("button", { name: /^Continuar/ }).click();
