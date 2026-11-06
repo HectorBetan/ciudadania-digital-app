@@ -23,16 +23,16 @@ test("Bit changes help with the workshop and card while the stage remains readab
   await page.screenshot({ path: "test-results/bit-stage-workshop-desktop.png", fullPage: true });
   await page.getByRole("button", { name: "Hablar con Bit", exact: true }).click();
   await page.screenshot({ path: "test-results/bit-help-desktop.png" });
-  await expect(page.locator(".bit-help-answer")).toContainText("Te faltan 4 tarjetas");
+  await expect(page.locator(".bit-help-answer")).toContainText("Te falta abrir «Pausa»");
   await page.getByRole("button", { name: "Pista de la historia" }).click();
   await expect(page.locator(".bit-help-answer")).toContainText("4 P");
   await page.getByRole("button", { name: "Dame un ejemplo" }).click();
   await expect(page.locator(".bit-help-answer")).toContainText("Luna");
   await page.getByRole("button", { name: "Ir a mi actividad" }).click();
-  await expect(page.locator(".workshop-controls")).toBeFocused();
+  await expect(page.locator("#workshop-path-0")).toBeFocused();
 
-  for (const card of await page.locator(".workshop-path li > button").all()) await card.click();
-  await expect(page.locator(".game-companion-panel")).toContainText("Escribe por qué");
+  for (const card of await page.locator(".workshop-path li > button").all()) { await card.click(); await page.getByRole("button", { name: "Entendido, seguir explorando" }).click(); }
+  await expect(page.locator(".game-companion-panel")).toContainText("Explica el orden que propones");
   await page.locator("#workshop-reason").fill("Preguntaría primero y respetaría la decisión de Luna.");
   await page.getByRole("button", { name: "Confirmar mi exploración" }).click();
   await expect(page.locator(".game-companion-panel")).toContainText("Tarjeta 1");

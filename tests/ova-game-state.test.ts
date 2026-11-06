@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { webcrypto } from "node:crypto";
-import { completedSnapshot, newGameSave, parseGameSave, patchMission, reconcileSave } from "@/lib/ova/gameState";
+import { completedSnapshot, grandFinalUnlocked, newGameSave, parseGameSave, patchMission, reconcileSave } from "@/lib/ova/gameState";
 import { emptyMission, validateOvaProgress } from "@/lib/ova/progress";
 import { privateStore, readDemo } from "@/lib/ova/localStore";
 import { zipFiles } from "@/lib/ova/zip";
@@ -33,6 +33,17 @@ describe("V7 exact local continuation and consolidated checkpoints", () => {
     const altered = completedProgress(1); altered.missions.S01.creation = "Otra propuesta";
     expect(reconcileSave(local, { participantId: "learner", progress: altered, revision: 1 }).conflict).toBe(true);
     expect(reconcileSave(local, { participantId: "other", progress: local.progress, revision: 1 }).conflict).toBe(true);
+  });
+  it("unlocks the finale only with six completed missions and keeps the local presentation marker", () => {
+    expect(grandFinalUnlocked(completedProgress(5))).toBe(false);
+    expect(grandFinalUnlocked(completedProgress(6))).toBe(true);
+    const reversed = completedProgress(6);
+    reversed.missions = Object.fromEntries(Object.entries(reversed.missions).reverse());
+    expect(grandFinalUnlocked(reversed)).toBe(true);
+    const oldCompleted = { ...newGameSave(), progress: completedProgress(6) };
+    expect(parseGameSave(oldCompleted).finaleSeen).toBeUndefined();
+    expect(parseGameSave({ ...oldCompleted, finaleSeen: true }).finaleSeen).toBe(true);
+    expect(grandFinalUnlocked(newGameSave().progress)).toBe(false);
   });
   it("rejects malformed queues and incomplete mechanics", () => {
     expect(() => parseGameSave({ ...newGameSave(), pending: [{ revision: 4, operationId: "a".repeat(32), missionId: "S01", progress: completedProgress(1) }] })).toThrow();

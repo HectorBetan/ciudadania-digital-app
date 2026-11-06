@@ -37,7 +37,7 @@ export function accessiblePath(tiles: string, start: number, target: number, has
   }
   return null;
 }
-export function OvaChallenges({ game, onLeave, initialId, onSelect }: { game: ReturnType<typeof useOvaGame>; onLeave: () => void; initialId?: string; onSelect: (id?: string) => void }) {
+export function OvaChallenges({ game, onLeave, initialId, onSelect, reviewer = false }: { game: ReturnType<typeof useOvaGame>; onLeave: () => void; initialId?: string; onSelect: (id?: string) => void; reviewer?: boolean }) {
   const selected = initialId ?? null;
   const setSelected = (id: string | null) => onSelect(id ?? undefined);
   const [simple, setSimple] = React.useState(false); const [note, setNote] = React.useState("");
@@ -72,7 +72,7 @@ export function OvaChallenges({ game, onLeave, initialId, onSelect }: { game: Re
   return <main className={`challenge-room ${c ? "challenge-playing" : "challenge-catalog"}`}><header><p className="game-kicker">Explorar por gusto</p><h1 ref={heading} tabIndex={-1}>{c?.title ?? "Sala de Desafíos"}</h1><p>Retos opcionales · Tu historia continúa a tu propio ritmo.</p>{!state?.finished ? <button className="challenge-leave" onClick={leave}>Volver al mapa</button> : null}</header>
     {book.pending.length ? <div className="game-notice" role="status">{game.pointsStatus || "Puntos pendientes de sincronizar"} <button onClick={() => void game.sync()}>Reintentar puntos</button></div> : null}
     {!c ? <><p>Tu historia y tus insignias de misión no dependen de estos retos. Explora a tu ritmo, sin cronómetro y sin perder puntos por pedir ayuda.</p>{ovaMissions.map(m => {
-      const unlocked = challengeUnlocked(m.id, game.save.progress.missions);
+      const unlocked = reviewer || challengeUnlocked(m.id, game.save.progress.missions);
       const cards = <div className="challenge-library">{challenges.filter(item => item.missionId === m.id).map((item, index) => {
         const result = game.demo ? book.best[item.id] : book.confirmed[item.id];
         const { label, icon: Icon } = challengeKinds[item.kind];

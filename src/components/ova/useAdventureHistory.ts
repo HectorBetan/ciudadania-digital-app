@@ -3,7 +3,7 @@ import React from "react";
 import type { GameScreen } from "@/lib/ova/gameState";
 export type AdventureLocation = { screen: GameScreen; id?: string };
 const hashFor = (view: AdventureLocation) => `#${view.screen}${view.id ? `/${encodeURIComponent(view.id)}` : ""}`;
-const screens: GameScreen[] = ["hubMap", "missions", "mission", "challenges", "challenge", "journal", "celebration"];
+const screens: GameScreen[] = ["hubMap", "missions", "mission", "challenges", "challenge", "journal", "celebration", "finale"];
 /** Only view IDs enter history. Names, answers, recovery codes and tokens never do. */
 export function useAdventureHistory(view: AdventureLocation, restore: (view: AdventureLocation) => AdventureLocation) {
   const last = React.useRef("#hubMap");

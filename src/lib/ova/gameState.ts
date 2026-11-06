@@ -4,16 +4,17 @@ import { ovaGames } from "./games";
 import { canonical } from "../contracts";
 import { parseChallenges, type ChallengeBook } from "./challenges";
 
-export type GameScreen = "hubMap" | "missions" | "mission" | "celebration" | "journal" | "challenges" | "challenge";
+export type GameScreen = "hubMap" | "missions" | "mission" | "celebration" | "finale" | "journal" | "challenges" | "challenge";
 export function missionStatus(p: OvaProgress, id: string): "locked" | "available" | "inProgress" | "completed" {
   const index = ovaMissions.findIndex(m => m.id === id);
   if (index < 0 || (index > 0 && !p.missions[ovaMissions[index - 1].id]?.completed)) return "locked";
   return p.missions[id]?.completed ? "completed" : p.missions[id] ? "inProgress" : "available";
 }
 export type Checkpoint = { operationId: string; revision: number; missionId: string; progress: OvaProgress };
-export type GameSave = { schema: 7; progress: OvaProgress; revision: number; pending: Checkpoint[]; updatedAt: string; participantId?: string; challenges?: ChallengeBook };
+export type GameSave = { schema: 7; progress: OvaProgress; revision: number; pending: Checkpoint[]; updatedAt: string; participantId?: string; challenges?: ChallengeBook; finaleSeen?: boolean };
 export const newGameSave = (): GameSave => ({ schema: 7, progress: initialOvaProgress(), revision: 0, pending: [], updatedAt: new Date().toISOString() });
 export const completedMissions = (p: OvaProgress) => ovaMissions.filter(m => p.missions[m.id]?.completed).length;
+export const grandFinalUnlocked = (p: OvaProgress) => completedMissions(p) === ovaMissions.length;
 export function continuingMission(p: OvaProgress): string {
   return ovaMissions.find(m => !p.missions[m.id]?.completed)?.id ?? "S06";
 }
@@ -47,7 +48,7 @@ export function parseGameSave(raw: unknown): GameSave {
     if (!progress.missions[c.missionId]?.completed || Object.values(progress.missions).some(m => !m.completed)) throw new Error("Punto de guardado incompleto.");
     return { ...c, progress };
   });
-  return { schema: 7, progress: validateOvaProgress(v.progress), revision: v.revision!, pending, updatedAt: typeof v.updatedAt === "string" ? v.updatedAt : new Date().toISOString(), ...(v.challenges ? { challenges: parseChallenges(v.challenges) } : {}), ...(typeof v.participantId === "string" ? { participantId: v.participantId } : {}) };
+  return { schema: 7, progress: validateOvaProgress(v.progress), revision: v.revision!, pending, updatedAt: typeof v.updatedAt === "string" ? v.updatedAt : new Date().toISOString(), ...(v.challenges ? { challenges: parseChallenges(v.challenges) } : {}), ...(typeof v.participantId === "string" ? { participantId: v.participantId } : {}), ...(v.finaleSeen === true ? { finaleSeen: true } : {}) };
 }
 export function reconcileSave(local: GameSave, remote: { participantId: string; progress: OvaProgress; revision: number }): { save: GameSave; conflict: boolean } {
   const fresh = { ...newGameSave(), participantId: remote.participantId, progress: validateOvaProgress(remote.progress), revision: remote.revision };

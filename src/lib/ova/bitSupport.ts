@@ -3,7 +3,7 @@ import type { MissionProgress } from "./progress";
 import { ovaGames } from "./games";
 import { workshops } from "./workshops";
 import { bitHints } from "./bitGuidance";
-import { routePrompt } from "./missionGuidance";
+import { creationGuidance, routePrompt } from "./missionGuidance";
 
 export type BitSupport = { context: string; action: string; clue: string; example: string; target: string; key: string };
 
@@ -18,11 +18,11 @@ const workshopExamples: Record<string, string> = {
   S03: "Puedes empezar así: «Buscaría el aviso en un canal de la escuela y revisaría la fecha antes de compartirlo».",
   S04: "Puedes empezar así: «Iris no daría su contraseña; guardaría el mensaje para mostrárselo a un adulto de confianza».",
   S05: "Puedes empezar así: «Retiraría el meme, escucharía a Samuel y solo propondría conversar si él quiere».",
-  S06: "Puedes empezar así: «Daría la primera ficha al problema que puede causar daño ahora y pediría apoyo para los demás».",
+  S06: "Por ejemplo: «Daría una ficha para detener la foto sin permiso y otra para acompañar a quien recibió la burla. Pediría a una persona adulta que ayude con los retos restantes».",
 };
 
 const routeStarters: Record<string, string[]> = {
-  S01: ["Antes de enviar la foto, yo...", "Cuando Luna dice que no, yo...", "Para proteger la foto de Luna, yo...", "Si la foto ya circuló, yo..."],
+  S01: ["Le aconsejaría a Tomás detenerse y...", "Después de escuchar el no de Luna, le aconsejaría...", "Para proteger la foto, le propondría...", "Para reparar el daño, propondría..."],
   S02: ["Si recibo el audio, yo...", "Samuel podría necesitar...", "Mariana puede ayudar sin enfrentarse sola si...", "Le contaría lo ocurrido a...", "Para reparar el daño, el grupo podría..."],
   S03: ["Antes de reenviar el aviso, yo...", "Buscaría quién lo publicó en...", "Revisaría la fecha porque...", "Preguntaría en...", "Mientras no esté confirmado, yo..."],
   S04: ["Antes de responder a la cuenta, Iris puede...", "El dato que no compartiría es...", "Me hace desconfiar que...", "Iris podría hablar con...", "Con ayuda, Iris podría...", "Le diría a Iris que..."],
@@ -58,9 +58,27 @@ export function bitSupport(mission: OvaMission, entry: MissionProgress): BitSupp
     const state = countWorkshop(mission, entry);
     const allDone = state.done >= state.total;
     const reasonDone = Boolean(entry.workshop?.reason.trim());
-    return { key: `${base}:workshop:${state.done}:${reasonDone}`, context: `Taller sobre ${subject} · ${state.done} de ${state.total} ${state.unit}`,
-      action: !allDone ? `Te faltan ${state.total - state.done} ${state.unit}. Usa «Ir a la parte pendiente» para encontrar el siguiente control.` : !reasonDone ? "Ya exploraste las piezas. Escribe por qué las organizaste así y confirma tu exploración." : "Tu taller está listo. Pulsa «Confirmar mi exploración» para pasar a las tarjetas.",
-      clue: storyClue, example: workshopExamples[mission.id], target: !allDone ? ".workshop-controls" : reasonDone ? "#workshop-confirm" : "#workshop-reason" };
+    const cards = workshops[mission.id]?.cards ?? [];
+    const pendingIndex = mission.id === "S02" || mission.id === "S04"
+      ? cards.findIndex((_, index) => entry.workshop?.links?.[String(index)] === undefined)
+      : mission.id === "S01" || mission.id === "S03"
+        ? cards.findIndex((_, index) => !entry.workshop?.inspected.includes(String(index)))
+        : mission.id === "S05" ? cards.findIndex((_, index) => !entry.workshop?.order.includes(String(index))) : -1;
+    const pendingTitle = pendingIndex >= 0 ? cards[pendingIndex].title : "";
+    const reflection: Record<string, string> = {
+      S01: "Ya leíste las cuatro tarjetas. Explica el orden que propones para aconsejar a Tomás.",
+      S02: "Ya conectaste a todas las personas. Explica por qué elegiste esos apoyos para Samuel y el grupo.",
+      S03: "Ya exploraste las pistas. Escribe qué información falta para comprobar el aviso.",
+      S04: "Ya colocaste las seis tarjetas. Explica qué debe proteger Iris y cuándo pediría ayuda.",
+      S05: "Ya construiste el puente. Explica cómo se podría reparar el daño sin obligar a Samuel a conversar.",
+      S06: "Ya repartiste las tres fichas. Explica qué reto atenderías primero y por qué.",
+    };
+    const targeted = mission.id === "S06" ? state.done === 0 ? "Hay cinco retos y solo tres fichas. Lee un reto y pulsa «Dar una ficha» donde empezarías a ayudar. Puedes dar varias al mismo reto." : `Ya repartiste ${state.done} de 3 fichas. Te quedan ${3 - state.done}; toca «Dar una ficha» en el siguiente reto que atenderías. Puedes retirar y cambiar una ficha.` : pendingTitle ? mission.id === "S04" ? `Te falta colocar la tarjeta «${pendingTitle}». Tócala y luego elige una de las tres zonas del escudo.` : mission.id === "S02" ? `Te falta elegir una acción para «${pendingTitle}». Toca esa persona y después una acción del panel de apoyos.` : mission.id === "S01" || mission.id === "S03" ? `Te falta abrir «${pendingTitle}». Toca la tarjeta; su explicación aparecerá en una ventana.` : `Te falta añadir «${pendingTitle}» al puente.` : `Te faltan ${state.total - state.done} ${state.unit}. Usa «Ir a la parte pendiente» para encontrar el siguiente control.`;
+    const target = mission.id === "S06" ? ".council-add:not(:disabled)" : pendingIndex >= 0 ? mission.id === "S02" ? `#workshop-role-${pendingIndex}` : mission.id === "S04" ? `#workshop-card-${pendingIndex}` : mission.id === "S01" ? `#workshop-path-${pendingIndex}` : mission.id === "S03" ? `#workshop-clue-${pendingIndex}` : ".workshop-controls" : ".workshop-controls";
+    return { key: `${base}:workshop:${state.done}:${pendingIndex}:${reasonDone}`, context: `Taller sobre ${subject} · ${state.done} de ${state.total} ${state.unit}`,
+      action: !allDone ? targeted : !reasonDone ? reflection[mission.id] ?? "Explica tu propuesta y confirma la exploración." : "Tu taller está listo. Pulsa «Confirmar mi exploración» para pasar a las tarjetas.",
+      clue: mission.id === "S04" && pendingTitle === "Pedir acompañamiento" ? "«Pedir acompañamiento» es la sexta tarjeta que debes colocar en el escudo; ayuda a Iris a buscar apoyo sin culpa." : storyClue,
+      example: workshopExamples[mission.id], target: !allDone ? target : reasonDone ? "#workshop-confirm" : "#workshop-reason" };
   }
   if (entry.moment === 4) {
     const game = ovaGames[mission.id];
@@ -78,13 +96,14 @@ export function bitSupport(mission: OvaMission, entry: MissionProgress): BitSupp
     const step = mission.steps[stepIndex];
     const prompt = routePrompt(mission.id, stepIndex, step.question);
     const written = Boolean(entry.routeAnswers[stepIndex]?.trim());
-    return { key: `${base}:route:${stepIndex}:${written}`, context: `${step.label} · Ruta ${mission.route}`,
-      action: written ? "Ya escribiste una idea. Relee si responde a la pregunta de esta historia; puedes cambiarla antes de seguir." : "Escribe una idea con tus palabras para este paso de la ruta.",
+    return { key: `${base}:route:${stepIndex}:${written}`, context: `${prompt.label ?? step.label} · Ruta ${mission.route}`,
+      action: written ? "Ya escribiste un consejo. Revisa si responde a la pregunta de esta historia; puedes cambiarlo." : "Escribe qué les aconsejarías a los personajes. Responde como tú, sin fingir que eres uno de ellos.",
       clue: prompt.meaning, example: `Puedes empezar así: «${routeStarters[mission.id]?.[stepIndex] ?? "Yo..."}» Luego explica por qué.`, target: ".ova-lab-card input" };
   }
+  const creation = creationGuidance[mission.id];
   if (entry.moment === 5) return { key: `${base}:${entry.creation.trim() ? "written" : "empty"}`, context: "Construye tu propuesta",
-    action: entry.creation.trim() ? "Tu propuesta ya comenzó. Revisa si dice qué harías, a quién ayuda y cómo comprobarías que funciona." : "Escribe una propuesta para los personajes. Puedes usar frases cortas o un guion para explicarla con dibujos.",
-    clue: storyClue, example: workshopExamples[mission.id], target: "#ova-creation" };
+    action: entry.creation.trim() ? "Tu propuesta ya comenzó. Revisa si explica qué harían, a quién ayuda y cómo comprobarían si funcionó." : "Escribe dos o tres acciones para continuar esta misma historia. No inventes una historia nueva ni repitas todo el relato.",
+    clue: creation?.task ?? storyClue, example: creation?.example ?? storyExample, target: "#ova-creation" };
   if (entry.moment === 6) {
     const final = mission.choices.find(item => item.id === entry.finalChoice);
     const initial = mission.choices.find(item => item.id === entry.initialChoice);

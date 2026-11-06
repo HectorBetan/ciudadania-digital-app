@@ -1,5 +1,6 @@
 .ova-shell { max-width: 68rem; margin-inline: auto; color: #173047; }
 .ova-shell :focus-visible { outline: 3px solid #ec9b18; outline-offset: 3px; }
+.ova-shell .hub-heading h1:focus-visible { outline: none; }
 .ova-shell button { min-height: 44px; }
 .ova-shell p, .ova-shell li { line-height: 1.55; }
 .ova-eyebrow { color: #175f6c; font-size: .83rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }

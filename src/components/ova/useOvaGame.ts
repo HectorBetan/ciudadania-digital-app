@@ -4,7 +4,7 @@ import { DEMO_PROFILE_KEY, demoName } from "@/lib/ova/preferences";
 import { api } from "@/lib/apiClient";
 import { AppError } from "@/lib/contracts";
 import { clearDemo, privateStore, readDemo, writeDemo, type PrivateStore } from "@/lib/ova/localStore";
-import { completedSnapshot, newGameSave, parseGameSave, reconcileSave, type GameSave } from "@/lib/ova/gameState";
+import { completedSnapshot, grandFinalUnlocked, newGameSave, parseGameSave, reconcileSave, type GameSave } from "@/lib/ova/gameState";
 import { validateOvaProgress, type OvaProgress } from "@/lib/ova/progress";
 import { challengeById, emptyChallenges, replayChallenge, SCORING_VERSION, type ChallengeBook, type ChallengeDraft, type ChallengeResult } from "@/lib/ova/challenges";
 
@@ -182,8 +182,11 @@ export function useOvaGame(code?: string) {
   async function complete(progress: OvaProgress, missionId: string) {
     const old = current.current;
     const pending = demo ? [] : [...old.pending, { operationId: randomHex(16), revision: old.revision + old.pending.length, missionId, progress: completedSnapshot(progress) }];
-    await persist({ ...old, progress, pending });
+    await persist({ ...old, progress, pending, finaleSeen: old.finaleSeen || grandFinalUnlocked(progress) });
     if (!demo) void sync();
+  }
+  function markFinaleSeen() {
+    if (!current.current.finaleSeen && grandFinalUnlocked(current.current.progress)) void persist({ ...current.current, finaleSeen: true });
   }
   async function useRemote() { if (!conflict) return; try { store.current?.backup(); await persist(conflict); setConflict(null); setMessage("Continuamos con la nube. La copia anterior quedó protegida en este dispositivo."); } catch { setMessage("No pudimos conservar la copia local. Las versiones siguen separadas; libera espacio y reintenta."); } }
   async function retryStorage() { try { await persist(current.current); if (!demo) await sync(); } catch { /* persist explains the failure without discarding the current game. */ } }
@@ -211,5 +214,5 @@ export function useOvaGame(code?: string) {
     catch { setMessage("No pudimos reiniciar la demo. Tu aventura sigue disponible."); }
     finally { setBusy(false); }
   }
-  return { demo, playerName, anonymousId, enterDemo, save, session, admitted, ready, busy, message, setMessage, storageStatus, syncStatus, pointsStatus, issuedAnonymousId, hideAnonymousId: () => setIssuedAnonymousId(null), conflict, enter, update, updateChallenge, complete, sync, retryStorage, useRemote, leave, resetDemo };
+  return { demo, playerName, anonymousId, enterDemo, save, session, admitted, ready, busy, message, setMessage, storageStatus, syncStatus, pointsStatus, issuedAnonymousId, hideAnonymousId: () => setIssuedAnonymousId(null), conflict, enter, update, updateChallenge, complete, markFinaleSeen, sync, retryStorage, useRemote, leave, resetDemo };
 }

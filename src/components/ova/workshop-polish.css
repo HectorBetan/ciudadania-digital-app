@@ -1,0 +1,142 @@
+/* Clear, repeatable interaction language for the six mission workshops. */
+.ova-workshop .workshop-controls { border:2px solid #9dbdc0; border-radius:1rem; }
+.ova-workshop :is(.workshop-path li,.workshop-roles button,.workshop-actions button,.workshop-clue-grid button,.workshop-signal-deck button,.workshop-shield button,.workshop-council article) { transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease; }
+.ova-workshop :is(.workshop-path li > button,.workshop-roles button,.workshop-actions button,.workshop-clue-grid button,.workshop-signal-deck button,.workshop-shield button):focus-visible { outline:3px solid #a56918; outline-offset:3px; }
+.ova-workshop .workshop-progress { border-left:5px solid var(--territory); }
+.workshop-kind-sequence .workshop-path li { border-color:#a791bd; background:linear-gradient(115deg,#fffdf7,#f2edf8); }
+.workshop-kind-sequence .workshop-path li:has(button[aria-expanded="true"]) { border-color:var(--territory); box-shadow:0 5px 0 #6c478344; }
+.workshop-kind-sequence .workshop-path li > button:hover { color:var(--territory); }
+
+.workshop-kind-connections .workshop-connections { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; padding:1rem; border:1px solid #a4c5c3; }
+.workshop-kind-connections :is(.workshop-roles,.workshop-actions) { align-content:start; min-width:0; }
+.workshop-kind-connections :is(.workshop-roles,.workshop-actions) h4 { min-height:2.5rem; display:flex; align-items:center; padding:.55rem .8rem; border-radius:.7rem; background:#d8ece7; color:#155357; font-size:.9rem; font-weight:900; line-height:1.3; }
+.workshop-kind-connections .workshop-actions h4 { background:#fff0c9; color:#704d12; }
+.workshop-kind-connections .workshop-roles button { min-height:5rem; background:#fffdf8; }
+.workshop-kind-connections .workshop-roles button strong { font-size:.93rem; }
+.workshop-kind-connections .workshop-roles button[aria-pressed="true"] { border-color:#146e6e; background:#dff3ee; box-shadow:0 4px 0 #5a9a90; }
+.workshop-connection-badge { display:inline-flex; align-items:center; flex-wrap:wrap; gap:.3rem; width:fit-content; padding:.28rem .5rem; border-radius:.55rem; background:#edf2f2; color:#395866 !important; font-size:.79rem !important; font-weight:750; }
+.workshop-connection-badge.linked { background:#d4f0d9; color:#185b40 !important; font-weight:850; }
+.workshop-kind-connections .workshop-actions button { min-height:4.25rem; border-color:#d4b36d; background:#fff8e8; font-size:.91rem; }
+.workshop-kind-connections .workshop-actions button:not(:disabled):hover { transform:translateY(-2px); box-shadow:0 4px 0 #ac8a4a; }
+.workshop-kind-connections .workshop-actions button[aria-pressed="true"] { border-color:#176260; background:#d6f1e7; box-shadow:0 4px 0 #498e80; }
+
+.workshop-kind-investigation .workshop-clue-grid button { min-height:3.6rem; border:2px solid #a6c4d0; background:#f7fbfb; }
+.workshop-kind-investigation .workshop-clue-grid button[aria-pressed="true"] { border-color:#225d83; background:#e1eff8; box-shadow:0 3px 0 #376c8a; }
+
+.workshop-kind-shield .workshop-signal-deck { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin:.85rem 0 1rem; }
+.workshop-kind-shield .workshop-signal-deck button { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:.4rem; min-width:0; min-height:8rem; padding:.85rem; border:2px solid #98b6c1; border-radius:.85rem; background:linear-gradient(145deg,#fffdf7,#edf5f6); box-shadow:0 4px 0 #b9d0d2; }
+.workshop-kind-shield .workshop-signal-deck button:hover { transform:translateY(-2px); box-shadow:0 6px 0 #9bbfc3; }
+.workshop-kind-shield .workshop-signal-deck button[aria-pressed="true"] { border-color:#155b72; background:#e1f2f2; outline:3px solid #c38d24; outline-offset:2px; }
+.workshop-kind-shield .workshop-signal-deck button[data-placed="true"] { border-color:#4a9377; background:#ecf8ed; }
+.workshop-kind-shield .workshop-signal-deck button strong { font-size:1rem; line-height:1.2; }
+.workshop-kind-shield .workshop-signal-deck button small { display:inline-flex; align-items:center; gap:.35rem; width:100%; padding:.35rem .45rem; border-radius:.5rem; background:#e5eded; color:#294d5b; font-size:.76rem; font-weight:750; line-height:1.3; }
+.workshop-kind-shield .workshop-signal-deck button[data-placed="true"] small { background:#d2edd9; color:#1d6046; }
+.shield-card-number { display:inline-flex; padding:.2rem .45rem; border-radius:.5rem; background:#dcebed; color:#23586b; font-size:.72rem; font-weight:900; letter-spacing:.03em; }
+.workshop-selected-instruction { display:flex; align-items:center; gap:.6rem; min-height:3.5rem; padding:.7rem .85rem; margin:.35rem 0 .8rem; border:2px solid #8fb1bc; border-radius:.75rem; background:#e8f2f5; color:#173b50; font-size:.9rem; font-weight:800; }
+.workshop-selected-instruction svg { flex:none; }
+.workshop-kind-shield .workshop-shield { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; }
+.workshop-kind-shield .workshop-shield > button { min-height:9.5rem; padding:.85rem; border-radius:1rem; }
+.workshop-kind-shield .workshop-shield > button:not(:disabled):hover { transform:translateY(-2px); box-shadow:0 5px 0 #94b3b8; }
+.workshop-kind-shield .workshop-shield > button[aria-pressed="true"] { outline:3px solid #a66e1d; outline-offset:2px; }
+.workshop-kind-shield .workshop-shield > button > strong { font-size:.92rem; line-height:1.2; }
+.workshop-kind-shield .workshop-shield > button > small { font-size:.76rem; line-height:1.35; }
+
+.workshop-feedback-modal { display:grid; justify-items:center; gap:.8rem; max-width:33rem; padding:.35rem .2rem; text-align:center; }
+.workshop-feedback-icon { display:grid; place-items:center; width:3.3rem; height:3.3rem; border-radius:1rem; background:#d8eee0; color:#1d6850; }
+.workshop-feedback-portrait { width:6.5rem; height:6.5rem; object-fit:contain; }
+.workshop-feedback-detail { margin:0; font-size:1.04rem; font-weight:750; line-height:1.5; }
+.workshop-feedback-next { margin:0; padding:.7rem .85rem; border-radius:.65rem; background:#eaf3f3; color:#254b58; font-size:.87rem; line-height:1.45; }
+.workshop-feedback-modal .game-primary { justify-content:center; width:100%; margin:.25rem 0 0; }
+
+.ova-step-role { padding:.65rem .8rem; border-left:4px solid #2e7684; border-radius:.45rem; background:#e6f2f1; color:#173b50; font-weight:750; line-height:1.5; }
+.ova-product-task { padding:.8rem 1rem; border-left:5px solid var(--territory); border-radius:.55rem; background:var(--territory-soft); font-weight:800; line-height:1.5; }
+.ova-product-boundary { color:#375465; font-size:.88rem; line-height:1.5; }
+.ova-product-scaffold { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; counter-reset:plan; padding:0; list-style:none; }
+.ova-product-scaffold li { counter-increment:plan; display:flex; align-items:center; gap:.45rem; min-height:3rem; padding:.45rem .6rem; border:1px solid #a3bdc1; border-radius:.6rem; background:#f2f8f4; font-size:.8rem; font-weight:800; line-height:1.3; }
+.ova-product-scaffold li::before { content:counter(plan); display:grid; place-items:center; flex:none; width:1.4rem; height:1.4rem; border-radius:50%; background:var(--territory); color:#fff; font-size:.75rem; }
+
+/* The Council has three shared tokens, not three empty slots on every challenge. */
+.workshop-kind-council .workshop-controls { background:linear-gradient(155deg,#f9fcf8,#eaf3f0); }
+.council-intro { padding:.85rem 1rem; border:1px solid #b5cdd0; border-radius:.9rem; background:#fffdf7; }
+.council-intro strong { display:block; color:#173b52; font-size:1.08rem; }
+.council-intro p { margin:.35rem 0 0; line-height:1.5; }
+.council-bank { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:1rem 0; padding:1.05rem 1.2rem; border:2px solid #d6ae57; border-radius:1rem; color:#fff; background:linear-gradient(115deg,#173c56,#235d6b); box-shadow:0 5px 0 #102a4336; }
+.council-bank > div:first-child { display:grid; gap:.16rem; }
+.council-bank-kicker { color:#ffe0a0; font-size:.73rem; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
+.council-bank strong { font-size:1.25rem; line-height:1.2; }
+.council-bank small { color:#e5f4f0; font-size:.79rem; line-height:1.35; }
+.council-bank-stars { display:flex; align-items:center; gap:.4rem; flex:none; }
+.council-bank-stars span { display:grid; place-items:center; width:2.75rem; height:2.75rem; border:1px solid #f9db96; border-radius:.75rem; background:#fff2cc; color:#a66a14; transition:transform .2s ease,opacity .2s ease; }
+.council-bank-stars span.available svg { filter:drop-shadow(0 1px 2px #8a550b7a); }
+.council-bank-stars span.spent { opacity:.42; background:#aac5ca; color:#315469; border-color:#aac5ca; }
+.council-update { display:flex; align-items:center; gap:.5rem; padding:.65rem .8rem; border:1px solid #75ad94; border-radius:.7rem; color:#1a5b43; background:#e2f5e8; font-weight:800; line-height:1.4; }
+.council-update svg { flex:none; }
+.workshop-kind-council .workshop-council { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; margin:1rem 0; }
+.workshop-kind-council .council-card { display:flex; flex-direction:column; gap:.7rem; min-width:0; min-height:15rem; padding:.9rem; border:2px solid #a9c1c7; border-radius:1rem; background:#fffdf8; box-shadow:0 4px 0 #9ab6b9; }
+.workshop-kind-council .council-card.has-token { border-color:#bb8b2e; background:linear-gradient(155deg,#fffdf8,#fff3d6); box-shadow:0 4px 0 #bb8b2e; }
+.council-card-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.35rem; }
+.council-card-number,.council-card-count { display:inline-flex; padding:.25rem .5rem; border-radius:.55rem; font-size:.74rem; font-weight:900; line-height:1.2; }
+.council-card-number { color:#20546a; background:#e0eff0; }
+.council-card-count { color:#586d75; background:#edf2f0; }
+.has-token .council-card-count { color:#67420a; background:#ffe1a2; }
+.council-card-story { display:grid; grid-template-columns:3.9rem minmax(0,1fr); align-items:center; gap:.7rem; }
+.council-card-portrait { width:3.9rem; height:3.9rem; border:1px solid #b7cfd0; border-radius:.8rem; background:#e8f3f0; object-fit:contain; }
+.council-card-story h4 { margin:0 0 .2rem; color:#173a52; font-size:1.04rem; line-height:1.25; }
+.council-card-story p { margin:0; color:#375768; font-size:.86rem; line-height:1.35; }
+.council-card-stars { display:flex; align-items:center; gap:.25rem; min-height:2.4rem; margin-top:auto; padding:.38rem .55rem; border-radius:.6rem; color:#375766; background:#edf4f1; }
+.has-token .council-card-stars { color:#a86a0c; background:#fff2ce; }
+.council-card-stars svg { filter:drop-shadow(0 2px 1px #75450544); animation:council-star-arrive .22s ease-out both; }
+.council-card-stars span { color:#57717a; font-size:.76rem; font-weight:750; }
+.workshop-kind-council .workshop-council article .council-card-actions { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:stretch; gap:.45rem; }
+.workshop-kind-council .workshop-council article .council-card-actions button { display:inline-flex; align-items:center; justify-content:center; gap:.3rem; min-height:44px; width:auto; padding:.45rem .7rem; border:1px solid #9cb8bc; border-radius:.65rem; background:#f2f8f6; color:#173d52; font-size:.78rem; font-weight:850; line-height:1.2; }
+.council-card-actions .council-topic { min-height:44px; text-align:center; }
+.workshop-kind-council .workshop-council article .council-card-actions .council-add { border-color:#ad7a24; background:#f7cb70; color:#193549; box-shadow:0 3px 0 #9a6a20; }
+.workshop-kind-council .workshop-council article .council-card-actions .council-add:hover:not(:disabled) { background:#ffdc96; transform:translateY(-1px); }
+.workshop-kind-council .workshop-council article .council-card-actions .council-remove:hover:not(:disabled),.workshop-kind-council .workshop-council article .council-card-actions .council-topic:hover { background:#e0efec; }
+.council-card-actions button:focus-visible { outline:3px solid #9a6515; outline-offset:2px; }
+.council-card-actions button:disabled { opacity:.5; box-shadow:none; }
+.council-afterword { margin:.75rem 0 0; padding:.7rem .85rem; border-left:4px solid #be8d32; border-radius:.55rem; background:#fff3d4; color:#4b4b37; font-size:.86rem; font-weight:750; line-height:1.5; }
+@keyframes council-star-arrive { from { transform:scale(.6) rotate(-18deg); opacity:.3; } to { transform:scale(1) rotate(0); opacity:1; } }
+
+/* All workshops end with the same clear decision checkpoint. */
+.ova-workshop .workshop-reflection { margin-top:1rem; padding:1rem; border:1px solid #adc5c7; border-top:5px solid var(--territory); border-radius:.9rem; background:linear-gradient(160deg,#fffdf8,var(--territory-soft)); box-shadow:0 4px 0 #102a4319; }
+.workshop-reflection-heading { display:flex; align-items:center; gap:.7rem; margin-bottom:.2rem; }
+.workshop-reflection-heading > span { display:grid; place-items:center; flex:none; width:2.5rem; height:2.5rem; border-radius:.7rem; background:var(--territory); color:#fff; }
+.workshop-reflection-heading > div { display:grid; gap:.1rem; }
+.workshop-reflection-heading strong { color:#173a52; font-size:1.08rem; }
+.workshop-reflection-heading small { color:#496371; font-size:.79rem; line-height:1.35; }
+.ova-workshop .workshop-reflection label { font-size:1rem; font-weight:850; line-height:1.45; }
+.ova-workshop .workshop-reflection #workshop-confirm { min-height:3.2rem; border-radius:.7rem; font-weight:850; }
+
+@media(max-width:1100px) {
+  .workshop-kind-shield .workshop-signal-deck { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:700px) {
+  .workshop-kind-connections .workshop-connections { grid-template-columns:1fr; }
+  .workshop-kind-shield .workshop-shield { grid-template-columns:1fr; }
+  .workshop-kind-shield .workshop-shield > button { min-height:5.5rem; grid-template-columns:2rem 1fr; }
+  .workshop-kind-shield .workshop-shield > button > small { grid-column:2; }
+  .ova-product-scaffold { grid-template-columns:1fr; }
+  .workshop-kind-council .workshop-council { grid-template-columns:1fr; }
+}
+@media(max-width:560px) {
+  .workshop-kind-shield .workshop-signal-deck { grid-template-columns:1fr; }
+  .workshop-kind-shield .workshop-signal-deck button { min-height:6.2rem; }
+  .council-bank { flex-wrap:wrap; }
+  .council-card-actions { grid-template-columns:1fr 1fr !important; }
+  .council-card-actions .council-topic { grid-column:1 / -1; }
+}
+.ova-calm :is(.workshop-kind-shield .workshop-signal-deck button,.workshop-kind-connections .workshop-roles button,.workshop-kind-connections .workshop-actions button) { box-shadow:none; }
+.ova-game-shell.ova-contrast :is(.workshop-kind-shield .workshop-signal-deck button,.workshop-kind-shield .workshop-shield button,.workshop-kind-connections .workshop-roles button,.workshop-kind-connections .workshop-actions button,.workshop-selected-instruction,.workshop-feedback-next,.ova-step-role,.ova-product-task,.ova-product-scaffold li) { background:#fff; color:#000; border:2px solid #000; box-shadow:none; }
+.ova-game-shell.ova-contrast :is(.workshop-connection-badge,.workshop-connection-badge.linked,.workshop-kind-shield .workshop-signal-deck button small,.shield-card-number) { background:#fff; color:#000 !important; }
+.ova-game-shell.ova-contrast :is(.workshop-roles button[aria-pressed="true"],.workshop-signal-deck button[aria-pressed="true"],.workshop-shield button[aria-pressed="true"]) { outline:3px solid #000; outline-offset:2px; }
+.ova-game-shell.ova-contrast .workshop-feedback-icon { background:#000; color:#fff; }
+.ova-game-shell.ova-contrast :is(.council-intro,.council-bank,.council-bank-stars span,.council-update,.workshop-kind-council .council-card,.council-card-number,.council-card-count,.council-card-stars,.council-card-actions button,.council-afterword,.ova-workshop .workshop-reflection) { background:#fff; color:#000; border:2px solid #000; box-shadow:none; }
+.ova-game-shell.ova-contrast :is(.council-bank-kicker,.council-bank small,.council-card-story h4,.council-card-story p,.council-card-stars span) { color:#000; }
+.ova-game-shell.ova-contrast .workshop-kind-council .workshop-council article .council-card-actions button { background:#fff; color:#000; border:2px solid #000; box-shadow:none; }
+.ova-game-shell.ova-contrast .workshop-reflection-heading > span { background:#000; color:#fff; }
+.ova-game-shell.ova-contrast :is(.workshop-reflection-heading strong,.workshop-reflection-heading small) { color:#000; }
+.ova-game-shell.ova-contrast .council-bank-stars span.spent { opacity:.5; }
+.ova-low-motion .ova-workshop :is(.workshop-path li,.workshop-roles button,.workshop-actions button,.workshop-clue-grid button,.workshop-signal-deck button,.workshop-shield button,.workshop-council article) { transition:none; transform:none; }
+.ova-low-motion :is(.council-card-stars svg,.council-bank-stars span) { animation:none; transition:none; }
+@media(prefers-reduced-motion:reduce) { .ova-workshop :is(.workshop-path li,.workshop-roles button,.workshop-actions button,.workshop-clue-grid button,.workshop-signal-deck button,.workshop-shield button,.workshop-council article) { transition:none; transform:none; } .council-card-stars svg,.council-bank-stars span { animation:none; transition:none; } }

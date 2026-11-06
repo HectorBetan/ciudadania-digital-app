@@ -20,9 +20,9 @@ function TerritoryHero({ id }: { id: string }) {
   const m = ovaMission(id);
   return <header className="territory-hero"><OvaImage src={installedMedia[`${id.toLowerCase()}_cover`].url} alt={m.territory} /><div><span className="territory-emblem"><MissionEmblem id={id} size={36} /></span><p className="game-kicker">Misión {Number(id.slice(1))} · {m.route}</p><h2>{m.territory}</h2><p>{keepsakes[Number(id.slice(1)) - 1]}</p></div></header>;
 }
-export function MissionCelebration({ id, entry, onMap, onReview }: { id: string; entry: MissionProgress; onMap: () => void; onReview: () => void }) {
+export function MissionCelebration({ id, entry, onMap, onReview, preview = false }: { id: string; entry: MissionProgress; onMap: () => void; onReview: () => void; preview?: boolean }) {
   const m = ovaMission(id);
-  return <main className="game-celebration" data-territory={id}><TerritoryHero id={id} /><h1 tabIndex={-1}>¡{m.territory} completada!</h1><BitGuide pose="celebra"><p>Recorriste los siete momentos de {m.route}. Tu propuesta ya forma parte de tu bitácora; puedes volver a leerla cuando quieras.</p></BitGuide><div className="territory-actions"><button className="game-primary" onClick={onMap}><Map size={20} aria-hidden="true" />Volver al mapa</button><button className="hub-console-button" onClick={onReview}>Abrir mi bitácora</button></div><OvaProduct mission={m} text={entry.creation} /></main>;
+  return <main className="game-celebration" data-territory={id}><TerritoryHero id={id} /><h1 tabIndex={-1}>{preview ? `Vista previa del cierre de ${m.territory}` : `¡${m.territory} completada!`}</h1><BitGuide pose="celebra"><p>{preview ? `Así se presenta el cierre de ${m.route}. Esta vista de revisión no completa la misión ni guarda resultados.` : `Recorriste los siete momentos de ${m.route}. Tu propuesta ya forma parte de tu bitácora; puedes volver a leerla cuando quieras.`}</p></BitGuide><div className="territory-actions"><button className="game-primary" onClick={onMap}><Map size={20} aria-hidden="true" />Volver al mapa</button>{!preview ? <button className="hub-console-button" onClick={onReview}>Abrir mi bitácora</button> : null}</div>{!preview ? <OvaProduct mission={m} text={entry.creation} /> : null}</main>;
 }
 export function MissionReview({ id, entry }: { id: string; entry: MissionProgress }) {
   const m = ovaMission(id);

@@ -32,11 +32,12 @@ export async function finishMission(page: Page, index: number, beforeComplete?: 
   await page.getByLabel("¿Por qué la tomaste? ¿A quién puede afectar?").fill("Pienso en la dignidad y privacidad de las personas.");
   await page.getByRole("button", { name: /^Continuar/ }).click();
   const workshop = page.locator("[data-mechanic]");
-  if (index === 0) { for (const card of await workshop.locator(".workshop-path li > button").all()) await card.click(); await page.getByRole("button", { name: /^Subir/ }).last().click(); }
-  if (index === 1) { for (const role of await workshop.locator(".workshop-roles button").all()) { await role.click(); await workshop.locator(".workshop-actions button").first().click(); } }
-  if (index === 2) { for (const clue of await workshop.locator(".workshop-clue-grid button").all()) await clue.click(); }
-  if (index === 3) { for (const signal of await workshop.locator(".workshop-signal-deck button").all()) { await signal.click(); await workshop.locator(".workshop-shield button").first().click(); } }
-  if (index === 4) { while (await page.getByRole("button", { name: /^Añadir:/ }).count()) await page.getByRole("button", { name: /^Añadir:/ }).first().click(); }
+  const closeWorkshopFeedback = async () => page.getByRole("button", { name: "Entendido, seguir explorando" }).click();
+  if (index === 0) { for (const card of await workshop.locator(".workshop-path li > button").all()) { await card.click(); await closeWorkshopFeedback(); } await page.getByRole("button", { name: /^Subir/ }).last().click(); }
+  if (index === 1) { for (const role of await workshop.locator(".workshop-roles button").all()) { await role.click(); await workshop.locator(".workshop-actions button").first().click(); await closeWorkshopFeedback(); } }
+  if (index === 2) { for (const clue of await workshop.locator(".workshop-clue-grid button").all()) { await clue.click(); await closeWorkshopFeedback(); } }
+  if (index === 3) { for (const signal of await workshop.locator(".workshop-signal-deck button").all()) { await signal.click(); await workshop.locator(".workshop-shield button").first().click(); await closeWorkshopFeedback(); } }
+  if (index === 4) { while (await page.getByRole("button", { name: /^Añadir:/ }).count()) { await page.getByRole("button", { name: /^Añadir:/ }).first().click(); await closeWorkshopFeedback(); } }
   if (index === 5) { for (let i = 0; i < 3; i++) await page.getByRole("button", { name: /^Dar ficha a/ }).nth(i).click(); }
   await page.screenshot({ path: `test-results/v7-workshop-${m.id}.png`, fullPage: true });
   await page.locator("#workshop-reason").fill("Elegí estos apoyos después de escuchar distintas perspectivas.");
@@ -46,7 +47,7 @@ export async function finishMission(page: Page, index: number, beforeComplete?: 
     await page.getByRole("button", { name: "Siguiente tarjeta" }).click();
   }
   for (let i = 0; i < m.steps.length; i++) {
-    if (index === 0 && i === 0) { await expect(page.locator(".ova-step-meaning")).toContainText("Pausa: detente"); await expect(page.locator(".ova-step-question")).toContainText("foto de Luna"); }
+    if (index === 0 && i === 0) { await expect(page.locator(".ova-step-meaning")).toContainText("Pausa: detenerse"); await expect(page.locator(".ova-step-question")).toContainText("foto de Luna"); }
     await page.getByLabel("Mi respuesta").fill(`Aplicaría ${m.steps[i].label} con cuidado.`);
     if (i < m.steps.length - 1) await page.getByRole("button", { name: "Siguiente tarjeta" }).click();
   }
@@ -59,6 +60,6 @@ export async function finishMission(page: Page, index: number, beforeComplete?: 
   await page.getByLabel("¿Qué idea te llevarás a otra situación digital?").fill("Pausar, pensar y pedir apoyo.");
   await beforeComplete?.();
   await page.getByRole("button", { name: /^Completar misión/ }).click();
-  await expect(page.getByRole("heading", { name: `¡${m.territory} completada!` })).toBeVisible();
+  await expect(page.getByRole("heading", { name: index === 5 ? "Tus decisiones iluminaron Ciudad Conecta" : `¡${m.territory} completada!` })).toBeVisible();
   await page.screenshot({ path: `test-results/v12-completed-${m.id}.png`, fullPage: true });
 }

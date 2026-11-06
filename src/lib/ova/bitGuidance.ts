@@ -60,12 +60,12 @@ export function bitHints(mission: OvaMission, entry: MissionProgress): HintPair 
   if (entry.moment !== 4) return guidance[mission.id]?.[entry.moment] ?? ["Mira lo que ocurrió en esta historia.", "Puedes volver a leer la escena antes de decidir."];
   if (!entry.workshop?.confirmed) {
     const workshop: Record<string, HintPair> = {
-      S01: ["Abre cada tarjeta de las 4 P. Lee su significado antes de ordenar.", "Prueba qué harías primero con la foto de Luna. Después explica tu orden; puedes cambiarlo."],
+      S01: ["En la ruta de las 4 P, abre las cuatro tarjetas: Pausa, Pregunta, Protege y Propón una reparación. La reparación se piensa si la foto ya circuló.", "Prueba qué le aconsejarías primero a Tomás. Después explica tu orden; puedes cambiarlo."],
       S02: ["Toca una persona y luego una acción de cuidado. Repite hasta conectar a todas.", "Piensa en Samuel y Mariana: ayudar puede significar acompañar en privado o pedir apoyo adulto."],
       S03: ["Abre cada pista del aviso. Tu carpeta registra lo visto, pero no confirma la noticia.", "Busca si faltan fuente, fecha o pruebas. Escribe dónde comprobarías el aviso."],
       S04: ["Toca una tarjeta y después una zona del escudo. Puedes cambiarla si lo reconsideras.", "Si la tarjeta habla de contraseñas, piensa en «Datos que no comparto». Si pide secreto, busca una señal de alerta."],
       S05: ["Añade una pieza al puente. Puedes retirar la última y probar otro orden.", "Lee cada pieza y piensa en un acuerdo que Samuel acepte sin sentirse obligado."],
-      S06: ["Hay tres fichas. Usa + para elegir qué reto atenderías primero.", "No recibir una ficha ahora no significa ignorar un reto; explica tu prioridad y quién puede ayudar."],
+      S06: ["El Consejo tiene cinco retos y solo tres fichas. Lee cada tarjeta y toca «Dar una ficha» donde empezarías a ayudar. Puedes dar varias al mismo reto.", "Un reto sin ficha todavía necesita atención. Explica por qué elegiste esos primeros pasos y quién podría ayudar con los demás."],
     };
     return workshop[mission.id] ?? ["Lee los pasos del taller.", "Usa «Ir a la parte pendiente» si te falta un control."];
   }
@@ -81,5 +81,5 @@ export function bitHints(mission: OvaMission, entry: MissionProgress): HintPair 
   const index = cursor - game.cards.length;
   const step = mission.steps[index];
   const prompt = routePrompt(mission.id, index, step?.question ?? "¿Qué harías?");
-  return [`${step?.label ?? "Este paso"}: ${prompt.meaning}`, `Para responder, piensa: ${prompt.question}`];
+  return [`${prompt.label ?? step?.label ?? "Este paso"}: ${prompt.meaning}`, `Responde como tú, con un consejo para los personajes: ${prompt.question}`];
 }

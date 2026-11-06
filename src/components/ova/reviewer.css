@@ -1,0 +1,27 @@
+.reviewer-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;padding:.7rem clamp(.8rem,2vw,1.5rem);margin:.65rem 0;background:linear-gradient(115deg,#e8f7f5,#fff8e7);border:1px solid #7cb8af;border-radius:1rem;color:#163a4c}
+.reviewer-toolbar button{border:1px solid #306b71;border-radius:.8rem;background:#fff;color:#163a4c;padding:.55rem .85rem;font-weight:800;min-height:44px}
+.reviewer-toolbar button:hover,.reviewer-toolbar button:focus-visible{background:#e0f3ef}
+.reviewer-toolbar .reviewer-toggle{display:grid;text-align:left;min-width:min(100%,17rem);gap:.1rem}
+.reviewer-toggle small{font-size:.75rem;font-weight:500}
+.reviewer-toolbar .reviewer-toggle.active{background:#123e57;color:#fff}
+.reviewer-badge{font-size:.7rem;letter-spacing:.1em;font-weight:900;color:#0c5e5d}
+.reviewer-stage-track{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.reviewer-stage-track li{min-width:7rem}
+.reviewer-stage-track li button{width:100%;min-height:100%;display:flex;align-items:center;gap:.45rem;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;padding:.5rem;border-radius:.7rem}
+.reviewer-stage-track li button:hover,.reviewer-stage-track li button:focus-visible{background:#d7f3f1;color:#083b4b;outline:2px solid #186c76;outline-offset:-2px}
+.reviewer-stage-track li.current button{background:#fff3d3;color:#17394c}
+.reviewer-stage-track li.review-visited:not(.current) button{box-shadow:inset 0 -3px #50a89d}
+.reviewer-highlight{position:relative;z-index:2;outline:3px solid #efad2d!important;outline-offset:4px;box-shadow:0 0 0 8px #efad2d3d;border-radius:.65rem}
+.reviewer-guide{position:fixed;z-index:80;right:clamp(.7rem,2vw,1.5rem);bottom:clamp(.7rem,2vw,1.5rem);width:min(27rem,calc(100vw - 1.4rem));max-height:min(70vh,34rem);overflow:auto;padding:1rem;background:#fdfbf3;color:#153650;border:2px solid #d39a34;border-radius:1.2rem;box-shadow:0 12px 38px #0c2d4980}
+.reviewer-guide-head{display:flex;align-items:center;gap:.65rem}
+.reviewer-guide-bit{width:4rem;height:4rem;object-fit:contain;flex:none}
+.reviewer-guide h2{font-size:1.15rem;line-height:1.2;margin:.1rem 0}
+.reviewer-guide p{font-size:.95rem;line-height:1.45;margin:.65rem 0}
+.reviewer-guide .reviewer-guide-hint{padding:.45rem .6rem;background:#e1f1ec;border-radius:.5rem;font-weight:700}
+.reviewer-guide .reviewer-guide-close{margin-left:auto;align-self:flex-start;font-size:1.5rem;line-height:1;border:0;background:transparent;color:#153650;min-width:2rem;min-height:2rem}
+.reviewer-guide-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.reviewer-guide-actions button{border:1px solid #37737a;border-radius:.6rem;min-height:40px;padding:.45rem .6rem;background:#fff;color:#153650;font-weight:700}
+.reviewer-guide-actions button.game-primary{background:#f3c867;border-color:#ae7828}
+.reviewer-guide-actions button:disabled{opacity:.55}
+@media(max-width:700px){.reviewer-toolbar{gap:.45rem}.reviewer-guide{bottom:.5rem;right:.5rem;width:calc(100vw - 1rem);max-height:52vh}.reviewer-stage-track li{min-width:6.5rem}}
+@media(prefers-reduced-motion:reduce){.reviewer-highlight,.reviewer-guide{animation:none!important;transition:none!important}}

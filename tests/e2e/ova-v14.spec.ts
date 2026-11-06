@@ -44,6 +44,8 @@ test("V14 scenes decode; evidence inventory reveals only inspected cards and cha
   await page.locator('[data-mission="S03"]').click(); await page.getByRole("button", { name: "Continuar misión", exact: true }).click();
   await page.getByRole("button", { name: /Mi carpeta de pistas/ }).click(); await expect(page.getByRole("dialog")).toContainText("Aún no has abierto pistas"); await page.keyboard.press("Escape");
   await page.locator(".workshop-clue-grid button").first().click();
+  await expect(page.getByRole("dialog")).toContainText("Ya leí esta tarjeta");
+  await page.getByRole("button", { name: "Entendido, seguir explorando" }).click();
   await page.getByRole("button", { name: /Mi carpeta de pistas/ }).click(); await expect(page.getByRole("dialog").locator("section")).toHaveCount(1); await page.keyboard.press("Escape");
   await page.screenshot({ path: "test-results/v14-investigation.png", fullPage: true });
   await page.getByRole("button", { name: "Hablar con Bit", exact: true }).click(); await expect(page.getByRole("dialog")).toContainText("aviso"); await page.keyboard.press("Escape");
