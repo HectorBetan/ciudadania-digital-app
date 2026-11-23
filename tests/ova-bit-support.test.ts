@@ -8,9 +8,13 @@ describe("Bit follows the child's actual place in the adventure", () => {
   it("points to unfinished 4P cards, then to the reflection", () => {
     const mission = ovaMission("S01");
     const entry = { ...emptyMission(), moment: 4, workshop: emptyWorkshop() };
-    expect(bitSupport(mission, entry).action).toContain("4 tarjetas");
+    expect(bitSupport(mission, entry).context).toContain("0 de 4 tarjetas");
+    expect(bitSupport(mission, entry).action).toContain("Pausa");
+    expect(bitSupport(mission, entry).target).toBe("#workshop-path-0");
+    entry.workshop.inspected = ["0"];
+    expect(bitSupport(mission, entry).target).toBe("#workshop-path-1");
     entry.workshop.inspected = ["0", "1", "2", "3"];
-    expect(bitSupport(mission, entry).action).toContain("Escribe por qué");
+    expect(bitSupport(mission, entry).action).toContain("Explica el orden");
     expect(bitSupport(mission, entry).target).toBe("#workshop-reason");
   });
 

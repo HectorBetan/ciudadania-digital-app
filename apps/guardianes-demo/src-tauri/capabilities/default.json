@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main", "description": "Local demo, chosen export destinations and approved educational links only.", "windows": ["main"],
+  "permissions": ["core:default", "core:window:allow-destroy", "dialog:allow-save", "fs:allow-write-file", { "identifier": "opener:allow-open-url", "allow": [
+    { "url": "https://wordwall.net/es/resource/*" }, { "url": "https://es.educaplay.com/recursos-educativos/*" }, { "url": "https://beinternetawesome.withgoogle.com/es-419_all/interland/" }
+  ] }]
+}

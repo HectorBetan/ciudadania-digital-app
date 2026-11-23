@@ -12,7 +12,8 @@ import { OvaGameIcon, OvaLantern, OvaSignalDial } from "./OvaGameArt";
 import { OvaModal } from "./OvaModal";
 import { OvaChallengeProgress } from "./OvaChallengeProgress";
 import { OvaImage } from "./OvaImage";
-import type { useOvaGame } from "./useOvaGame";
+import type { OvaGameController } from "./useOvaController";
+import { OvaImportedActivities } from "./OvaImportedActivities";
 import "./challenges.css";
 import "./challenge-polish.css";
 
@@ -37,7 +38,7 @@ export function accessiblePath(tiles: string, start: number, target: number, has
   }
   return null;
 }
-export function OvaChallenges({ game, onLeave, initialId, onSelect, reviewer = false }: { game: ReturnType<typeof useOvaGame>; onLeave: () => void; initialId?: string; onSelect: (id?: string) => void; reviewer?: boolean }) {
+export function OvaChallenges({ game, onLeave, initialId, onSelect, reviewer = false }: { game: OvaGameController; onLeave: () => void; initialId?: string; onSelect: (id?: string) => void; reviewer?: boolean }) {
   const selected = initialId ?? null;
   const setSelected = (id: string | null) => onSelect(id ?? undefined);
   const [simple, setSimple] = React.useState(false); const [note, setNote] = React.useState("");
@@ -101,5 +102,6 @@ export function OvaChallenges({ game, onLeave, initialId, onSelect, reviewer = f
         <OvaCoach id={`extra-${c.kind}`} scope={game.demo ? "demo" : `real-${game.save.participantId}`}><p>Explora sin prisa. «Cómo jugar» explica este reto; «Pistas y controles de Bit» ofrece apoyo sin restar puntos.</p></OvaCoach>
       </>}
     </> : null}
+    {!selected ? <OvaImportedActivities /> : null}
   </main>;
 }

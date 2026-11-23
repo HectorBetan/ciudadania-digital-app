@@ -7,6 +7,8 @@ import { AdventureImage } from "./OvaAdventureArt";
 import { MissionEmblem } from "./OvaMissionIdentity";
 import { OvaImage } from "./OvaImage";
 
+import { OvaImportedActivities, InterlandInvitation } from "./OvaImportedActivities";
+
 const places = [[18, 25], [33, 47], [50, 19], [82, 60], [53, 62], [85, 20]];
 
 export function OvaGrandFinal({ name, onMap, preview = false }: { name: string; onMap: () => void; preview?: boolean }) {
@@ -28,6 +30,7 @@ export function OvaGrandFinal({ name, onMap, preview = false }: { name: string; 
       {scene === 2 ? <><div className="grand-final-seal" aria-hidden="true"><ShieldCheck size={70} /><span>6 / 6</span></div><div className="grand-final-copy"><p className="game-kicker">Aventura completada</p><h1 ref={heading} tabIndex={-1}>¡Lo lograste, Guardián Digital!</h1><h2>¡Ciudad Conecta está en buenas manos!</h2>{name.trim() ? <p className="grand-final-name">Esta ciudad también lleva tu huella, {name.trim()}.</p> : null}</div></> : null}
     </section>
     {scene === 2 ? <section className="grand-final-thanks" aria-label="Reconocimiento final"><p>Cada decisión que tomaste dejó una huella en Ciudad Conecta. Aprendiste que tus palabras y acciones pueden hacer del mundo digital un lugar mejor.</p><p>Has completado esta gran aventura. ¡Gracias por ayudar a construir una ciudad más segura, respetuosa y conectada!</p><strong>6 DE 6 MISIONES COMPLETADAS</strong><ol aria-label="Las seis misiones completadas">{ovaMissions.map((mission, index) => <li key={mission.id}><span><MissionEmblem id={mission.id} size={21} /></span><span><small>Misión {index + 1}</small>{mission.territory}</span><Check size={18} aria-label="Completada" /></li>)}</ol></section> : null}
+    {scene === 2 && !preview ? <><OvaImportedActivities missionId="S06" /><InterlandInvitation /></> : null}
     <nav className="grand-final-actions" aria-label="Controles del gran final">{scene < 2 ? <><button className="game-primary" onClick={() => setScene(scene + 1)}>{scene === 0 ? "Escuchar a Bit" : "Ver reconocimiento"}<ArrowRight size={20} aria-hidden="true" /></button>{scene === 0 ? <button className="grand-final-skip" onClick={() => setScene(2)}>Ver reconocimiento ahora</button> : null}</> : <button className="game-primary" onClick={onMap}><Map size={20} aria-hidden="true" />Volver a Ciudad Conecta</button>}</nav>
   </main>;
 }

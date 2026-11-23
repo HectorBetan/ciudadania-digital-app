@@ -20,3 +20,15 @@ playwright-report
 test-results
 /.guardianes-staging/
 /.next-guardianes*/
+/apps/guardianes-demo/out/
+/apps/guardianes-demo/public/
+/apps/guardianes-demo/src-tauri/target/
+/apps/guardianes-demo/src-tauri/gen/
+/apps/guardianes-demo/src-tauri/icons/*
+!/apps/guardianes-demo/src-tauri/icons/icon.ico
+/apps/guardianes-demo/android/.gradle/
+/apps/guardianes-demo/android/local.properties
+/apps/guardianes-demo/android/**/build/
+/apps/guardianes-demo/android/app/src/main/assets/public/
+*.jks
+*.keystore

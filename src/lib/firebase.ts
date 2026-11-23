@@ -1,4 +1,4 @@
-import { initializeApp, getApps } from "firebase/app";
+import { firebaseAppForName } from "./firebaseApps";
 import { getAuth, connectAuthEmulator } from "firebase/auth";
 import { getFirestore, connectFirestoreEmulator } from "firebase/firestore";
 
@@ -11,7 +11,7 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID!
 };
 
-export const app = getApps().length ? getApps()[0]! : initializeApp(firebaseConfig);
+export const app = firebaseAppForName(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 if (process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true") {

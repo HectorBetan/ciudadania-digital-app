@@ -7,6 +7,7 @@ import { challenges } from "../../src/lib/ova/challenges";
 import { newGameSave } from "../../src/lib/ova/gameState";
 import { completedProgress } from "../fixtures/ova-v7";
 import { solveChallenge } from "../fixtures/ova-challenges";
+import { playExtra } from "../fixtures/ova-play-extra";
 let teacherToken: string; let teacherRecord: Record<string, unknown>;
 test.beforeAll(async () => {
   if (process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080") throw Error("Local emulator required");
@@ -17,24 +18,7 @@ test.beforeAll(async () => {
   const token = await response.json(); teacherToken = token.idToken;
   teacherRecord = { uid: user.uid, email, emailVerified: true, isAnonymous: false, providerData: [], stsTokenManager: { refreshToken: token.refreshToken, accessToken: token.idToken, expirationTime: Date.now() + 3600000 }, apiKey: "fake-api-key", appName: "[DEFAULT]" };
 });
-async function playExtra(page: Page, id: string, end?: () => Promise<void>, touch = false) {
-  const c = challenges.find(c => c.id === id)!; const events = solveChallenge(id);
-  for (let i = 0; i < events.length; i++) {
-    if (i === events.length - 1) { await page.screenshot({ path: `test-results/v9-${id}.png`, fullPage: true }); await end?.(); }
-    const event = events[i];
-    if (c.kind === "explore") await page.locator(".challenge-grid .tile").nth(event)[touch ? "tap" : "click"]();
-    else if (c.kind === "memory") await page.locator(".challenge-memory button").nth(event)[touch ? "tap" : "click"]();
-    else if (c.kind === "words") await page.locator(".challenge-wordgrid button").nth(event)[touch ? "tap" : "click"]();
-    else if(c.kind === "circuit") await page.getByRole("button", { name: `Girar señal ${event + 1}`, exact: true })[touch ? "tap" : "click"]();
-    else if(c.kind === "mosaic") await page.locator(".bonus-mosaic button").nth(event)[touch ? "tap" : "click"]();
-    else if(c.kind === "echo") await page.locator(".bonus-lanterns button").nth(event)[touch ? "tap" : "click"]();
-    else if(c.kind === "inspect") await page.locator(".bonus-documents button").nth(event)[touch ? "tap" : "click"]();
-    else if(c.kind === "locks") await page.locator(".bonus-lock-row button").nth(event)[touch ? "tap" : "click"]();
-    else if(c.kind === "bridge") await page.locator(event<6 ? ".bonus-planks button" : ".bonus-river button").nth(event<6 ? event : event-6)[touch ? "tap" : "click"]();
-    else await page.locator(".trail-board button").nth(event)[touch ? "tap" : "click"]();
-  }
-  await expect(page.getByRole("heading", { name: "¡Un descubrimiento para la ciudad!" })).toBeVisible();
-}
+
 test("twelve optional games are playable; demo rewards stay local and never duplicate", async ({ page }) => {
   test.setTimeout(180000); const requests: string[] = [];
   await page.addInitScript(save => { if (!localStorage.getItem("ova-demo-v7")) localStorage.setItem("ova-demo-v7", JSON.stringify(save)); }, { ...newGameSave(), progress: completedProgress(6) });

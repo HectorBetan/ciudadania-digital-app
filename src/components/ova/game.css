@@ -1,4 +1,6 @@
 body.ova-game-active { background: #0c2036; }
+.ova-authors{padding:.65rem 1rem 1rem;background:#edf5f4;color:#365265;text-align:center;font-size:.78rem;line-height:1.4}
+.ova-game-shell:fullscreen .ova-authors{background:#edf5f4}
 body.ova-game-active > header.platform-chrome { display: none; }
 body.ova-game-active #page-content { max-width: none; padding: 0; }
 .ova-game-shell { --game-ink: #17334c; --game-night: #102a43; --game-gold: #f1c56b; max-width: none; min-height: 100dvh; padding: 0; color: var(--game-ink); background: #edf5f4; }

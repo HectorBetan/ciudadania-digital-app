@@ -48,3 +48,6 @@ a { text-underline-offset: 3px; }
   .platform-chrome { display: none !important; }
   body { background: white; }
 }
+.platform-authors{max-width:72rem;margin:1rem auto 0;padding:.65rem 1rem 1rem;border-top:1px solid #d7e1e4;color:#39546a;text-align:center;font-size:.78rem;line-height:1.4}
+body.ova-game-active>.platform-authors{display:none}
+@media print{.platform-authors{display:none}}

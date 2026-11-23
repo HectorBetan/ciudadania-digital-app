@@ -1,8 +1,11 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { InstrumentInstall } from "@/components/InstrumentInstall";
+import { authorCredit } from "@/lib/ova/credits";
 
 export const metadata: Metadata = {
+  manifest: "/instrument.webmanifest",
   title: "Ciudadanía digital y convivencia escolar",
   description: "Instrumentos escolares y OVA de ciudadanía digital y convivencia",
 };
@@ -19,11 +22,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span>Ciudadanía digital<span className="block text-xs font-normal text-slate-600">Aprender a convivir</span></span>
             </Link>
             <Link href="/participar" className="platform-link text-[var(--platform-blue)] hover:bg-blue-50">Entrar con un código</Link>
+            <InstrumentInstall />
           </div>
         </header>
         <div id="page-content" tabIndex={-1} className="mx-auto max-w-6xl p-4 focus:outline-none sm:p-6">
           {children}
         </div>
+        <footer className="platform-authors">{authorCredit}</footer>
       </body>
     </html>
   );

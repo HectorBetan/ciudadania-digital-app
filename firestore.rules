@@ -122,6 +122,40 @@ service cloud.firestore {
       allow read: if role('superadmin') || role('teacher') || role('expert');
       allow write: if false;
     }
+    // Independent demonstration only. Existing research permissions are unchanged.
+    match /ova_demo_sessions/{sessionId} {
+      function anonymousDemo() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
+      function validSession(data) {
+        return data.keys().hasOnly(['ownerUid', 'kind', 'schemaVersion', 'revision', 'lastOperation', 'updatedAt'])
+          && data.ownerUid == request.auth.uid && data.kind == 'demo' && data.schemaVersion == 1
+          && data.revision is int && data.revision > 0 && data.revision <= 100000
+          && sessionId.matches('^[a-f0-9-]{36}$') && data.lastOperation.matches('^[a-f0-9-]{36}$')
+          && data.updatedAt is string && data.updatedAt.size() <= 30;
+      }
+      function hasNewRecord(data) {
+        let target = /databases/$(database)/documents/ova_demo_sessions/$(sessionId)/records/$(data.lastOperation);
+        return !exists(target) && getAfter(target).data.revision == data.revision
+          && getAfter(target).data.ownerUid == request.auth.uid;
+      }
+      allow get: if anonymousDemo() && (!exists(/databases/$(database)/documents/ova_demo_sessions/$(sessionId)) || resource.data.ownerUid == request.auth.uid);
+      allow list: if false;
+      allow create: if anonymousDemo() && validSession(request.resource.data) && request.resource.data.revision == 1 && hasNewRecord(request.resource.data);
+      allow update: if anonymousDemo() && resource.data.ownerUid == request.auth.uid && validSession(request.resource.data)
+        && request.resource.data.revision == resource.data.revision + 1 && hasNewRecord(request.resource.data);
+      allow delete: if false;
+      match /records/{operationId} {
+        function parentAfter() { return getAfter(/databases/$(database)/documents/ova_demo_sessions/$(sessionId)).data; }
+        allow get: if anonymousDemo() && (!exists(/databases/$(database)/documents/ova_demo_sessions/$(sessionId)) || get(/databases/$(database)/documents/ova_demo_sessions/$(sessionId)).data.ownerUid == request.auth.uid);
+        allow list, update, delete: if false;
+        allow create: if anonymousDemo()
+          && request.resource.data.keys().hasOnly(['ownerUid', 'kind', 'schemaVersion', 'revision', 'sequence', 'hash', 'payload'])
+          && request.resource.data.ownerUid == request.auth.uid && request.resource.data.kind == 'demo' && request.resource.data.schemaVersion == 1
+          && request.resource.data.revision == parentAfter().revision && parentAfter().lastOperation == operationId && parentAfter().ownerUid == request.auth.uid
+          && request.resource.data.sequence is int && request.resource.data.sequence >= 0
+          && request.resource.data.hash.matches('^[a-f0-9]{64}$')
+          && request.resource.data.payload is string && request.resource.data.payload.size() <= 240000;
+      }
+    }
     match /access_codes/{code} { allow read, write: if false; }
     match /research_instruments/{version} { allow read: if role('superadmin') || role('teacher'); allow write: if false; }
     match /unit_definitions/{id}/versions/{version} {

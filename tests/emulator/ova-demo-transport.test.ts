@@ -1,0 +1,23 @@
+import "fake-indexeddb/auto";
+import { it, expect, afterAll } from "vitest";
+import { getApps, deleteApp } from "firebase/app";
+import { createDemoCloud } from "../../src/lib/ova-demo/cloud";
+import { sha256 } from "../../src/lib/ova-demo/database";
+afterAll(async () => { await Promise.all(getApps().filter(app => app.name.startsWith("demo-transport-")).map(deleteApp)); });
+it("uses real anonymous emulator auth and idempotent acknowledged transactions without classroom Auth", async () => {
+  if (process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080" || process.env.FIREBASE_AUTH_EMULATOR_HOST !== "127.0.0.1:9099") throw new Error("Local emulators required");
+  const before = getApps().filter(a => a.name === "[DEFAULT]");
+  const config = { projectId: "demo-ciudadania-phase2a", apiKey: "fake-demo-key", appId: "demo-test", emulator: true };
+  const cloud = createDemoCloud(config, "demo-transport-a");
+  const uid = await cloud.identity(); expect(await cloud.identity()).toBe(uid);
+  const payload = JSON.stringify({ progress: "local copy" });
+  const operation = { id: crypto.randomUUID(), sessionId: crypto.randomUUID(), sequence: 1, expectedRevision: 0, hash: await sha256(payload), payload };
+  const receipt = await cloud.send(operation, uid);
+  expect(receipt).toEqual({ id: operation.id, hash: operation.hash, revision: 1 });
+  expect(await cloud.send(operation, uid)).toEqual(receipt);
+  await expect(cloud.send({ ...operation, payload: "changed" }, uid)).rejects.toMatchObject({ code: "demo/conflict" });
+  await expect(cloud.send({ ...operation, id: crypto.randomUUID() }, uid)).rejects.toMatchObject({ code: "demo/conflict" });
+  const other = createDemoCloud(config, "demo-transport-b"); const otherUid = await other.identity();
+  expect(otherUid).not.toBe(uid); await expect(other.send(operation, otherUid)).rejects.toMatchObject({ code: "permission-denied" });
+  expect(getApps().filter(a => a.name === "[DEFAULT]")).toEqual(before);
+}, 60000);

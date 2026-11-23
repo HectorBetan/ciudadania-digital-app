@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Canonical byte hashes in the OVA resource manifest require LF on every checkout.
+/public/ova/assets/**/*.md text eol=lf

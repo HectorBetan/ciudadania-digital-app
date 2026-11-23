@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Guardianes Digitales</string>
+    <string name="title_activity_main">Guardianes Digitales</string>
+    <string name="package_name">org.guardianesdigitales.demo</string>
+    <string name="custom_url_scheme">org.guardianesdigitales.demo</string>
+</resources>

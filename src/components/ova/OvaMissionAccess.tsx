@@ -1,6 +1,7 @@
 "use client";
+import { OvaNotebookLink } from "./OvaNavigation";
 import React from "react";
-import { LockKeyhole, Printer, ArrowRight, Download } from "lucide-react";
+import { LockKeyhole, ArrowRight, Download } from "lucide-react";
 import { ovaMissions, type OvaMission } from "@/lib/ova/catalog";
 import type { OvaProgress } from "@/lib/ova/progress";
 import { missionStatus } from "@/lib/ova/gameState";
@@ -22,12 +23,12 @@ export function MissionLibrary({ progress, onEnter, onChallenge, reviewer = fals
   React.useEffect(() => heading.current?.focus(), []);
   async function download() {
     setBusy(true); setDownloadState("Preparando tus seis cuadernos…");
-    try { const { downloadStudentNotebooks } = await import("@/lib/ova/studentNotebooks"); downloadStudentNotebooks(); setDownloadState("ZIP listo: seis cuadernos HTML para abrir sin conexión, imprimir o guardar como PDF."); }
+    try { const { downloadStudentNotebooks } = await import("@/lib/ova/studentNotebooks"); const saved = await downloadStudentNotebooks(); setDownloadState(saved ? "ZIP listo: seis cuadernos HTML para abrir sin conexión, imprimir o guardar como PDF." : "Descarga cancelada. Los cuadernos siguen disponibles."); }
     catch { setDownloadState("No pudimos preparar el ZIP. Puedes abrir cada cuaderno por separado."); }
     finally { setBusy(false); }
   }
   return <main className="mission-library"><header><p className="game-kicker">Seis territorios · Tu recorrido</p><h1 ref={heading} tabIndex={-1}>Misiones de Ciudad Conecta</h1><p>Cada misión abre un nuevo lugar. Tus decisiones y propuestas quedan en tu recorrido.</p></header><section className="student-download"><div><h2>La aventura también continúa en papel</h2><p>Cuadernos del estudiante, sin datos de tu partida ni respuestas precargadas.</p></div><button disabled={busy} onClick={() => void download()}><Download size={20} aria-hidden="true" /> Descargar los seis cuadernos</button>{downloadState ? <p role="status">{downloadState}</p> : null}</section><div className="mission-card-grid">{ovaMissions.map((m, i) => {
     const state = reviewer && missionStatus(progress, m.id) === "locked" ? "available" : missionStatus(progress, m.id);
-    return <article className={`mission-card state-${state}`} key={m.id}><button className="mission-card-open" onClick={() => setSelected(m)} aria-label={`${m.territory}. ${missionStateLabels[state]}`}><OvaImage src={ovaAsset(`${m.id.toLowerCase()}_cover`).currentUrl!} alt="" /><span className="mission-card-number">{state === "locked" ? <LockKeyhole size={20} aria-hidden="true" /> : String(i + 1).padStart(2, "0")}</span><span className="mission-card-text"><span className="game-kicker">{m.route} · {missionStateLabels[state]}</span><strong>{m.territory}</strong><span>{m.purpose}</span><span className="mission-card-cta">{state === "inProgress" ? "Continuar misión" : state === "completed" ? "Volver a explorar" : state === "locked" ? "Consultar cómo desbloquear" : "Comenzar misión"}<ArrowRight size={18} aria-hidden="true" /></span></span></button><a className="mission-print-link" href={`/ova/imprimir/${m.id}?tipo=cuaderno_estudiante`} target="_blank" rel="noopener noreferrer"><Printer size={18} aria-hidden="true" /> Imprimir <span className="sr-only">de {m.territory}, nueva pestaña</span></a></article>;
+    return <article className={`mission-card state-${state}`} key={m.id}><button className="mission-card-open" onClick={() => setSelected(m)} aria-label={`${m.territory}. ${missionStateLabels[state]}`}><OvaImage src={ovaAsset(`${m.id.toLowerCase()}_cover`).currentUrl!} alt="" /><span className="mission-card-number">{state === "locked" ? <LockKeyhole size={20} aria-hidden="true" /> : String(i + 1).padStart(2, "0")}</span><span className="mission-card-text"><span className="game-kicker">{m.route} · {missionStateLabels[state]}</span><strong>{m.territory}</strong><span>{m.purpose}</span><span className="mission-card-cta">{state === "inProgress" ? "Continuar misión" : state === "completed" ? "Volver a explorar" : state === "locked" ? "Consultar cómo desbloquear" : "Comenzar misión"}<ArrowRight size={18} aria-hidden="true" /></span></span></button><OvaNotebookLink missionId={m.id} territory={m.territory} /></article>;
   })}</div>{selected ? <MissionAccess mission={selected} progress={progress} onEnter={onEnter} onChallenge={onChallenge} onClose={() => setSelected(null)} reviewer={reviewer} /> : null}</main>;
 }
