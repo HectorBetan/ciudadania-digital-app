@@ -53,6 +53,34 @@ test.beforeAll(async()=>{
 });
 async function teacherLogin(context:BrowserContext){await context.addInitScript(record=>localStorage.setItem("firebase:authUser:fake-api-key:[DEFAULT]",JSON.stringify(record)),authRecord);}
 
+test("postest opens on creation and a prepared closed postest can be reopened without entering a reason", async ({ page, context }) => {
+  await teacherLogin(context);
+  await page.goto("/admin/research");
+  await page.getByLabel("Fase").selectOption("postest");
+  await page.getByLabel("Grupo o nombre de sesión").fill("Postest abierto de navegador");
+  await expect(page.getByLabel("Abrir recepción al crear")).toBeChecked();
+  await page.getByRole("button", { name: "Crear sesión versionada" }).click();
+  await expect(page.getByText("Postest creado. Código de sesión:", { exact: false })).toBeVisible();
+  const listSessions = async () => {
+    const response = await page.request.post("/api/research", { headers: { authorization: `Bearer ${token}` }, data: { action: "list", data: { instId: "E2E" } } });
+    expect(response.ok()).toBe(true);
+    return (await response.json()).sessions as Array<{ code: string; label: string; isOpen: boolean }>;
+  };
+  expect((await listSessions()).find(session => session.label === "Postest abierto de navegador")?.isOpen).toBe(true);
+
+  await page.getByLabel("Abrir recepción al crear").uncheck();
+  await page.getByLabel("Grupo o nombre de sesión").fill("Postest cerrado de navegador");
+  await page.getByRole("button", { name: "Crear sesión versionada" }).click();
+  expect((await listSessions()).find(session => session.label === "Postest cerrado de navegador")?.isOpen).toBe(false);
+  const card = page.getByText("Postest cerrado de navegador", { exact: true }).locator("xpath=../..");
+  await card.getByRole("button", { name: "Abrir recepción" }).click();
+  const reopened = (await listSessions()).find(session => session.label === "Postest cerrado de navegador");
+  expect(reopened?.isOpen).toBe(true);
+  await page.goto(`/investigacion/${reopened?.code}`);
+  await page.getByRole("button", { name: "Comenzar", exact: true }).click();
+  await expect(page.getByText("No he vivido una situación así").first()).toBeVisible();
+});
+
 test("research pretest creates a frozen session, receives all 54 answers and appears in teacher results", async ({ page, context }) => {
   test.setTimeout(120000);
   await teacherLogin(context);

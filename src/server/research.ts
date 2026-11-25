@@ -23,12 +23,13 @@ async function verifiedDefinition(session: Record<string, any>): Promise<Researc
 }
 
 export async function createResearchSession(actor: Actor, input: unknown) {
-  const b = record(input); keys(b, ["instId", "label", "phase", "site", "modality"]);
+  const b = record(input); keys(b, ["instId", "label", "phase", "site", "modality", "isOpen"]);
   const instId = authorize(actor, b.instId);
   const phase = phaseValue(b.phase);
   const label = textValue(b.label, 120, 1).trim();
   const site = textValue(b.site ?? "", 120).trim();
   const modality = textValue(b.modality ?? "presencial", 80).trim();
+  if (b.isOpen !== undefined && typeof b.isOpen !== "boolean") throw new AppError("validation", "Estado inicial inválido.");
   if (!label) throw new AppError("validation", "Escribe un nombre para la sesión.");
   assertResearchInstrument();
   const contentHash = digest(researchInstrument);
@@ -39,7 +40,7 @@ export async function createResearchSession(actor: Actor, input: unknown) {
     const ref = db.doc(sessionPath(instId, sid));
     const codeRef = db.doc(`access_codes/${code}`);
     const vref = db.doc(versionPath(researchVersion));
-    const isOpen = phase === "pretest";
+    const isOpen = b.isOpen ?? true;
     const session = { instId, sid, code, label, phase, grade: 5, site, modality, isOpen, codePolicy: "session", instrumentVersion: researchVersion, instrumentHash: contentHash, responseCount: 0 };
     const saved = await db.runTransaction(async tx => {
       const [institution, existingCode, existingVersion] = await Promise.all([tx.get(db.doc(`institutions/${instId}`)), tx.get(codeRef), tx.get(vref)]);

@@ -56,8 +56,7 @@ describe("versioned research pre/post persistence", () => {
     await expect(beginResearch(access.token)).rejects.toMatchObject({ code: "closed" });
     const post = await createResearchSession(teacher, { instId: "RA", label: "Postest automático", phase: "postest" });
     const postAccess = await resolveResearch(post.code);
-    await expect(beginResearch(postAccess.token)).rejects.toMatchObject({ code: "closed" });
-    await setResearchSessionState(teacher, { instId: "RA", sid: post.sid, isOpen: true, reason: "Inicio de postest" });
+    expect(postAccess.session.isOpen).toBe(true);
     const postCode = (await beginResearch(postAccess.token)).participantCode;
     await expect(checkResearchCode(postAccess.token, first)).rejects.toMatchObject({ code: "authorization" });
     await expect(checkResearchCode(postAccess.token, { participantCode: postCode })).resolves.toEqual({ valid: true });
@@ -113,8 +112,8 @@ describe("versioned research pre/post persistence", () => {
     const authorized = env.authenticatedContext(teacher.email, { email: teacher.email, email_verified: true }).firestore();
     await assertSucceeds(getDoc(doc(authorized, `institutions/RA/research_sessions/${s.sid}/responses/${submission.attemptId}`)));
   });
-  it("starts postest closed and accepts only its own one-use codes", async () => {
-    const s = await createResearchSession(teacher, { instId: "RA", label: "Postest local", phase: "postest" });
+  it("can prepare a closed postest, reopen it, and accepts only its own one-use codes", async () => {
+    const s = await createResearchSession(teacher, { instId: "RA", label: "Postest local", phase: "postest", isOpen: false });
     const [participantCode] = (await generateResearchCodes(teacher, { instId: "RA", sid: s.sid, quantity: 1 })).codes;
     const pre = await createResearchSession(teacher, { instId: "RA", label: "Otro pretest", phase: "pretest" });
     const [preCode] = (await generateResearchCodes(teacher, { instId: "RA", sid: pre.sid, quantity: 1 })).codes;
@@ -125,6 +124,7 @@ describe("versioned research pre/post persistence", () => {
     await expect(checkResearchCode(access.token, { participantCode: preCode })).rejects.toMatchObject({ code: "authorization" });
     await expect(receiveResearch(access.token, body("postest", participantCode, "att_bbbbbbbbbbbbbbbbbbbb"))).rejects.toMatchObject({ code: "closed" });
     await setResearchSessionState(teacher, { instId: "RA", sid: s.sid, isOpen: true, reason: "Aplicación autorizada" });
+    expect((await resolveResearch(s.code)).session.isOpen).toBe(true);
     await expect(receiveResearch(access.token, body("postest", preCode, "att_ffffffffffffffffffff"))).rejects.toMatchObject({ code: "authorization" });
     await expect(receiveResearch(access.token, body("postest", participantCode, "att_bbbbbbbbbbbbbbbbbbbb"))).resolves.toMatchObject({ received: true });
     await expect(receiveResearch(access.token, body("postest", participantCode, "att_cccccccccccccccccccc"))).rejects.toMatchObject({ code: "conflict" });
