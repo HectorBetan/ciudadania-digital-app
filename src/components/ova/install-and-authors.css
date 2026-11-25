@@ -1,0 +1,53 @@
+.game-modal:has(.ova-install-settings) { width:min(94vw,42rem); }
+.game-secondary-button,
+.ova-install-card a,
+.demo-offline .demo-actions button {
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  min-height:48px;padding:.65rem 1rem;border:2px solid #3d7779;border-radius:.8rem;
+  background:#e8f4ee;color:#17334c;box-shadow:0 3px 0 #8caeaa;
+  font-size:.94rem;font-weight:800;text-align:center;text-decoration:none;
+}
+.game-secondary-button:hover:not(:disabled),
+.ova-install-card a:hover,
+.demo-offline .demo-actions button:hover:not(:disabled) { background:#d5eee4;transform:translateY(-1px); }
+.game-secondary-button:focus-visible,
+.ova-install-card a:focus-visible,
+.demo-offline .demo-actions button:focus-visible { outline:3px solid #17334c;outline-offset:3px; }
+.game-secondary-button:disabled,.demo-offline .demo-actions button:disabled { opacity:.55;cursor:not-allowed;box-shadow:none; }
+.ova-install-settings { margin-top:1.15rem;padding:1rem;border:1px solid #9bc9be;border-radius:1rem;background:#f1f8f3; }
+.ova-install-jump { width:100%;margin:.2rem 0 .3rem; }
+.ova-install-settings h3 { display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.12rem;font-weight:850; }
+.ova-install-settings > p,.ova-install-settings .demo-offline p { font-size:.88rem;line-height:1.5; }
+.ova-install-settings .demo-offline { margin-top:.75rem;padding:.8rem;border:1px solid #bfd9d2;border-radius:.8rem;background:#fffdf5; }
+.ova-install-settings .demo-offline h3 { font-size:1rem; }
+.ova-install-settings .demo-actions { display:flex;flex-wrap:wrap;gap:.55rem;margin:.7rem 0; }
+.ova-install-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.7rem; }
+.ova-install-card { min-width:0;padding:.8rem;border:1px solid #b7cfc9;border-radius:.8rem;background:#fffdf5; }
+.ova-install-card h4 { margin:0;font-weight:850; }
+.ova-install-card p { margin:.35rem 0;font-size:.84rem;line-height:1.45; }
+.ova-install-card a { margin:.4rem 0; }
+.ova-install-card small { display:block;overflow-wrap:anywhere;font-size:.73rem;line-height:1.45; }
+.ova-install-card code { font-size:.72rem; }
+.ova-install-settings .ova-install-note { margin:.75rem 0 0;color:#35556a; }
+.ova-settings-actions { display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-top:1rem; }
+.ova-settings-actions .game-primary { margin:0;min-height:48px;justify-content:center; }
+.ova-authors-intro { line-height:1.55; }
+.ova-author-grid { display:grid;gap:.75rem;margin:1rem 0; }
+.ova-author-card { display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:.8rem;padding:.8rem;border:1px solid #9bc9be;border-radius:1rem;background:linear-gradient(110deg,#eaf5ee,#fff8e9); }
+.ova-author-photo { display:grid;place-items:center;width:76px;aspect-ratio:1;border:2px dashed #8daea7;border-radius:1rem;color:#17334c;background:#fffdf5;font-weight:900; }
+.ova-author-photo img { width:100%;height:100%;object-fit:cover;border-radius:.85rem; }
+.ova-author-card h3 { font-size:1.08rem;font-weight:850; }
+.ova-author-card p { margin:.15rem 0;font-size:.88rem; }
+.ova-author-card small { color:#466278; }
+.ova-authors-close { width:100%;justify-content:center; }
+.ova-contrast .ova-install-settings,.ova-contrast .ova-install-card,.ova-contrast .ova-author-card,.ova-contrast .ova-author-photo { background:#fff;color:#000;border:2px solid #000; }
+.ova-contrast .game-secondary-button,.ova-contrast .ova-install-card a,.ova-contrast .demo-offline .demo-actions button { background:#fff;color:#000;border:2px solid #000;box-shadow:none; }
+@media(max-width:520px) {
+  .ova-install-grid { grid-template-columns:1fr; }
+  .ova-settings-actions > button { width:100%; }
+  .ova-author-card { grid-template-columns:58px minmax(0,1fr); }
+  .ova-author-photo { width:58px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .game-secondary-button,.ova-install-card a,.demo-offline .demo-actions button { transition:none;transform:none!important; }
+}

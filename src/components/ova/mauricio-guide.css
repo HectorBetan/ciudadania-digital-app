@@ -7,6 +7,9 @@
 .mauricio-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
 .mauricio-actions button,.mauricio-tour-card nav button,.mauricio-tools-action{min-height:44px;padding:.55rem .8rem;border:1px solid #37737a;border-radius:.65rem;background:#fff;color:#17334c;font-weight:750}
 .mauricio-actions button.game-primary,.mauricio-tour-card nav button.game-primary{background:#f3c867;border-color:#ae7828;color:#17334c}
+.mauricio-actions button:not(.game-primary),.mauricio-tour-card nav button:not(.game-primary),.mauricio-tools-action{background:#e8f4ee;border:2px solid #3d7779;box-shadow:0 3px 0 #8caeaa}
+.mauricio-actions button.game-primary,.mauricio-tour-card nav button.game-primary{min-height:48px;margin:0;padding:.65rem 1rem;box-shadow:0 3px 0 #a8792c}
+.mauricio-actions button:not(.game-primary),.mauricio-tour-card nav button:not(.game-primary){min-height:48px}
 .mauricio-actions button:disabled,.mauricio-tour-card nav button:disabled{opacity:.5;cursor:not-allowed}
 .mauricio-feature-grid{display:grid;gap:.55rem;margin:.8rem 0}
 .mauricio-feature-grid article{display:grid;grid-template-columns:2.2rem 1fr;gap:0 .6rem;padding:.6rem .7rem;border:1px solid #b5d0cb;border-radius:.8rem;background:#f0f7f2}

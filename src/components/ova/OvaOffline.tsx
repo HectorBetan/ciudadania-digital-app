@@ -3,6 +3,20 @@ import React from "react";
 import { isNative } from "@/lib/ova-demo/platform";
 
 type InstallEvent = Event & { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> };
+const InstallPromptContext = React.createContext<InstallEvent | null>(null);
+
+export function OvaInstallPromptProvider({ children }: { children: React.ReactNode }) {
+  const [install, setInstall] = React.useState<InstallEvent | null>(null);
+  React.useEffect(() => {
+    if (isNative()) return;
+    const prompt = (event: Event) => { event.preventDefault(); setInstall(event as InstallEvent); };
+    const installed = () => setInstall(null);
+    window.addEventListener("beforeinstallprompt", prompt);
+    window.addEventListener("appinstalled", installed);
+    return () => { window.removeEventListener("beforeinstallprompt", prompt); window.removeEventListener("appinstalled", installed); };
+  }, []);
+  return <InstallPromptContext.Provider value={install}>{children}</InstallPromptContext.Provider>;
+}
 async function verify(worker: ServiceWorker, type = "VERIFY"): Promise<boolean> {
   return new Promise(resolve => {
     const channel = new MessageChannel();
@@ -15,12 +29,10 @@ export function OvaOffline({ flush }: { flush: () => Promise<void> }) {
   const [message, setMessage] = React.useState("Prepara los recursos antes de jugar sin conexión.");
   const [busy, setBusy] = React.useState(false); const [ready, setReady] = React.useState(false);
   const [update, setUpdate] = React.useState<ServiceWorker | null>(null);
-  const [install, setInstall] = React.useState<InstallEvent | null>(null);
+  const install = React.useContext(InstallPromptContext);
   const [native, setNative] = React.useState(false);
   React.useEffect(() => {
     if (isNative()) { setNative(true); return; }
-    const prompt = (event: Event) => { event.preventDefault(); setInstall(event as InstallEvent); };
-    window.addEventListener("beforeinstallprompt", prompt);
     let alive = true;
     async function inspect() {
       if (!("serviceWorker" in navigator)) return;
@@ -31,7 +43,7 @@ export function OvaOffline({ flush }: { flush: () => Promise<void> }) {
     }
     const wake = () => { if (document.visibilityState === "visible") void inspect().catch(() => {}); };
     void inspect().catch(() => {}); document.addEventListener("visibilitychange", wake);
-    return () => { alive = false; window.removeEventListener("beforeinstallprompt", prompt); document.removeEventListener("visibilitychange", wake); };
+    return () => { alive = false; document.removeEventListener("visibilitychange", wake); };
   }, []);
   async function prepare() {
     setBusy(true); setReady(false); setMessage("Descargando y verificando los recursos. Mantén esta ventana abierta…");
@@ -64,5 +76,5 @@ export function OvaOffline({ flush }: { flush: () => Promise<void> }) {
     } catch (error) { setMessage(error instanceof Error ? error.message : "No se pudo guardar antes de actualizar."); setBusy(false); }
   }
   if (native) return <p>Los recursos educativos están incluidos en esta aplicación. Las actividades externas requieren conexión.</p>;
-  return <section className="demo-offline" aria-label="Instalación y conexión"><h3>Jugar sin conexión</h3><p role="status" data-offline-ready={ready}>{message}</p><div className="demo-actions"><button disabled={busy} onClick={() => void prepare()}>{ready ? "Verificar y buscar actualizaciones" : "Preparar sin conexión"}</button>{update ? <button disabled={busy} onClick={() => void apply()}>Guardar y aplicar actualización</button> : null}{install ? <button disabled={!ready || busy} onClick={async () => { await install.prompt(); await install.userChoice; setInstall(null); }}>Instalar Guardianes Digitales</button> : null}</div><p>También puedes usar «Instalar aplicación» o «Añadir a pantalla de inicio» en el menú del navegador, si está disponible. Si borras los datos del navegador, se perderán las aventuras y recursos locales: conserva tus respaldos.</p><p>Windows y Android: los instaladores todavía no están publicados.</p></section>;
+  return <section className="demo-offline" aria-label="Instalación y conexión"><h3>Jugar sin conexión</h3><p role="status" data-offline-ready={ready}>{message}</p><div className="demo-actions"><button type="button" disabled={busy} onClick={() => void prepare()}>{ready ? "Verificar y buscar actualizaciones" : "Preparar sin conexión"}</button>{update ? <button type="button" disabled={busy} onClick={() => void apply()}>Guardar y aplicar actualización</button> : null}{install ? <button type="button" disabled={!ready || busy} onClick={async () => { await install.prompt(); await install.userChoice; }}>Instalar Guardianes Digitales</button> : null}</div><p>{install && !ready ? "Primero prepara los recursos para poder instalar esta versión." : "Si tu navegador no muestra el botón de instalación, busca «Instalar aplicación» o «Añadir a pantalla de inicio» en su menú."}</p><p>Si borras los datos del navegador, perderás las aventuras y recursos locales: conserva tus respaldos.</p></section>;
 }

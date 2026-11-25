@@ -1,4 +1,4 @@
-# Guía docente de Guardianes Digitales V12
+# Guía docente de Guardianes Digitales
 
 1. Inicia sesión con rol docente de la institución y abre **Guardianes Digitales · OVA**. Crea el grupo, selecciona anónimo o con nombre y acuerda la conservación institucional (30–730 días; 180 por defecto). La identificación queda fija; para otra modalidad crea otra aplicación. V9 asigna un alias aleatorio para proyección; no sirve como credencial.
 2. Comparte únicamente el enlace/código de aula. En modo nominal verifica antes las autorizaciones institucionales. Al comenzar cada estudiante anota en privado su código de recuperación (anónimo) o usuario de juego privado (con nombre); no lo proyectes ni lo confundas con el código general del grupo.
@@ -13,6 +13,14 @@
 Para una explicación oral, dibujo o interacción con apoyo, usa las fichas equivalentes y la mediación docente. Los controles del navegador admiten teclado y no requieren arrastre. Revisar con lectores de pantalla y con estudiantes antes de afirmar conformidad WCAG 2.2 AA. No utilizar los textos abiertos para datos sensibles ni casos personales; activar la ruta institucional ante una situación real.
 
 El ensayo de aula y la aprobación artística/acústica siguen siendo humanos. El entorno remoto de esta versión no se ha validado. La rotación histórica de credenciales continúa pendiente después de la aplicación del pretest y no se ejecuta desde esta guía.
+
+## Instalación, descargas y autores
+
+Dentro del juego, abre **Ajustes → Instalar o descargar**. En la demo independiente, pulsa **Preparar sin conexión** con internet y espera la verificación. Si el navegador ofrece la instalación, aparecerá **Instalar Guardianes Digitales**; también puedes buscar «Instalar aplicación» o «Añadir a pantalla de inicio» en el menú del navegador compatible. El instrumento de investigación tiene su instalación propia en el portal; instalarlo desde allí no equivale a instalar la demo independiente. En Windows y Android nativos, los recursos educativos ya vienen incluidos. Las actividades externas necesitan internet.
+
+Las tarjetas **Windows (EXE)** y **Android (APK)** solo mostrarán un botón de descarga cuando exista una URL HTTPS pública con versión, tamaño y huella SHA-256 configurados para el archivo verificado. Actualmente los dos instaladores existen como archivos locales de prueba, pero **no hay descarga pública**: no se muestra un enlace que lleve a un archivo inexistente. El EXE no tiene firma de editor y el APK de prueba aún requiere ensayo en teléfono Android. Para una aplicación de aula, recomienda computador o tableta por el espacio disponible para el mapa y los desafíos.
+
+Desde **Ajustes → Ver autores** o al completar las seis misiones, en el reconocimiento final, se abre el modal de autoría de **Paula Restrepo y Héctor Betancourt**. Las fichas dejan espacio para añadir fotografía y biografía; por ahora muestran marcadores explícitos. La visita guiada especial para el profesor Mauricio usa «preparamos» y «nosotros» para representar el trabajo conjunto de los dos creadores, sin cambiar los diálogos habituales de Bit.
 
 ## Retos voluntarios y clasificación V12
 

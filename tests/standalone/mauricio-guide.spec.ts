@@ -44,9 +44,10 @@ test("Mauricio receives the Bit presentation before a real-screen tour and can r
       await expect(page.getByRole("link", { name: "Abrir caso PDF" })).toHaveAttribute("href", "/ova/materiales/s01-caso.pdf");
     }
     if (index === 10) {
-      await page.getByRole("button", { name: "Abrir instalación y respaldos" }).click();
-      await expect(page.getByRole("dialog", { name: "Mi aventura y respaldos" })).toBeVisible();
+      await page.getByRole("button", { name: "Abrir Ajustes" }).click();
+      await expect(page.getByRole("dialog", { name: "A tu manera" })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Jugar sin conexión" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Instalar o descargar" })).toBeVisible();
       await page.getByRole("button", { name: "Cerrar diálogo" }).click();
     }
     await page.getByRole("button", { name: index === 10 ? "Finalizar" : "Siguiente" }).click();

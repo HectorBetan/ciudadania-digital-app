@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { ArrowRight, Check, Map, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Map, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
 import { ovaMissions } from "@/lib/ova/catalog";
 import { ovaAsset } from "@/lib/ova/assets";
 import { AdventureImage } from "./OvaAdventureArt";
@@ -11,7 +11,7 @@ import { OvaImportedActivities, InterlandInvitation } from "./OvaImportedActivit
 
 const places = [[18, 25], [33, 47], [50, 19], [82, 60], [53, 62], [85, 20]];
 
-export function OvaGrandFinal({ name, onMap, preview = false }: { name: string; onMap: () => void; preview?: boolean }) {
+export function OvaGrandFinal({ name, onMap, onAuthors, preview = false }: { name: string; onMap: () => void; onAuthors: () => void; preview?: boolean }) {
   const [scene, setScene] = React.useState(0);
   const heading = React.useRef<HTMLHeadingElement>(null);
   React.useEffect(() => { heading.current?.focus(); }, [scene]);
@@ -31,6 +31,6 @@ export function OvaGrandFinal({ name, onMap, preview = false }: { name: string; 
     </section>
     {scene === 2 ? <section className="grand-final-thanks" aria-label="Reconocimiento final"><p>Cada decisión que tomaste dejó una huella en Ciudad Conecta. Aprendiste que tus palabras y acciones pueden hacer del mundo digital un lugar mejor.</p><p>Has completado esta gran aventura. ¡Gracias por ayudar a construir una ciudad más segura, respetuosa y conectada!</p><strong>6 DE 6 MISIONES COMPLETADAS</strong><ol aria-label="Las seis misiones completadas">{ovaMissions.map((mission, index) => <li key={mission.id}><span><MissionEmblem id={mission.id} size={21} /></span><span><small>Misión {index + 1}</small>{mission.territory}</span><Check size={18} aria-label="Completada" /></li>)}</ol></section> : null}
     {scene === 2 && !preview ? <><OvaImportedActivities missionId="S06" /><InterlandInvitation /></> : null}
-    <nav className="grand-final-actions" aria-label="Controles del gran final">{scene < 2 ? <><button className="game-primary" onClick={() => setScene(scene + 1)}>{scene === 0 ? "Escuchar a Bit" : "Ver reconocimiento"}<ArrowRight size={20} aria-hidden="true" /></button>{scene === 0 ? <button className="grand-final-skip" onClick={() => setScene(2)}>Ver reconocimiento ahora</button> : null}</> : <button className="game-primary" onClick={onMap}><Map size={20} aria-hidden="true" />Volver a Ciudad Conecta</button>}</nav>
+    <nav className="grand-final-actions" aria-label="Controles del gran final">{scene < 2 ? <><button className="game-primary" onClick={() => setScene(scene + 1)}>{scene === 0 ? "Escuchar a Bit" : "Ver reconocimiento"}<ArrowRight size={20} aria-hidden="true" /></button>{scene === 0 ? <button className="grand-final-skip" onClick={() => setScene(2)}>Ver reconocimiento ahora</button> : null}</> : <><button className="game-primary" onClick={onMap}><Map size={20} aria-hidden="true" />Volver a Ciudad Conecta</button><button className="game-secondary-button grand-final-authors" onClick={onAuthors}><UsersRound size={20} aria-hidden="true" />Ver autores</button></>}</nav>
   </main>;
 }
