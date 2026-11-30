@@ -1,5 +1,6 @@
 node_modules
 .next
+docs
 /.next-emulator/
 /.next-emulator-final/
 /.next-ova-verification/
