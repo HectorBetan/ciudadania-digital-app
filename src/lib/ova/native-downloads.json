@@ -1,0 +1,16 @@
+{
+  "windows": {
+    "platform": "Windows",
+    "url": "https://github.com/HectorBetan/guardianes-digitales-descargas/releases/download/v1.18.0/Guardianes-Digitales-1.18.0-windows-x64.exe",
+    "version": "1.18.0",
+    "size": "323.4 MB",
+    "sha256": "ce194b6fb380ebebfe7b0b6df394860178cfc70794c028142eb38e7c9d981c6f"
+  },
+  "android": {
+    "platform": "Android",
+    "url": "https://github.com/HectorBetan/guardianes-digitales-descargas/releases/download/v1.18.0/Guardianes-Digitales-1.18.0-android-debug.apk",
+    "version": "1.18.0",
+    "size": "27.8 MB",
+    "sha256": "653573427d33e398a12afb94647fb431386ee76ebd3e1013703ba4e26080529a"
+  }
+}

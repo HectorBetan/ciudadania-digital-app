@@ -1,3 +1,5 @@
+import publishedFiles from "./native-downloads.json";
+
 export type NativeDownload = {
   platform: "Windows" | "Android";
   url: string;
@@ -23,8 +25,14 @@ function publishedDownload(
   }
 }
 
-// These values are set only after a real, verified file has a public HTTPS URL.
+function verifiedFile(platform: NativeDownload["platform"], value: Omit<NativeDownload, "platform"> | null): NativeDownload | null {
+  return value && publishedDownload(platform, value.url, value.version, value.size, value.sha256);
+}
+
+// The publication script writes this manifest only after downloading both public
+// files without authentication and checking their complete SHA-256 hashes.
+// Environment overrides remain available for a different verified hosting service.
 export const nativeDownloads = {
-  windows: publishedDownload("Windows", process.env.NEXT_PUBLIC_OVA_WINDOWS_DOWNLOAD_URL, process.env.NEXT_PUBLIC_OVA_WINDOWS_VERSION, process.env.NEXT_PUBLIC_OVA_WINDOWS_SIZE, process.env.NEXT_PUBLIC_OVA_WINDOWS_SHA256),
-  android: publishedDownload("Android", process.env.NEXT_PUBLIC_OVA_ANDROID_DOWNLOAD_URL, process.env.NEXT_PUBLIC_OVA_ANDROID_VERSION, process.env.NEXT_PUBLIC_OVA_ANDROID_SIZE, process.env.NEXT_PUBLIC_OVA_ANDROID_SHA256),
+  windows: publishedDownload("Windows", process.env.NEXT_PUBLIC_OVA_WINDOWS_DOWNLOAD_URL, process.env.NEXT_PUBLIC_OVA_WINDOWS_VERSION, process.env.NEXT_PUBLIC_OVA_WINDOWS_SIZE, process.env.NEXT_PUBLIC_OVA_WINDOWS_SHA256) ?? verifiedFile("Windows", publishedFiles.windows),
+  android: publishedDownload("Android", process.env.NEXT_PUBLIC_OVA_ANDROID_DOWNLOAD_URL, process.env.NEXT_PUBLIC_OVA_ANDROID_VERSION, process.env.NEXT_PUBLIC_OVA_ANDROID_SIZE, process.env.NEXT_PUBLIC_OVA_ANDROID_SHA256) ?? verifiedFile("Android", publishedFiles.android),
 };

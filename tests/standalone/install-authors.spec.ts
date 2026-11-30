@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
+import publishedFiles from "../../src/lib/ova/native-downloads.json";
 
-test("settings expose installation status and both authors without misleading download buttons", async ({ page }) => {
+test("settings expose verified downloads or their actual availability and both authors", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Nombre de usuario", { exact: true }).fill("Visitante");
   await page.getByRole("button", { name: "Entrar a Ciudad Conecta" }).click();
@@ -9,9 +10,18 @@ test("settings expose installation status and both authors without misleading do
   await expect(settings.getByRole("button", { name: "Instalar o descargar Guardianes Digitales" })).toBeVisible();
   await expect(settings.getByRole("heading", { name: "Instalar o descargar" })).toBeVisible();
   await expect(settings.getByRole("button", { name: "Preparar sin conexión" })).toBeVisible();
-  await expect(settings.getByText("Windows (EXE)")).toBeVisible();
-  await expect(settings.getByText("Android (APK)")).toBeVisible();
-  await expect(settings.getByRole("link", { name: /Descargar (Windows|Android)/ })).toHaveCount(0);
+  await expect(settings.getByRole("heading", { name: "Windows (EXE)", exact: true })).toBeVisible();
+  await expect(settings.getByRole("heading", { name: "Android (APK)", exact: true })).toBeVisible();
+  for (const [key, title] of [["windows", "Windows (EXE)"], ["android", "Android (APK)"]] as const) {
+    const file = publishedFiles[key] as { url: string; version: string; size: string; sha256: string } | null;
+    const link = settings.getByRole("link", { name: `Descargar ${title}`, exact: true });
+    if (file) {
+      await expect(link).toHaveAttribute("href", file.url);
+      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      await expect(link.locator("..")).toContainText(`Versión ${file.version}`);
+      await expect(link.locator("..")).toContainText(file.sha256);
+    } else await expect(link).toHaveCount(0);
+  }
   const authorsButton = settings.getByRole("button", { name: "Ver autores" });
   const style = await authorsButton.evaluate(element => {
     const css = getComputedStyle(element);
@@ -48,6 +58,14 @@ test("installation and author controls remain reachable on a phone viewport", as
   await settings.getByRole("button", { name: "Instalar o descargar Guardianes Digitales" }).click();
   await expect(settings.getByRole("heading", { name: "Instalar o descargar" })).toBeInViewport();
   await expect(settings.getByRole("button", { name: "Preparar sin conexión" })).toBeVisible();
+  for (const key of ["windows", "android"] as const) {
+    if (!publishedFiles[key]) continue;
+    const link = settings.getByRole("link", { name: key === "windows" ? "Descargar Windows (EXE)" : "Descargar Android (APK)", exact: true });
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toBeInViewport();
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+  expect(await settings.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
   await settings.getByRole("button", { name: "Ver autores" }).click();
   const authors = page.getByRole("dialog", { name: "Quiénes creamos Guardianes Digitales" });
   await expect(authors.getByRole("heading", { name: "Paula Andrea Restrepo Castro" })).toBeVisible();

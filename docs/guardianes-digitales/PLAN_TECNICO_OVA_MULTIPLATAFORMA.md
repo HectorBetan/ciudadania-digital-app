@@ -841,3 +841,20 @@ Para empaquetar ambas plataformas con exactamente los mismos recursos, generar p
 | Android | `dist/guardianes-demo/1.18.0/android-debug/Guardianes-Digitales-1.18.0-android-debug.apk` | 27.821.826 | `653573427d33e398a12afb94647fb431386ee76ebd3e1013703ba4e26080529a` |
 
 Las firmas conservan las características aceptadas: EXE sin firma de editor y APK con firma debug. No se publicaron archivos, reglas ni cambios en Firebase. El push y despliegue del portal corresponden al usuario; los enlaces HTTPS de los instaladores y el origen de la demo independiente siguen sin configurarse.
+
+## 22. Descargas públicas verificadas · 29/11/2026
+
+El aviso de Ajustes responde a la falta de alojamiento público, no a un fallo de compilación: los instaladores de `dist/` no se incluyen en el push ni en el despliegue de Vercel. Se preparó `pnpm publish:ova-installers`, que por defecto solo verifica ambos archivos (versión, tamaño y SHA-256) y genera notas, enlaces propuestos y sumas de comprobación en `dist/guardianes-demo/1.18.0/publication/`. No cambia enlaces de la aplicación ni publica nada en ese modo.
+
+El usuario autorizó expresamente publicar solo los instaladores en un repositorio público separado. Se ejecutó `pnpm publish:ova-installers --publish --create-repository`, creando `HectorBetan/guardianes-digitales-descargas` y publicando [Guardianes Digitales 1.18.0](https://github.com/HectorBetan/guardianes-digitales-descargas/releases/tag/v1.18.0). Los adjuntos son únicamente los dos instaladores y `SHA256SUMS.txt`; el repositorio original conserva su visibilidad y no se subieron código, archivos de entorno ni registros de investigación. Se usó la sesión GitHub local sin escribir ni mostrar sus credenciales. El script permite reanudar la publicación y no sustituye archivos diferentes de una versión ya publicada.
+
+El script descargó completos ambos archivos públicamente, sin autenticación, y comprobó tamaños y SHA-256 contra los originales de la sección 21. Solo entonces escribió `src/lib/ova/native-downloads.json`. Ajustes utiliza esa configuración versionada sin necesitar variables nuevas en Vercel, conservando las variables de entorno anteriores como alternativa. El usuario realiza después su push habitual para activar los botones en el portal. La estación de instalación de Mauricio explica el acceso a ambas descargas desde Ajustes.
+
+Enlaces verificados:
+
+- [Windows x64 · EXE 1.18.0](https://github.com/HectorBetan/guardianes-digitales-descargas/releases/download/v1.18.0/Guardianes-Digitales-1.18.0-windows-x64.exe), 323.413.227 bytes, SHA-256 `ce194b6fb380ebebfe7b0b6df394860178cfc70794c028142eb38e7c9d981c6f`.
+- [Android · APK 1.18.0](https://github.com/HectorBetan/guardianes-digitales-descargas/releases/download/v1.18.0/Guardianes-Digitales-1.18.0-android-debug.apk), 27.821.826 bytes, SHA-256 `653573427d33e398a12afb94647fb431386ee76ebd3e1013703ba4e26080529a`.
+
+Estos son exactamente los binarios aceptados de la sección 21. La instalación desde navegador de la demo independiente sigue requiriendo su origen HTTPS propio; es un pendiente separado de estas descargas. La revocación histórica de Firebase Admin y sustitución de `PARTICIPATION_SECRET` siguen pendientes.
+
+Verificación final: seis pruebas unitarias de configuración y rechazo de enlaces inseguros; `pnpm typecheck`; lint localizado sin advertencias; compilación estática de la demo con los enlaces publicados (inventario web `0d22524ea008b40eeb79`); y tres pruebas de navegador de Ajustes/autores/móvil/instalación, todas aprobadas. Las pruebas comprueban los dos enlaces definitivos, versión y huellas visibles, controles táctiles de al menos 44 px y ausencia de desbordamiento horizontal en el diálogo. La publicación y las dos descargas públicas completas quedaron verificadas contra los originales; la configuración está lista para el push del usuario. Los binarios publicados conservan su export original `5574f3b3268d77c06c3f` y las huellas de la sección 21.

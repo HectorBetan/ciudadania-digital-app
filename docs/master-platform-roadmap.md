@@ -2,6 +2,8 @@
 
 **Continuidad OVA · 29/11/2026:** footer académico con «Ver más», modal único con biografías y fotografías aprobadas, y visita pedagógica de Mauricio con interacciones reales, índice, explorador de funciones y memoria local separada. El estado y las verificaciones de esta continuación se registran en la sección 21 del [plan multiplataforma](guardianes-digitales/PLAN_TECNICO_OVA_MULTIPLATAFORMA.md). El usuario realiza el push y el despliegue automático; la rotación histórica de credenciales continúa pendiente.
 
+**Descargas OVA · 29/11/2026:** con autorización del usuario se publicaron y descargaron íntegramente para verificación los instaladores EXE/APK 1.18.0 en el repositorio público independiente [guardianes-digitales-descargas](https://github.com/HectorBetan/guardianes-digitales-descargas/releases/tag/v1.18.0). Ajustes y la guía de Mauricio están conectados mediante configuración versionada; el push del usuario habilita los botones en el portal sin variables adicionales en Vercel. Detalles y huellas en la sección 22 del plan. El origen HTTPS independiente para instalar la demo desde navegador y la rotación histórica de credenciales siguen pendientes.
+
 Actualizado el 4 de noviembre de 2026. Este es el punto de entrada para continuar el repositorio. El [roadmap extenso original](historico/fases/master-platform-roadmap-original.md) y los [informes de fases](README.md#informes-de-implementación-y-auditoría) se conservan como historia, no como descripción de las pantallas actuales.
 
 ## Objetivo y fuentes

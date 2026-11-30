@@ -24,6 +24,7 @@
     "dev:emulator": "node scripts/dev-emulator.mjs",
     "survey:verify": "python scripts/verify-student-survey.py && python scripts/verify-family-survey.py",
     "build:ova-windows": "node scripts/build-ova-native.mjs windows",
+    "publish:ova-installers": "node scripts/publish-ova-installers.mjs",
     "check:ova-native": "node scripts/build-ova-native.mjs check",
     "build:ova-android": "node scripts/build-ova-native.mjs android",
     "verify:imported-activities": "node scripts/check-imported-activities.mjs"
