@@ -4,6 +4,8 @@
 
 **Descargas OVA · 29/11/2026:** con autorización del usuario se publicaron y descargaron íntegramente para verificación los instaladores EXE/APK 1.18.0 en el repositorio público independiente [guardianes-digitales-descargas](https://github.com/HectorBetan/guardianes-digitales-descargas/releases/tag/v1.18.0). Ajustes y la guía de Mauricio están conectados mediante configuración versionada; el push del usuario habilita los botones en el portal sin variables adicionales en Vercel. Detalles y huellas en la sección 22 del plan. El origen HTTPS independiente para instalar la demo desde navegador y la rotación histórica de credenciales siguen pendientes.
 
+**Instalación desde navegador · 30/11/2026:** Ajustes añade una tercera tarjeta PWA junto a EXE/APK, con definición e instrucciones por dispositivo. Reutiliza la preparación sin conexión y el botón real de la demo independiente, con tratamiento de aceptación, cancelación y error. En el portal aclara la disponibilidad y conserva separada la instalación de instrumentos. El origen HTTPS independiente continúa pendiente; detalle en la sección 23 del plan. El usuario publica el portal con su push habitual.
+
 Actualizado el 4 de noviembre de 2026. Este es el punto de entrada para continuar el repositorio. El [roadmap extenso original](historico/fases/master-platform-roadmap-original.md) y los [informes de fases](README.md#informes-de-implementación-y-auditoría) se conservan como historia, no como descripción de las pantallas actuales.
 
 ## Objetivo y fuentes

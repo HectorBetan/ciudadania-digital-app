@@ -3,19 +3,23 @@ import React from "react";
 import { isNative } from "@/lib/ova-demo/platform";
 
 type InstallEvent = Event & { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> };
-const InstallPromptContext = React.createContext<InstallEvent | null>(null);
+const InstallPromptContext = React.createContext<{ event: InstallEvent | null; installed: boolean; consume: () => void }>({ event: null, installed: false, consume: () => {} });
 
-export function OvaInstallPromptProvider({ children }: { children: React.ReactNode }) {
+export function OvaInstallPromptProvider({ children, enabled = true }: { children: React.ReactNode; enabled?: boolean }) {
   const [install, setInstall] = React.useState<InstallEvent | null>(null);
+  const [isInstalled, setInstalled] = React.useState(false);
   React.useEffect(() => {
-    if (isNative()) return;
+    if (!enabled || isNative()) return;
+    const display = window.matchMedia("(display-mode: standalone)");
+    const inspect = () => { if (display.matches || (navigator as Navigator & { standalone?: boolean }).standalone) setInstalled(true); };
+    inspect(); display.addEventListener("change", inspect);
     const prompt = (event: Event) => { event.preventDefault(); setInstall(event as InstallEvent); };
-    const installed = () => setInstall(null);
+    const installed = () => { setInstall(null); setInstalled(true); };
     window.addEventListener("beforeinstallprompt", prompt);
     window.addEventListener("appinstalled", installed);
-    return () => { window.removeEventListener("beforeinstallprompt", prompt); window.removeEventListener("appinstalled", installed); };
-  }, []);
-  return <InstallPromptContext.Provider value={install}>{children}</InstallPromptContext.Provider>;
+    return () => { display.removeEventListener("change", inspect); window.removeEventListener("beforeinstallprompt", prompt); window.removeEventListener("appinstalled", installed); };
+  }, [enabled]);
+  return <InstallPromptContext.Provider value={{ event: install, installed: isInstalled, consume: () => setInstall(null) }}>{children}</InstallPromptContext.Provider>;
 }
 async function verify(worker: ServiceWorker, type = "VERIFY"): Promise<boolean> {
   return new Promise(resolve => {
@@ -25,7 +29,7 @@ async function verify(worker: ServiceWorker, type = "VERIFY"): Promise<boolean> 
     worker.postMessage({ type }, [channel.port2]);
   });
 }
-export function OvaOffline({ flush }: { flush: () => Promise<void> }) {
+export function OvaOffline({ flush, compact = false }: { flush: () => Promise<void>; compact?: boolean }) {
   const [message, setMessage] = React.useState("Prepara los recursos antes de jugar sin conexión.");
   const [busy, setBusy] = React.useState(false); const [ready, setReady] = React.useState(false);
   const [update, setUpdate] = React.useState<ServiceWorker | null>(null);
@@ -75,6 +79,29 @@ export function OvaOffline({ flush }: { flush: () => Promise<void> }) {
       if (!await verify(update, "APPLY")) throw new Error("Cierra las otras ventanas de Guardianes Digitales y vuelve a aplicar la actualización.");
     } catch (error) { setMessage(error instanceof Error ? error.message : "No se pudo guardar antes de actualizar."); setBusy(false); }
   }
+  async function installApp() {
+    if (!ready || busy || !install.event) return;
+    const event = install.event;
+    install.consume(); setBusy(true);
+    try {
+      await event.prompt();
+      const choice = await event.userChoice;
+      setMessage(choice.outcome === "accepted" ? "Instalación aceptada. El navegador añadirá el acceso a sus aplicaciones." : "Puede instalar más adelante desde el menú del navegador. Su aventura se conserva.");
+    } catch {
+      setMessage("No se pudo abrir la instalación. Consulte cómo instalar desde el menú del navegador; su aventura se conserva.");
+    } finally { setBusy(false); }
+  }
   if (native) return <p>Los recursos educativos están incluidos en esta aplicación. Las actividades externas requieren conexión.</p>;
-  return <section className="demo-offline" aria-label="Instalación y conexión"><h3>Jugar sin conexión</h3><p role="status" data-offline-ready={ready}>{message}</p><div className="demo-actions"><button type="button" disabled={busy} onClick={() => void prepare()}>{ready ? "Verificar y buscar actualizaciones" : "Preparar sin conexión"}</button>{update ? <button type="button" disabled={busy} onClick={() => void apply()}>Guardar y aplicar actualización</button> : null}{install ? <button type="button" disabled={!ready || busy} onClick={async () => { await install.prompt(); await install.userChoice; }}>Instalar Guardianes Digitales</button> : null}</div><p>{install && !ready ? "Primero prepara los recursos para poder instalar esta versión." : "Si tu navegador no muestra el botón de instalación, busca «Instalar aplicación» o «Añadir a pantalla de inicio» en su menú."}</p><p>Si borras los datos del navegador, perderás las aventuras y recursos locales: conserva tus respaldos.</p></section>;
+  return <section className={`demo-offline${compact ? " demo-offline-compact" : ""}`} aria-label="Instalación y conexión">
+    {!compact ? <h3>Jugar sin conexión</h3> : null}
+    {install.installed ? <p>Guardianes Digitales ya está instalado. Puede comprobar aquí sus recursos sin conexión.</p> : null}
+    <p role="status" data-offline-ready={ready}>{message}</p>
+    <div className="demo-actions">
+      <button type="button" disabled={busy} onClick={() => void prepare()}>{ready ? "Verificar y buscar actualizaciones" : "Preparar sin conexión"}</button>
+      {update ? <button type="button" disabled={busy} onClick={() => void apply()}>Guardar y aplicar actualización</button> : null}
+      {install.event && !install.installed ? <button type="button" disabled={!ready || busy} onClick={() => void installApp()}>Instalar Guardianes Digitales</button> : null}
+    </div>
+    {install.event && !ready ? <p>Primero prepara los recursos para poder instalar esta versión.</p> : !compact && !install.installed ? <p>Si tu navegador no muestra el botón de instalación, busca «Instalar aplicación» o «Añadir a pantalla de inicio» en su menú.</p> : null}
+    {!compact ? <p>Si borras los datos del navegador, perderás las aventuras y recursos locales: conserva tus respaldos.</p> : null}
+  </section>;
 }

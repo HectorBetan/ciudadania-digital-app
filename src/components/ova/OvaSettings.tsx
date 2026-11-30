@@ -4,7 +4,7 @@ import { Eye, Contrast, Leaf, Type, Waves, Volume2, Download, UsersRound } from 
 import type { GameSettings, VisualMode } from "@/lib/ova/preferences";
 import { nativeDownloads, type NativeDownload } from "@/lib/ova/installLinks";
 import { OvaModal } from "./OvaModal";
-import { OvaOffline } from "./OvaOffline";
+import { OvaBrowserInstall } from "./OvaBrowserInstall";
 import "./install-and-authors.css";
 
 function DownloadCard({ title, file }: { title: string; file: NativeDownload | null }) {
@@ -55,10 +55,10 @@ export function OvaSettings({ value, onChange, onClose, onAuthors, standalone, f
 
     <section ref={installRef} className="ova-install-settings" aria-labelledby="ova-install-heading">
       <h3 id="ova-install-heading"><Download size={20} aria-hidden="true" /> Instalar o descargar</h3>
-      {standalone ? <OvaOffline flush={flush} /> : <p>La instalación del juego desde el navegador corresponde a la demostración independiente. En este portal, el botón de instalación general pertenece a los instrumentos.</p>}
       <div className="ova-install-grid">
         <DownloadCard title="Windows (EXE)" file={nativeDownloads.windows} />
         <DownloadCard title="Android (APK)" file={nativeDownloads.android} />
+        <OvaBrowserInstall standalone={standalone} flush={flush} />
       </div>
       <p className="ova-install-note">Las descargas de instaladores y las actividades externas necesitan internet. Recomendamos usar Guardianes Digitales en computador o tableta.</p>
     </section>
