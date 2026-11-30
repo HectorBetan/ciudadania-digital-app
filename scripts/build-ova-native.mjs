@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const app = path.join(root, "apps/guardianes-demo");
 const platform = process.argv[2];
+// Use only after a fresh build when packaging both platforms from the same export.
+const reuseVerifiedWeb = process.argv.includes("--reuse-verified-web");
 const version = JSON.parse(readFileSync(path.join(app, "package.json"), "utf8")).version;
 const localAppData = process.env.LOCALAPPDATA;
 const cargoBin = path.join(process.env.CARGO_HOME || path.join(os.homedir(), ".cargo"), "bin");
@@ -79,7 +81,7 @@ if (platform === "check") {
 } else if (platform === "windows" || platform === "android") {
   const missing = prerequisites(platform);
   if (missing.length) throw new Error(missing.join("\n"));
-  run(process.execPath, ["scripts/build-ova-demo.mjs"]);
+  if (!reuseVerifiedWeb) run(process.execPath, ["scripts/build-ova-demo.mjs"]);
   run(process.execPath, ["scripts/verify-ova-demo.mjs"]);
   if (platform === "windows") {
     if (!existsSync(path.join(app, "src-tauri/Cargo.lock"))) throw new Error("Falta Cargo.lock; genera y revisa la resolución Rust antes de distribuir.");

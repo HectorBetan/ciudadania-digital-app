@@ -1,5 +1,7 @@
 # Hoja de ruta vigente de la plataforma
 
+**Continuidad OVA · 29/11/2026:** footer académico con «Ver más», modal único con biografías y fotografías aprobadas, y visita pedagógica de Mauricio con interacciones reales, índice, explorador de funciones y memoria local separada. El estado y las verificaciones de esta continuación se registran en la sección 21 del [plan multiplataforma](guardianes-digitales/PLAN_TECNICO_OVA_MULTIPLATAFORMA.md). El usuario realiza el push y el despliegue automático; la rotación histórica de credenciales continúa pendiente.
+
 Actualizado el 4 de noviembre de 2026. Este es el punto de entrada para continuar el repositorio. El [roadmap extenso original](historico/fases/master-platform-roadmap-original.md) y los [informes de fases](README.md#informes-de-implementación-y-auditoría) se conservan como historia, no como descripción de las pantallas actuales.
 
 ## Objetivo y fuentes

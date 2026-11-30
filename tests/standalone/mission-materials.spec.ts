@@ -76,7 +76,7 @@ test("mission materials and case recall fit a landscape phone", async ({ page })
 
 test("PDF buttons download real files and authorship appears in the game", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".ova-authors")).toHaveText("Diseñado y desarrollado por Héctor Betancourt y Paula Restrepo");
+  await expect(page.locator(".ova-authors")).toContainText("Héctor Hernán Betancourt Ramírez y Paula Andrea Restrepo Castro");
   await page.getByLabel("Nombre de usuario", { exact: true }).fill("Recursos QA");
   await page.getByRole("button", { name: "Entrar a Ciudad Conecta" }).click();
   await page.locator('[data-mission="S01"]').click();

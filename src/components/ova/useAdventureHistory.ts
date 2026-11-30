@@ -5,8 +5,9 @@ export type AdventureLocation = { screen: GameScreen; id?: string };
 const hashFor = (view: AdventureLocation) => `#${view.screen}${view.id ? `/${encodeURIComponent(view.id)}` : ""}`;
 const screens: GameScreen[] = ["hubMap", "missions", "mission", "challenges", "challenge", "journal", "celebration", "finale"];
 /** Only view IDs enter history. Names, answers, recovery codes and tokens never do. */
-export function useAdventureHistory(view: AdventureLocation, restore: (view: AdventureLocation) => AdventureLocation) {
+export function useAdventureHistory(view: AdventureLocation, restore: (view: AdventureLocation) => AdventureLocation, transient = false) {
   const last = React.useRef("#hubMap");
+  const wasTransient = React.useRef(false);
   const restoreRef = React.useRef(restore); restoreRef.current = restore;
   React.useEffect(() => {
     // A refresh deliberately returns to the hub, while saved mission progress survives.
@@ -32,8 +33,12 @@ export function useAdventureHistory(view: AdventureLocation, restore: (view: Adv
   const nextHash = hashFor(view);
   React.useEffect(() => {
     const next = nextHash;
+    const replace = transient || wasTransient.current;
+    wasTransient.current = transient;
     if (next === last.current) return;
     last.current = next;
-    history.pushState(history.state, "", `${location.pathname}${location.search}${next}`);
-  }, [nextHash]);
+    // The teacher's temporary views must not become normal mission history entries.
+    if (replace) history.replaceState(history.state, "", `${location.pathname}${location.search}${next}`);
+    else history.pushState(history.state, "", `${location.pathname}${location.search}${next}`);
+  }, [nextHash, transient]);
 }

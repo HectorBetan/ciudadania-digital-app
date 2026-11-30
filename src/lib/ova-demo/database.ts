@@ -29,7 +29,7 @@ export class DemoDatabase extends Dexie {
   }
 }
 export const newSession = (save = newGameSave(), name = ""): LocalSession => ({
-  id: crypto.randomUUID(), kind: "demo", version: DEMO_SCHEMA, appVersion: "1.17.0", contentVersion: "ova-v7",
+  id: crypto.randomUUID(), kind: "demo", version: DEMO_SCHEMA, appVersion: "1.18.0", contentVersion: "ova-v7",
   createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), name: demoName(name), save: parseGameSave(save),
   localRevision: 0, remoteRevision: 0, archived: false,
 });

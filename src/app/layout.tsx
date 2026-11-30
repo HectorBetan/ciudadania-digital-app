@@ -2,7 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InstrumentInstall } from "@/components/InstrumentInstall";
-import { authorCredit } from "@/lib/ova/credits";
+import { OvaProjectFooter } from "@/components/ova/OvaProjectFooter";
 
 export const metadata: Metadata = {
   manifest: "/instrument.webmanifest",
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div id="page-content" tabIndex={-1} className="mx-auto max-w-6xl p-4 focus:outline-none sm:p-6">
           {children}
         </div>
-        <footer className="platform-authors">{authorCredit}</footer>
+        <OvaProjectFooter />
       </body>
     </html>
   );

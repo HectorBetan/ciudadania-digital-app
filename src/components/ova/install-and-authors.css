@@ -39,7 +39,14 @@
 .ova-author-card h3 { font-size:1.08rem;font-weight:850; }
 .ova-author-card p { margin:.15rem 0;font-size:.88rem; }
 .ova-author-card small { color:#466278; }
-.ova-authors-close { width:100%;justify-content:center; }
+.ova-authors-close { display:inline-flex;align-items:center;min-height:48px;width:100%;justify-content:center;padding:.75rem 1rem;border:1px solid #b1872f;border-radius:.85rem;background:#f1c56b;color:#17334c;font-weight:850;box-shadow:0 3px 0 #a8792c; }
+.game-modal:has(.ova-author-grid){width:min(94vw,49rem)}
+.ova-author-card{grid-template-columns:120px minmax(0,1fr);align-items:start;gap:1rem;padding:1rem}
+.ova-author-photo{width:120px;aspect-ratio:3/4;border:1px solid #8daea7;overflow:hidden;border-radius:.8rem}
+.ova-author-photo img{height:100%;object-position:center 30%;border-radius:0}
+.ova-author-card .ova-author-education{font-size:.83rem;font-weight:750;color:#29666a;margin:.35rem 0 .65rem}
+.ova-author-card .ova-author-biography{font-size:.91rem;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:520px){.ova-author-card{grid-template-columns:1fr}.ova-author-photo{width:108px}.ova-author-card h3{font-size:1.05rem}}
 .ova-contrast .ova-install-settings,.ova-contrast .ova-install-card,.ova-contrast .ova-author-card,.ova-contrast .ova-author-photo { background:#fff;color:#000;border:2px solid #000; }
 .ova-contrast .game-secondary-button,.ova-contrast .ova-install-card a,.ova-contrast .demo-offline .demo-actions button { background:#fff;color:#000;border:2px solid #000;box-shadow:none; }
 @media(max-width:520px) {

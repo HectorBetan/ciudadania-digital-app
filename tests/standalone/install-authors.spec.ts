@@ -23,11 +23,13 @@ test("settings expose installation status and both authors without misleading do
   await page.screenshot({ path: "test-results/ova-demo/settings-install.png" });
   await authorsButton.click();
   const authors = page.getByRole("dialog", { name: "Quiénes creamos Guardianes Digitales" });
-  await expect(authors.getByRole("heading", { name: "Paula Restrepo" })).toBeVisible();
-  await expect(authors.getByRole("heading", { name: "Héctor Betancourt" })).toBeVisible();
-  await expect(authors.getByText("Biografía por agregar.")).toHaveCount(2);
+  await expect(authors.getByRole("heading", { name: "Paula Andrea Restrepo Castro" })).toBeVisible();
+  await expect(authors.getByRole("heading", { name: "Héctor Hernán Betancourt Ramírez" })).toBeVisible();
+  await expect(authors.locator(".ova-author-biography")).toHaveCount(2);
   await page.screenshot({ path: "test-results/ova-demo/authors-modal.png" });
-  await authors.getByRole("button", { name: "Volver a la aventura" }).click();
+  await authors.getByRole("button", { name: "Cerrar y volver" }).click();
+  await expect(settings).toBeVisible();
+  await page.keyboard.press("Escape");
 
   await page.getByRole("button", { name: "Exploración libre" }).click();
   await page.getByRole("button", { name: "Ver final del videojuego" }).click();
@@ -48,8 +50,8 @@ test("installation and author controls remain reachable on a phone viewport", as
   await expect(settings.getByRole("button", { name: "Preparar sin conexión" })).toBeVisible();
   await settings.getByRole("button", { name: "Ver autores" }).click();
   const authors = page.getByRole("dialog", { name: "Quiénes creamos Guardianes Digitales" });
-  await expect(authors.getByRole("heading", { name: "Paula Restrepo" })).toBeVisible();
-  await expect(authors.getByRole("heading", { name: "Héctor Betancourt" })).toBeVisible();
+  await expect(authors.getByRole("heading", { name: "Paula Andrea Restrepo Castro" })).toBeVisible();
+  await expect(authors.getByRole("heading", { name: "Héctor Hernán Betancourt Ramírez" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

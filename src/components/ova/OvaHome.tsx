@@ -14,7 +14,7 @@ import { OvaCoach } from "./OvaCoach";
 import { OvaModal } from "./OvaModal";
 import type { OvaGameController } from "./useOvaController";
 type Game = OvaGameController;
-export function OvaHome({ game, onMission, onChallenge, onFinale, reviewer = false }: { game: Game; onMission: (id: string) => void; onChallenge: (id: string) => void; onFinale: () => void; reviewer?: boolean }) {
+export function OvaHome({ game, onMission, onChallenge, onFinale, reviewer = false, presentation = false }: { game: Game; presentation?: boolean; onMission: (id: string) => void; onChallenge: (id: string) => void; onFinale: () => void; reviewer?: boolean }) {
   const [access, setAccess] = React.useState<"start" | "resume" | null>(null);
   const [demoPlayer, setDemoPlayer] = React.useState("");
   React.useEffect(() => { setDemoPlayer(game.playerName); }, [game.playerName]);
@@ -36,7 +36,7 @@ export function OvaHome({ game, onMission, onChallenge, onFinale, reviewer = fal
       <OvaCoach id="hub" scope={game.demo ? "demo" : `real-${game.save.participantId}`}><p>{game.playerName ? `${game.playerName}, esta` : "Esta"} es Ciudad Conecta. Toca un territorio para conocer su misión. Puedes pedir ayuda, leer o escuchar; los desafíos extra son opcionales.</p></OvaCoach>
       {game.anonymousId ? <p className="game-kicker">Tu usuario anónimo: <strong className="font-mono">{game.anonymousId}</strong></p> : null}
     </> : null}
-    <footer className="hub-console">{game.admitted ? <><label className="hub-play-mode"><Users size={20} aria-hidden="true" /> Forma de juego <select value={progress.playMode ?? "individual"} onChange={e => game.update({ ...progress, playMode: e.target.value as "individual" | "group" })}><option value="individual">Individual</option><option value="group">En grupo con mi docente</option></select>{progress.playMode === "group" ? <span>Escuchen cada perspectiva y roten quién maneja los controles. No escriban nombres del equipo.</span> : null}</label><button className="hub-console-button" onClick={() => setConfirm(game.demo ? "reset" : "leave")}><RotateCcw size={20} aria-hidden="true" />{game.demo ? "Reiniciar partida" : "Cambiar de jugador"}</button></> : null}
+    <footer className="hub-console">{game.admitted ? <><label className="hub-play-mode"><Users size={20} aria-hidden="true" /> Forma de juego <select value={progress.playMode ?? "individual"} onChange={e => game.update({ ...progress, playMode: e.target.value as "individual" | "group" })}><option value="individual">Individual</option><option value="group">En grupo con mi docente</option></select>{progress.playMode === "group" ? <span>Escuchen cada perspectiva y roten quién maneja los controles. No escriban nombres del equipo.</span> : null}</label><button disabled={presentation} className="hub-console-button" onClick={() => setConfirm(game.demo ? "reset" : "leave")}><RotateCcw size={20} aria-hidden="true" />{game.demo ? "Reiniciar partida" : "Cambiar de jugador"}</button></> : null}
     <OvaPortalLink className="hub-console-button"><House size={20} aria-hidden="true" />Volver al portal</OvaPortalLink></footer>
     {game.admitted && !game.demo ? <button className="hub-console-button" onClick={() => setAccess("resume")}><KeyRound size={20} aria-hidden="true" />Recuperar otra versión de mi aventura</button> : null}
     {game.conflict ? <Button onClick={() => setConflictOpen(true)}>Comparar las dos versiones</Button> : null}
