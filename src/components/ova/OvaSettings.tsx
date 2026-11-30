@@ -14,18 +14,18 @@ function DownloadCard({ title, file }: { title: string; file: NativeDownload | n
     {file ? <>
       <p>Versión {file.version} · {file.size}</p>
       <a href={file.url} target="_blank" rel="noopener noreferrer" download>Descargar {title}</a>
-      <small>SHA-256: <code>{file.sha256}</code></small>
     </> : <p>El instalador aún no tiene una descarga pública verificada.</p>}
   </article>;
 }
 
-export function OvaSettings({ value, onChange, onClose, onAuthors, standalone, flush }: {
+export function OvaSettings({ value, onChange, onClose, onAuthors, standalone, flush, tools }: {
   value: GameSettings;
   onChange: (next: GameSettings) => void;
   onClose: () => void;
   onAuthors: () => void;
   standalone: boolean;
   flush: () => Promise<void>;
+  tools?: React.ReactNode;
 }) {
   const installRef = React.useRef<HTMLElement>(null);
   const [downloads, setDownloads] = React.useState(nativeDownloads);
@@ -60,6 +60,7 @@ export function OvaSettings({ value, onChange, onClose, onAuthors, standalone, f
       <input type="checkbox" checked={value[key]} onChange={e => onChange({ ...value, [key]: e.target.checked })} />
     </label>)}</div>
     <p className="settings-footnote">La narración se elige en el mapa. Se respeta la preferencia de movimiento reducido del dispositivo.</p>
+    {tools ? <section aria-label="Guardado y respaldos">{tools}</section> : null}
 
     <section ref={installRef} className="ova-install-settings" aria-labelledby="ova-install-heading">
       <h3 id="ova-install-heading"><Download size={20} aria-hidden="true" /> Instalar o descargar</h3>

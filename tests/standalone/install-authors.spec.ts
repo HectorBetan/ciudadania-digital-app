@@ -25,7 +25,7 @@ test("settings expose verified downloads or their actual availability and both a
       await expect(link).toHaveAttribute("href", file.url);
       await expect(link).toHaveAttribute("rel", "noopener noreferrer");
       await expect(link.locator("..")).toContainText(`Versión ${file.version}`);
-      await expect(link.locator("..")).toContainText(file.sha256);
+      await expect(link.locator("..")).not.toContainText(file.sha256);
     } else await expect(link).toHaveCount(0);
   }
   const authorsButton = settings.getByRole("button", { name: "Ver autores" });

@@ -21,7 +21,8 @@ export function OvaNativeLifecycle({ flush }: { flush: () => Promise<void> }) {
     let disposed = false; const remove: (() => Promise<void>)[] = [];
     void import("@capacitor/app").then(async ({ App }) => {
       const back = await App.addListener("backButton", async () => {
-        const dialog = document.querySelector<HTMLDialogElement>("dialog[open]");
+        const dialogs = document.querySelectorAll<HTMLDialogElement>("dialog[open]");
+        const dialog = document.activeElement?.closest<HTMLDialogElement>("dialog[open]") ?? dialogs[dialogs.length - 1];
         if (dialog) { dialog.dispatchEvent(new Event("cancel", { cancelable: true })); return; }
         const close = document.querySelector<HTMLButtonElement>('[aria-label="Cerrar ajustes"], [aria-label="Cerrar diálogo"]');
         if (close) { close.click(); return; }

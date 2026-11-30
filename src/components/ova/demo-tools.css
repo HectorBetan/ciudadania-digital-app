@@ -1,8 +1,8 @@
-.demo-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;padding:.6rem 1rem;background:#f5f8f3;border-bottom:1px solid #bad1d7;color:#163e50;font-size:.85rem}
+.demo-tools{margin:.9rem 0;color:#163e50;font-size:.85rem}
 .demo-tools button,.demo-actions button,.imported-activity a{min-height:44px;border:1px solid #527883;border-radius:12px;padding:.5rem .8rem;background:#fffdf4;color:#163e50;font-weight:700;cursor:pointer}
 .demo-tools button:disabled{opacity:.6;cursor:wait}.demo-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}.demo-tools li{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.5rem 0}
 .demo-tools button:focus-visible,.imported-activity a:focus-visible{outline:3px solid #946019;outline-offset:3px}
-.demo-tools > button{min-height:48px;border:2px solid #225b65;background:#dcefe6;color:#143d4e;box-shadow:0 3px 0 #83aaa5;font-weight:850}
+.demo-tools > button{width:100%;min-height:48px;border:2px solid #225b65;background:#dcefe6;color:#143d4e;box-shadow:0 3px 0 #83aaa5;font-weight:850}
 .demo-tools > button:hover:not(:disabled){background:#c9e7db;transform:translateY(-1px)}
 .demo-actions button{min-height:48px;border:2px solid #3d7779;background:#e8f4ee;box-shadow:0 3px 0 #8caeaa;font-weight:800}
 .demo-actions button:hover:not(:disabled){background:#d5eee4}

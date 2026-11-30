@@ -11,7 +11,13 @@ test.beforeEach(async ({ context }) => {
   });
 });
 async function enter(page: Page, name: string) {
-  await page.goto("/"); await page.getByLabel("Nombre de usuario", { exact: true }).fill(name);
+  await page.goto("/");
+  await expect(page.locator("#demo-entry-instruction")).toContainText("Entrar a Ciudad Conecta");
+  const entry = page.getByRole("button", { name: "Entrar a Ciudad Conecta", exact: true });
+  await entry.click({ force: true });
+  await expect(page.locator(".game-entry-popover")).toBeVisible();
+  await expect(page.getByLabel("Nombre de usuario", { exact: true })).toBeFocused();
+  await page.getByLabel("Nombre de usuario", { exact: true }).fill(name);
   await page.getByRole("button", { name: "Entrar a Ciudad Conecta", exact: true }).click();
 }
 async function remote(page: Page) {
@@ -23,10 +29,11 @@ async function remote(page: Page) {
   return JSON.parse(record.fields.payload.stringValue);
 }
 async function confirmed(page: Page) {
-  await expect.poll(async () => (await activeDemoSession(page)).remoteRevision, { timeout: 45000 }).toBeGreaterThan(0);
+  // A cold emulator can take longer than one transport attempt; include its retry.
+  await expect.poll(async () => (await activeDemoSession(page)).remoteRevision, { timeout: 90000 }).toBeGreaterThan(0);
 }
 test("name-only entry, offline response, reconnect and Firebase recovery preserve a private adventure", async ({ page, context }) => {
-  test.setTimeout(150000);
+  test.setTimeout(210000);
   await enter(page, "Luna sincronizada"); await confirmed(page);
   expect((await remote(page)).ovaProfile.name).toBe("Luna sincronizada");
   await expect(page.locator(".game-save-line")).not.toContainText("Demo");
@@ -38,11 +45,13 @@ test("name-only entry, offline response, reconnect and Firebase recovery preserv
   await page.getByLabel("¿Por qué la tomaste? ¿A quién puede afectar?").fill("La respuesta sin red se conserva y se sincroniza.");
   await expect.poll(async () => (await activeDemoSession(page)).save.progress.missions.S01.initialReason).toContain("sin red");
   await context.setOffline(false);
+  await page.getByRole("button", { name: "Ajustes", exact: true }).click();
   await page.getByRole("button", { name: "Mi aventura y respaldos" }).click();
   await page.getByRole("button", { name: "Sincronizar ahora", exact: true }).click();
   await expect.poll(async () => (await remote(page)).progress.missions.S01?.initialReason, { timeout: 45000 }).toContain("sin red");
   await expect(page.getByRole("button", { name: "Sincronizar ahora", exact: true })).toBeEnabled();
   await page.getByRole("button", { name: "Recuperar copia de Firebase", exact: true }).click();
+  await page.getByRole("dialog", { name: "A tu manera" }).getByRole("button", { name: "Cerrar ajustes", exact: true }).click();
   await expect(page.getByLabel("Nombre de usuario", { exact: true })).toHaveValue("Luna sincronizada");
   expect((await activeDemoSession(page)).save.progress.missions.S01.initialReason).toContain("sin red");
 });

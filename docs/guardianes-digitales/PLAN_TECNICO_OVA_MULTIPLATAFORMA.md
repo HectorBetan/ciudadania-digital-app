@@ -930,3 +930,63 @@ Entrega completada y comprobada en navegador público: HTTPS 200 en ambos sitios
 Validación funcional: pasaron las 61 pruebas completas de emuladores (incluidos investigación e instrumento), las comprobaciones focalizadas de almacenamiento/exportación/frontera, ocho pruebas de enlaces de instaladores y seis recorridos del artefacto estático. Dos recorridos adicionales de navegador con Auth/Firestore emulados comprobaron el alta solo con nombre, primer respaldo, respuesta sin conexión, reconexión, sincronización y recuperación, además del guardado separado de la visita de Mauricio. La suite unitaria general tuvo un único tiempo agotado bajo compilaciones concurrentes; la repetición aislada aprobó ese caso. Tipado, lint de los archivos modificados, integridad estática y escaneo de secretos aprobados. Las escrituras de prueba usan exclusivamente emuladores y el proyecto demo; no se crean registros ficticios en producción. La aceptación física de APK/EXE y ambas instalaciones PWA continúa pendiente.
 
 Se mantiene abierta la revocación/sustitución de la clave histórica de Firebase Admin y la generación/reemplazo de `PARTICIPATION_SECRET`. Esta fase no autoriza ni realiza rotación ni reescritura de historial.
+
+## 27. Invitación de Mauricio debajo del saludo de Bit · 30/11/2026
+
+El usuario solicitó únicamente reubicar la invitación especial del profesor debajo de «Bit · Tu compañero de aventura», el título y el saludo de entrada. `OvaHome` agrupa ahora el saludo y la invitación en la primera columna; el formulario de nombre permanece separado. Una regla de disposición mantiene el espacio entre ambos bloques. Se conservan los textos, el reconocimiento de Mauricio, la visita, los guardados y los comportamientos distintos de demo, aula y aplicación independiente.
+
+La entrega usa la versión 1.19.1 y Android versionCode 11901, con los mismos identificadores nativos y de almacenamiento. La revisión inicial pública comprobó la invitación debajo de Bit, fuera del formulario y sin desbordamiento horizontal a 1280×800, 1024×768, 844×390 y 667×375; las capturas se inspeccionaron. Pasaron tipado y lint del componente. La exportación compartida para los instaladores se descargó y verificó desde producción: inventario `3f9ccf52e46787e2c6c9`, 227 recursos y 26382108 bytes. Los recursos embebidos del APK coinciden con el inventario y su firma v2 es válida.
+
+Ambos instaladores contienen esa misma exportación. El ejecutable Windows informa versión 1.19.1; Android conserva el certificado de 1.19.0 y el paquete `org.guardianesdigitales.demo` para permitir actualizar. No se cambia el modelo de datos, las reglas ni la configuración de Firebase.
+
+| Instalador 1.19.1 | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Windows x64 EXE | 323426388 | `36c6a011befc2e52ed7d8c4b274b9f4b4ea201d67bec40efdbf91544d57626b7` |
+| Android APK | 27825185 | `4b731563b8bf6f6f67c21439fd468e2682aa34e444551fee32c0030b25094c16` |
+
+Los [instaladores 1.19.1](https://github.com/HectorBetan/guardianes-digitales-descargas/releases/tag/v1.19.1) están publicados y se descargaron íntegramente sin autenticación para cotejar sus tamaños y SHA-256. Las versiones anteriores permanecen disponibles. Las webs finales se prepararon como producción sin asignar dominios y se promovieron tras verificar las descargas, desde carpetas temporales vinculadas a cada proyecto:
+
+| Sitio | Despliegue final · READY |
+| --- | --- |
+| [OVA independiente](https://guardianes-digitales-ova.vercel.app) | `dpl_2uQYAnSAVrbo3qydPyFjCuhJmTek` |
+| [Portal e instrumento](https://ciudadania-digital-app.vercel.app) | `dpl_8L2t4tvhjQ5KmXremE9KgNDMJCXV` |
+
+La web independiente final utiliza el inventario `64cfe416a6b4ba851815`: sus 227 recursos y 26382108 bytes se verificaron públicamente por tamaño y SHA-256. El worker coincide con esa versión y el manifiesto de descargas sirve ambos instaladores 1.19.1 con CORS y sin caché. Los paquetes nativos conservan la exportación anterior de esta misma corrección y consultan el manifiesto vigente al abrir Ajustes con conexión, como en la fase 26.
+
+Entrega completada. La comprobación pública final pasó en ambos sitios y en los cuatro tamaños: ocho disposiciones con la invitación debajo de Bit, el formulario separado y sin desbordamientos. Se verificaron los enlaces EXE/APK 1.19.1, la preparación y recarga sin conexión de la PWA, la demo del portal y la disponibilidad del inicio y del manifiesto del instrumento. No hubo errores de página ni solicitudes de escritura a servicios productivos.
+
+Las evidencias de esta fase se conservan en `test-results/ova-layout/`, ignorado por Git. La revisión no crea usuarios ni registros ficticios en Firebase productivo. Los cambios quedan en el espacio local, sin commit ni push. La aceptación en dispositivos físicos continúa pendiente.
+
+## 28. Entrada guiada, cabecera, respaldos y descargas en Ajustes · 30/11/2026
+
+El usuario solicitó mover «Mi aventura y respaldos» a Ajustes, retirar el texto aislado «Tu aventura», ocultar las huellas técnicas de los instaladores, colocar EXE/APK en una fila con PWA a todo el ancho debajo, y trasladar el logo a la cabecera reemplazando la marca de texto y estrella. El logo deja de repetirse junto al título Ciudad Conecta, que conserva su función de título del inicio. Los cambios se comparten con la demo del portal; el acceso por sesión y los guardados mantienen sus comportamientos anteriores.
+
+Los respaldos se abren desde Ajustes y regresan al mismo panel al cerrar. Escape cierra únicamente el diálogo superior; Atrás de Android selecciona el diálogo que tiene el foco, con el último abierto como alternativa. La preparación offline permanece en la tarjeta PWA para evitar controles duplicados dentro de respaldos. Las huellas SHA-256 se conservan en los metadatos verificados y la distribución, sin mostrarse en las tarjetas. En móvil estrecho las tarjetas se apilan para mantener el espacio de los controles.
+
+Versión de entrega 1.19.2, Android versionCode 11902. Se conservan los identificadores de aplicación y almacenamiento. Tipado y lint de los componentes modificados aprobados. La revisión inicial pública pasó a 1280×900, 844×390, 667×375 y 390×844: logo único, respaldos dentro de Ajustes, distribución de tarjetas, ausencia de desbordamientos, exportación JSON y retorno del diálogo con Escape. No hubo errores de página ni solicitudes de escritura productivas. La exportación para empaquetar se verificó públicamente: inventario `135106e8cade78ff1f6b`, 227 recursos y 26384510 bytes.
+
+Las dos pruebas funcionales con Auth/Firestore emulados pasaron: nombre y respuestas offline con reconexión, sincronización y recuperación desde Ajustes; y memoria de la visita de Mauricio sin cambiar la partida. El primer arranque tuvo una espera agotada porque dos lecturas del emulador tardaron más de 26 segundos; se amplió la espera del test para incluir el reintento del transporte y el caso aislado pasó en 34,2 segundos. No se cambió el comportamiento del guardado por ese arranque lento. Después de añadir la guía de entrada se repitió el caso de nombre, guardado offline y recuperación: pasó en 58,6 segundos e incluyó el aviso al intentar entrar sin nombre. Se cerró un proceso local del emulador que había retenido el puerto tras finalizar.
+
+Se incorpora la indicación para niños encima del nombre de usuario: escribir un nombre o apodo y pulsar el botón para comenzar. El botón atenuado permite solicitar ayuda cuando falta el nombre, muestra un aviso junto al botón y devuelve el foco al campo; también funciona al pulsar Enter. El aviso se desplaza automáticamente hasta quedar completamente visible, incluso si se pulsa el botón junto al borde inferior de una pantalla pequeña. El acceso con nombre de usuario a las sesiones creadas desde el instrumento recibe la misma ayuda, sin pedir nombre de aula ni otros datos. El acceso anónimo conserva su comportamiento.
+
+Los [instaladores 1.19.2](https://github.com/HectorBetan/guardianes-digitales-descargas/releases/tag/v1.19.2) están publicados. Ambos contienen la misma exportación `135106e8cade78ff1f6b`, con la guía y el aviso de entrada completos. Windows informa versión 1.19.2; Android conserva el paquete, certificado y versionCode 11902. Se comprobaron la firma v2 y los 227 recursos embebidos del APK. Las dos descargas públicas se recuperaron íntegramente sin autenticación para cotejar tamaño y SHA-256 antes de activar los enlaces.
+
+| Instalador 1.19.2 | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Windows x64 EXE | 323422842 | `5083e826fdd889851ba8d09bf778731574252196eb54604338f38b1edc4e8ca5` |
+| Android APK | 28035823 | `9a90df2736c837c3face2b1d45adcfdaa526e0af646e2a054ccf9d8bfb8e1687` |
+
+Las webs se prepararon como producción sin asignar los dominios públicos y se promovieron después de verificar las descargas. Los dominios quedaron asociados a estos despliegues, ambos READY:
+
+| Sitio | Despliegue final |
+| --- | --- |
+| [OVA independiente](https://guardianes-digitales-ova.vercel.app) | `dpl_i5AJhDiQyGzWMM1SznMbAHhwNWVo` |
+| [Portal e instrumento](https://ciudadania-digital-app.vercel.app) | `dpl_5QR4Z2CvTz9N9uwREdAXRnnU141m` |
+
+La web independiente final usa el inventario `c833672d339a973bd1fc`: 227 recursos y 26384510 bytes, verificados públicamente por tamaño y SHA-256. El worker coincide con el inventario; el manifiesto de descargas tiene CORS y se sirve sin caché con los dos instaladores 1.19.2. Los paquetes nativos conservan la exportación anterior de esta misma interfaz y consultan ese manifiesto vigente al abrir Ajustes con conexión.
+
+Entrega completada. La revisión pública final pasó a 1280×900, 844×390, 667×375 y 390×844 en ambos sitios: ocho disposiciones sin desbordamientos, logo único, respaldos dentro de Ajustes, tarjetas EXE/APK equilibradas y PWA debajo. Se comprobó la instrucción encima del nombre, el aviso al pulsar el botón sin nombre o con un solo carácter, la respuesta a Enter, el foco del campo y el aviso visible junto al borde inferior. Se admite un píxel de tolerancia en la comprobación geométrica por el redondeo del desplazamiento del navegador; el texto queda completo.
+
+También pasaron la exportación JSON, Escape y cancelación del diálogo superior con regreso a Ajustes, la preparación y recarga sin conexión de la PWA, y la disponibilidad del inicio y manifiesto del instrumento. La ayuda del nombre de usuario en inicio y recuperación de una sesión se comprobó con respuestas simuladas exclusivamente en el navegador, sin enviar altas ni recuperaciones a producción. No se añadieron campos de aula ni otros datos. No hubo errores de página ni solicitudes de escritura productivas.
+
+Las evidencias operativas están en `test-results/ova-polish/`, ignorado por Git. Se conservan los cambios previos, sin commit ni push. No se modificaron reglas, rutas API, configuración Firebase ni datos recolectados. La instalación y aceptación en dispositivos físicos quedan para la revisión del usuario.

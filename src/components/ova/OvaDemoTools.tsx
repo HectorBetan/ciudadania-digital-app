@@ -6,7 +6,6 @@ import { newSession, type DurableDemoStore, type LocalSession } from "@/lib/ova-
 import type { ExportFormat } from "@/lib/ova-demo/exporters";
 import type { OvaGameController } from "./useOvaController";
 import "./demo-tools.css";
-import { OvaOffline } from "./OvaOffline";
 
 export function OvaDemoTools({ game, store, sync }: { game: OvaGameController; store: DurableDemoStore; sync: string }) {
   const [open, setOpen] = React.useState(false); const [busy, setBusy] = React.useState(false);
@@ -77,7 +76,6 @@ export function OvaDemoTools({ game, store, sync }: { game: OvaGameController; s
       {archives.length ? <><h3>Aventuras anteriores en este equipo</h3><ul>{archives.map(session => <li key={session.id}><span>{session.name || "Aventura"} · {new Date(session.updatedAt).toLocaleDateString("es-CO")}</span><button disabled={busy} onClick={() => void download("json", session)}>Descargar respaldo</button></li>)}</ul></> : null}
       {conflicts.length ? <><h3>Copias conservadas de otras ventanas</h3><p>Se conservaron por separado para evitar sobrescribir respuestas más recientes.</p><ul>{conflicts.map(session => <li key={session.id}>{new Date(session.updatedAt).toLocaleString("es-CO")} <button disabled={busy} onClick={() => void download("json", session)}>Descargar copia</button></li>)}</ul></> : null}
       <p>Para llevar tu aventura a otro equipo, descarga el respaldo JSON e impórtalo allí. El nombre por sí solo no abre las partidas de otras personas.</p>
-      <OvaOffline flush={game.flushLocal} />
     </OvaModal> : null}
   </div>;
 }

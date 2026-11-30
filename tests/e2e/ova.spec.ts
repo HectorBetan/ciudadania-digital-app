@@ -139,6 +139,10 @@ test("named admission and continuation use only the username", async ({ page, br
   await page.setViewportSize({ width: 1280, height: 720 });
   await expect(page.getByLabel("Código privado de recuperación", { exact: true })).toHaveCount(0);
   await expect(page.getByLabel(/Apellido|Contraseña|Correo/i)).toHaveCount(0);
+  await expect(page.locator("#game-entry-instruction")).toContainText("Crear mi aventura");
+  await page.getByRole("button", { name: "Crear mi aventura", exact: true }).click({ force: true });
+  await expect(page.locator(".game-entry-popover")).toBeVisible();
+  await expect(page.getByLabel("Nombre de usuario", { exact: true })).toBeFocused();
   await page.getByLabel("Nombre de usuario", { exact: true }).fill("Nora");
   await page.getByRole("button", { name: "Crear mi aventura" }).click();
   await expect(page.getByTestId("private-code")).toHaveCount(0);

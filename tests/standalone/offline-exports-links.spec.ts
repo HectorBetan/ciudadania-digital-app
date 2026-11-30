@@ -8,7 +8,7 @@ test("verified package cold reloads offline, completes six missions, exports and
   test.setTimeout(360000);
   await page.goto("/"); await page.getByLabel("Nombre de usuario", { exact: true }).fill("Luna sin red");
   await page.getByRole("button", { name: "Entrar a Ciudad Conecta", exact: true }).click();
-  await page.getByRole("button", { name: "Mi aventura y respaldos" }).click();
+  await page.getByRole("button", { name: "Ajustes", exact: true }).click();
   await page.getByRole("button", { name: "Preparar sin conexión", exact: true }).click();
   await expect(page.locator('[data-offline-ready="true"]')).toBeVisible({ timeout: 120000 });
   const inventory = await page.evaluate(async () => (await fetch("/offline-inventory.json")).json());
@@ -27,6 +27,7 @@ test("verified package cold reloads offline, completes six missions, exports and
     await page.getByRole("button", { name: "Mapa", exact: true }).click();
   }
   await expect(page.locator(".hub-marker.completed")).toHaveCount(6);
+  await page.getByRole("button", { name: "Ajustes", exact: true }).click();
   await page.getByRole("button", { name: "Mi aventura y respaldos" }).click();
   for (const label of ["JSON", "Excel", "PDF"]) {
     const download = page.waitForEvent("download");
@@ -43,7 +44,8 @@ test("verified package cold reloads offline, completes six missions, exports and
   const before = await activeDemoSession(page);
   await page.evaluate(async () => { const name = (await caches.keys()).find(k => k.startsWith("guardianes-demo-"))!; await (await caches.open(name)).delete("/ova/fonts/NotoSans-Regular.ttf"); });
   await page.getByRole("button", { name: "Cerrar diálogo", exact: true }).click();
-  await page.getByRole("button", { name: "Mi aventura y respaldos" }).click();
+  await page.getByRole("button", { name: "Cerrar ajustes", exact: true }).click();
+  await page.getByRole("button", { name: "Ajustes", exact: true }).click();
   await expect(page.locator('[data-offline-ready="false"]')).toContainText("incompleta");
   await context.setOffline(false); await page.getByRole("button", { name: "Preparar sin conexión", exact: true }).click();
   await expect(page.locator('[data-offline-ready="true"]')).toBeVisible({ timeout: 120000 });
@@ -80,7 +82,7 @@ test("failed update retains the working version and an explicit retry preserves 
   try {
     await page.goto("/"); await page.getByLabel("Nombre de usuario", { exact: true }).fill("Luna actualización");
     await page.getByRole("button", { name: "Entrar a Ciudad Conecta", exact: true }).click();
-    await page.getByRole("button", { name: "Mi aventura y respaldos" }).click();
+    await page.getByRole("button", { name: "Ajustes", exact: true }).click();
     await page.getByRole("button", { name: "Preparar sin conexión", exact: true }).click();
     await expect(page.locator('[data-offline-ready="true"]')).toBeVisible({ timeout: 120000 });
     const session = await activeDemoSession(page);
@@ -93,7 +95,7 @@ test("failed update retains the working version and an explicit retry preserves 
     expect((await activeDemoSession(page)).id).toBe(session.id);
     await writeFile(fontPath, originalFont); await context.setOffline(false);
     await page.getByRole("button", { name: "Entrar a Ciudad Conecta", exact: true }).click();
-    await page.getByRole("button", { name: "Mi aventura y respaldos" }).click();
+    await page.getByRole("button", { name: "Ajustes", exact: true }).click();
     await page.getByRole("button", { name: /Preparar sin conexión|Verificar y buscar actualizaciones/ }).click();
     await expect(page.getByRole("button", { name: "Guardar y aplicar actualización" })).toBeVisible({ timeout: 120000 });
     const second = await context.newPage(); await second.goto("/");

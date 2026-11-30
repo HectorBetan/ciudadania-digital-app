@@ -1,16 +1,16 @@
 {
   "windows": {
     "platform": "Windows",
-    "url": "https://github.com/HectorBetan/guardianes-digitales-descargas/releases/download/v1.19.0/Guardianes-Digitales-1.19.0-windows-x64.exe",
-    "version": "1.19.0",
+    "url": "https://github.com/HectorBetan/guardianes-digitales-descargas/releases/download/v1.19.2/Guardianes-Digitales-1.19.2-windows-x64.exe",
+    "version": "1.19.2",
     "size": "323.4 MB",
-    "sha256": "95463d6f17748ed51c57c865883f48ee78f15a49c64806e912df50400178ba25"
+    "sha256": "5083e826fdd889851ba8d09bf778731574252196eb54604338f38b1edc4e8ca5"
   },
   "android": {
     "platform": "Android",
-    "url": "https://github.com/HectorBetan/guardianes-digitales-descargas/releases/download/v1.19.0/Guardianes-Digitales-1.19.0-android-debug.apk",
-    "version": "1.19.0",
-    "size": "27.8 MB",
-    "sha256": "531f64c2bff851493f2375792a93bbe36ba3444901ffa5c97a0e1edea1988527"
+    "url": "https://github.com/HectorBetan/guardianes-digitales-descargas/releases/download/v1.19.2/Guardianes-Digitales-1.19.2-android-debug.apk",
+    "version": "1.19.2",
+    "size": "28.0 MB",
+    "sha256": "9a90df2736c837c3face2b1d45adcfdaa526e0af646e2a054ccf9d8bfb8e1687"
   }
 }
