@@ -44,7 +44,7 @@ export async function syncDemo(db: DemoDatabase, cloud: DemoCloud, notify: (mess
         const receipt = await withTimeout(cloud.send(operation, uid));
         await acknowledge(db, operation, receipt);
         const pending = await db.outbox.get(queue.sessionId);
-        notify(pending?.dirty ? "Guardado local. Hay cambios nuevos por sincronizar." : "Copia sincronizada. El avance sigue guardado en este equipo.");
+        notify(pending?.dirty ? "Cambios pendientes de sincronizar." : "Guardado y sincronizado.");
       } catch (error) {
         const state = classifySyncError(error);
         await db.outbox.update(queue.sessionId, { state, attempts: queue.attempts + 1, retryAt: Date.now() + retryDelay(queue.attempts) });

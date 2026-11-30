@@ -4,9 +4,21 @@ const checksum = "a".repeat(64);
 const file = { platform: "Windows", url: "https://example.org/guardianes.exe", version: "1.18.0", size: "323.4 MB", sha256: checksum };
 vi.mock("../src/lib/ova/native-downloads.json", () => ({ default: { windows: { platform: "Windows", url: "https://example.org/guardianes.exe", version: "1.18.0", size: "323.4 MB", sha256: "a".repeat(64) }, android: null } }));
 
-afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.resetModules(); });
 
 describe("verified installer links", () => {
+  it("allows installed packages to obtain both verified installers from the public OVA", async () => {
+    const base = "https://github.com/HectorBetan/guardianes-digitales-descargas/releases/download/v1.19.0/";
+    const latest = { windows: { ...file, url: base + "windows.exe", version: "1.19.0" }, android: { ...file, platform: "Android", url: base + "android.apk", version: "1.19.0" } };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => latest }));
+    const { currentNativeDownloads } = await import("../src/lib/ova/installLinks");
+    expect((await currentNativeDownloads()).android?.version).toBe("1.19.0");
+  });
+  it("retains known downloads when remote metadata points outside the distribution repository", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ windows: file, android: { ...file, platform: "Android" } }) }));
+    const { currentNativeDownloads, nativeDownloads } = await import("../src/lib/ova/installLinks");
+    expect(await currentNativeDownloads()).toEqual(nativeDownloads);
+  });
   it("uses the verified publication without Vercel environment setup", async () => {
     const { nativeDownloads } = await import("../src/lib/ova/installLinks");
     expect(nativeDownloads.windows).toEqual(file);

@@ -6,3 +6,6 @@
 .demo-tools > button:hover:not(:disabled){background:#c9e7db;transform:translateY(-1px)}
 .demo-actions button{min-height:48px;border:2px solid #3d7779;background:#e8f4ee;box-shadow:0 3px 0 #8caeaa;font-weight:800}
 .demo-actions button:hover:not(:disabled){background:#d5eee4}
+.demo-actions label{display:grid;gap:.4rem;max-width:100%;font-weight:700}
+.demo-actions input[type=file]{max-width:100%;min-height:44px;font:inherit}
+.demo-actions input[type=file]::file-selector-button{min-height:44px;border:2px solid #3d7779;border-radius:12px;background:#e8f4ee;color:#163e50;font:inherit;padding:.4rem .7rem;cursor:pointer}

@@ -25,7 +25,7 @@ test.beforeEach(async ({ page }) => {
 
 test("name, exact saved progress, settings and public notebooks work without the portal", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Guardianes Digitales · Demostración");
+  await expect(page).toHaveTitle("Guardianes Digitales · Ciudad Conecta");
   await expect(page.getByRole("link", { name: "Volver al portal" })).toHaveCount(0);
   await expect(page.locator(".platform-chrome")).toHaveCount(0);
   await page.getByLabel("Nombre de usuario", { exact: true }).fill("L");
@@ -110,7 +110,7 @@ for (const touch of [false, true]) test(`all twelve challenges retain points and
   const context = await browser.newContext({ hasTouch: touch, viewport: touch ? { width: 844, height: 390 } : { width: 1440, height: 900 } });
   const page = await context.newPage();
   const backend: string[] = [];
-  page.on("request", request => { if (/\/api\/|googleapis/.test(request.url())) backend.push(request.url()); });
+  page.on("request", request => { if (/\/api\//.test(new URL(request.url()).pathname) || new URL(request.url()).hostname.endsWith("googleapis.com")) backend.push(request.url()); });
   await page.addInitScript(save => { if (!localStorage.getItem("ova-demo-v7")) localStorage.setItem("ova-demo-v7", JSON.stringify(save)); }, { ...newGameSave(), progress: completedProgress(6) });
   try {
     await page.goto("http://127.0.0.1:3200/"); await enter(page);

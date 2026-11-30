@@ -10,7 +10,7 @@ const lessons = [
   { title: "Los pasos de la misión", body: "Esta barra muestra los siete pasos. Pulsa cualquiera para ir directamente a esa actividad, aunque no hayas completado las anteriores.", target: "stage-track" },
   { title: "Prueba las actividades", body: "Puedes probar los controles y observar mensajes y pistas. También puedes cambiar de actividad sin resolver la actual.", target: "stage-track" },
   { title: "Cambia de misión", body: "Pulsa Mapa para elegir otro territorio y continuar tu revisión cuando quieras.", target: "map-button" },
-  { title: "Vuelve al recorrido normal", body: "Desactiva Exploración libre para restaurar el recorrido normal del demo. Puedes abrir esta Guía de Bit de nuevo cuando la necesites.", target: "review-toggle" },
+  { title: "Vuelve al recorrido normal", body: "Desactiva Exploración libre para restaurar el recorrido normal de la aventura. Puedes abrir esta Guía de Bit de nuevo cuando la necesites.", target: "review-toggle" },
   { title: "¡Todo listo!", body: "Ahora puedes descubrir Ciudad Conecta a tu manera. Gracias por conocer nuestro videojuego educativo.", target: "" },
 ] as const;
 

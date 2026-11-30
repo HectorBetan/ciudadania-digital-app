@@ -15,9 +15,11 @@ it("uses real anonymous emulator auth and idempotent acknowledged transactions w
   const receipt = await cloud.send(operation, uid);
   expect(receipt).toEqual({ id: operation.id, hash: operation.hash, revision: 1 });
   expect(await cloud.send(operation, uid)).toEqual(receipt);
+  expect(await cloud.read!(operation.sessionId, uid)).toEqual({ payload, revision: 1 });
   await expect(cloud.send({ ...operation, payload: "changed" }, uid)).rejects.toMatchObject({ code: "demo/conflict" });
   await expect(cloud.send({ ...operation, id: crypto.randomUUID() }, uid)).rejects.toMatchObject({ code: "demo/conflict" });
   const other = createDemoCloud(config, "demo-transport-b"); const otherUid = await other.identity();
   expect(otherUid).not.toBe(uid); await expect(other.send(operation, otherUid)).rejects.toMatchObject({ code: "permission-denied" });
+  await expect(other.read!(operation.sessionId, otherUid)).rejects.toMatchObject({ code: "permission-denied" });
   expect(getApps().filter(a => a.name === "[DEFAULT]")).toEqual(before);
 }, 60000);

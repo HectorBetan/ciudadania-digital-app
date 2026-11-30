@@ -1,0 +1,10 @@
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+if (process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080" || process.env.FIREBASE_AUTH_EMULATOR_HOST !== "127.0.0.1:9099") throw new Error("Start the local demo emulators first.");
+const env = { ...process.env, NEXT_TELEMETRY_DISABLED: "1" };
+for (const key of Object.keys(env)) if (/FIREBASE|PARTICIPATION_SECRET/.test(key)) delete env[key];
+Object.assign(env, { NEXT_PUBLIC_OVA_DEMO_PROJECT_ID: "demo-ciudadania-phase2a", NEXT_PUBLIC_OVA_DEMO_API_KEY: "fake-demo-key", NEXT_PUBLIC_OVA_DEMO_APP_ID: "demo-test", NEXT_PUBLIC_OVA_DEMO_EMULATORS: "true" });
+const child = spawn(process.execPath, [require.resolve("next/dist/bin/next"), "dev", "apps/guardianes-demo", "--hostname", "127.0.0.1", "--port", "3201"], { env, stdio: "inherit", windowsHide: true });
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => { child.kill(signal); });
+child.on("exit", code => { process.exitCode = code ?? 1; });

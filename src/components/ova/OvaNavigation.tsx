@@ -3,8 +3,11 @@ import React from "react";
 import Link from "next/link";
 import { Printer } from "lucide-react";
 import { downloadStudentNotebook } from "@/lib/ova/studentNotebooks";
+import type { VisitMemory } from "@/lib/ova/mauricioVisit";
 
 const Standalone = React.createContext(false);
+export const OvaVisitPersistence = React.createContext<{ read(): Promise<VisitMemory | null>; write(value: VisitMemory): Promise<void> } | null>(null);
+export const useStandaloneOva = () => React.useContext(Standalone);
 export function OvaNavigation({ standalone = false, children }: { standalone?: boolean; children: React.ReactNode }) {
   return <Standalone.Provider value={standalone}>{children}</Standalone.Provider>;
 }

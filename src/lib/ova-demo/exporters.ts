@@ -39,7 +39,7 @@ export async function renderExport(data: DemoExport, format: ExportFormat, fontB
   }
   paragraph("Guardianes Digitales — Mi aventura", 18);
   paragraph(`Nombre de juego: ${data.displayName}`); paragraph(`Sesión: ${data.session.id}`);
-  paragraph("Demostración: conserva tus respuestas y puntos recreativos; no es una evaluación de investigación.");
+  paragraph("Mi aventura: respuestas y puntos de práctica en Ciudad Conecta.");
   paragraph("El PDF incluye el respaldo JSON adjunto con los textos originales. Los caracteres sin glifo se identifican por su código Unicode.");
   for (const [title, rows] of Object.entries(tables)) {
     y -= 10; paragraph(title, 14);
@@ -54,6 +54,6 @@ export async function renderExport(data: DemoExport, format: ExportFormat, fontB
   }
   pdf.getPages().forEach((p, index) => p.drawText(`${index + 1} / ${pdf.getPageCount()}`, { x: 510, y: 25, font, size: 9 }));
   pdf.setTitle("Guardianes Digitales — Mi aventura");
-  await pdf.attach(new TextEncoder().encode(json), `Guardianes-${data.session.id}.json`, { mimeType: "application/json", description: "Respaldo completo de la demostración" });
+  await pdf.attach(new TextEncoder().encode(json), `Guardianes-${data.session.id}.json`, { mimeType: "application/json", description: "Respaldo completo de la aventura" });
   return { bytes: await pdf.save(), filename, mimeType: "application/pdf" };
 }

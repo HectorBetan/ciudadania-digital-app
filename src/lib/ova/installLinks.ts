@@ -36,3 +36,17 @@ export const nativeDownloads = {
   windows: publishedDownload("Windows", process.env.NEXT_PUBLIC_OVA_WINDOWS_DOWNLOAD_URL, process.env.NEXT_PUBLIC_OVA_WINDOWS_VERSION, process.env.NEXT_PUBLIC_OVA_WINDOWS_SIZE, process.env.NEXT_PUBLIC_OVA_WINDOWS_SHA256) ?? verifiedFile("Windows", publishedFiles.windows),
   android: publishedDownload("Android", process.env.NEXT_PUBLIC_OVA_ANDROID_DOWNLOAD_URL, process.env.NEXT_PUBLIC_OVA_ANDROID_VERSION, process.env.NEXT_PUBLIC_OVA_ANDROID_SIZE, process.env.NEXT_PUBLIC_OVA_ANDROID_SHA256) ?? verifiedFile("Android", publishedFiles.android),
 };
+
+/** Installed packages can discover the currently verified installers without
+ * embedding their own binary's hash (which would be circular). */
+export async function currentNativeDownloads() {
+  try {
+    const response = await fetch("https://guardianes-digitales-ova.vercel.app/native-downloads.json", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+    if (!response.ok) return nativeDownloads;
+    const value = await response.json();
+    const windows = verifiedFile("Windows", value.windows); const android = verifiedFile("Android", value.android);
+    const expected = "https://github.com/HectorBetan/guardianes-digitales-descargas/releases/download/";
+    if (!windows?.url.startsWith(expected) || !android?.url.startsWith(expected) || windows.version !== android.version) return nativeDownloads;
+    return { windows, android };
+  } catch { return nativeDownloads; }
+}

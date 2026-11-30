@@ -2,7 +2,8 @@
 import React from "react";
 import { Eye, Contrast, Leaf, Type, Waves, Volume2, Download, UsersRound } from "lucide-react";
 import type { GameSettings, VisualMode } from "@/lib/ova/preferences";
-import { nativeDownloads, type NativeDownload } from "@/lib/ova/installLinks";
+import { nativeDownloads, currentNativeDownloads, type NativeDownload } from "@/lib/ova/installLinks";
+import { isNative } from "@/lib/ova-demo/platform";
 import { OvaModal } from "./OvaModal";
 import { OvaBrowserInstall } from "./OvaBrowserInstall";
 import "./install-and-authors.css";
@@ -27,6 +28,13 @@ export function OvaSettings({ value, onChange, onClose, onAuthors, standalone, f
   flush: () => Promise<void>;
 }) {
   const installRef = React.useRef<HTMLElement>(null);
+  const [downloads, setDownloads] = React.useState(nativeDownloads);
+  React.useEffect(() => {
+    if (!isNative()) return;
+    let active = true;
+    void currentNativeDownloads().then(value => { if (active) setDownloads(value); });
+    return () => { active = false; };
+  }, []);
   const modes = [
     { id: "normal", title: "Normal", text: "El color y la luz de Ciudad Conecta.", icon: Eye },
     { id: "contrast", title: "Alto contraste", text: "Paneles opacos, bordes y texto bien definidos.", icon: Contrast },
@@ -56,8 +64,8 @@ export function OvaSettings({ value, onChange, onClose, onAuthors, standalone, f
     <section ref={installRef} className="ova-install-settings" aria-labelledby="ova-install-heading">
       <h3 id="ova-install-heading"><Download size={20} aria-hidden="true" /> Instalar o descargar</h3>
       <div className="ova-install-grid">
-        <DownloadCard title="Windows (EXE)" file={nativeDownloads.windows} />
-        <DownloadCard title="Android (APK)" file={nativeDownloads.android} />
+        <DownloadCard title="Windows (EXE)" file={downloads.windows} />
+        <DownloadCard title="Android (APK)" file={downloads.android} />
         <OvaBrowserInstall standalone={standalone} flush={flush} />
       </div>
       <p className="ova-install-note">Las descargas de instaladores y las actividades externas necesitan internet. Recomendamos usar Guardianes Digitales en computador o tableta.</p>

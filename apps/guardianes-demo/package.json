@@ -1,4 +1,5 @@
 {
-  "name": "guardianes-demo", "version": "1.18.0", "private": true,
+  "name": "guardianes-demo", "version": "1.19.0", "private": true,
+  "packageManager": "pnpm@9.0.0",
   "dependencies": { "@capacitor/core": "8.6.2", "@capacitor/android": "8.6.2", "@capacitor/app": "8.1.2", "@capacitor/app-launcher": "8.0.1", "@capacitor/filesystem": "8.1.5", "@capacitor/share": "8.0.3" }
 }

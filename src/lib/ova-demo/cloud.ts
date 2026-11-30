@@ -1,11 +1,13 @@
 import { initializeApp, getApps } from "firebase/app";
 import { initializeAuth, indexedDBLocalPersistence, connectAuthEmulator, signInAnonymously } from "firebase/auth";
-import { getFirestore, connectFirestoreEmulator, doc, runTransaction } from "firebase/firestore";
+import { getFirestore, connectFirestoreEmulator, doc, runTransaction, getDocFromServer } from "firebase/firestore";
 import type { FrozenOperation } from "./database";
+import { sha256 } from "./database";
 
 export interface DemoCloud {
   identity(): Promise<string>;
   send(operation: FrozenOperation, uid: string): Promise<{ id: string; hash: string; revision: number }>;
+  read?(sessionId: string, uid: string): Promise<{ payload: string; revision: number } | null>;
 }
 export interface DemoCloudConfig { projectId: string; apiKey: string; appId: string; authDomain?: string; emulator?: boolean }
 let cached: DemoCloud | undefined;
@@ -29,6 +31,16 @@ export function createDemoCloud(config: DemoCloudConfig, name = "guardianes-demo
       const user = auth.currentUser ?? (await signInAnonymously(auth)).user;
       if (!user.isAnonymous) throw Object.assign(new Error("Identidad demo no válida."), { code: "auth/invalid-user" });
       return user.uid;
+    },
+    async read(sessionId, uid) {
+      if (auth.currentUser?.uid !== uid || !auth.currentUser.isAnonymous) throw Object.assign(new Error("No está disponible la identidad de esta aventura."), { code: "auth/invalid-user" });
+      const session = await getDocFromServer(doc(db, "ova_demo_sessions", sessionId));
+      if (!session.exists()) return null;
+      if (session.data().ownerUid !== uid) throw Object.assign(new Error("La aventura pertenece a otra identidad."), { code: "demo/conflict" });
+      const record = await getDocFromServer(doc(db, "ova_demo_sessions", sessionId, "records", session.data().lastOperation));
+      const data = record.data();
+      if (!data || data.revision !== session.data().revision || await sha256(data.payload) !== data.hash) throw new Error("La copia no pasó la verificación de integridad.");
+      return { payload: data.payload, revision: data.revision };
     },
     async send(operation, uid) {
       if (auth.currentUser?.uid !== uid || !auth.currentUser.isAnonymous) throw Object.assign(new Error("Cambió la identidad demo."), { code: "auth/invalid-user" });

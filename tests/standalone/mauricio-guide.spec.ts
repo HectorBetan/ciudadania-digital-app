@@ -102,7 +102,7 @@ test("feature explorer, index, pause and reload resume the right stage", async (
   await expect(page.locator(".mauricio-recovery")).toContainText("El elemento no está visible");
   await page.getByRole("button", { name: "Siguiente", exact: true }).click();
   await expect(page.locator(".mauricio-tour-card h2")).toHaveText("Practicar antes de volver a decidir");
-  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).stop, MAURICIO_VISIT_KEY)).toBe("laboratory");
+  expect((await activeDemoSession(page)).visit?.stop).toBe("laboratory");
 });
 
 test("free exploration is a distinct action and settings stay under the user's control", async ({ page }) => {

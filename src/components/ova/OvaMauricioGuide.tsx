@@ -9,6 +9,7 @@ import { isNative } from "@/lib/ova-demo/platform";
 import { MAURICIO_VISIT_KEY, mauricioFunctions, mauricioStops, readVisitMemory, type VisitDestination, type VisitMemory } from "@/lib/ova/mauricioVisit";
 import { useVisitSpotlight } from "./useVisitSpotlight";
 import "./mauricio-guide.css";
+import { OvaVisitPersistence, useStandaloneOva } from "./OvaNavigation";
 
 type Phase = "loading" | "welcome" | "tour" | "closed" | "finish";
 type Props = {
@@ -18,6 +19,8 @@ type Props = {
 };
 
 export function OvaMauricioGuide({ screen, moment, missionId, preview, hasDecision, navigate, restore, onSettings, onAuthors }: Props) {
+  const persistence = React.useContext(OvaVisitPersistence);
+  const standalone = useStandaloneOva();
   const [phase, setPhase] = React.useState<Phase>("loading");
   const [stop, setStop] = React.useState(0);
   const [memory, setMemory] = React.useState<VisitMemory | null>(null);
@@ -27,23 +30,33 @@ export function OvaMauricioGuide({ screen, moment, missionId, preview, hasDecisi
   const [controlsHost, setControlsHost] = React.useState<HTMLElement | null>(null);
   const heading = React.useRef<HTMLHeadingElement>(null);
   const toolbar = React.useRef<HTMLButtonElement>(null);
-  const current = mauricioStops[stop];
+  const original = mauricioStops[stop];
+  const current = standalone ? { ...original,
+    body: original.id === "progress" ? "Su aventura y el punto de la visita se guardan en este equipo y se respaldan cuando hay conexión. En «Mi aventura y respaldos» puede consultar el estado y descargar una copia para conservarla o llevarla a otro equipo." : original.body.replace(/demo independiente/g, "aplicación").replace(/la demo/g, "la aplicación"),
+    invitation: original.invitation.replace(/la demo/g, "la aplicación").replace(/ranking oficial/g, "avance de la aventura"),
+  } : original;
   const matching = screen === current.screen && (screen !== "mission" || (moment === current.moment && missionId === current.missionId));
   const rect = useVisitSpotlight(current.target, phase === "tour" && !panel && matching, `${current.id}-${screen}-${moment}`);
 
   React.useEffect(() => {
     setControlsHost(document.getElementById("ova-visit-controls"));
-    let saved: VisitMemory | null = null;
-    try { saved = readVisitMemory(JSON.parse(localStorage.getItem(MAURICIO_VISIT_KEY) ?? "null")); } catch { /* Local storage is optional. */ }
-    setMemory(saved);
-    if (saved) setStop(mauricioStops.findIndex(item => item.id === saved.stop));
-    if (saved?.mode === "explore") navigate({ screen: "hubMap" });
-    setPhase(saved ? "closed" : "welcome");
-  }, [navigate]);
+    let alive = true;
+    void (async () => {
+      let saved: VisitMemory | null = null;
+      try { saved = persistence ? await persistence.read() : readVisitMemory(JSON.parse(localStorage.getItem(MAURICIO_VISIT_KEY) ?? "null")); } catch { /* The visit remains usable. */ }
+      if (!alive) return;
+      setMemory(saved);
+      if (saved) setStop(mauricioStops.findIndex(item => item.id === saved.stop));
+      if (saved?.mode === "explore") navigate({ screen: "hubMap" });
+      setPhase(saved ? "closed" : "welcome");
+    })();
+    return () => { alive = false; };
+  }, [navigate, persistence]);
   function remember(index: number, mode: VisitMemory["mode"]) {
     const saved: VisitMemory = { version: 2, stop: mauricioStops[index].id, mode };
     setMemory(saved);
-    try { localStorage.setItem(MAURICIO_VISIT_KEY, JSON.stringify(saved)); } catch { /* Keep the session usable without storage. */ }
+    if (persistence) void persistence.write(saved).catch(() => { /* The visit remains usable; durable writes report their own status. */ });
+    else try { localStorage.setItem(MAURICIO_VISIT_KEY, JSON.stringify(saved)); } catch { /* Keep the session usable without storage. */ }
   }
   function go(index: number) {
     const next = Math.max(0, Math.min(mauricioStops.length - 1, index));

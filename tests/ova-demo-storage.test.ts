@@ -59,3 +59,35 @@ it("retries the same operation after a lost acknowledgement and never rebinds an
   await store.write(newGameSave()); await syncDemo(db, { ...cloud, identity: async () => "uid-b" });
   expect((await db.outbox.get(id))?.state).toBe("conflict"); expect((await store.snapshot()).ownerUid).toBe("uid-a");
 });
+it("queues a name-only entry, separates named adventures, and returns to the right saved response", async () => {
+  const store = new DurableDemoStore(db);
+  await store.selectName("Luna"); const first = await store.snapshot();
+  const initial = (await freezeNext(db, first.id))!;
+  expect(JSON.parse(initial.payload).ovaProfile.name).toBe("Luna");
+  await store.write({ ...newGameSave(), progress: { ...newGameSave().progress, playMode: "group" } });
+  await store.selectName("Sol"); expect((await store.snapshot()).id).not.toBe(first.id);
+  expect((await store.read()).progress.playMode).not.toBe("group");
+  await store.selectName("  luna  "); expect((await store.snapshot()).id).toBe(first.id);
+  expect((await store.read()).progress.playMode).toBe("group");
+});
+it("syncs the teacher visit separately from game progress and retains a new visit while acknowledging an older snapshot", async () => {
+  const store = new DurableDemoStore(db); await store.selectName("Mauricio Buitrago");
+  const before = await store.snapshot(); const op = (await freezeNext(db, before.id))!;
+  await store.writeVisit({ version: 2, stop: "map", mode: "paused" });
+  expect((await store.snapshot()).save).toEqual(before.save);
+  expect((await store.snapshot()).localRevision).toBe(before.localRevision);
+  await acknowledge(db, op, { id: op.id, hash: op.hash, revision: 1 });
+  expect((await db.outbox.get(before.id))?.dirty).toBe(true);
+  const next = (await freezeNext(db, before.id))!;
+  expect(JSON.parse(next.payload).ovaProfile.visit.stop).toBe("map");
+});
+it("imports a portable backup without the old identity and refuses remote recovery over pending work", async () => {
+  const store = new DurableDemoStore(db); await store.selectName("Luna");
+  const old = (await store.snapshot()).id;
+  await store.importBackup({ source: "guardianes-digitales", schemaVersion: 1, displayName: "Mauricio Buitrago", save: newGameSave(), visit: { version: 2, stop: "map", mode: "paused" } });
+  const imported = await store.snapshot(); expect(imported.id).not.toBe(old); expect(imported.ownerUid).toBeUndefined();
+  expect((await db.sessions.get(old))?.archived).toBe(true);
+  expect((await store.readVisit())?.stop).toBe("map");
+  await expect(store.restoreCloud(JSON.stringify(newGameSave()), 1, "another-identity")).rejects.toThrow();
+  expect((await db.outbox.get(imported.id))?.dirty).toBe(true);
+});

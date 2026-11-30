@@ -14,10 +14,11 @@ type Admission = { session: PublicOvaSession; run: { participantId: string; name
 const unavailableRequest = <T,>(): Promise<T> => Promise.reject(new Error("La demo no utiliza servicios de aula."));
 const randomHex = (length: number) => Array.from(crypto.getRandomValues(new Uint8Array(length)), b => b.toString(16).padStart(2, "0")).join("");
 export function useOvaController(runtime: OvaRuntime) {
-  const demo = runtime.kind === "demo";
+  const demo = runtime.kind !== "classroom";
+  const standalone = runtime.kind === "standalone";
   const code = runtime.kind === "classroom" ? runtime.code : undefined;
   const post = runtime.kind === "classroom" ? runtime.request : unavailableRequest;
-  const demoStore = runtime.kind === "demo" ? runtime.store : null;
+  const demoStore = runtime.kind !== "classroom" ? runtime.store : null;
   const [save, setSave] = React.useState<GameSave>(newGameSave);
   const current = React.useRef(save);
   const [session, setSession] = React.useState<PublicOvaSession | null>(null);
@@ -203,14 +204,18 @@ export function useOvaController(runtime: OvaRuntime) {
     if (code && current.current.participantId) sessionStorage.removeItem(`ova-draft:${code}:${current.current.participantId}`);
     token.current = null; recovery.current = ""; store.current = null; startRequest.current = null; setIssuedAnonymousId(null); setConflict(null); setAdmitted(false); setPlayerName(""); setAnonymousId(""); current.current = newGameSave(); setSave(current.current); setSyncStatus(""); setPointsStatus(""); setMessage(""); return true;
   }
-  function enterDemo(rawName: string): boolean {
+  async function enterDemo(rawName: string): Promise<boolean> {
     if (!demo || !ready) return false;
     const name = demoName(rawName);
     if (Array.from(name).length < 2) { setMessage("Escribe un nombre de usuario de 2 a 32 caracteres."); return false; }
-    setPlayerName(name); setMessage("");
-    try { void Promise.resolve(demoStore!.writeName(name)).catch(() => setMessage("Puedes jugar, pero no se pudo guardar tu nombre en este equipo.")); }
-    catch { setMessage("Puedes jugar, pero el navegador no pudo guardar tu nombre en este equipo."); }
-    setAdmitted(true); return true;
+    setBusy(true); setMessage("");
+    try {
+      await writeTail.current;
+      if (demoStore!.selectName) { const value = await demoStore!.selectName(name); current.current = value; setSave(value); }
+      else await demoStore!.writeName(name);
+      setPlayerName(name); setAdmitted(true); return true;
+    } catch { setMessage("No pudimos abrir la aventura guardada. Tus respaldos se conservan; vuelve a intentarlo."); return false; }
+    finally { setBusy(false); }
   }
   async function resetDemo() {
     if (!demo) return;
@@ -218,10 +223,10 @@ export function useOvaController(runtime: OvaRuntime) {
     setBusy(true);
     await writeTail.current.catch(() => {});
     try { await demoStore!.clear(); await demoStore!.clearName(); const value = newGameSave(); current.current = value; setSave(value); setPlayerName(""); setAdmitted(false); setMessage(""); setSyncStatus(""); setStorageStatus("guardado en este dispositivo"); storageFailed.current = false; }
-    catch { setMessage("No pudimos reiniciar la demo. Tu aventura sigue disponible."); }
+    catch { setMessage("No pudimos reiniciar la aventura. Tu avance sigue disponible."); }
     finally { setBusy(false); }
   }
-  return { flushLocal: async () => { await writeTail.current; if (storageFailed.current) throw new Error("Guarda o exporta la aventura antes de actualizar."); }, demo, archivesOnReset: Boolean(demoStore?.archivesOnReset), playerName, anonymousId, enterDemo, save, session, admitted, ready, busy, message, setMessage, storageStatus, syncStatus, pointsStatus, issuedAnonymousId, hideAnonymousId: () => setIssuedAnonymousId(null), conflict, enter, update, updateChallenge, complete, markFinaleSeen, sync, retryStorage, useRemote, leave, resetDemo };
+  return { refreshIndependent: async () => { if (!standalone || !demoStore) return; await writeTail.current; const value = await demoStore.read(); current.current = value; setSave(value); setPlayerName(await demoStore.readName()); setAdmitted(false); }, flushLocal: async () => { await writeTail.current; if (storageFailed.current) throw new Error("Guarda o exporta la aventura antes de actualizar."); }, demo, standalone, archivesOnReset: Boolean(demoStore?.archivesOnReset), playerName, anonymousId, enterDemo, save, session, admitted, ready, busy, message, setMessage, storageStatus, syncStatus, pointsStatus, issuedAnonymousId, hideAnonymousId: () => setIssuedAnonymousId(null), conflict, enter, update, updateChallenge, complete, markFinaleSeen, sync, retryStorage, useRemote, leave, resetDemo };
 }
 
 export type OvaGameController = ReturnType<typeof useOvaController>;

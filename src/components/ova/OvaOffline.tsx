@@ -102,6 +102,6 @@ export function OvaOffline({ flush, compact = false }: { flush: () => Promise<vo
       {install.event && !install.installed ? <button type="button" disabled={!ready || busy} onClick={() => void installApp()}>Instalar Guardianes Digitales</button> : null}
     </div>
     {install.event && !ready ? <p>Primero prepara los recursos para poder instalar esta versión.</p> : !compact && !install.installed ? <p>Si tu navegador no muestra el botón de instalación, busca «Instalar aplicación» o «Añadir a pantalla de inicio» en su menú.</p> : null}
-    {!compact ? <p>Si borras los datos del navegador, perderás las aventuras y recursos locales: conserva tus respaldos.</p> : null}
+    {!compact ? <p>Puedes llevar tu aventura a otro equipo con el respaldo JSON de «Mi aventura y respaldos».</p> : null}
   </section>;
 }

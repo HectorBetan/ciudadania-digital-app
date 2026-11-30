@@ -4,7 +4,7 @@ import { OvaProjectFooter } from "@/components/ova/OvaProjectFooter";
 
 export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
-  title: "Guardianes Digitales · Demostración",
+  title: "Guardianes Digitales · Ciudad Conecta",
   description: "Explora Ciudad Conecta y sus seis misiones de ciudadanía digital.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {

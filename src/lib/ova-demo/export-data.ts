@@ -3,15 +3,16 @@ import { challenges } from "../ova/challenges";
 import { educationalSave, type LocalSession } from "./database";
 import { demoName } from "../ova/preferences";
 import type { GameSave } from "../ova/gameState";
+import type { VisitMemory } from "../ova/mauricioVisit";
 
 export interface DemoExport {
-  schemaVersion: 1; source: "guardianes-demo"; exportedAt: string;
+  schemaVersion: 1; source: "guardianes-digitales"; exportedAt: string; visit?: VisitMemory;
   session: { id: string; appVersion: string; contentVersion: string; createdAt: string; updatedAt: string; archived: boolean };
   displayName: string; save: GameSave; synchronization: "local" | "pending" | "confirmed" | "conflict";
 }
 /** Explicit allowlist: no auth UID, receipt token, recovery code or transport metadata. */
 export function exportSnapshot(session: LocalSession, sync: DemoExport["synchronization"] = "local", current?: GameSave, name = session.name): DemoExport {
-  return { schemaVersion: 1, source: "guardianes-demo", exportedAt: new Date().toISOString(),
+  return { schemaVersion: 1, source: "guardianes-digitales", exportedAt: new Date().toISOString(), ...(session.visit ? { visit: session.visit } : {}),
     session: { id: session.id, appVersion: session.appVersion, contentVersion: session.contentVersion, createdAt: session.createdAt, updatedAt: session.updatedAt, archived: session.archived },
     displayName: demoName(name), save: educationalSave(current ?? session.save), synchronization: sync };
 }
@@ -35,6 +36,6 @@ export function exportTables(data: DemoExport): Record<string, (string | number 
     "Sesión": [["ID", "Nombre de juego", "Creada", "Actualizada", "Archivada", "Sincronización"], [data.session.id, data.displayName, data.session.createdAt, data.session.updatedAt, data.session.archived, data.synchronization]],
     "Misiones": missions, "Decisiones": decisions, "Actividades": activities,
     "Desafíos": [["Sesión", "Desafío", "Nombre", "Puntos recreativos", "Completado"], ...challenges.map(c => [data.session.id, c.id, c.title, data.save.challenges?.best[c.id]?.score ?? 0, Boolean(data.save.challenges?.best[c.id])])],
-    "Metadatos": [["Campo", "Valor"], ["Origen", data.source], ["Esquema", data.schemaVersion], ["Aplicación", data.session.appVersion], ["Contenido", data.session.contentVersion], ["Exportación", data.exportedAt], ["Interpretación", "Demostración. Los puntos recreativos no son una evaluación de ciudadanía ni un resultado de investigación."]],
+    "Metadatos": [["Campo", "Valor"], ["Origen", data.source], ["Esquema", data.schemaVersion], ["Aplicación", data.session.appVersion], ["Contenido", data.session.contentVersion], ["Exportación", data.exportedAt], ["Interpretación", "Los puntos recreativos acompañan la práctica y no constituyen una evaluación de ciudadanía."]],
   };
 }
